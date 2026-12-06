@@ -671,7 +671,7 @@ document.addEventListener('pointerdown',unlock,{passive:true});
 function chime(){
   if(!ac)return;
   const t0=ac.currentTime+.05,comp=ac.createDynamicsCompressor(),out=ac.createGain();
-  comp.threshold.value=-18;comp.ratio.value=4;out.gain.value=.9;out.connect(comp);comp.connect(ac.destination);
+  comp.threshold.value=-14;comp.ratio.value=3;out.gain.value=1.35;out.connect(comp);comp.connect(ac.destination);
   let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
   const P=[[1,1,1.5],[2.32,.42,.7],[4.25,.22,.38],[6.63,.1,.22]];
   const strike=(t,f,a)=>{
@@ -684,8 +684,10 @@ function chime(){
     const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();n.buffer=buf;bp.type='bandpass';bp.frequency.value=6500;bp.Q.value=1.2;ng.gain.value=.12*a;
     n.connect(bp);bp.connect(ng);ng.connect(out);n.start(t);
   };
-  const hits=[[0,1],[.085,.75],[.17,.85],[.24,.6],[.34,.7],[.42,.5],[.55,.5],[.67,.36],[.84,.3],[1.03,.2],[1.27,.13],[1.55,.08]];
-  hits.forEach(([d,a],k)=>strike(t0+d+(rnd()-.5)*.025,(k%3===1||rnd()<.3?2790:2340)*(1+(rnd()-.5)*.006),a));
+  // Door flung open: a bright, busy burst from three bells, then the spring settles.
+  const hits=[[0,1],[.06,.9],[.12,1],[.17,.8],[.23,.95],[.3,.75],[.36,.85],[.45,.65],[.53,.7],[.64,.5],[.76,.45],[.9,.34],[1.06,.26],[1.25,.18],[1.48,.12],[1.75,.07]];
+  const bells=[2093,2489,2794];
+  hits.forEach(([d,a],k)=>strike(t0+d+(rnd()-.5)*.02,bells[(k+Math.floor(rnd()*2))%3]*(1+(rnd()-.5)*.006),a));
 }
 $('chimeT').onclick=()=>{unlock();chime()};
 const rung={};let tPid=null,tTimer=null;
