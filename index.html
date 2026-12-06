@@ -482,9 +482,9 @@ textarea{width:100%;min-height:150px;border:0;border-radius:16px;padding:14px 16
 <style>
 .scrim{position:fixed;inset:0;z-index:8;background:rgba(20,16,12,.35)}
 .sheet{position:fixed;z-index:9;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);max-height:90svh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:10px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:var(--sh)}
-.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
-@media(min-width:861px){.sheet{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:28px;padding-top:22px}.sheet::before{display:none}}
-.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.sh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-10px;z-index:3;background:var(--card);margin:-10px -22px 14px;padding:26px 22px 10px;touch-action:none}
+.sh::before{content:"";position:absolute;top:10px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+@media(min-width:861px){.sheet{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:28px;padding-top:22px}.sh{top:-22px;margin-top:-22px;padding-top:22px}.sh::before{display:none}}
 .sh h2{font-size:20px}
 .x{width:40px;height:40px;border-radius:50%;border:0;background:var(--wash);font-size:18px;line-height:1}
 .f{margin-bottom:22px}
@@ -641,6 +641,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
   </div>
   <div id="mKit" hidden>
     <p class="small" id="kitIntro" style="margin:-8px 0 4px"></p>
+    <div class="sg" id="kitFil" style="margin-top:10px"><button type="button" data-f="all">All</button><button type="button" data-f="got">Got it</button><button type="button" data-f="need">Don't have</button></div>
     <div id="kitList"></div>
     <p class="small" id="kitAff" hidden>Some links earn Bazza Bakes a small commission, at no extra cost to you.</p>
     <button class="save" type="button" data-close style="margin-top:18px">Done</button>
@@ -1361,7 +1362,11 @@ function open(mode){
   if(mode==='kit')fillKit();
   sheet.hidden=scrim.hidden=false;$('shX').focus();
 }
-function close(){sheet.hidden=scrim.hidden=true}
+function close(){sheet.hidden=scrim.hidden=true;sheet.style.transform='';sheet.style.transition=''}
+(()=>{let y0=null,dy=0;const sh=document.querySelector('.sh');
+  sh.addEventListener('touchstart',e=>{if(innerWidth>860)return;y0=e.touches[0].clientY;dy=0;sheet.style.transition='none'},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sheet.style.transform=`translateX(-50%) translateY(${dy}px)`},{passive:true});
+  sh.addEventListener('touchend',()=>{if(y0==null)return;y0=null;sheet.style.transition='transform .2s';if(dy>90)close();else sheet.style.transform=''})})();
 function fillSet(p){
   $('tgtF').hidden=!!p.last;if(document.activeElement!==$('tgt')){const d=new Date(p.target||Date.now()+30*36e5);$('tgt').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${hm(d)}`}
   if(p.target&&!p.last&&p.startAt)$('tgtNote').textContent=`Start by feeding ${sname()} at ${fmt(p.startAt)}.`;
@@ -1379,9 +1384,11 @@ function fillMe(){
   $('pushF').hidden=!me;if(me)pushState();
   $('lvlF').hidden=!me;if(me)for(const b of $('lvl').children)b.setAttribute('aria-pressed',b.dataset.v===lvl());
 }
+let kitF='all';
 function fillKit(){
   $('kitIntro').textContent=kitKnown()?'Tick what you have. The steps adapt to your kit and say where something would help.':"We've assumed you've got the lot. Untick anything you haven't, and the steps will work around it.";
-  $('kitList').innerHTML=KG.map((g,gi)=>`<p class="kg">${g}</p>`+KIT.filter(k=>k.g===gi).map(k=>`<div class="kitem"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span><em>${esc(k.at)}${SHOP[k.id]?` · <a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a>`:''}</em></div><button type="button" data-k="${k.id}" aria-pressed="${has(k.id)}">${has(k.id)?'Got it':'Have it?'}</button></div>`).join('')).join('');
+  const fk=kitF==='got'?k=>has(k.id):kitF==='need'?k=>!has(k.id):()=>true;for(const b of $('kitFil').children)b.setAttribute('aria-pressed',b.dataset.f===kitF);
+  $('kitList').innerHTML=KG.map((g,gi)=>{const ks=KIT.filter(k=>k.g===gi&&fk(k));return ks.length?`<p class="kg">${g}</p>`+ks.map(k=>`<div class="kitem"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span>${SHOP[k.id]?`<em><a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a></em>`:''}</div><button type="button" data-k="${k.id}" aria-pressed="${has(k.id)}">${has(k.id)?'Got it':'Have it?'}</button></div>`).join(''):''}).join('')||'<p class="small" style="margin-top:16px">Nothing here.</p>';
   $('kitAff').hidden=!Object.keys(SHOP).length;
 }
 const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
@@ -1451,6 +1458,7 @@ $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const 
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
 $('kitBtn').onclick=()=>open('kit');$('kitOpen').onclick=()=>open('kit');
+$('kitFil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){kitF=b.dataset.f;fillKit()}};
 $('kitList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
   act(d=>{d.kitchen=Object.assign({},d.kitchen,{kit:Object.assign(base,{[id]:!base[id]})})});fillKit()};
 $('helpB').onclick=e=>{const b=e.target.closest('[data-b]');if(b)act(d=>{d.kitchen=Object.assign({},d.kitchen,{basket:b.dataset.b})})};
