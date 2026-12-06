@@ -292,6 +292,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kt.need{padding:12px 14px;border-radius:14px;border:1.5px solid var(--red);background:#fff7f6;color:var(--ink)}
 .gcheck{margin:16px 0 0 30px;text-align:left}
 .gcheck .flh{color:var(--ink)}
+#jarB button{padding:0 14px;white-space:nowrap}
 .cue:empty{display:none}
 .rate{margin-top:20px;padding:16px;border-radius:18px;border:1.5px solid var(--red)}
 .rate .sg{flex-wrap:wrap}
@@ -360,6 +361,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
           <div class="lesson" id="lesson" hidden><p class="flh" id="lessonH">From your last loaf</p><div id="lessonT"></div></div>
           <div class="flcall" id="flCall" hidden><p class="flh" id="flH"></p><div class="tiles fltiles" id="flTiles"></div><p class="flt" id="flT"></p></div>
           <div class="gcheck" id="gCheck" hidden><p class="flh">Since the last feed, it...</p><div class="sg wrapg" id="gChk"><button type="button" data-g="double">Doubled</button><button type="button" data-g="some">Rose a bit</button><button type="button" data-g="none">Barely moved</button></div></div>
+          <div class="gcheck" id="jarQ" hidden><p class="flh">How much is in the jar?</p><div class="sg" id="jarB"><button type="button" data-j="0">25g or more</button><button type="button" data-j="1">Scrapings</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
           <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button></div>
         </div>
@@ -752,7 +754,8 @@ function loafItems(p){
   {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',e:t=>t}]);
 }
 function starterItems(p){return[
-  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. If the jar is nearly empty, keep all of it. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',e:t=>solve(p,t,150,rate)},
+  p.low?{id:'feed',ph:'starter',t:'Feed '+sname(),k:[['All','of what\'s left'],['25g','flour'],['25g','water 27°C']],a:'Don\'t throw anything away. Scrape down the sides with a spoon so every bit is at the bottom of the jar. Add the flour and water, stir well and rest the lid loosely on top. Leave it out on the side.',c:'With so little starter it takes longer to wake up. Leave it out until it is bubbly and risen by about half, usually 5 to 8 hours, then it goes in the fridge.',e:t=>solve(p,t,375,rate)}
+  :{id:'feed',ph:'starter',t:'Feed '+sname(),k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',e:t=>solve(p,t,150,rate)},
   {id:'fridge',ph:'starter',t:Sname()+' back in the fridge',k:[['Lid','on']],a:'Once it is bubbly and has risen by about half, put the lid on and put it back in the fridge.',c:'Baking in the next day? Leave it out to double instead.',e:t=>t+7*1440*M}];}
 
 
@@ -1132,6 +1135,7 @@ function renderProj(p){
   const isG=p.type==='grow';
   $('pName').textContent=isG?`${Sname()} · ${nx&&nx.id==='ready'?'ready to bake with':'day '+gDays(p)+' of about 7'} · looked after by ${nm(p.owner)}`:p.type==='starter'?`${Sname()} · ${ageOf(p)} old · fed ${feedsOf(p)} time${feedsOf(p)===1?'':'s'} · looked after by ${nm(p.owner)}`:p.name+' · looked after by '+nm(p.owner);
   $('nameIt').hidden=!((p.type==='starter'||isG)&&!named());
+  const jq=p.type==='starter'&&nx&&nx.id==='feed';$('jarQ').hidden=!jq;if(jq)for(const b of $('jarB').children)b.setAttribute('aria-pressed',String(!!p.low===(b.dataset.j==='1')));
   const gc=isG&&nx&&/^d\d+$/.test(nx.id)&&gDays(p)>=4;$('gCheck').hidden=!gc;
   if(gc){const v=(p.rise||{})['d'+gDays(p)];for(const b of $('gChk').children)b.setAttribute('aria-pressed',b.dataset.g===v)}
   const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
@@ -1297,7 +1301,7 @@ function markDone(t){
     q.grew={days:gDays(q),from:d1,to:t,rise:q.rise||{}};q.type='starter';q.born=ymd(d1);q.last=null;q.at=t;q.log={};q.by={};q.extra=0;delete q.rise});return}
   act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;
     if(q.type==='starter'&&id==='feed'){q.log={feed:t};q.by={feed:who}}else{q.log=Object.assign({},q.log,{[id]:t});q.by=Object.assign({},q.by,{[id]:who})}
-    q.last=id;q.at=t;q.extra=0;if(nx.time)q.planned=Object.assign({},q.planned,{[id]:Math.round(nx.time)});
+    q.last=id;q.at=t;q.extra=0;if(q.type==='starter'&&id==='fridge')q.low=false;if(nx.time)q.planned=Object.assign({},q.planned,{[id]:Math.round(nx.time)});
     if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st)st.feeds=(st.feeds||[]).concat(t).slice(-500)}
     if(q.type==='grow')q.feeds=(q.feeds||[]).concat(t).slice(-500)});
 }
@@ -1408,6 +1412,7 @@ $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act
 $('kitBtn').onclick=()=>open('kit');$('kitOpen').onclick=()=>open('kit');
 $('kitList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
   act(d=>{d.kitchen=Object.assign({},d.kitchen,{kit:Object.assign(base,{[id]:!base[id]})})});fillKit()};
+$('jarB').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||!cur)return;upd(q=>{q.low=b.dataset.j==='1'})};
 $('gChk').onclick=e=>{const g=e.target.closest('[data-g]');if(!g||!cur)return;upd(q=>{q.rise=Object.assign({},q.rise,{['d'+gDays(q)]:g.dataset.g})})};
 $('newGrow').onclick=()=>{const g=growFor(me||Object.keys(D.people)[0]);act(d=>{d.projects.push(g)});location.hash='p-'+g.id};
 $('who').onclick=e=>{const v=e.target.dataset.v;if(!v)return;setMe(v);fillMe();render();refreshSub()};
