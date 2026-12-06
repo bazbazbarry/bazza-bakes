@@ -366,10 +366,12 @@ const TIPS={loaf:['Use the fabric liner in the banneton. Bare cane sticks and te
 const M=6e4,rate=T=>1/P(T),foldRate=T=>1/Math.sqrt(P(T));
 const Tval=(p,v)=>v==null||v==='std'?p.temp:+v;
 function Tat(p,t){let v=null;for(const e of p.tl||[])if(e.t<=t)v=e.v;return Tval(p,v)}
+const BOOST=new WeakMap(); // additions (honey, wholegrain, olives...) that change the fermentation speed from when they go in
+function mult(p,t){let m=1;for(const b of BOOST.get(p)||[])if(b.t<=t)m*=b.m;return m}
 function solve(p,start,target,f){
-  const bs=(p.tl||[]).map(e=>e.t).filter(b=>b>start).sort((a,b)=>a-b);let cur=start,acc=0;
-  for(const b of bs){const r=f(Tat(p,cur)),inc=(b-cur)/M*r;if(acc+inc>=target)return cur+(target-acc)/r*M;acc+=inc;cur=b}
-  return cur+(target-acc)/f(Tat(p,cur))*M;
+  const bs=[...(p.tl||[]).map(e=>e.t),...(BOOST.get(p)||[]).map(b=>b.t)].filter(b=>b>start).sort((a,b)=>a-b);let cur=start,acc=0;
+  for(const b of bs){const r=f(Tat(p,cur))*mult(p,cur),inc=(b-cur)/M*r;if(acc+inc>=target)return cur+(target-acc)/r*M;acc+=inc;cur=b}
+  return cur+(target-acc)/(f(Tat(p,cur))*mult(p,cur))*M;
 }
 function norm(p){
   if(p.temps){p.tl=p.tl||[];for(const [id,v] of Object.entries(p.temps)){const t=p.log&&p.log[id];if(t!=null)p.tl.push({t,v})}delete p.temps}
@@ -401,22 +403,22 @@ function starterItems(p){return[
 /* ---------- flavour: plain, a subtle twist or something bold, worked into the right steps ---------- */
 const LAM=(what)=>`Instead of a normal fold, laminate: wet the worktop, gently stretch the dough out into a thin rectangle, scatter over ${what}, fold it up like a letter, roll it up and pop it back in the bowl.`;
 const FLAV={
-  honey:{mode:'subtle',name:'Honey',blurb:'A hint of sweetness and a darker, more caramelised crust.',adds:[
+  honey:{mode:'subtle',name:'Honey',fx:{m:1.03,note:'Honey is extra food for the yeast and adds a little water, so bulk runs about 3% quicker.'},blurb:'A hint of sweetness and a darker, more caramelised crust.',adds:[
     {steps:['mix','f1','f2','f3'],v:(s,n)=>s==='mix'?{k:[[15*n+'g','honey']],a:`Stir ${15*n}g honey into the water along with the starter.`}:{k:[[10*n+'g','honey']],a:`Before this fold, loosen ${10*n}g honey with a teaspoon of warm water and spread it over the dough, then fold it in.`}}]},
-  oil:{mode:'subtle',name:'Olive oil',blurb:'A silkier, slightly richer crumb. Makes it a touch softer.',adds:[
+  oil:{mode:'subtle',name:'Olive oil',fx:{m:.98,note:'Oil coats the gluten and slows fermentation very slightly, about 2%.'},blurb:'A silkier, slightly richer crumb. Makes it a touch softer.',adds:[
     {steps:['salt','f1','f2','f3'],v:(s,n)=>s==='salt'?{k:[[15*n+'g','olive oil']],a:`Add ${15*n}g extra virgin olive oil with the salt and squeeze it all in.`}:{k:[[10*n+'g','olive oil']],a:`Drizzle ${10*n}g olive oil over the dough and fold it in.`}}]},
-  grain:{mode:'subtle',name:'Wholemeal and rye',blurb:'Nuttier, deeper flavour and a slightly firmer crumb.',adds:[
+  grain:{mode:'subtle',name:'Wholemeal and rye',fx:{m:1.1,note:'Wholemeal and rye feed the yeast more, so bulk runs about 10% quicker.'},blurb:'Nuttier, deeper flavour and a slightly firmer crumb.',adds:[
     {steps:['mix'],v:(s,n)=>({k:[[75*n+'g','wholemeal'],[25*n+'g','rye']],a:`Use ${400*n}g strong white, ${75*n}g wholemeal and ${25*n}g rye instead of all white, and add ${10*n}g extra water.`})}]},
   sesame:{mode:'subtle',name:'Sesame crust',blurb:'A toasty, nutty crust. The crumb stays plain.',adds:[
     {steps:['shape'],v:(s,n)=>({k:[[40*n+'g','sesame']],a:'After shaping, mist the top with water and roll it in sesame seeds before it goes into the banneton.'})}]},
   flaky:{mode:'subtle',name:'Flaky salt top',blurb:'Little bursts of salt on the crust. Very subtle.',adds:[
     {steps:['bake'],v:()=>({k:[['pinch','flaky salt']],a:'Straight after scoring, scatter a pinch of flaky sea salt over the top.'})}]},
-  cheese:{mode:'bold',name:'Cheese and everything',blurb:'Your favourite: pockets of melted cheddar with your everything seasoning.',adds:[
+  cheese:{mode:'bold',name:'Cheese and everything',fx:{m:.97,note:'The cheese adds weight and fat, so the rise is about 3% slower.'},blurb:'Your favourite: pockets of melted cheddar with your everything seasoning.',adds:[
     {steps:['f1','f2','f3'],v:(s,n)=>({k:[[100*n+'g','cheddar'],[n+' tbsp','everything']],a:LAM(`${100*n}g cubed mature cheddar and ${n} tbsp of your everything seasoning`),replace:1})},
     {steps:['shape'],v:(s,n)=>({k:[[n+' tbsp','everything']],a:'After shaping, mist the top and roll it in more everything seasoning.'})}]},
-  olive:{mode:'bold',name:'Olive and rosemary',blurb:'Salty olives and fresh rosemary through the crumb.',adds:[
+  olive:{mode:'bold',name:'Olive and rosemary',fx:{m:.95,note:'Salty olives slow the yeast a little, about 5%.'},blurb:'Salty olives and fresh rosemary through the crumb.',adds:[
     {steps:['f1','f2','f3'],v:(s,n)=>({k:[[80*n+'g','olives'],[n+' tbsp','rosemary']],a:LAM(`${80*n}g pitted Kalamata olives (halved and patted very dry) and ${n} tbsp chopped fresh rosemary`),replace:1})}]},
-  seeded:{mode:'bold',name:'Seeded',blurb:'Crunchy toasted seeds inside and out.',adds:[
+  seeded:{mode:'bold',name:'Seeded',fx:{m:.97,note:'Seeds soak up some water, so the dough is a touch stiffer and about 3% slower.'},blurb:'Crunchy toasted seeds inside and out.',adds:[
     {steps:['f1','f2','f3'],v:(s,n)=>({k:[[60*n+'g','seeds']],a:LAM(`${60*n}g lightly toasted mixed seeds (sunflower, pumpkin, linseed)`),replace:1})},
     {steps:['shape'],v:(s,n)=>({k:[[30*n+'g','seeds']],a:'After shaping, mist the top and roll it in more seeds.'})}]}
 };
@@ -428,25 +430,25 @@ function flavourPlan(p,id){ // which step each addition lands on, given where th
 function applyFlavour(p,it){
   const f=p.flavour&&FLAV[p.flavour.id];if(!f)return it;
   f.adds.forEach((ad,j)=>{const sid=p.flavour.at&&p.flavour.at[j];const x=sid&&it.find(y=>y.id===sid);if(!x)return;
-    const v=ad.v(sid,p.loaves);x.flk=v.k;x.fla=v.a;x.fl=f.name;
+    const v=ad.v(sid,p.loaves);x.flk=v.k;x.fla=v.a;x.fl=f.name;if(j===0&&f.fx&&!['shape','bake'].includes(sid))x.fx=f.fx.m;
     if(v.replace){x.k=x.k.filter(t=>t[1]!=='turns');x.a='This fold is a lamination, so the flavour goes in now. Steps below.'}});
   return it;
 }
 
 function plan(p){
   const now=Date.now();
-  if(p.type==='starter'){
+  if(p.type==='starter'){BOOST.delete(p);
     const it=starterItems(p),R=(x,done,time)=>Object.assign({},x,{done,time});
     if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,rows:[r0,R(it[1],0,it[0].e(now))],nx:r0}}
     if(p.last==='feed'){const r1=R(it[1],0,it[0].e(p.at)+(p.extra||0)*M);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1}}
     const r2=R(it[0],0,p.at+(7*1440+(p.extra||0))*M);r2.sub='Next feed';return{it,i:1,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
   }
-  const it=applyFlavour(p,loafItems(p)),i=it.findIndex(x=>x.id===p.last),rows=[],c={};
+  const it=applyFlavour(p,loafItems(p)),i=it.findIndex(x=>x.id===p.last),rows=[],c={},bo=[];BOOST.set(p,bo);
   let t=i<0?now:p.at;
   it.forEach((x,k)=>{
-    if(k<i){const tm=p.log[x.id]??null;rows.push(Object.assign({},x,{done:1,time:tm}));if(tm!=null)c[x.id]=tm;return}
-    if(k===i){const tm=p.log[x.id]??p.at;rows.push(Object.assign({},x,{done:1,time:tm}));c[x.id]=tm;t=x.e(p.at,c)+(p.extra||0)*M;return}
-    rows.push(Object.assign({},x,{done:0,time:t}));c[x.id]=t;t=x.e(t,c);
+    if(k<i){const tm=p.log[x.id]??null;rows.push(Object.assign({},x,{done:1,time:tm}));if(tm!=null){c[x.id]=tm;if(x.fx)bo.push({t:tm,m:x.fx})}return}
+    if(k===i){const tm=p.log[x.id]??p.at;rows.push(Object.assign({},x,{done:1,time:tm}));c[x.id]=tm;if(x.fx)bo.push({t:tm,m:x.fx});t=x.e(p.at,c)+(p.extra||0)*M;return}
+    rows.push(Object.assign({},x,{done:0,time:t}));c[x.id]=t;if(x.fx)bo.push({t,m:x.fx});t=x.e(t,c);
   });
   return{it,i,rows,nx:rows[i+1]};
 }
@@ -592,7 +594,7 @@ function renderFlav(p,i,nx){
   const order=loafItems(p).map(x=>x.id),open=p.type==='loaf'&&nx&&i<order.indexOf('shape');
   const f=p.flavour;$('flav').hidden=!(open&&!f);
   $('flChip').hidden=!(p.type==='loaf'&&f);
-  if(f){const F=FLAV[f.id];$('flName').textContent=F?'Flavour: '+F.name+(f.at&&f.at[0]?', goes in at '+STEPNAME[f.at[0]]:''):'Flavour: plain';$('flChange').hidden=!open}
+  if(f){const F=FLAV[f.id],eff=F&&F.fx&&f.at&&f.at[0]&&!['shape','bake'].includes(f.at[0]);$('flName').textContent=F?'Flavour: '+F.name+(f.at&&f.at[0]?', goes in at '+STEPNAME[f.at[0]]:'')+(eff?'. '+F.fx.note+' Already in the timings.':''):'Flavour: plain';$('flChange').hidden=!open}
   if(!open||f)return;
   const m=flUi[p.id];for(const b of $('flMode').children)b.setAttribute('aria-pressed',b.dataset.m===m);
   $('flList').innerHTML=!m||m==='plain'?'':Object.entries(FLAV).filter(([,F])=>F.mode===m).map(([id,F])=>{const at=flavourPlan(p,id),first=at[0];
