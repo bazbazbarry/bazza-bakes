@@ -109,6 +109,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .start .lede{margin:0 0 24px;color:var(--soft);font-size:15px;max-width:40ch}
 .start label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:0 0 8px}
 .start input{width:100%;min-height:52px;padding:0 16px;border:0;border-radius:14px;background:var(--wash);font-size:16px;margin-bottom:10px}
+.sfx{position:relative}
+.prev{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 18px;font-size:13px;color:var(--soft)}
+.prev .poss{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--ink)}
+.prev .poss[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.kit .prev{margin:8px 0 0}
+.sfx span{position:absolute;right:16px;top:0;height:52px;display:flex;align-items:center;color:var(--soft);font-size:16px;pointer-events:none}
+.sfx input{padding-right:84px!important}
 .start .addp{background:none;border:0;padding:0;min-height:36px;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-bottom:18px}
 .start .go{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:16px;font-weight:500;box-shadow:0 8px 20px rgba(207,42,39,.25)}
 .start .or{margin:30px 0 12px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
@@ -123,7 +130,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <h1>Start your kitchen</h1>
   <p class="lede">Plan every loaf from feeding the starter to the first slice, with timings that follow your kitchen and alerts when each step is due.</p>
   <label for="sName">Name your kitchen</label>
-  <input id="sName" placeholder="Catherine's kitchen" autocomplete="off" maxlength="40">
+  <div class="sfx"><input id="sName" placeholder="Catherine" autocomplete="off" maxlength="30"><span>kitchen</span></div>
+  <div class="prev"><span id="sPrev">Shows as: Your kitchen</span><button type="button" class="poss" id="sPoss" aria-pressed="false">Add ’s</button></div>
   <label for="sP0">Who's baking?</label>
   <div id="sPeople"><input class="sp" id="sP0" placeholder="Your name" autocomplete="given-name" maxlength="20"></div>
   <button class="addp" id="sAdd" type="button">+ Add another baker</button>
@@ -201,6 +209,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .float .pri:active{transform:scale(.98)}
 .secs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
 .secs button{background:none;border:0;min-height:36px;padding:0 4px;color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.lesson{margin:16px 0 0 30px;padding:14px;border-radius:16px;border:1.5px solid var(--ink);background:#fff;text-align:left}
+.lesson .flh{color:var(--ink)}
+.lesson p.li{margin:0 0 8px;font-size:14px;line-height:1.5}.lesson p.li:last-child{margin:0}
+.lesson p.li b{font-weight:600}
 .flcall{margin-top:16px;padding:14px 14px 12px;border-radius:16px;border:1.5px solid var(--red);background:#fff7f6;text-align:left}
 .flh{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--red)}
 .fltiles{justify-content:flex-start;margin-top:0}
@@ -212,6 +224,18 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cue:empty{display:none}
 .rate{margin-top:20px;padding:16px;border-radius:18px;border:1.5px solid var(--red)}
 .rate .sg{flex-wrap:wrap}
+.phs{display:grid;grid-template-columns:repeat(2,minmax(0,112px));gap:12px}
+.slot{display:block;cursor:pointer;text-align:center;font-size:13px}
+.slot b{display:block;font-weight:500;margin-top:6px}
+.pi{display:grid;place-items:center;aspect-ratio:9/16;border-radius:14px;background:var(--wash) center/cover no-repeat;border:1.5px dashed #d9d5ce;color:var(--soft);font-size:28px;overflow:hidden}
+.pi.has{border:0}
+.rc .tn{width:44px;aspect-ratio:9/16;border-radius:8px;background:var(--wash) center/cover;flex:none;margin-right:12px}
+.rc>div:first-child{display:flex;align-items:center}
+.guide2 svg{width:100%;max-width:150px;display:block;margin:0 auto 8px}
+.guide2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.guide2 b{display:block;font-weight:500;font-size:14px;margin-bottom:4px}
+.guide2 ul{margin:0;padding-left:16px;font-size:13px;color:var(--soft)}
+.guide2 li{margin:3px 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags:empty{display:none}
 .tags button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px}
@@ -262,9 +286,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
+          <div class="lesson" id="lesson" hidden><p class="flh" id="lessonH">From your last loaf</p><div id="lessonT"></div></div>
           <div class="flcall" id="flCall" hidden><p class="flh" id="flH"></p><div class="tiles fltiles" id="flTiles"></div><p class="flt" id="flT"></p></div>
           <button class="pri" id="done" type="button">Done</button>
-          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button></div>
+          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button></div>
         </div>
       </div>
       <div class="howto">
@@ -275,6 +300,15 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
           <div class="sg" id="rateB"><button type="button" data-r="great">Great</button><button type="button" data-r="good">Good</button><button type="button" data-r="failed">Didn't work out</button></div>
           <div class="tags" id="rateT"></div>
           <button class="link" type="button" id="rateU" hidden>Undo, carry on with it</button>
+          <div class="ph" id="phBox">
+            <p class="wh" style="margin-top:16px">Photos <button class="link" type="button" id="phHow">How to shoot them</button></p>
+            <div class="phs">
+              <label class="slot" id="slotTop"><input type="file" accept="image/*" data-kind="top" hidden><span class="pi" id="piTop"></span><b>Top-down</b></label>
+              <label class="slot" id="slotCrumb"><input type="file" accept="image/*" data-kind="crumb" hidden><span class="pi" id="piCrumb"></span><b>The crumb</b></label>
+            </div>
+            <p class="small" id="phStat"></p>
+          </div>
+          <button class="chip" type="button" id="again" style="margin-top:12px">Bake this again</button>
         </div>
         <div class="nameit" id="nameIt" hidden>
           <p class="wh">Most bakers name their starter. What's yours called?</p>
@@ -448,6 +482,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
     <div id="loafOnly">
       <div class="f"><span>Final proof</span><div class="sg" id="route"><button type="button" data-v="same">Same day</button><button type="button" data-v="fridge">Fridge overnight</button></div></div>
       <div class="f" id="bakeF"><label for="bakeAt">Bake next morning at</label><input type="time" id="bakeAt" value="08:00"></div>
+      <div class="f" id="tgtF"><label for="tgt">Bread out of the oven by</label><div class="row"><input type="datetime-local" id="tgt" style="flex:1;width:auto"><button class="chip" type="button" id="tgtGo" style="background:var(--ink);color:#fff;min-height:48px">Plan it</button></div><p class="small" id="tgtNote">Works backwards to tell you when to feed the starter.</p></div>
       <div class="f"><span>Loaves</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
     </div>
     <button class="save" type="button" data-close>Done</button>
@@ -458,6 +493,16 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
     <div class="f"><label for="eAt">When</label><input type="datetime-local" id="eAt"></div>
     <button class="save" type="button" id="eSave">Save</button>
     <p class="small">Every time after this moves to match.</p>
+  </div>
+  <div id="mPhoto" hidden>
+    <p class="small" style="margin:0 0 14px;font-size:14px;color:var(--ink)">Shoot every loaf the same way, so your photos sit with everyone else's as one set. Hold the phone upright: the app crops each photo to 1080 × 1920 portrait.</p>
+    <div class="guide2">
+      <div><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="1" y="1" width="88" height="158" rx="8" fill="#f4f3f0" stroke="#1f3a5f" stroke-width="2"/><circle cx="45" cy="80" r="26" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2.4"/><path d="M33 70 L57 90M57 70 L33 90" stroke="#1f3a5f" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 V44M45 116 V146" stroke="#cf2a27" stroke-width="1.4" stroke-dasharray="3 3"/></svg>
+        <b>1. Top-down</b><ul><li>The whole loaf, from straight above with the phone flat</li><li>Loaf in the centre, a hand's width of space all round</li><li>Plain, light worktop, board or linen, nothing else in shot</li><li>Window daylight, no flash</li></ul></div>
+      <div><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="1" y="1" width="88" height="158" rx="8" fill="#f4f3f0" stroke="#1f3a5f" stroke-width="2"/><path d="M1 102 H89" stroke="#1f3a5f" stroke-width="1.2" opacity=".4"/><path d="M17 102 C17 62 73 62 73 102Z" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2.4"/><circle cx="34" cy="88" r="3" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="48" cy="80" r="4" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="58" cy="92" r="2.5" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="42" cy="95" r="2" fill="none" stroke="#1f3a5f" stroke-width="1.4"/></svg>
+        <b>2. The crumb</b><ul><li>Once fully cool, cut through the middle</li><li>Stand one half with the cut face to the camera</li><li>Shoot straight on, level with the loaf, centred with space round it</li><li>Same plain, light background, daylight from the side</li></ul></div>
+    </div>
+    <button class="save" type="button" data-close>Got it</button>
   </div>
   <div id="mMe" hidden>
     <div class="f"><span>Who's using this phone?</span><div class="sg wrapg" id="who"></div></div>
@@ -476,7 +521,8 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
     </div>
     <div class="f kit">
       <label for="kName">Kitchen name</label>
-      <input type="text" id="kName" maxlength="40" autocomplete="off">
+      <div class="sfx"><input type="text" id="kName" maxlength="30" autocomplete="off" style="width:100%"><span style="height:50px">kitchen</span></div>
+      <div class="prev"><span id="kPrev"></span><button type="button" class="poss" id="kPoss" aria-pressed="false">Add ’s</button></div>
       <span style="margin-top:16px">Bakers</span>
       <div id="kPeople"></div>
       <div class="row" style="margin-top:8px"><input type="text" id="kNew" placeholder="Add a baker" maxlength="20" autocomplete="off" style="flex:1;width:auto"><button class="chip" type="button" id="kAdd">Add</button></div>
@@ -559,7 +605,7 @@ function loafItems(p){
   {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',e:fold},
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',e:fold},
   {id:'f2',ph:'dough',t:'Stretch and fold',sub:'Set 2 of 3',k:[['2 of 3','set'],['4','turns']],a:'Same again, a little gentler.',c:'',e:fold},
-  {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',e:(t,c)=>Math.max(t+15*M,solve(p,c.salt??t,450,rate))},
+  {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',e:(t,c)=>Math.max(t+15*M,solve(p,c.salt??t,450*bulkF(p),rate))},
   {id:'shape',ph:'proof',t:'Shape',k:[['75%','risen'],['20 min','bench rest']],a:'Tip out, pre-shape into a round and rest uncovered. Shape tight and put it seam up into the lined banneton. '+(fr?'Cover and into the fridge.':'Cover and leave out.'),c:'Shape when it has risen about 75%: domed, jiggly, bubbles on top and sides.',e:t=>fr?Math.max(t+30*M,nextAt(p.bakeAt,t+6*36e5)-36e5):Math.max(t+10*M,solve(p,t+30*M,126,rate)-60*M)},
   {id:'heat',ph:'proof',t:'Preheat the oven',k:[['230°C','fan'],['60 min','heat']],a:'Dutch oven in with its lid on.',c:fr?'The dough stays in the fridge until the oven is hot.':'The dough should be looking puffy and wobble when nudged.',e:t=>t+60*M},
   {id:'bake',ph:'bake',t:'Score and bake',k:[['230°C','fan'],['25 min','lid on']],a:'Turn out onto the sling. One long score end to end, centred. Lower in and put the lid on.',c:fr?'Straight from the fridge, no warming up.':'Poke test first: the dent should spring back slowly and not fully.',e:t=>t+25*M},
@@ -594,7 +640,7 @@ const FLAV={
     {steps:['f1','f2','f3'],v:(s,n)=>({k:[[60*n+'g','seeds']],a:LAM(`${60*n}g lightly toasted mixed seeds (sunflower, pumpkin, linseed)`),replace:1})},
     {steps:['shape'],v:(s,n)=>({k:[[30*n+'g','seeds']],a:'After shaping, mist the top and roll it in more seeds.'})}]}
 };
-const STEPNAME={mix:'the mix',salt:'the salt',f1:'fold 1',f2:'fold 2',f3:'the last fold',shape:'shaping',bake:'the bake'};
+const STEPNAME={mix:'the mix',salt:'the salt',f1:'fold 1',f2:'fold 2',f3:'the last fold',shape:'shaping',bake:'scoring and baking',lid:'lid off'};
 function flavourPlan(p,id){ // which step each addition lands on, given where the loaf is now
   const order=loafItems(p).map(x=>x.id),i=order.indexOf(p.last);
   return FLAV[id].adds.map(ad=>ad.steps.find(s=>order.indexOf(s)>i)||null);
@@ -613,16 +659,58 @@ function plan(p){
     const it=starterItems(p),R=(x,done,time)=>Object.assign({},x,{done,time});
     if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,rows:[r0,R(it[1],0,it[0].e(now))],nx:r0}}
     if(p.last==='feed'){const r1=R(it[1],0,it[0].e(p.at)+(p.extra||0)*M);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1}}
-    const r2=R(it[0],0,p.at+(7*1440+(p.extra||0))*M);r2.sub='Next feed';return{it,i:1,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
+    const r2=R(it[0],0,p.at+(7*1440-60+(p.extra||0))*M);r2.sub='Next feed';return{it,i:1,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
   }
   const it=applyFlavour(p,loafItems(p)),i=it.findIndex(x=>x.id===p.last),rows=[],c={},bo=[];BOOST.set(p,bo);
-  let t=i<0?now:p.at;
+  let t=i<0?(p.startAt&&p.startAt>now?p.startAt:now):p.at;
   it.forEach((x,k)=>{
     if(k<i){const tm=p.log[x.id]??null;rows.push(Object.assign({},x,{done:1,time:tm}));if(tm!=null){c[x.id]=tm;if(x.fx)bo.push({t:tm,m:x.fx})}return}
     if(k===i){const tm=p.log[x.id]??p.at;rows.push(Object.assign({},x,{done:1,time:tm}));c[x.id]=tm;if(x.fx)bo.push({t:tm,m:x.fx});t=x.e(p.at,c)+(p.extra||0)*M;return}
     rows.push(Object.assign({},x,{done:0,time:t}));c[x.id]=t;if(x.fx)bo.push({t,m:x.fx});t=x.e(t,c);
   });
   return{it,i,rows,nx:rows[i+1]};
+}
+
+/* ---------- learning: advice from the last rated loaf, shown at the step it matters ---------- */
+const ADVICE={
+  'Flat':{step:'shape',text:'Your last loaf came out flat. Shape it tighter this time: drag the dough towards you on a bare worktop until the surface feels taut.'},
+  'Dense':{step:'f3',text:"Your last loaf was dense, which usually means under-proofed. Let the bulk rise go all the way to about 75% bigger, even if that's past the timer. The timings here are already a little longer."},
+  'Under-proofed':{step:'f3',text:"Your last loaf was under-proofed. Let the bulk rise go all the way to about 75% bigger, even if that's past the timer. The timings here are already a little longer."},
+  'Over-proofed':{step:'f3',text:"Your last loaf was over-proofed. Shape a little earlier, when it's about 50 to 60% bigger and still domed. The timings here are already a little shorter."},
+  'Gummy inside':{step:'lid',text:'Your last loaf was gummy inside. Bake 5 to 10 minutes longer, until the core reads 98 to 99°C, and let it cool fully before cutting.'},
+  'Burnt base':{step:'bake',text:"Your last loaf's base burnt. Slide a baking tray onto the shelf below the Dutch oven to shield it."},
+  'Stuck to the banneton':{step:'shape',text:'Your last loaf stuck to the banneton. Dust the liner generously with rice flour before the dough goes in.'},
+  'Score too shallow':{step:'bake',text:'Last time the score was too shallow to open up. Hold the blade low, at about 30°, and cut about 1cm deep in one quick stroke.'},
+  'Score too short':{step:'bake',text:'Last time the score was too short. Run it the whole length of the loaf, end to end, in one confident stroke.'},
+  'ear:none':{step:'bake',text:"Your last loaf didn't get an ear. Score at a shallow angle (about 30°), about 1cm deep and end to end. Cold dough holds the cut best, and keeping the lid on for the first 25 minutes gives it the steam to open."},
+  'ear:small':{step:'bake',text:"Your last loaf's ear was small. Go a touch deeper and keep the blade low, about 30°, end to end."}
+};
+const rated=p=>p.type==='loaf'&&p.outcome&&['great','good','failed'].includes(p.outcome.r);
+function lessons(p){
+  const before=p.created||Date.now(),prev=D.projects.filter(x=>x!==p&&rated(x)&&x.outcome.at<before).sort((a,b)=>b.outcome.at-a.outcome.at)[0];
+  if(!prev)return[];
+  const keys=(prev.outcome.tags||[]).filter(t=>ADVICE[t]).concat(prev.outcome.ear&&prev.outcome.ear!=='big'?['ear:'+prev.outcome.ear]:[]);
+  return keys.map(k=>Object.assign({key:k,from:prev},ADVICE[k]));
+}
+function bulkF(p){ // nudges bulk timing from how earlier loaves turned out
+  if(!D||!D.projects)return 1;let f=1;
+  D.projects.filter(x=>x!==p&&rated(x)&&x.outcome.at<(p.created||Date.now())).sort((a,b)=>a.outcome.at-b.outcome.at).forEach(x=>{const t=x.outcome.tags||[];
+    if(t.includes('Dense')||t.includes('Under-proofed'))f*=1.08;else if(t.includes('Over-proofed'))f*=.92;else if(x.outcome.r==='great')f=1+(f-1)*.8});
+  return Math.min(1.3,Math.max(.8,f));
+}
+
+/* ---------- bread by: work backwards from when the loaf should come out of the oven ---------- */
+function simAt(p,S){const q=Object.assign({},p,{last:null,startAt:S,log:{},by:{}});return plan(q).rows}
+const rowT=(rows,id)=>(rows.find(r=>r.id===id)||{}).time;
+function planBack(p,target){
+  const now=Date.now(),fr=p.route==='fridge';let bakeAt=p.bakeAt,want,f;
+  if(fr){const bk=new Date(target-65*M);bakeAt=pad(bk.getHours())+':'+pad(bk.getMinutes());want=target-65*M-12*36e5;f=S=>rowT(simAt(Object.assign({},p,{bakeAt}),S),'shape')}
+  else{want=target;f=S=>rowT(simAt(p,S),'cool')}
+  let lo=target-96*36e5,hi=target;
+  for(let k=0;k<40;k++){const mid=(lo+hi)/2;if(f(mid)<want)lo=mid;else hi=mid}
+  const S=Math.round(lo/M)*M;
+  if(S<now){const out=rowT(simAt(Object.assign({},p,{bakeAt}),now+M),'cool');return{late:true,earliest:out}}
+  return{startAt:S,bakeAt};
 }
 
 /* ---------- data ---------- */
@@ -770,7 +858,7 @@ function render(){
 function status(p){
   const {i,nx}=plan(p),now=Date.now();
   if(!nx)return{line:'Bread done',b:'Done',s:'',late:false,done:true};
-  if(i<0)return{line:'Next: '+lc(nx.t),b:'Now',s:'when ready',late:false};
+  if(i<0)return p.startAt&&p.startAt>now?{line:'Planned: '+lc(nx.t),b:fmt(nx.time),s:'in '+dur((nx.time-now)/6e4),late:false}:{line:'Next: '+lc(nx.t),b:'Now',s:'when ready',late:false};
   const m=(nx.time-now)/6e4,late=m<-.5;
   return{line:'Next: '+lc(nx.t)+(nx.sub&&/^f\d$/.test(nx.id)?' ('+nx.sub.toLowerCase()+')':''),b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late};
 }
@@ -784,7 +872,7 @@ function renderHome(){
   $('recent').hidden=!done.length;
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
   const OUT={great:'Great',good:'Good',failed:"Didn't work out"};
-  $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>{const r=p.outcome&&p.outcome.r;return `<div class="rc"><div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>${gone(p)?'Abandoned '+fmt(p.outcome.at):'Out '+fmt(p.log.cool||p.at)+(r?' · '+OUT[r]:' · tap to rate it')}</span></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`}).join('');
+  $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>{const r=p.outcome&&p.outcome.r;const ph=p.photos||{},pk=ph.crumb?'crumb':ph.top?'top':null;return `<div class="rc"><div>${pk?`<span class="tn" style="background-image:url('${photoUrl(p.id,pk,ph[pk])}')"></span>`:''}<div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>${gone(p)?'Abandoned '+fmt(p.outcome.at):'Out '+fmt(p.log.cool||p.at)+(r?' · '+OUT[r]:' · tap to rate it')}</span></div></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`}).join('');
 }
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';
@@ -794,22 +882,32 @@ function renderProj(p){
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
     $('tiles').innerHTML=nx.k.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+    const ls=isL?lessons(p):[],now_=ls.filter(l=>l.step===nx.id),up=i<0||p.last==='feed'?ls:[];
+    const show=now_.length?now_:up;$('lesson').hidden=!show.length;
+    if(show.length){$('lessonH').textContent=now_.length?'From your last loaf':`${show.length} thing${show.length>1?'s':''} to watch, from your last loaf`;
+      $('lessonT').innerHTML=show.map(l=>`<p class="li">${now_.length?'':`<b>At ${esc(STEPNAME[l.step]||l.step)}:</b> `}${esc(l.text)}</p>`).join('')}
     $('flCall').hidden=!nx.fl;if(nx.fl){$('flH').textContent='+ '+nx.fl+' this step';$('flTiles').innerHTML=nx.flk.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');$('flT').textContent=nx.fla}
-    if(i<0)$('nAt').textContent='Whenever you are ready';
+    if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start at <b>${fmt(nx.time)}</b> · in ${dur((nx.time-now)/6e4)}${p.target?` · bread out ${fmt(p.target)}`:''}`:'Whenever you are ready';
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b> · in ${dur(m)}`:`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`}
     $('done').textContent=i<0?'Start: done it':'Done';
-    $('later').hidden=!(['mix','shape','fridge'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('earlier').hidden=false;
+    $('later').hidden=!(['mix','shape','fridge'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
-    $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;
+    $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
-    $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;
+    $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;$('planBtn').hidden=true;
   }
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
   if(!$('rate').hidden){const r=p.outcome&&p.outcome.r;$('rateQ').textContent=ab?'You abandoned this bake.':r?'How it turned out':'How did it turn out?';
     for(const b of $('rateB').children){b.setAttribute('aria-pressed',b.dataset.r===r);b.hidden=ab}$('rateU').hidden=!ab;
     const T=ab?TAGS.abandoned:r==='failed'?TAGS.failed:r?TAGS.good:[],sel=(p.outcome&&p.outcome.tags)||[];
-    $('rateT').innerHTML=T.length?`<p>${ab?'What happened?':r==='failed'?'What went wrong? Pick any.':'What was good about it? Pick any.'}</p>`+T.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):''}
+    $('phBox').hidden=ab;const ph=p.photos||{};
+    for(const [kind,el] of [['top','piTop'],['crumb','piCrumb']]){const v=ph[kind];$(el).classList.toggle('has',!!v);$(el).style.backgroundImage=v?`url("${photoUrl(p.id,kind,v)}")`:'';$(el).textContent=v?'':'+'}
+    $('again').hidden=false;
+    const ear=p.outcome&&p.outcome.ear,ls=lessons(p),fixed=r&&!ab?ls.filter(l=>l.key.startsWith('ear:')?ear==='big':!sel.includes(l.key)):[];
+    $('rateT').innerHTML=(r&&!ab?`<p>The ear</p>`+[['big','Big ear'],['small','Small ear'],['none','No ear']].map(([v,l])=>`<button type="button" data-ear="${v}" aria-pressed="${ear===v}">${l}</button>`).join(''):'')+
+      (T.length?`<p style="margin-top:8px">${ab?'What happened?':r==='failed'?'What went wrong? Pick any.':'How was it? Pick any.'}</p>`+T.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):'')+
+      (fixed.length&&(ear||sel.length)?`<p style="margin-top:8px;color:var(--ink)">Better than last time: ${fixed.map(l=>l.key.startsWith('ear:')?'you got an ear':esc(l.key.toLowerCase())+' sorted').join(', ')}.</p>`:'')}
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
   const last=$('nLast');last.textContent=i<0?'':'Last: '+lc((rows.filter(r=>r.done).pop()||{t:''}).t)+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+nm(p.by[p.last]):'')+(p.extra?', plus '+p.extra+' min':'');
@@ -853,7 +951,7 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
       health=days==null?'':days<=7?` Fed ${days?days+' day'+(days>1?'s':'')+' ago':'today'}, so it's in good shape.`:days<=14?` Last fed ${days} days ago. A feed soon will keep it strong.`:` Last fed ${days} days ago. It may need two feeds to get going again.`;
     return !L?[N+' needs a feed','In the Kilner jar and nearly empty.']:L==='feed'?[N+' is rising',`Just fed. Lid resting loosely on top, ${w}.`]:[N+' is resting in the fridge','Lid on.'+health]}
   if(!nx)return['Bread done','Out of the oven and cooled. Enjoy it.'];
-  return {null:['Not started yet','Feed the starter when you are ready to begin.'],
+  return {null:p.startAt&&p.startAt>Date.now()?['Planned',`Feed ${sname()} at ${fmt(p.startAt)} to have bread out ${fmt(p.target)}.`]:['Not started yet',`Feed ${sname()} when you're ready to begin.`],
     feed:['Starter rising',`Lid resting loosely on top, ${w}.`],
     mix:['Dough resting',`Under the shower cap, ${w}.`],
     salt:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
@@ -923,8 +1021,8 @@ function upd(f){const id=cur;act(d=>{const q=d.projects.find(x=>x.id===id);if(q)
 
 const sheet=$('sheet'),scrim=$('scrim');
 function open(mode){
-  $('mSet').hidden=mode!=='set';$('mTime').hidden=!(mode==='earlier'||mode==='edit');$('mMe').hidden=mode!=='me';
-  $('shT').textContent={set:'Settings',earlier:'When was it done?',edit:"Where it's at",me:'You'}[mode];
+  $('mSet').hidden=mode!=='set';$('mTime').hidden=!(mode==='earlier'||mode==='edit');$('mMe').hidden=mode!=='me';$('mPhoto').hidden=mode!=='photo';
+  $('shT').textContent={set:'Settings',earlier:'When was it done?',edit:"Where it's at",me:'You',photo:'How to shoot your loaf'}[mode];
   const p=cur&&byId(cur);
   if(mode==='set'&&p){$('pNameIn').value=p.name;$('loafOnly').hidden=p.type!=='loaf';$('stOnly').hidden=p.type!=='starter';$('stBorn').value=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);$('delP').hidden=p.type!=='loaf'||!!p.outcome;$('delP').textContent='Abandon this bake';fillSet(p)}
   if((mode==='earlier'||mode==='edit')&&p){const {it,nx}=plan(p);
@@ -936,6 +1034,8 @@ function open(mode){
 }
 function close(){sheet.hidden=scrim.hidden=true}
 function fillSet(p){
+  $('tgtF').hidden=!!p.last;if(document.activeElement!==$('tgt')){const d=new Date(p.target||Date.now()+30*36e5);$('tgt').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${hm(d)}`}
+  if(p.target&&!p.last&&p.startAt)$('tgtNote').textContent=`Start by feeding ${sname()} at ${fmt(p.startAt)}.`;
   $('tVal').textContent=p.temp+'°C';$('temp').value=p.temp;
   $('owner').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===p.owner}">${esc(nm(id))}</button>`).join('');
   if(p.type==='loaf'){for(const b of $('route').children)b.setAttribute('aria-pressed',b.dataset.v===p.route);
@@ -944,7 +1044,7 @@ function fillSet(p){
 }
 function fillMe(){
   $('who').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===me}">${esc(nm(id))}</button>`).join('');
-  if(document.activeElement!==$('kName'))$('kName').value=(D.kitchen&&D.kitchen.name)||'';
+  if(document.activeElement!==$('kName')){const cur_=kPre(D.kitchen&&D.kitchen.name);$('kName').value=bare(cur_);$('kPoss').setAttribute('aria-pressed',String(/(['’]s|s['’])$/i.test(cur_)));$('kPrev').textContent='Shows as: '+((D.kitchen&&D.kitchen.name)||'Your kitchen')}
   $('kPeople').innerHTML=Object.keys(D.people).map(id=>`<div class="kp">${av(id)}<input type="text" data-p="${esc(id)}" value="${esc(nm(id))}" maxlength="20" aria-label="Baker name"></div>`).join('');
   const link=location.origin+'/?k='+KID;$('kLink').value=link;$('kCode').textContent='Kitchen code: '+KID;
   $('pushF').hidden=!me;if(me)pushState();
@@ -987,15 +1087,32 @@ $('eSave').onclick=()=>{const id=$('eStep').value,v=$('eAt').value,t=v?+new Date
     const it=q.type==='loaf'?loafItems(q):starterItems(q),k=it.findIndex(x=>x.id===id),log={},by={};
     it.forEach((x,j)=>{if(j<k&&q.log[x.id]!=null){log[x.id]=q.log[x.id];if(q.by&&q.by[x.id])by[x.id]=q.by[x.id]}});
     log[id]=t;by[id]=who;Object.assign(q,{last:id,at:t,log,by,extra:0})})};
-$('rateB').onclick=e=>{const r=e.target.dataset.r;if(r)upd(q=>{const same=q.outcome&&q.outcome.r===r;q.outcome={r,at:(q.outcome&&q.outcome.at)||Date.now(),by:me||Object.keys(D.people)[0],tags:same?q.outcome.tags||[]:[]}})};
-$('rateT').onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;upd(q=>{if(!q.outcome)return;const a=(q.outcome.tags||[]).slice(),i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1);q.outcome=Object.assign({},q.outcome,{tags:a})})};
+$('rateB').onclick=e=>{const r=e.target.dataset.r;if(r)upd(q=>{const same=q.outcome&&q.outcome.r===r;q.outcome={r,at:(q.outcome&&q.outcome.at)||Date.now(),by:me||Object.keys(D.people)[0],tags:same?q.outcome.tags||[]:[],ear:q.outcome&&q.outcome.ear,lessons:lessons(q).map(l=>l.key)}})};
+$('rateT').onclick=e=>{const ea=e.target.dataset&&e.target.dataset.ear;if(ea){upd(q=>{if(q.outcome)q.outcome=Object.assign({},q.outcome,{ear:ea})});return}
+  const t=e.target.dataset&&e.target.dataset.t;if(!t)return;upd(q=>{if(!q.outcome)return;const a=(q.outcome.tags||[]).slice(),i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1);q.outcome=Object.assign({},q.outcome,{tags:a})})};
+$('phHow').onclick=e=>{e.preventDefault();open('photo')};
+$('phBox').onchange=async e=>{const f=e.target.files&&e.target.files[0],kind=e.target.dataset.kind,pid=cur;if(!f||!kind)return;$('phStat').textContent='Saving photo...';
+  try{const data=await crop916(f);const r=await fetch(`/api/photo${kq()}&pid=${encodeURIComponent(pid)}&kind=${kind}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});if(!r.ok)throw 0;
+    const v=Date.now();act(d=>{const q=d.projects.find(x=>x.id===pid);if(q)q.photos=Object.assign({},q.photos,{[kind]:v})});$('phStat').textContent=''}
+  catch(x){$('phStat').textContent="Couldn't save that photo. Try again."}e.target.value=''};
 $('rateU').onclick=()=>upd(q=>{delete q.outcome});
 $('nameGo').onclick=()=>{const v=$('nameIn').value.trim().slice(0,24);if(v)upd(q=>{q.name=v})};
 $('stBorn').onchange=e=>{const v=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v))upd(q=>{q.born=v})};
+$('tgtGo').onclick=()=>{const p=byId(cur),v=$('tgt').value;if(!p||!v)return;const target=+new Date(v),r=planBack(p,target);
+  if(r.late){$('tgtNote').textContent=`That's too soon to fit everything in. The earliest it could be out is ${fmt(r.earliest)}.`;return}
+  upd(q=>{q.target=target;q.startAt=r.startAt;q.bakeAt=r.bakeAt});$('tgtNote').textContent=`Done. Start by feeding ${sname()} at ${fmt(r.startAt)}.`};
+$('planBtn').onclick=()=>open('set');
+$('again').onclick=()=>{const p=byId(cur);if(!p)return;const l=blankLoaf(me||Object.keys(D.people)[0]);Object.assign(l,{route:p.route,bakeAt:p.bakeAt,loaves:p.loaves,temp:p.temp,from:p.id});
+  if(p.flavour)l.flavour=p.flavour.id==='plain'?{id:'plain'}:{id:p.flavour.id,at:flavourPlan(l,p.flavour.id)};
+  const same=D.projects.filter(x=>x.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('who').onclick=e=>{const v=e.target.dataset.v;if(!v)return;setMe(v);fillMe();render();refreshSub()};
-$('kName').onchange=e=>{const v=e.target.value.trim().slice(0,40);if(v)act(d=>{d.kitchen=Object.assign({},d.kitchen,{name:v})})};
+const kNames=()=>Object.values(D.people).map(x=>x.name);
+const saveK=()=>{const pre=nameUI($('kName'),$('kPoss'),$('kPrev'),kNames(),false);if(pre)act(d=>{d.kitchen=Object.assign({},d.kitchen,{name:kFull(pre)})})};
+$('kName').oninput=()=>nameUI($('kName'),$('kPoss'),$('kPrev'),kNames(),true);
+$('kName').onchange=saveK;
+$('kPoss').onclick=()=>{$('kPoss').setAttribute('aria-pressed',String($('kPoss').getAttribute('aria-pressed')!=='true'));saveK()};
 $('kPeople').onchange=e=>{const id=e.target.dataset.p,v=e.target.value.trim().slice(0,20);if(id&&v)act(d=>{d.people[id]=Object.assign({},d.people[id],{name:v})});fillMe()};
 const slug=(n,taken)=>{let b=(n.toLowerCase().replace(/[^a-z0-9]+/g,'')||'baker').slice(0,16),x=b,i=2;while(taken[x])x=b+(i++);return x};
 $('kAdd').onclick=()=>{const v=$('kNew').value.trim().slice(0,20);if(!v)return;const id=slug(v,D.people);act(d=>{d.people[id]={name:v,on:false,joined:Date.now()}});$('kNew').value='';if(!me)setMe(id);fillMe()};
@@ -1041,9 +1158,10 @@ function syncAlerts(){
   if(!online||!D)return;const now=Date.now();
   for(const p of D.projects){
     const pp=D.people[p.owner],{i,nx}=plan(p);
-    if(pp&&pp.on&&nx&&!p.outcome&&i>=0&&nx.time>now+20000&&nx.time<now+7*864e5-6e4){
-      const key=p.owner+'|'+nx.id+'|'+Math.round(nx.time/6e4);if(sent[p.id]===key)continue;sent[p.id]=key;
-      sched({pid:p.id,person:p.owner,at:nx.time,key,title:nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'')+(nx.fl?' + '+nx.fl:''),body:p.name+'. '+(nx.fla?nx.fla+' ':'')+nx.a}).then(ok=>{if(!ok)delete sent[p.id];if(cur===p.id)alertLine(p)}).catch(()=>{delete sent[p.id]});
+    const nudge=p.type==='starter'&&nx&&i>=0&&nx.id==='feed'&&nx.time<=now+20000,at=nudge?now+48*36e5:nx&&nx.time;
+    if(pp&&pp.on&&nx&&!p.outcome&&(i>=0||(p.startAt&&p.startAt>now))&&at>now+20000&&at<now+7*864e5-6e4){
+      const key=p.owner+'|'+nx.id+'|'+(nudge?'nudge'+Math.floor(now/(48*36e5)):Math.round(at/6e4));if(sent[p.id]===key)continue;sent[p.id]=key;
+      sched({pid:p.id,person:p.owner,at,key,title:nudge?'Time to feed '+sname():nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'')+(nx.fl?' + '+nx.fl:''),body:nudge?`${Sname()} was last fed ${Math.floor((now-(p.log.feed||p.at))/864e5)} days ago. A feed keeps it strong.`:p.name+'. '+(nx.fla?nx.fla+' ':'')+nx.a}).then(ok=>{if(!ok)delete sent[p.id];if(cur===p.id)alertLine(p)}).catch(()=>{delete sent[p.id]});
     }else if((!nx||p.outcome||!pp||!pp.on)&&sent[p.id]!=='off'){sent[p.id]='off';sched({pid:p.id,cancel:true}).catch(()=>{})}
   }
   const p=cur&&byId(cur);if(p)alertLine(p);
@@ -1095,8 +1213,19 @@ setInterval(dueWatch,5000);
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 /* ---------- Baked: the year in sourdough, story style ---------- */
-const TAGS={good:['Big oven spring','Open crumb','Great ear','Crisp crust','Nice and tangy','Mild and soft'],
-  failed:['Flat','Dense','Gummy inside','Burnt base','Stuck to the banneton','Over-proofed','Under-proofed'],
+const photoUrl=(pid,kind,v)=>`/api/photo${kq()}&pid=${encodeURIComponent(pid)}&kind=${kind}&v=${v}`;
+// crop to 1080 x 1920 portrait, centred, so every kitchen's photos match
+async function crop916(file){
+  const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    const sc=Math.max(W/img.naturalWidth,H/img.naturalHeight),w=img.naturalWidth*sc,h=img.naturalHeight*sc;
+    x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    for(const q of [.8,.7,.6,.5]){const d=c.toDataURL('image/jpeg',q);if(d.length<850000)return d}
+    return c.toDataURL('image/jpeg',.4)}finally{URL.revokeObjectURL(url)}
+}
+const TAGS={
+  good:['Big oven spring','Open crumb','Crisp crust','Nice and tangy','Mild and soft','Score too shallow','Score too short'],
+  failed:['Flat','Dense','Gummy inside','Burnt base','Stuck to the banneton','Over-proofed','Under-proofed','Score too shallow','Score too short'],
   abandoned:['Ran out of time','Starter wasn\'t ready','Dough didn\'t rise','Something else']};
 const FNAME={plain:'plain',honey:'honey',oil:'olive oil',grain:'wholemeal and rye',sesame:'sesame',flaky:'flaky salt',cheese:'cheese and everything',olive:'olive and rosemary',seeded:'seeded'};
 function myYear(y){
@@ -1156,6 +1285,16 @@ $('wr').onclick=e=>{if(e.target.closest('#wrX')){clearTimeout(wrT);$('wr').hidde
 $('bakedCard').onclick=openBaked;$('bakedPrev').onclick=()=>{close();openBaked()};
 
 /* ---------- kitchens: start, join, and the community panel ---------- */
+const kPre=n=>String(n||'').replace(/\s*kitchen\s*$/i,'').trim();
+const kFull=pre=>(kPre(pre)||'Your')+' kitchen';
+const bare=p=>p.replace(/['’]s$/i,'').replace(/(s)['’]$/i,'$1');
+const poss=p=>/(['’]s|s['’])$/i.test(p)?p:/s$/i.test(p)?p+'’':p+'’s';
+// looks like people's names: every part is one of the bakers ("Baz", "Baz and Bels")
+const isNames=(p,names)=>{const parts=bare(p).split(/\s*(?:,|&|\band\b)\s*/i).filter(Boolean),ns=names.map(n=>n.toLowerCase());return parts.length>0&&parts.every(x=>ns.includes(x.toLowerCase()))};
+function nameUI(inp,btn,out,names,auto){
+  const p=kPre(inp.value);if(auto)btn.setAttribute('aria-pressed',String(!!p&&(isNames(p,names)||/(['’]s|s['’])$/i.test(p))));
+  const on=btn.getAttribute('aria-pressed')==='true',pre=p?(on?poss(bare(p)):bare(p)):'';
+  out.textContent='Shows as: '+(pre?pre+' kitchen':'Your kitchen');return pre}
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json().catch(()=>({})));
 function showStart(){
   $('start').hidden=false;$('home').hidden=true;$('proj').hidden=true;document.querySelector('.bar').hidden=true;
@@ -1164,11 +1303,15 @@ function showStart(){
 function startApp(){
   $('start').hidden=true;document.querySelector('.bar').hidden=false;
   D=local()||{v:3,kitchen:{name:''},people:{},projects:[]};D.people=D.people||{};D.projects.forEach(norm);loadMe();
-  route();pull().then(()=>{loadMe();if(!me&&D&&Object.keys(D.people).length)open('me');community()});
+  route();pull().then(()=>{loadMe();if(location.hash.startsWith('#p-')&&!cur)route();if(!me&&D&&Object.keys(D.people).length)open('me');community()});
 }
+const sNames=()=>[...document.querySelectorAll('.sp')].map(x=>x.value.trim()).filter(Boolean);
+$('sName').oninput=()=>nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),true);
+$('sPeople').oninput=()=>nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),true);
+$('sPoss').onclick=()=>{$('sPoss').setAttribute('aria-pressed',String($('sPoss').getAttribute('aria-pressed')!=='true'));nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),false)};
 $('sAdd').onclick=()=>{const n=$('sPeople').children.length;if(n>=5)return;const i=document.createElement('input');i.className='sp';i.placeholder='Another baker';i.maxLength=20;$('sPeople').append(i);i.focus()};
 $('sGo').onclick=async()=>{
-  const name=$('sName').value.trim().slice(0,40),names=[...document.querySelectorAll('.sp')].map(x=>x.value.trim().slice(0,20)).filter(Boolean),err=$('sErr');err.hidden=true;
+  const sPre=nameUI($('sName'),$('sPoss'),$('sPrev'),[...document.querySelectorAll('.sp')].map(x=>x.value.trim()),false),name=sPre?kFull(sPre):'',names=[...document.querySelectorAll('.sp')].map(x=>x.value.trim().slice(0,20)).filter(Boolean),err=$('sErr');err.hidden=true;
   if(!names.length){err.textContent='Add at least your own name.';err.hidden=false;return}
   $('sGo').disabled=true;$('sGo').textContent='Setting up your kitchen...';
   try{
