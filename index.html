@@ -745,7 +745,8 @@ function loafItems(p){
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',e:fold},
   {id:'f2',ph:'dough',t:'Stretch and fold',sub:'Set 2 of 3',k:[['2 of 3','set'],['4','turns']],a:'Same again, a little gentler.',c:'',e:fold},
   {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',e:(t,c)=>Math.max(t+15*M,solve(p,c.salt??t,450*bulkF(p),rate))},
-  {id:'shape',ph:'proof',t:'Shape',k:[['75%','risen'],['20 min','bench rest']],a:'Ease the dough out onto a clean, unfloured worktop. Pre-shape into a loose round and rest it uncovered. Lightly flour the top, flip it, shape it tight and put it seam up into the lined banneton. '+(fr?'Cover and into the fridge.':'Cover and leave out.'),c:'Shape when it has risen about 75%: domed, jiggly, bubbles on top and sides.',e:t=>fr?Math.max(t+30*M,nextAt(p.bakeAt,t+6*36e5)-36e5):Math.max(t+10*M,solve(p,t+30*M,126,rate)-60*M)},
+  {id:'pre',ph:'proof',t:'Pre-shape',k:[['75%','risen'],['20 min','bench rest']],a:'Ease the dough out onto a clean, unfloured worktop with a wet hand or scraper. Fold the edges into the middle, flip it smooth side up and drag it towards you into a loose round. Leave it uncovered to rest.',c:'Do this once the bulk rise is done: about 75% bigger, domed, jiggly, bubbles on top and sides.',e:t=>t+20*M},
+  {id:'shape',ph:'proof',t:'Shape',k:fr?[['Seam','up'],['12–16 h','in the fridge']]:[['Seam','up'],['1½–2 h','proof on the side']],a:'Lightly flour the top, flip it, shape it tight and put it seam up into the lined banneton. '+(fr?'Cover and into the fridge.':'Cover and leave it on the side to proof.'),c:fr?'It stays in the fridge overnight, until the oven is hot.':'It proofs on the side for about 1½ to 2 hours. The oven goes on about an hour in, and the app tells you when.',e:t=>fr?Math.max(t+30*M,nextAt(p.bakeAt,t+6*36e5)-36e5):Math.max(t+10*M,solve(p,t,126,rate)-60*M)},
   {id:'heat',ph:'proof',t:'Preheat the oven',k:[['230°C','fan'],['60 min','heat']],a:'Dutch oven in with its lid on.',c:fr?'The dough stays in the fridge until the oven is hot.':'The dough should be looking puffy and wobble when nudged.',e:t=>t+60*M},
   {id:'bake',ph:'bake',t:'Score and bake',k:[['230°C','fan'],['25 min','lid on']],a:'Turn out onto the sling. One long score end to end, centred. Lower in and put the lid on.',c:fr?'Straight from the fridge, no warming up.':'Poke test first: the dent should spring back slowly and not fully.',e:t=>t+25*M},
   {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
@@ -782,7 +783,7 @@ const kitOf=id=>KIT.find(k=>k.id===id);
 const SHOP={};
 const kitKnown=()=>!!(D&&D.kitchen&&D.kitchen.kit);
 const has=id=>!kitKnown()||!!D.kitchen.kit[id];
-const KTIP={feed:['band'],mix:['scraper'],heat:['pot'],shape:['banneton','duster','rice'],bake:['lame','sling'],lid:['thermo'],cool:['rack'],cut:['knife']};
+const KTIP={feed:['band'],mix:['scraper'],pre:['scraper'],heat:['pot'],shape:['banneton','duster','rice'],bake:['lame','sling'],lid:['thermo'],cool:['rack'],cut:['knife']};
 function kitFit(it){
   if(!kitKnown())return it;const g=id=>it.find(x=>x.id===id),rep=(x,a,b)=>{if(x)x.a=x.a.replace(a,b)};
   if(!has('cap'))rep(g('mix'),'Shower cap on.','Cover with a plate or a damp tea towel.');
@@ -807,7 +808,8 @@ const NB={
  salt:'Next comes bulk, the main rise. Over the next few hours the dough gets bigger, softer and bubblier. The folds build strength without any kneading.',
  f1:'Stretch and fold: with a wet hand, grab the edge of the dough, stretch it up until it resists, and fold it over the middle. Turn the bowl a quarter and repeat.',
  f3:'How to judge 75% bigger: compare it with the mark or photo from now. It should look domed, wobble when you shake the bowl and have bubbles on the top and sides.',
- shape:'Pre-shape: tip the dough out and tuck the edges under into a loose ball. Shape: flip it, fold the sides into the middle, roll it up and drag it towards you so the top goes tight. Tension makes it rise up, not out.',
+ pre:'Pre-shaping gives the dough a rough round so the final shape is easier. Keep it quick and light, and leave the worktop unfloured so it grips.',
+ shape:'Shaping builds tension on the surface: fold the sides in, roll it up and drag it towards you so the top goes tight. Tension makes it rise up, not out.',
  bake:'Everything is very hot. Thick oven gloves on. Score fast and confidently: hesitating drags the dough.',
  cool:'It is still cooking inside as it cools. Cut too soon and it will be gummy, however good it smells.',
  d1:'A starter is just flour and water that wild yeast and bacteria move into. You feed it every day for about a week, until it is strong enough to raise bread.',
@@ -816,22 +818,23 @@ const NB={
 // what to get ready while you wait for the next step, worked out from the kit
 const PREP={
  mix:{h:'Get ready to mix',l:p=>[`Weigh out the flour (${500*p.loaves}g) and salt (${10*p.loaves}g) so they're ready`,'Water at about 28°C: just warm on your wrist','Your big bowl, and a shower cap or cover']},
- shape:{h:'Get ready for shaping',l:p=>[
+ pre:{h:'Get ready for shaping',l:p=>[
    has('banneton')?`Dust the banneton liner generously with ${has('rice')?'rice flour':'flour (rice flour sticks less, if you have it)'}${has('duster')?', using your flour duster':''}`:`Line a bowl with a clean tea towel and dust it generously with ${has('rice')?'rice flour':'flour'}`,
    'Clear a big patch of worktop. Leave it clean and unfloured: the dough needs to grip it to tighten up',
    has('scraper')?'Your flexible dough scraper, and a little bowl of water to wet it and your hands':'A little bowl of water, to wet your hands so the dough doesn\'t stick',
    p.route==='fridge'?'Make space in the fridge for the banneton, and something to cover it':'Something to cover the banneton: a shower cap or tea towel']},
+ shape:{h:'Get ready for the final shape',l:p=>[has('banneton')?`Banneton floured${has('duster')?' (a last pass with the duster helps)':''}, sitting right next to you`:'Floured, tea-towel-lined bowl next to you','A pinch of flour for the top of the dough, and a lightly floured hand',has('scraper')?'Your scraper, to slide under and flip it':'Wet hands, to slide under and flip it',p.route==='fridge'?'Space in the fridge, and something to cover the banneton':'A shower cap or tea towel to cover it while it proofs']},
  heat:{h:'Get ready to bake',l:p=>[has('pot')?'Clear the middle shelf for the Dutch oven':'Clear the middle shelf for a baking tray, and the shelf below for a roasting tin',has('pot')?'The Dutch oven and its lid go in when you turn the oven on':'Tray and tin go in when you turn the oven on']},
  bake:{h:'Have these ready',l:p=>[has('sling')?'Your bread sling':'A sheet of baking paper, a bit bigger than the loaf',has('lame')?'Your lame, with a fresh blade':'A new razor blade or your sharpest knife',`A little ${has('rice')?'rice ':''}flour${has('duster')?' in the duster':''} to dust the top before scoring`,'Thick oven gloves']}};
 // step-by-step help, tucked behind a link next to the instruction
 const HELP={
  f:{q:'Need help with stretch and folds?',l:['Wet your hand so the dough doesn\'t stick.','Grab the edge of the dough furthest from you and stretch it up until it resists. Don\'t tear it.','Fold it over the top of the dough to the other side.','Turn the bowl a quarter and repeat, four times in all.','Cover it again. That\'s one set.'],t:'It should feel a little stronger and smoother with each set.'},
- shape:{q:'Need help shaping?',l:['Pre-shape: wet your hand or scraper and ease the dough out of the bowl onto the bare worktop, so the smooth top ends up underneath.','Fold the edges into the middle all the way round, then flip it so the smooth side is up.','Cup your hands (or the scraper) against the far side and drag it towards you a few times. The base grips the worktop and the top tightens into a round.','Leave it uncovered for 20 minutes. It will relax and spread a little.','Final shape: dust the top lightly with flour, slide the scraper underneath and flip it floured side down.','For an oval banneton, fold the bottom third up, fold the sides in, then roll it up from the top towards you like a sleeping bag. For a round one, fold the edges into the middle all the way round, flip it and drag it towards you again.','Pinch the seam closed, then lift it into the banneton seam side up.'],t:'Use as little flour on the worktop as you can. A few confident drags beat lots of handling.'},
+ pre:{q:'Need help shaping?',l:['Pre-shape: wet your hand or scraper and ease the dough out of the bowl onto the bare worktop, so the smooth top ends up underneath.','Fold the edges into the middle all the way round, then flip it so the smooth side is up.','Cup your hands (or the scraper) against the far side and drag it towards you a few times. The base grips the worktop and the top tightens into a round.','Leave it uncovered for 20 minutes. It will relax and spread a little.','Final shape: dust the top lightly with flour, slide the scraper underneath and flip it floured side down.','For an oval banneton, fold the bottom third up, fold the sides in, then roll it up from the top towards you like a sleeping bag. For a round one, fold the edges into the middle all the way round, flip it and drag it towards you again.','Pinch the seam closed, then lift it into the banneton seam side up.'],t:'Use as little flour on the worktop as you can. A few confident drags beat lots of handling.'},
  bake:{q:'Need help scoring?',l:['Dust the top of the loaf lightly with flour so the score shows.','Hold the blade at a shallow angle, about 30° to the surface.','One quick, confident stroke from end to end, about 1cm deep and slightly off centre.','One pass only. Don\'t saw or go back over it.'],t:'Cold dough straight from the fridge holds a score best.'}};
 // how to tell a step is really ready, beyond the clock
 const READY={
  mix:{h:'Is the starter ready?',l:['At least doubled since you fed it','Domed on top, or only just starting to dip','Full of bubbles right through the jar','Smells sweet and tangy, a bit like yoghurt','A teaspoon dropped in water floats'],x:'<b>Not yet?</b> Give it 30 minutes somewhere warm and check again.'},
- shape:{h:'Is the bulk rise done?',l:['About 75% bigger than after the salt went in. Compare with your mark or photo','Domed on top, and curving up slightly where it meets the bowl','Bubbles on the top, and visible on the sides and bottom if the bowl is clear','Wobbles like jelly when you give the bowl a shake','Feels light and airy, and comes away from the bowl cleanly when you tip it'],
+ pre:{h:'Is the bulk rise done?',l:['About 75% bigger than after the salt went in. Compare with your mark or photo','Domed on top, and curving up slightly where it meets the bowl','Bubbles on the top, and visible on the sides and bottom if the bowl is clear','Wobbles like jelly when you give the bowl a shake','Feels light and airy, and comes away from the bowl cleanly when you tip it'],
    x:'<b>Not there yet?</b> Tap "Not ready, +30 min" and check again. Go by the dough, not the clock. <b>Gone too far?</b> Sloppy, collapsing, big bubbles popping and a boozy smell: shape it now, gently, and keep the proof short.'},
  bake:{h:'Is it ready to bake?',l:['Looks puffy and has grown a little in the basket','Wobbles when you nudge the basket','Poke test: flour a finger and press 1cm in. The dent should spring back slowly and leave a small mark'],x:'<b>Springs straight back?</b> Give it 20 to 30 minutes more. <b>Dent stays put?</b> It is ready to go now, bake straight away.'}};
 const lvl=()=>me&&D&&D.people&&D.people[me]&&D.people[me].level;
@@ -883,7 +886,7 @@ const FLAV={
     {steps:['f1','f2','f3'],v:(s,n)=>({k:[[60*n+'g','seeds']],a:LAM(`${60*n}g lightly toasted mixed seeds (sunflower, pumpkin, linseed)`),replace:1})},
     {steps:['shape'],v:(s,n)=>({k:[[30*n+'g','seeds']],a:'After shaping, mist the top and roll it in more seeds.'})}]}
 };
-const STEPNAME={mix:'the mix',salt:'the salt',f1:'fold 1',f2:'fold 2',f3:'the last fold',shape:'shaping',bake:'scoring and baking',lid:'lid off'};
+const STEPNAME={pre:'the pre-shape',mix:'the mix',salt:'the salt',f1:'fold 1',f2:'fold 2',f3:'the last fold',shape:'shaping',bake:'scoring and baking',lid:'lid off'};
 function flavourPlan(p,id){ // which step each addition lands on, given where the loaf is now
   const order=loafItems(p).map(x=>x.id),i=order.indexOf(p.last);
   return FLAV[id].adds.map(ad=>ad.steps.find(s=>order.indexOf(s)>i)||null);
@@ -929,7 +932,7 @@ const ADVICE={
   'Over-proofed':{step:'f3',text:"Your last loaf was over-proofed. Shape a little earlier, when it's about 50 to 60% bigger and still domed. The timings here are already a little shorter."},
   'Gummy inside':{step:'lid',text:'Your last loaf was gummy inside. Bake 5 to 10 minutes longer, until the core reads 98 to 99°C, and let it cool fully before cutting.'},
   'Burnt base':{step:'bake',text:"Your last loaf's base burnt. Slide a baking tray onto the shelf below the Dutch oven to shield it."},
-  'Stuck to the banneton':{step:'shape',text:'Your last loaf stuck to the banneton. Dust the liner generously with rice flour before the dough goes in.'},
+  'Stuck to the banneton':{step:'pre',text:'Your last loaf stuck to the banneton. Dust the liner generously with rice flour before the dough goes in.'},
   'Score too shallow':{step:'bake',text:'Last time the score was too shallow to open up. Hold the blade low, at about 30°, and cut about 1cm deep in one quick stroke.'},
   'Score too short':{step:'bake',text:'Last time the score was too short. Run it the whole length of the loaf, end to end, in one confident stroke.'},
   'ear:none':{step:'bake',text:"Your last loaf didn't get an ear. Score at a shallow angle (about 30°), about 1cm deep and end to end. Cold dough holds the cut best, and keeping the lid on for the first 25 minutes gives it the steam to open."},
@@ -1085,8 +1088,9 @@ function look(p){
   if(p.type==='starter'){ph='jar';rise=!L?.05:L==='feed'?frac(p.at,nx.time)*.5:.5}
   else if(p.type==='grow'){ph='jar';rise=!L?.03:nx.id==='ready'?.95:frac(p.at,nx.time)*(gDays(p)>=5?.9:.4)}
   else if(!L||L==='feed'){ph='jar';rise=L?frac(p.at,t('mix')):0}
-  else if(['mix','salt','f1','f2','f3'].includes(L)){ph='bowl';covered=true;rise=L==='mix'?0:frac(p.log.salt,t('shape'));
+  else if(['mix','salt','f1','f2','f3'].includes(L)){ph='bowl';covered=true;rise=L==='mix'?0:frac(p.log.salt,t('pre'));
     if(L!=='mix')fold=Math.max(0,1-(now-p.at)/(25*M))}
+  else if(L==='pre'){ph='proof';rise=.05}
   else if(L==='shape'||L==='heat'){ph='proof';rise=frac(p.at,t('bake'))}
   else if(L==='bake')ph='potlid';
   else if(L==='lid'||L==='off')ph='pot';
@@ -1142,12 +1146,12 @@ function renderProj(p){
   const showLeft=!!(nt&&nx&&i>=0&&nx.id!=='ready');$('nowLeft').hidden=!showLeft;$('prep').hidden=true;
   if(showLeft){const m=(nx.time-now)/6e4,due=m<1;$('nowLeft').classList.toggle('due',due);
     $('nowLeftT').textContent=due?'Time to check':(m>=60?'About ':'')+dur(m)+' left';
-    $('nowLeftS').textContent=due?(isL&&['shape','bake','mix'].includes(nx.id)?'Use the checklist below.':'It should be ready.'):'until '+lc(nx.t)+', at '+fmt(nx.time);
+    $('nowLeftS').textContent=due?(isL&&['pre','bake','mix'].includes(nx.id)?'Use the checklist below.':'It should be ready.'):'until '+lc(nx.t)+', at '+fmt(nx.time);
     const pr=isL&&PREP[nx.id];$('prep').hidden=!pr;if(pr){$('prepH').textContent=pr.h;$('prepL').innerHTML=pr.l(p).map(x=>`<li>${esc(x)}</li>`).join('')}
     $('nowBar').style.width=Math.round(Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)))*100)+'%'}
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
-    const hp=p.type==='loaf'?(/^f\d$/.test(nx.id)&&!nx.fla?HELP.f:HELP[nx.id]):null,hb=$('help');hb.hidden=!hp;
+    const hp=p.type==='loaf'?(/^f\d$/.test(nx.id)&&!nx.fla?HELP.f:nx.id==='shape'?HELP.pre:HELP[nx.id]):null,hb=$('help');hb.hidden=!hp;
     if(hp){if(hb.dataset.k!==p.id+nx.id){hb.open=false;hb.dataset.k=p.id+nx.id}$('helpQ').textContent=hp.q;$('helpL').innerHTML=hp.l.map(x=>`<li>${esc(x)}</li>`).join('');$('helpT').textContent=hp.t||''}
     const rd=p.type==='loaf'&&READY[nx.id]&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
     if(rd)$('rdy').innerHTML=`<p class="flh">${rd.h}</p><ul>${rd.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="rx">${rd.x}</p>`;
@@ -1165,7 +1169,7 @@ function renderProj(p){
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b> · in ${dur(m)}`:`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
     $('done').textContent=nx.id==='ready'?'Make it my starter':i<0?'Start: done it':'Done';
-    $('later').hidden=!(['mix','shape','fridge'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
+    $('later').hidden=!(['mix','pre','fridge'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('kitTip').hidden=true;
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
@@ -1207,7 +1211,7 @@ function renderProj(p){
 const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'Living room','20°'],[23,'Warm spot','23°'],[25,'Microwave and mug','25°']];
 const flUi={};
 function renderFlav(p,i,nx){
-  const order=loafItems(p).map(x=>x.id),open=p.type==='loaf'&&nx&&i<order.indexOf('shape');
+  const order=loafItems(p).map(x=>x.id),open=p.type==='loaf'&&nx&&i<order.indexOf('pre');
   const f=p.flavour;$('flav').hidden=!(open&&!f);
   $('flChip').hidden=!(p.type==='loaf'&&f);
   if(f){const F=FLAV[f.id],order2=loafItems(p).map(x=>x.id),at=(f.at||[]).filter(Boolean),inNow=at.some(s=>order2.indexOf(s)<=i),left=at.filter(s=>order2.indexOf(s)>i);
@@ -1240,6 +1244,7 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
     f1:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
     f2:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
     f3:['Bulk rise',`Folds all done. Covered and left alone ${w} until it's about 75% bigger.`],
+    pre:['Bench rest','Pre-shaped and resting uncovered on the worktop, about 20 minutes.'],
     shape:fr?['Cold proof',`In the ${bask}, covered, in the fridge.`]:['Final proof',`In the ${bask}, covered, ${w}.`],
     heat:fr?['Cold proof, oven heating','Still in the fridge while the oven heats up.']:['Final proof, oven heating',`Still in the ${bask}, ${w}.`],
     bake:has('pot')?['Baking, lid on','In the Dutch oven at 230°C fan.']:['Baking, with steam','On the hot tray at 230°C fan.'],lid:has('pot')?['Baking, lid off','Crust browning at 220°C fan.']:['Baking, steam out','Crust browning at 220°C fan.'],off:['Resting in the oven','Oven off, door open a crack.'],
