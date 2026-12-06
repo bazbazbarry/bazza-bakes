@@ -255,6 +255,9 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 .save{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px}
 .del{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:999px;background:transparent;color:var(--late);font-size:14px}
 .small{margin:8px 0 0;font-size:12px;color:var(--soft)}
+.pstate{margin:0;font-size:14px}
+.guide{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--wash);font-size:13px}
+.guide p{margin:0 0 6px}.guide ol{margin:0;padding-left:18px}.guide li{margin:3px 0}
 </style>
 <div class="scrim" id="scrim" hidden></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
@@ -283,14 +286,16 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
   </div>
   <div id="mMe" hidden>
     <div class="f"><span>Who's using this phone?</span><div class="sg" id="who"><button type="button" data-v="baz">Baz</button><button type="button" data-v="bel">Bel</button></div></div>
-    <div class="f">
-      <span>Phone alerts</span>
-      <div class="sg" id="alerts"><button type="button" data-v="off">Off</button><button type="button" data-v="on">On</button></div>
-      <div id="alertBox">
-        <p class="small">Install the free ntfy app, tap +, and subscribe to this topic. Your phone then goes off when a step on anything you look after is due.</p>
-        <div class="row" style="margin-top:8px"><input type="text" id="topic" aria-label="ntfy topic" autocomplete="off" spellcheck="false"><button class="chip" type="button" id="copyT">Copy</button></div>
-        <div class="row" style="margin-top:8px"><button class="chip" type="button" id="testA">Send a test alert</button><span class="small" id="aStat" style="margin:0"></span></div>
+    <div class="f" id="pushF">
+      <span>Alerts on this phone</span>
+      <p class="pstate" id="pState">Checking...</p>
+      <div id="iosGuide" class="guide" hidden>
+        <p><b>First, add Bazza Bakes to your home screen.</b> iPhones only allow alerts from sites on the home screen.</p>
+        <ol><li>Tap <b>Share</b> (the square with the arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Bazza Bakes from your home screen, tap your name at the top, then <b>Turn on alerts</b>.</li></ol>
       </div>
+      <div class="row" id="pushBtns" style="margin-top:10px"><button class="save" type="button" id="pushOn" style="flex:1 1 100%">Turn on alerts</button></div>
+      <div class="row" id="pushMore" style="margin-top:10px" hidden><button class="chip" type="button" id="pushTest">Send a test alert</button><button class="chip" type="button" id="pushOff">Turn off on this phone</button></div>
+      <p class="small" id="aStat"></p>
     </div>
     <button class="save" type="button" data-close>Done</button>
   </div>
@@ -377,8 +382,6 @@ const LK='bazza-v2';
 function local(){try{return JSON.parse(localStorage.getItem(LK))}catch(e){return null}}
 function keepLocal(){try{localStorage.setItem(LK,JSON.stringify(D))}catch(e){}}
 D=local()||seed();
-// alerts migrated from the earlier single-loaf version on this phone
-try{const a=JSON.parse(localStorage.getItem('bazza-alerts'));if(a&&a.topic&&!D.people[me||'baz'].topic){D.people[me||'baz'].topic=a.topic;D.people[me||'baz'].on=!!a.on}}catch(e){}
 
 async function api(method,body){const r=await fetch('/api/state',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});return{status:r.status,json:await r.json().catch(()=>({}))}}
 let busy=false,queue=[];
@@ -562,8 +565,7 @@ function fillSet(p){
 }
 function fillMe(){
   for(const b of $('who').children)b.setAttribute('aria-pressed',b.dataset.v===me);
-  const pp=me&&D.people[me];$('alerts').parentElement.hidden=!me;
-  if(pp){for(const b of $('alerts').children)b.setAttribute('aria-pressed',(b.dataset.v==='on')===!!pp.on);$('alertBox').hidden=!pp.on;if(document.activeElement!==$('topic'))$('topic').value=pp.topic||''}
+  $('pushF').hidden=!me;if(me)pushState();
 }
 const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
 
@@ -583,11 +585,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('pNameIn').onchange=e=>{const v=e.target.value.trim().slice(0,40);if(v)upd(q=>{q.name=v})};
 $('temp').oninput=e=>{$('tVal').textContent=e.target.value+'°C'};$('temp').min=14;
 $('temp').onchange=after(()=>{const v=+$('temp').value;upd(q=>{q.temp=v})});
-$('owner').onclick=e=>{const v=e.target.dataset.v;if(!v)return;const p=byId(cur),old=p&&p.owner;if(old&&old!==v)dropAlert(p.id,D.people[old]);after(()=>upd(q=>{q.owner=v}))()};
+$('owner').onclick=e=>{const v=e.target.dataset.v;if(!v)return;after(()=>upd(q=>{q.owner=v}))()};
 $('route').onclick=e=>{const v=e.target.dataset.v;if(v)after(()=>upd(q=>{q.route=v}))()};
 $('loaves').onclick=e=>{const v=e.target.dataset.v;if(v)after(()=>upd(q=>{q.loaves=+v}))()};
 $('bakeAt').onchange=e=>{const v=e.target.value;if(v)upd(q=>{q.bakeAt=v})};
-$('delP').onclick=()=>{if($('delP').textContent!=='Tap again to remove'){$('delP').textContent='Tap again to remove';return}const id=cur;dropAlert(id,D.people[byId(id).owner]);close();location.hash='';act(d=>{d.projects=d.projects.filter(x=>x.id!==id)})};
+$('delP').onclick=()=>{if($('delP').textContent!=='Tap again to remove'){$('delP').textContent='Tap again to remove';return}const id=cur;dropAlert(id);close();location.hash='';act(d=>{d.projects=d.projects.filter(x=>x.id!==id)})};
 let nT=null;$('notes').oninput=e=>{const v=e.target.value;clearTimeout(nT);nT=setTimeout(()=>upd(q=>{q.notes=v}),700)};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
 $('eSave').onclick=()=>{const id=$('eStep').value,v=$('eAt').value,t=v?+new Date(v):Date.now(),who=me||'baz',pid=cur;close();
@@ -597,31 +599,59 @@ $('eSave').onclick=()=>{const id=$('eStep').value,v=$('eAt').value,t=v?+new Date
     it.forEach((x,j)=>{if(j<k&&q.log[x.id]!=null){log[x.id]=q.log[x.id];if(q.by&&q.by[x.id])by[x.id]=q.by[x.id]}});
     log[id]=t;by[id]=who;Object.assign(q,{last:id,at:t,log,by,extra:0})})};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||'baz');const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
-$('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id)act(d=>{d.projects=d.projects.filter(x=>x.id!==id)})};
-$('who').onclick=e=>{const v=e.target.dataset.v;if(!v)return;me=v;try{localStorage.setItem('bazza-me',v)}catch(x){}fillMe();render()};
-$('alerts').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const on=v==='on',m=me;
-  act(d=>{const pp=d.people[m];pp.on=on;if(on&&!pp.topic)pp.topic='bazza-'+m+'-'+Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,6)});fillMe()};
-$('topic').onchange=e=>{const v=e.target.value.trim().replace(/[^A-Za-z0-9_-]/g,''),m=me;if(m&&v.length>=6)act(d=>{d.people[m].topic=v});fillMe()};
-$('copyT').onclick=async()=>{try{await navigator.clipboard.writeText($('topic').value);$('aStat').textContent='Copied'}catch(e){$('topic').select()}};
-$('testA').onclick=async()=>{const pp=me&&D.people[me];if(!pp||!pp.topic)return;$('aStat').textContent='Sending...';try{const r=await fetch('https://ntfy.sh/'+encodeURIComponent(pp.topic),{method:'POST',body:'Alerts are working. Your phone will go off when a step is due.',headers:{'Title':'Bazza Bakes test','Priority':'high','Tags':'bread'}});$('aStat').textContent=r.ok?'Sent. Check your phone.':'Could not send'}catch(e){$('aStat').textContent='Could not send'}};
+$('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{d.projects=d.projects.filter(x=>x.id!==id)})}};
+$('who').onclick=e=>{const v=e.target.dataset.v;if(!v)return;me=v;try{localStorage.setItem('bazza-me',v)}catch(x){}fillMe();render();refreshSub()};
 
-/* ---------- alerts: one scheduled ntfy message per bake, sent to whoever looks after it ---------- */
-const sent={};
-function dropAlert(pid,pp){if(pp&&pp.topic){delete sent[pid];fetch('https://ntfy.sh/'+encodeURIComponent(pp.topic)+'/'+pid,{method:'DELETE'}).catch(()=>{})}}
-function syncAlerts(){
-  const now=Date.now();
-  for(const p of D.projects){
-    const pp=D.people[p.owner];if(!pp||!pp.on||!pp.topic)continue;
-    const {i,nx}=plan(p);
-    if(nx&&i>=0&&nx.time>now+15000&&nx.time<now+71*36e5){
-      const key=pp.topic+nx.id+'@'+Math.round(nx.time/6e4);if(sent[p.id]===key)continue;sent[p.id]=key;
-      const title='Bazza Bakes: '+nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'');
-      fetch('https://ntfy.sh/'+encodeURIComponent(pp.topic)+'/'+p.id,{method:'POST',body:p.name+'. '+nx.a,headers:{'Title':title,'At':String(Math.round(nx.time/1000)),'Priority':'high','Tags':'bread','Click':location.origin+'/#p-'+p.id}})
-        .then(r=>{if(!r.ok)delete sent[p.id];if(cur===p.id)$('aLine').textContent=r.ok?NAMES[p.owner]+"'s phone will go off at "+fmt(nx.time):''}).catch(()=>{delete sent[p.id]});
-    }else if(!nx&&sent[p.id]!=='done'){sent[p.id]='done';fetch('https://ntfy.sh/'+encodeURIComponent(pp.topic)+'/'+p.id,{method:'DELETE'}).catch(()=>{})}
-  }
-  const p=cur&&byId(cur);if(p){const pp=D.people[p.owner],{nx,i}=plan(p);if(!pp||!pp.on||!pp.topic||!nx||i<0)$('aLine').textContent=pp&&pp.on?'':'Alerts are off for '+NAMES[p.owner]+'. Turn them on from the name button at the top.';else if(sent[p.id]&&sent[p.id]!=='done'&&nx.time>now)$('aLine').textContent=NAMES[p.owner]+"'s phone will go off at "+fmt(nx.time)}
+/* ---------- alerts: web push, one scheduled alert per bake, sent to whoever looks after it ---------- */
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let swReg=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(r=>{swReg=r;refreshSub()}).catch(()=>{});
+function b64(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function getSub(){if(!swReg)swReg=await navigator.serviceWorker.ready;return swReg.pushManager.getSubscription()}
+async function refreshSub(){try{if(!me||!canPush||Notification.permission!=='granted')return;const sub=await getSub();if(sub)await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,sub})})}catch(e){}}
+async function pushState(){
+  const st=$('pState'),on=$('pushBtns'),more=$('pushMore');$('iosGuide').hidden=true;on.hidden=false;more.hidden=true;
+  if(!canPush){if(isIOS&&!standalone){st.textContent='Not on yet.';$('iosGuide').hidden=false;on.hidden=true}else{st.textContent='This browser can\'t show alerts. Try Safari or Chrome.';on.hidden=true}return}
+  if(Notification.permission==='denied'){st.textContent='Alerts are blocked. Turn them on in Settings, Notifications, Bazza Bakes.';on.hidden=true;return}
+  let sub=null;try{sub=Notification.permission==='granted'?await getSub():null}catch(e){}
+  if(sub){st.textContent='On. This phone goes off for anything '+NAMES[me]+' looks after.';on.hidden=true;more.hidden=false}else st.textContent='Off on this phone.';
 }
+$('pushOn').onclick=async()=>{
+  if(!me)return;$('aStat').textContent='';
+  try{
+    const perm=await Notification.requestPermission();if(perm!=='granted'){pushState();return}
+    const k=await (await fetch('/api/push-key')).json();if(!k.key)throw 0;
+    const reg=swReg||await navigator.serviceWorker.ready;
+    const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});
+    const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,sub})});if(!r.ok)throw 0;
+    const m=me;act(d=>{d.people[m].on=true});for(const x in sent)delete sent[x];
+    $('aStat').textContent='Done. Tap "Send a test alert" to check.';
+  }catch(e){$('aStat').textContent='Could not turn alerts on. Check your connection and try again.'}
+  pushState();
+};
+$('pushTest').onclick=async()=>{$('aStat').textContent='Sending...';try{const r=await (await fetch('/api/push-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me})})).json();$('aStat').textContent=r.sent?'Sent. It should pop up in a moment.':'No phones found for '+NAMES[me]+'. Turn alerts on again.'}catch(e){$('aStat').textContent='Could not send'}};
+$('pushOff').onclick=async()=>{try{const sub=await getSub();if(sub){await fetch('/api/subscribe',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,endpoint:sub.endpoint})});await sub.unsubscribe()}}catch(e){}$('aStat').textContent='Turned off on this phone.';pushState()};
+
+const sent={};
+function sched(body){return fetch('/api/schedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok)}
+function dropAlert(pid){delete sent[pid];if(online)sched({pid,cancel:true}).catch(()=>{})}
+function syncAlerts(){
+  if(!online)return;const now=Date.now();
+  for(const p of D.projects){
+    const pp=D.people[p.owner],{i,nx}=plan(p);
+    if(pp&&pp.on&&nx&&i>=0&&nx.time>now+20000&&nx.time<now+7*864e5-6e4){
+      const key=p.owner+'|'+nx.id+'|'+Math.round(nx.time/6e4);if(sent[p.id]===key)continue;sent[p.id]=key;
+      sched({pid:p.id,person:p.owner,at:nx.time,key,title:nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():''),body:p.name+'. '+nx.a}).then(ok=>{if(!ok)delete sent[p.id];if(cur===p.id)alertLine(p)}).catch(()=>{delete sent[p.id]});
+    }else if((!nx||!pp||!pp.on)&&sent[p.id]!=='off'){sent[p.id]='off';sched({pid:p.id,cancel:true}).catch(()=>{})}
+  }
+  const p=cur&&byId(cur);if(p)alertLine(p);
+}
+function alertLine(p){const pp=D.people[p.owner],{nx,i}=plan(p),t=$('aLine');
+  if(!online){t.textContent='';return}
+  if(!pp||!pp.on){t.textContent='Alerts are off for '+NAMES[p.owner]+'. Tap the name button at the top to turn them on.';return}
+  t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?NAMES[p.owner]+"'s phone will go off at "+fmt(nx.time):''}
 
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
