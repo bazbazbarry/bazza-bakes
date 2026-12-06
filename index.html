@@ -171,11 +171,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <button type="button" data-v="yes" aria-pressed="false"><b>Yes</b><span>Bubbling away in a jar</span></button>
     <button type="button" data-v="no" aria-pressed="false"><b>Not yet</b><span>We'll grow one together. About a week.</span></button>
   </div>
-  <label for="sStarter" id="sStL">What's your starter called? <span class="op">(optional)</span></label>
-  <input id="sStarter" placeholder="Bubbles" autocomplete="off" maxlength="24">
-  <label style="margin-top:14px">What's in your kitchen? <span class="op">Tap what you've got</span></label>
-  <div class="kchips" id="sKit"></div>
-  <p class="khint">The steps adapt to your kit, and point out what would make each stage easier.</p>
+  <input id="sStarter" hidden>
   <button class="go" id="sGo" type="button">Start baking</button>
   <p class="err" id="sErr" hidden></p>
   <p class="or">Got a link or code from someone? Join their kitchen.</p>
@@ -320,7 +316,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tags button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px}
 .tags button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .tags p{width:100%;margin:0 0 2px;font-size:12px;color:var(--soft)}
-.nameit{margin-top:20px;padding:16px;border-radius:18px;background:var(--wash)}
+.nameit{margin-top:16px}
 .flav{margin-top:20px;padding:16px;border-radius:18px;border:1.5px solid var(--ink)}
 .flav .sg{margin-bottom:4px}
 .flist{display:grid;gap:8px;margin-top:10px}
@@ -332,7 +328,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fo:disabled{opacity:.45}
 .fo:disabled i{color:var(--soft)}
 .flchip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--wash);font-size:13px}
-.where{margin-top:20px;padding:16px;border-radius:18px;background:var(--wash)}
+.where{margin-top:16px;padding:0 16px;border-radius:18px;background:var(--wash)}
+.where[open]{padding-bottom:16px}
+.wsum{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;font-size:14px;cursor:pointer;list-style:none}
+.wsum::-webkit-details-marker{display:none}
+.wsum b{font-weight:500;text-decoration:underline;white-space:nowrap}
+.where[open] .wsum b{visibility:hidden}
 .wh{margin:0 0 10px;font-size:13px;font-weight:500}
 .wchips{display:flex;flex-wrap:wrap;gap:8px}
 .wchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;white-space:nowrap}
@@ -397,8 +398,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
           <button class="chip" type="button" id="again" style="margin-top:12px">Bake this again</button>
         </div>
         <div class="nameit" id="nameIt" hidden>
-          <p class="wh">Most bakers name their starter. What's yours called?</p>
-          <div class="row"><input type="text" id="nameIn" placeholder="Bubbles" maxlength="24" autocomplete="off" style="flex:1;width:auto;min-height:46px;border:0;border-radius:12px;background:#fff;padding:0 14px;font-size:16px"><button class="chip" type="button" id="nameGo" style="background:var(--ink);color:#fff;min-height:46px">Save</button></div>
+          <button class="link" type="button" id="nameLink">Give your starter a name</button>
+          <div class="row" id="nameRow" hidden style="margin-top:8px"><input type="text" id="nameIn" placeholder="Bubbles" maxlength="24" autocomplete="off" style="flex:1;width:auto;min-height:46px;border:0;border-radius:12px;background:#fff;padding:0 14px;font-size:16px"><button class="chip" type="button" id="nameGo" style="background:var(--ink);color:#fff;min-height:46px">Save</button></div>
         </div>
         <div class="flav" id="flav" hidden>
           <p class="wh">Plain, or a little something?</p>
@@ -406,12 +407,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
           <div class="flist" id="flList"></div>
         </div>
         <div class="flchip" id="flChip" hidden><span id="flName"></span><button class="link" type="button" id="flChange">Change</button></div>
-        <div class="where" id="where">
-          <p class="wh">Where's it sitting now?</p>
+        <details class="where" id="where"><summary class="wsum"><span id="wSum"></span><b>Change</b></summary>
           <div class="wchips" id="wChips"></div>
           <div class="row wrow"><label for="wSel" class="small" style="margin:0">Or exact:</label><select id="wSel"></select></div>
           <p class="small" id="wNote"></p>
-        </div>
+        </details>
         <p class="last" id="nLast"></p>
         <p class="last" id="aLine"></p>
       </div>
@@ -1133,7 +1133,7 @@ function route(){if(!D||!KID)return;if(typeof fabState==='function')setTimeout(f
 function render(){
   if(!D||!KID)return;
   $('kTitle').textContent=(D.kitchen&&D.kitchen.name)||'Your kitchen';document.title=((D.kitchen&&D.kitchen.name)||'')+' · Bazza Bakes';
-  $('meAv').textContent=me?nm(me).charAt(0).toUpperCase():'?';$('meAv').style.background=me?avc(me):'';$('meName').textContent=me?nm(me):'Who are you?';
+  $('meAv').textContent=me?nm(me).charAt(0).toUpperCase():'?';$('meAv').style.background=me?avc(me):'';$('meName').textContent=me?'':'Who are you?';$('meName').hidden=!!me;
   if(cur&&!byId(cur)){location.hash='';return}
   cur?renderProj(byId(cur)):renderHome();
   syncAlerts();
@@ -1155,7 +1155,7 @@ function renderHome(){
   const nl=live.filter(p=>p.type==='loaf').length,gr=D.projects.find(p=>p.type==='grow');
   $('hSub').textContent=nl?nl+(nl>1?' loaves':' loaf')+' on the go':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
   $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');
-  const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'What helps at each stage';
+  const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
   $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span><span class="own">${av(p.owner)}${esc(nm(p.owner))}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
   $('recent').hidden=!done.length;
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
@@ -1165,7 +1165,8 @@ function renderHome(){
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';
   const isG=p.type==='grow';
-  $('pName').textContent=isG?`${Sname()} · ${nx&&nx.id==='ready'?'ready to bake with':'day '+gDays(p)+' of about 7'} · looked after by ${nm(p.owner)}`:p.type==='starter'?`${Sname()} · ${ageOf(p)} old · fed ${feedsOf(p)} time${feedsOf(p)===1?'':'s'} · looked after by ${nm(p.owner)}`:p.name+' · looked after by '+nm(p.owner);
+  const who=p.owner!==me?' · '+nm(p.owner)+'\'s':'';
+  $('pName').textContent=isG?Sname()+who:p.type==='starter'?`${Sname()} · ${ageOf(p)} old${who}`:p.name+who;
   $('nameIt').hidden=!((p.type==='starter'||isG)&&!named());
   const jq=p.type==='starter'&&nx&&nx.id==='feed';$('jarQ').hidden=!jq;if(jq)for(const b of $('jarB').children)b.setAttribute('aria-pressed',String(!!p.low===(b.dataset.j==='1')));
   const gc=isG&&nx&&/^d\d+$/.test(nx.id)&&gDays(p)>=4;$('gCheck').hidden=!gc;
@@ -1174,17 +1175,17 @@ function renderProj(p){
   const showLeft=!!(nt&&nx&&i>=0&&nx.id!=='ready');$('nowLeft').hidden=!showLeft;$('prep').hidden=true;
   if(showLeft){const m=(nx.time-now)/6e4,due=m<=0;$('nowLeft').classList.toggle('due',due);
     $('nowLeftT').textContent=due?'Time to check':m<1?'Under a minute left':(m>=60?'About ':'')+dur(Math.ceil(m))+' left';
-    $('nowLeftS').textContent=due?(isL&&['pre','bake','mix'].includes(nx.id)?'Use the checklist below.':'It should be ready.'):'until '+lc(nx.t)+', at '+fmt(nx.time);
-    const pr=isL&&PREP[nx.id];$('prep').hidden=!pr;if(pr){$('prepH').textContent=pr.h;$('prepL').innerHTML=pr.l(p).map(x=>`<li>${esc(x)}</li>`).join('')}
+    $('nowLeftS').textContent=due?(isL&&['pre','bake','mix'].includes(nx.id)?'Use the checklist below.':'It should be ready.'):'';
+    const pr=isL&&PREP[nx.id]&&m<=45;$('prep').hidden=!pr;if(pr){$('prepH').textContent=pr.h;$('prepL').innerHTML=pr.l(p).map(x=>`<li>${esc(x)}</li>`).join('')}
     $('nowBar').style.width=Math.round(Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)))*100)+'%'}
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
     const hp=p.type==='loaf'?(/^f\d$/.test(nx.id)&&!nx.fla?HELP.f:HELP[nx.id]):null,hb=$('help');hb.hidden=!hp;
     if(hp){if(hb.dataset.k!==p.id+nx.id){hb.open=false;hb.dataset.k=p.id+nx.id}$('helpQ').textContent=hp.q;const bk=(D.kitchen&&D.kitchen.basket)||'round';$('helpB').hidden=!hp.by;if(hp.by)for(const b of $('helpB').children)b.setAttribute('aria-pressed',b.dataset.b===bk);
       $('helpL').innerHTML=(hp.by?hp.by[bk]:hp.l).map(x=>`<li>${esc(x)}</li>`).join('');$('helpT').textContent=hp.t||''}
-    const wo=isL&&(nx.id==='shape'||nx.id==='pre'&&i>=0||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;
+    const wo=isL&&(nx.id==='shape'||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;
     if(wo)$('whenL').innerHTML=whenOpts(p).map(w=>`<button type="button" class="wo" data-r="${w.r}" aria-pressed="${p.route===w.r}"><b>${esc(w.t)}<i>${w.at?'Bake '+fmt(w.at):''}</i></b><span class="rt"><span>Ear <em>${dots(w.ear)}</em></span><span>Flavour <em>${dots(w.fl)}</em></span></span><span class="d">${esc(w.d)}</span></button>`).join('');
-    const rd=p.type==='loaf'&&READY[nx.id]&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
+    const rd=p.type==='loaf'&&READY[nx.id]&&(i<0||(nx.time-now)/6e4<=30)&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
     if(rd)$('rdy').innerHTML=`<p class="flh">${rd.h}</p><ul>${rd.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="rx">${rd.x}</p>`;
     const nb=lvl()==='new'&&NB[nx.id];$('nNew').hidden=!nb;if(nb)$('nNew').innerHTML='<b>First time?</b> '+esc(nb);
     const kk=nx.kneed||nx.kt,K=kk&&kitOf(kk),url=K&&SHOP[K.id];$('kitTip').hidden=!K;$('kitTip').className='kt'+(nx.kneed?' need':'');
@@ -1220,9 +1221,9 @@ function renderProj(p){
       (fixed.length&&(ear||sel.length)?`<p style="margin-top:8px;color:var(--ink)">Better than last time: ${fixed.map(l=>l.key.startsWith('ear:')?'you got an ear':esc(l.key.toLowerCase())+' sorted').join(', ')}.</p>`:'')}
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
-  const last=$('nLast');last.textContent=i<0?'':'Last: '+lc((rows.filter(r=>r.done).pop()||{t:''}).t)+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+nm(p.by[p.last]):'')+(p.extra?', plus '+p.extra+' min':'');
+  const last=$('nLast');last.textContent=i<0?'':'Last: '+lc((rows.filter(r=>r.done).pop()||{t:''}).t)+' at '+fmt(p.at)+(p.by&&p.by[p.last]&&p.by[p.last]!==me?' by '+nm(p.by[p.last]):'')+(p.extra?', plus '+p.extra+' min':'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
-  const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':p.route==='chill'?'Chill':'Same day'} · ${nm(p.owner)}`:`${Tn}°C · ${nm(p.owner)}`;
+  const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':p.route==='chill'?'Chill':'Same day'}`:`${Tn}°C`;
   $('sumH').textContent=isL?'This bake':'The jar';
   const g=id=>rows.find(r=>r.id===id);let o='';
   if(isL){const sh=g('shape'),bk=g('bake'),cl=g('cool');
@@ -1230,7 +1231,7 @@ function renderProj(p){
     if(fr&&sh.time&&bk.time){const h=(bk.time-sh.time)/36e5-.5;o+=`<div><span>In the fridge</span><b>${Math.round(h*2)/2} h</b>${h<8?'<span class="warn">Under 8 h</span>':h>16?'<span class="warn">Over 16 h</span>':''}</div>`}
   }else if(isG){o=`<div><span>Day</span><b>${gDays(p)||'–'}</b></div><div><span>${nx&&nx.id==='ready'?'Status':'Next feed'}</span><b>${nx?nx.id==='ready'?'Ready':fmt(nx.time):'–'}</b></div>`}
   else{o=`<div><span>Last fed</span><b>${p.log.feed?fmt(p.log.feed):'–'}</b></div><div><span>${p.last==='fridge'?'Next feed':'Fridge'}</span><b>${nx?fmt(nx.time):'–'}</b></div>`}
-  $('sum').innerHTML=o;$('track').hidden=!isL;
+  $('sum').innerHTML=o;$('track').hidden=!isL;$('sumSec').hidden=!isL;
   $('steps').innerHTML=rows.map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
   $('recipe').innerHTML=isL?recipe(p):isG?growRecipe():`<tr><td class="s" colspan="2">Each feed</td></tr><tr><td>Starter</td><td class="n">25g</td></tr><tr><td>Strong white flour</td><td class="n">50g</td></tr><tr><td>Water at 27°C</td><td class="n">50g</td></tr><tr><td>Ratio</td><td class="n">1 : 2 : 2</td></tr>`;
@@ -1287,6 +1288,7 @@ function renderWhere(p,i,nx,fr){
   const on=nx&&i>=0&&(p.type==='starter'?p.last==='feed':['feed','mix','salt','f1','f2','f3'].includes(p.last)||(p.last==='shape'&&!fr));
   $('where').hidden=!on;if(!on)return;
   const now=Date.now(),T=Tat(p,now),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],sel=e?String(e.v):'std';
+  $('wSum').textContent='Sitting '+whereNow(p).replace(/^at room temperature$/,'at room temperature ('+p.temp+'°C)');
   $('wChips').innerHTML=WH.map(([v,l,d])=>`<button type="button" data-w="${v}" aria-pressed="${sel===String(v)}">${l}${d?'<b>'+d+'</b>':''}</button>`).join('');
   let o='';for(let t=4;t<=30;t++)o+=`<option value="${t}"${T===t?' selected':''}>${t}°C</option>`;$('wSel').innerHTML=o;
   if(moved&&moved.pid===p.id&&now-moved.at<5*M){$('wNote').textContent=moved.text;return}
@@ -1388,13 +1390,14 @@ $('done').onclick=()=>markDone(Date.now());
 $('fab').onclick=()=>markDone(Date.now());
 let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
-function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=doneSeen||!cur||!nx;if(nx)$('fab').textContent='Done: '+lc(nx.t)}
+function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=doneSeen||!cur||!nx||(nx.time&&nx.time-Date.now()>30*M&&p.last!=null);if(nx)$('fab').textContent='Done: '+lc(nx.t)}
 $('steps').onclick=e=>{if(e.target.closest('[data-done]'))markDone(Date.now())};
 $('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setTemp(b.dataset.w==='std'?'std':+b.dataset.w)};
 $('wSel').onchange=e=>setTemp(+e.target.value);
 $('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
 $('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=flavourPlan(byId(cur),id);upd(q=>{q.flavour={id,at}})};
 $('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
+$('aLine').onclick=e=>{if(e.target.closest('[data-alerts]'))open('me')};
 $('nAt').onclick=e=>{if(e.target.id==='exReset')upd(q=>{q.extra=0})};
 $('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx)return;const ex=p.extra||0,base=nx.time-ex*M,want=Math.ceil((Date.now()+30*M-base)/M);
   upd(q=>{q.extra=Math.max(ex+30,want)});const pp=D.people[p.owner],nn=plan(byId(cur)).nx,at=fmt(nn?nn.time:Date.now()+30*M);
@@ -1434,6 +1437,7 @@ $('phBox').onchange=async e=>{const f=e.target.files&&e.target.files[0],kind=e.t
     const v=Date.now();act(d=>{const q=d.projects.find(x=>x.id===pid);if(q)q.photos=Object.assign({},q.photos,{[kind]:v})});$('phStat').textContent=''}
   catch(x){$('phStat').textContent="Couldn't save that photo. Try again."}e.target.value=''};
 $('rateU').onclick=()=>upd(q=>{delete q.outcome});
+$('nameLink').onclick=()=>{$('nameRow').hidden=false;$('nameLink').hidden=true;$('nameIn').focus()};
 $('nameGo').onclick=()=>{const v=$('nameIn').value.trim().slice(0,24);if(v)upd(q=>{q.name=v})};
 $('stBorn').onchange=e=>{const v=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v))upd(q=>{q.born=v})};
 $('tgtGo').onclick=()=>{const p=byId(cur),v=$('tgt').value;if(!p||!v)return;const target=+new Date(v),r=planBack(p,target);
@@ -1522,7 +1526,7 @@ function syncAlerts(){
 }
 function alertLine(p){const pp=D.people[p.owner],{nx,i}=plan(p),t=$('aLine');
   if(!online){t.textContent='';return}
-  if(!pp||!pp.on){t.textContent='Alerts are off for '+nm(p.owner)+'. Tap the name button at the top to turn them on.';return}
+  if(!pp||!pp.on){t.innerHTML=p.owner===me?'<button class="link" type="button" data-alerts>Turn on alerts for this bake</button>':'';return}
   t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?nm(p.owner)+"'s phone will go off at "+fmt(nx.time):''}
 
 /* ---------- in-app chime: an old bakery door bell when a step comes due ---------- */
@@ -1668,12 +1672,12 @@ function startApp(){
   route();pull().then(()=>{loadMe();if(location.hash.startsWith('#p-')&&!cur)route();if(!me&&D&&Object.keys(D.people).length)open('me');community()});
 }
 const SS={lvl:null,have:null,kit:{}};
-$('sKit').innerHTML=KIT.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="false">${esc(k.s)}</button>`).join('');
+if($('sKit'))$('sKit').innerHTML=KIT.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="false">${esc(k.s)}</button>`).join('');
 const pick=(box,v)=>{for(const b of box.children)b.setAttribute('aria-pressed',b.dataset.v===v)};
-const setHave=v=>{SS.have=v;pick($('sHave'),v);$('sStL').innerHTML=v==='no'?'Name your starter-to-be <span class="op">(optional)</span>':'What\'s your starter called? <span class="op">(optional)</span>';$('sGo').textContent=v==='no'?'Start my kitchen':'Start baking'};
+const setHave=v=>{SS.have=v;pick($('sHave'),v);if($('sStL'))$('sStL').innerHTML=v==='no'?'Name your starter-to-be <span class="op">(optional)</span>':'What\'s your starter called? <span class="op">(optional)</span>';$('sGo').textContent=v==='no'?'Start my kitchen':'Start baking'};
 $('sLvl').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;SS.lvl=b.dataset.v;pick($('sLvl'),SS.lvl);if(SS.lvl==='new'&&!SS.have)setHave('no')};
 $('sHave').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setHave(b.dataset.v)};
-$('sKit').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));SS.kit[b.dataset.k]=on};
+if($('sKit'))$('sKit').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));SS.kit[b.dataset.k]=on};
 const sNames=()=>[...document.querySelectorAll('.sp')].map(x=>x.value.trim()).filter(Boolean);
 $('sName').oninput=()=>nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),true);
 $('sPeople').oninput=()=>nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),true);
@@ -1689,7 +1693,7 @@ $('sGo').onclick=async()=>{
     if(SS.lvl)people[first].level=SS.lvl;
     KID=j.k;try{localStorage.setItem('bazza-kid',KID)}catch(e){}
     const kitchen={name:name||names[0]+"'s kitchen",created:Date.now()},touched=Object.values(SS.kit).some(Boolean);
-    if(touched||SS.lvl==='new'||SS.lvl==='some')kitchen.kit=Object.fromEntries(KIT.map(k=>[k.id,!!SS.kit[k.id]]));
+    if(touched)kitchen.kit=Object.fromEntries(KIT.map(k=>[k.id,!!SS.kit[k.id]]));
     const sn=$('sStarter').value.trim().slice(0,24);
     D={v:3,kitchen,people,projects:[SS.have==='no'?growFor(first,sn):starterFor(first,sn)]};
     const r=await api('PUT',{ver:0,data:D});if(r.status!==200)throw 0;
