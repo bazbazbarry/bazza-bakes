@@ -264,6 +264,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fab{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:500;font-size:15px;box-shadow:0 10px 28px rgba(207,42,39,.35)}
 .act{margin:0;font-size:15px;max-width:58ch}
 .cue{margin:10px 0 0;font-size:14px;color:var(--soft);max-width:58ch}
+.rdy{margin:16px 0 0;padding:14px 16px;border-radius:16px;border:1.5px solid var(--ink);max-width:58ch}
+.rdy .flh{color:var(--ink);margin:0 0 6px}
+.rdy ul{margin:0;padding-left:18px}.rdy li{font-size:14px;line-height:1.5;margin:4px 0}
+.rdy p.rx{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--soft)}.rdy p.rx b{color:var(--ink);font-weight:500}
 .nb{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--wash);font-size:14px;line-height:1.5;max-width:58ch}
 .nb b{font-weight:600}
 .kt{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--soft);max-width:58ch}
@@ -346,6 +350,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <div class="howto">
         <p class="act" id="nAct"></p>
         <p class="cue" id="nCue"></p>
+        <div class="rdy" id="rdy" hidden></div>
         <p class="nb" id="nNew" hidden></p>
         <p class="kt" id="kitTip" hidden></p>
         <div class="rate" id="rate" hidden>
@@ -787,6 +792,12 @@ const NB={
  d1:'A starter is just flour and water that wild yeast and bacteria move into. You feed it every day for about a week, until it is strong enough to raise bread.',
  d3:'From today you throw some away before feeding. It feels wasteful, but it stops the jar overflowing and gives the yeast plenty of fresh food.',
  d5:'You are looking for it to double within about 8 hours of a feed. The rubber band shows you where it started.'};
+// how to tell a step is really ready, beyond the clock
+const READY={
+ mix:{h:'Is the starter ready?',l:['At least doubled since you fed it','Domed on top, or only just starting to dip','Full of bubbles right through the jar','Smells sweet and tangy, a bit like yoghurt','A teaspoon dropped in water floats'],x:'<b>Not yet?</b> Give it 30 minutes somewhere warm and check again.'},
+ shape:{h:'Is the bulk rise done?',l:['About 75% bigger than after the salt went in. Compare with your mark or photo','Domed on top, and curving up slightly where it meets the bowl','Bubbles on the top, and visible on the sides and bottom if the bowl is clear','Wobbles like jelly when you give the bowl a shake','Feels light and airy, and comes away from the bowl cleanly when you tip it'],
+   x:'<b>Not there yet?</b> Tap "Not ready, +30 min" and check again. Go by the dough, not the clock. <b>Gone too far?</b> Sloppy, collapsing, big bubbles popping and a boozy smell: shape it now, gently, and keep the proof short.'},
+ bake:{h:'Is it ready to bake?',l:['Looks puffy and has grown a little in the basket','Wobbles when you nudge the basket','Poke test: flour a finger and press 1cm in. The dent should spring back slowly and leave a small mark'],x:'<b>Springs straight back?</b> Give it 20 to 30 minutes more. <b>Dent stays put?</b> It is ready to go now, bake straight away.'}};
 const lvl=()=>me&&D&&D.people&&D.people[me]&&D.people[me].level;
 
 /* ---------- growing a starter from scratch: a daily feed until it doubles two days running ---------- */
@@ -1093,6 +1104,8 @@ function renderProj(p){
   const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
+    const rd=p.type==='loaf'&&READY[nx.id]&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
+    if(rd)$('rdy').innerHTML=`<p class="flh">${rd.h}</p><ul>${rd.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="rx">${rd.x}</p>`;
     const nb=lvl()==='new'&&NB[nx.id];$('nNew').hidden=!nb;if(nb)$('nNew').innerHTML='<b>First time?</b> '+esc(nb);
     const kk=nx.kneed||nx.kt,K=kk&&kitOf(kk),url=K&&SHOP[K.id];$('kitTip').hidden=!K;$('kitTip').className='kt'+(nx.kneed?' need':'');
     if(K)$('kitTip').innerHTML=(nx.kneed?`<b>You'll need ${esc(K.n.toLowerCase())}.</b> `:`<b>Would make this easier: ${esc(K.n.toLowerCase())}.</b> `)+esc(K.w)+(url?` <a href="${esc(url)}" target="_blank" rel="sponsored noopener">Get one</a>`:'');
@@ -1108,7 +1121,7 @@ function renderProj(p){
     $('done').textContent=nx.id==='ready'?'Make it my starter':i<0?'Start: done it':'Done';
     $('later').hidden=!(['mix','shape','fridge'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
-    $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('kitTip').hidden=true;
+    $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('kitTip').hidden=true;
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
     $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;$('planBtn').hidden=true;
   }
@@ -1299,7 +1312,9 @@ $('wSel').onchange=e=>setTemp(+e.target.value);
 $('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
 $('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=flavourPlan(byId(cur),id);upd(q=>{q.flavour={id,at}})};
 $('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
-$('later').onclick=()=>upd(q=>{q.extra=(q.extra||0)+30});
+$('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx)return;const ex=p.extra||0,base=nx.time-ex*M,want=Math.ceil((Date.now()+30*M-base)/M);
+  upd(q=>{q.extra=Math.max(ex+30,want)});toastMsg('Fine. Check again at '+fmt(Date.now()+30*M)+'.')};
+function toastMsg(t){$('tT').textContent=t;$('tS').textContent='';tPid=null;$('tGo').textContent='OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},4000)}
 $('earlier').onclick=()=>open('earlier');
 $('editBtn').onclick=()=>open('edit');
 $('setBtn').onclick=()=>open('set');
@@ -1453,7 +1468,7 @@ function dueWatch(){
   if(document.hidden||!D)return;const now=Date.now();
   for(const p of D.projects){if(p.outcome||p.hidden)continue;const {i,nx}=plan(p);if(!nx||i<0||nx.id==='ready')continue;const key=p.id+'|'+nx.id+'|'+p.at;
     if(nx.time<=now&&now-nx.time<10*6e4&&!rung[key]){rung[key]=1;chime();
-      $('tT').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('toast').hidden=false;
+      $('tT').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('tGo').textContent='Open';$('toast').hidden=false;
       clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},20000);render();break}
     if(nx.time<=now&&!rung[key])rung[key]=1;}
 }
