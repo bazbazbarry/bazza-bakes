@@ -39,23 +39,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <style>
 .splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f8e6d2;transition:opacity .3s ease}
 .splash img{width:min(220px,56vw);transform-origin:50% 96%;animation:juggle 1.05s cubic-bezier(.45,.05,.4,1) both}
-.word{font-family:"Instrument Serif",Georgia,serif;color:#1f3a5f;line-height:.86;font-size:clamp(64px,19vw,96px);letter-spacing:-.02em}
-.word p{margin:0;display:flex}
-.w1{transform:translateX(-.28em)}
-.w2{transform:translateX(.34em)}
-.word span{display:inline-block;animation:toss .42s cubic-bezier(.2,1.4,.4,1) both;transform-origin:50% 90%}
-.w1 span:nth-child(1){animation-delay:.12s}.w1 span:nth-child(2){animation-delay:.16s}.w1 span:nth-child(3){animation-delay:.2s}.w1 span:nth-child(4){animation-delay:.24s}.w1 span:nth-child(5){animation-delay:.28s}
-.w2 span:nth-child(1){animation-delay:.2s}.w2 span:nth-child(2){animation-delay:.24s}.w2 span:nth-child(3){animation-delay:.28s}.w2 span:nth-child(4){animation-delay:.32s}.w2 span:nth-child(5){animation-delay:.36s}
-.word .bb{animation:toss .42s cubic-bezier(.2,1.4,.4,1) both,bwob 1.05s .55s ease-in-out both;color:var(--red)}
-.w2 .bb{animation-delay:.2s,.6s}
-@keyframes toss{from{opacity:0;transform:translateY(.45em) rotate(-14deg)}}
-@keyframes bwob{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}55%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+.word{margin:0;font-family:"Instrument Serif",Georgia,serif;color:#1f3a5f;font-size:clamp(46px,12vw,60px);line-height:1;letter-spacing:-.01em;animation:rise .5s .3s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .splash.out{opacity:0;pointer-events:none}
 .nosplash .splash{display:none}
 @keyframes juggle{0%{transform:rotate(-7deg) translateY(4px)}22%{transform:rotate(6deg) translateY(-8px)}44%{transform:rotate(-5deg) translateY(0)}64%{transform:rotate(3.5deg) translateY(-4px)}82%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 </style>
-<div class="splash" id="splash" aria-hidden="true"><img src="/baz.png" alt=""><div class="word"><p class="w1"><span class="bb">B</span><span>a</span><span>z</span><span>z</span><span>a</span></p><p class="w2"><span class="bb">B</span><span>a</span><span>k</span><span>e</span><span>s</span></p></div></div>
+<div class="splash" id="splash" aria-hidden="true"><img src="/baz.png" alt=""><p class="word">Bazza Bakes</p></div>
 
 <style>
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:12px}
@@ -585,30 +575,30 @@ function plate(ph,rise,prog,big,fold=0,covered=false){
       <path d="M72 ${start} H168" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
       ${tick(166,176,start-48,'double','start',180)}
       <path d="M80 66 Q120 56 160 66 L158 76 H82Z" fill="#fff" ${L} stroke-width="3"/>`}
-  else if(ph==='proof'){ // banneton from the side, dough doming over the rim
-    const dome=22+rise*16;
-    inner=`<path d="M58 132 Q120 ${132-dome*2} 182 132Z" fill="${DOUGH}" ${L} stroke-width="3"/>${dots(92,148,132-dome*.9,128,8,0)}
-      <path d="M52 132 H188 L172 186 Q170 192 162 192 H78 Q70 192 68 186Z" fill="#fff" ${L} stroke-width="3.6"/>
-      <path d="M56 146 H184M60 160 H180M64 174 H176" ${L} stroke-width="1.6" opacity=".6"/>`}
-  else if(ph==='pot'||ph==='potlid'){ // Dutch oven, lid on or off, loaf inside
-    inner=(ph==='pot'?`<path d="M62 150 C62 66 178 66 178 150Z" fill="${DOUGH}" ${L} stroke-width="3.4"/><path d="M92 98 C110 80 136 78 154 92" ${L} stroke-width="3.6"/><path d="M94 90 C112 73 134 71 152 83" ${L} stroke-width="1.6" opacity=".6"/>`:'')+`
-      <path d="M48 128 H192 V176 Q192 194 172 194 H68 Q48 194 48 176Z" fill="#fff" ${L} stroke-width="3.6"/><path d="M40 138 H48M192 138 H200" ${L} stroke-width="5"/>`+
-      (ph==='potlid'?`<path d="M44 128 Q120 74 196 128Z" fill="#fff" ${L} stroke-width="3.6"/><path d="M110 92 H130" ${L} stroke-width="7"/>`:`<path d="M112 78 c-6 -8 6 -12 0 -20M130 80 c-6 -8 6 -12 0 -20" ${L} stroke-width="2.2" opacity=".55"/>`)}
-  else if(ph==='rack'){ // loaf cooling on a wire rack
-    inner=`<path d="M60 160 C60 92 180 92 180 160Z" fill="${DOUGH}" ${L} stroke-width="3.6"/><path d="M90 116 C108 100 134 98 152 110" ${L} stroke-width="3.6"/><path d="M92 109 C110 94 132 92 150 102" ${L} stroke-width="1.6" opacity=".6"/>
-      ${dots(80,160,128,152,7,0)}<path d="M44 162 H196M52 162 V178M188 162 V178" ${L} stroke-width="3"/><path d="M60 166 H180" ${L} stroke-width="1.4" opacity=".5"/>
-      <path d="M100 74 c-6 -8 6 -12 0 -20M120 70 c-6 -8 6 -12 0 -20M140 74 c-6 -8 6 -12 0 -20" ${L} stroke-width="2.2" opacity=".55"/>`}
-  else{ // glass bowl from the side: start line, 75% line, dough domes up, bubbles through the glass, shower cap on top
-    const start=158,goal=104,lvl=start-(start-goal)*rise,dome=8+rise*10-(fold*6);
-    const bowl='M52 78 C54 150 74 192 120 192 C166 192 186 150 188 78';
-    inner=`<defs><clipPath id="${cid}"><path d="${bowl} Z"/></clipPath></defs>
-      <g clip-path="url(#${cid})"><path d="M40 ${lvl+6} Q120 ${lvl-dome} 200 ${lvl+6} V200 H40Z" fill="${DOUGH}"/>${dots(66,174,lvl+10,186,Math.round(5+rise*16),1+rise*3)}</g>
-      <path d="M40 ${lvl+6} Q120 ${lvl-dome} 200 ${lvl+6}" ${L} stroke-width="2.8" clip-path="url(#${cid})"/>
-      <path d="${bowl}" ${L} stroke-width="3.6"/><ellipse cx="120" cy="78" rx="68" ry="9" ${L} stroke-width="3"/>
-      <path d="M64 96 C66 130 74 156 86 170" ${L} stroke-width="2" opacity=".3"/>
-      <path d="M44 ${start} H56" ${L} stroke-width="2.5"/><text x="40" y="${start+4}" font-size="11" font-family="Poppins,sans-serif" fill="${INK}" text-anchor="end">start</text>
-      <path d="M184 ${goal} H196" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/><text x="200" y="${goal+4}" font-size="11" font-family="Poppins,sans-serif" fill="var(--red)">75%</text>`+
-      (covered?`<path d="M50 78 Q120 46 190 78" fill="#fff" fill-opacity=".55" ${L} stroke-width="2.4"/><path d="M52 80 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" ${L} stroke-width="2"/>`:'')}
+  else if(ph==='proof'){ // banneton from above: cane rings, floured dough dome
+    let rings='';for(let k=0;k<6;k++)rings+=`<path d="${blob(120,120,92-k*9,30+k,.015)}" ${L} stroke-width="${k?1.4:3.6}" opacity="${k?.5:1}"/>`;
+    const r=58+rise*12,q=rng(41);let flour='';for(let k=0;k<16;k++){const a=k*2.39996,d=Math.sqrt((k+.5)/16)*(r-10);flour+=`<circle cx="${(120+Math.cos(a)*d).toFixed(1)}" cy="${(120+Math.sin(a)*d).toFixed(1)}" r="${(1.2+q()*.8).toFixed(1)}" fill="${INK}" opacity=".45"/>`}
+    inner=`<circle cx="120" cy="120" r="94" fill="#fff"/>${rings}<path d="${blob(120,120,r,47,.03)}" fill="${DOUGH}" ${L} stroke-width="3.2"/>${flour}`}
+  else if(ph==='pot'||ph==='potlid'){ // Dutch oven from above: lid with its knob, or lid off with the scored loaf inside
+    const handles=`<rect x="10" y="108" width="24" height="24" rx="10" fill="#fff" ${L} stroke-width="3.4"/><rect x="206" y="108" width="24" height="24" rx="10" fill="#fff" ${L} stroke-width="3.4"/>`;
+    inner=handles+`<circle cx="120" cy="120" r="96" fill="#fff" ${L} stroke-width="4"/>`+(ph==='potlid'
+      ?`<circle cx="120" cy="120" r="86" ${L} stroke-width="2" opacity=".5"/><circle cx="120" cy="120" r="18" fill="#fff" ${L} stroke-width="3.4"/><circle cx="120" cy="120" r="8" ${L} stroke-width="2.4"/>`
+      :`<circle cx="120" cy="120" r="86" ${L} stroke-width="2.4"/><path d="${blob(120,120,70,61,.03)}" fill="${DOUGH}" ${L} stroke-width="3.4"/>
+        <path d="M84 98 C106 112 130 130 152 146" ${L} stroke-width="5"/><path d="M152 94 C134 110 112 130 88 148" ${L} stroke-width="5"/><path d="M90 92 C110 104 134 122 156 138" ${L} stroke-width="1.6" opacity=".6"/>
+        <path d="M110 40 c-5 -7 5 -10 0 -17M128 40 c-5 -7 5 -10 0 -17" ${L} stroke-width="2.2" opacity=".5"/>`)}
+  else if(ph==='rack'){ // cooling on a wire rack, from above
+    let wires='';for(let x=46;x<=194;x+=16){const h=Math.round(Math.sqrt(Math.max(0,94*94-(x-120)**2)));wires+=`<path d="M${x} ${120-h} V${120+h}" ${L} stroke-width="1.6" opacity=".45"/>`}
+    inner=`<circle cx="120" cy="120" r="96" ${L} stroke-width="3.4"/>${wires}<path d="M26 120 H214" ${L} stroke-width="2.4" opacity=".7"/>
+      <path d="${blob(120,120,74,61,.03)}" fill="${DOUGH}" ${L} stroke-width="3.6"/>
+      <path d="M82 96 C106 110 132 130 156 148" ${L} stroke-width="5"/><path d="M156 92 C136 110 112 130 86 150" ${L} stroke-width="5"/><path d="M88 90 C110 102 136 120 160 140" ${L} stroke-width="1.6" opacity=".6"/>`}
+  else{ // dough in the bowl from above: grows from its starting size out to the red 75% ring
+    const r0=46,r=r0+rise*34,a1=2.2,a2=4.1,cr=r*.74;
+    inner=`<path d="${blob(120,120,100,2,.012)}" fill="#fff" ${L} stroke-width="4"/><path d="${blob(120,120,90,4,.012)}" ${L} stroke-width="1.6" opacity=".45"/>
+      <path d="${blob(120,120,r,7,.03)}" fill="${DOUGH}" ${L} stroke-width="3.2"/>${bubbles(r,rise,13)}
+      <circle cx="120" cy="120" r="${r0}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="2 5" opacity=".35"/>
+      <circle cx="120" cy="120" r="80" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 6"/>
+      <rect x="101" y="31" width="38" height="18" rx="9" fill="#fff" stroke="var(--red)" stroke-width="1.6"/><text x="120" y="44" font-size="11" font-family="Poppins,sans-serif" fill="var(--red)" text-anchor="middle">75%</text>`+
+      (fold>0?`<path d="M${(120+Math.cos(a1)*cr).toFixed(1)} ${(120+Math.sin(a1)*cr).toFixed(1)} A${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${(120+Math.cos(a2)*cr).toFixed(1)} ${(120+Math.sin(a2)*cr).toFixed(1)}" ${L} stroke-width="2.6" opacity="${(fold*.85).toFixed(2)}"/>`:'')}
   return `<svg viewBox="0 0 240 240" aria-hidden="true">
   ${big?`<circle cx="120" cy="120" r="112" fill="none" stroke="var(--line)" stroke-width="3"/><circle class="arc" cx="120" cy="120" r="112" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-prog)).toFixed(1)}" transform="rotate(-90 120 120)"/>`:''}
   ${inner}</svg>`;
