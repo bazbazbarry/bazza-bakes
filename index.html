@@ -663,16 +663,29 @@ function alertLine(p){const pp=D.people[p.owner],{nx,i}=plan(p),t=$('aLine');
   if(!pp||!pp.on){t.textContent='Alerts are off for '+NAMES[p.owner]+'. Tap the name button at the top to turn them on.';return}
   t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?NAMES[p.owner]+"'s phone will go off at "+fmt(nx.time):''}
 
-/* ---------- in-app chime: a little shop-door bell when a step comes due ---------- */
+/* ---------- in-app chime: an old bakery door bell when a step comes due ---------- */
 let ac=null;
 function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 document.addEventListener('pointerdown',unlock,{passive:true});
+// An old shop-door bell on its spring: two small brass bells jangling, fast at first, then settling.
 function chime(){
-  if(!ac)return;const t0=ac.currentTime+.05,out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);
-  [[1318.5,0],[1975.5,.16],[2637,.32],[1975.5,.62],[2637,.78]].forEach(([f,d],k)=>{
-    [[1,.28],[2.76,.07],[5.4,.025]].forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
-      g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(v*(k>2?.8:1),t0+d+.008);g.gain.exponentialRampToValueAtTime(.0005,t0+d+(m===1?1.6:.5));
-      o.connect(g);g.connect(out);o.start(t0+d);o.stop(t0+d+1.7)})});
+  if(!ac)return;
+  const t0=ac.currentTime+.05,comp=ac.createDynamicsCompressor(),out=ac.createGain();
+  comp.threshold.value=-18;comp.ratio.value=4;out.gain.value=.9;out.connect(comp);comp.connect(ac.destination);
+  let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  const P=[[1,1,1.5],[2.32,.42,.7],[4.25,.22,.38],[6.63,.1,.22]];
+  const strike=(t,f,a)=>{
+    for(const [m,v,dec] of P){for(const det of [1,1.0035]){
+      const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m*det;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a*.09,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+      o.connect(g);g.connect(out);o.start(t);o.stop(t+dec+.05)}}
+    const len=Math.floor(ac.sampleRate*.02),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+    for(let k=0;k<len;k++)d[k]=(rnd()*2-1)*(1-k/len)**3;
+    const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();n.buffer=buf;bp.type='bandpass';bp.frequency.value=6500;bp.Q.value=1.2;ng.gain.value=.12*a;
+    n.connect(bp);bp.connect(ng);ng.connect(out);n.start(t);
+  };
+  const hits=[[0,1],[.085,.75],[.17,.85],[.24,.6],[.34,.7],[.42,.5],[.55,.5],[.67,.36],[.84,.3],[1.03,.2],[1.27,.13],[1.55,.08]];
+  hits.forEach(([d,a],k)=>strike(t0+d+(rnd()-.5)*.025,(k%3===1||rnd()<.3?2790:2340)*(1+(rnd()-.5)*.006),a));
 }
 $('chimeT').onclick=()=>{unlock();chime()};
 const rung={};let tPid=null,tTimer=null;
