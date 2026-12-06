@@ -39,18 +39,28 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <style>
 .splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f8e6d2;transition:opacity .3s ease}
 .splash img{width:min(220px,56vw);transform-origin:50% 96%;animation:juggle 1.05s cubic-bezier(.45,.05,.4,1) both}
-.splash p{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:30px;color:#1f3a5f;animation:rise .5s .35s ease-out both}
+.word{font-family:"Instrument Serif",Georgia,serif;color:#1f3a5f;line-height:.86;font-size:clamp(64px,19vw,96px);letter-spacing:-.02em}
+.word p{margin:0;display:flex}
+.w1{transform:translateX(-.28em)}
+.w2{transform:translateX(.34em)}
+.word span{display:inline-block;animation:toss .42s cubic-bezier(.2,1.4,.4,1) both;transform-origin:50% 90%}
+.w1 span:nth-child(1){animation-delay:.12s}.w1 span:nth-child(2){animation-delay:.16s}.w1 span:nth-child(3){animation-delay:.2s}.w1 span:nth-child(4){animation-delay:.24s}.w1 span:nth-child(5){animation-delay:.28s}
+.w2 span:nth-child(1){animation-delay:.2s}.w2 span:nth-child(2){animation-delay:.24s}.w2 span:nth-child(3){animation-delay:.28s}.w2 span:nth-child(4){animation-delay:.32s}.w2 span:nth-child(5){animation-delay:.36s}
+.word .bb{animation:toss .42s cubic-bezier(.2,1.4,.4,1) both,bwob 1.05s .55s ease-in-out both;color:var(--red)}
+.w2 .bb{animation-delay:.2s,.6s}
+@keyframes toss{from{opacity:0;transform:translateY(.45em) rotate(-14deg)}}
+@keyframes bwob{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}55%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
 .splash.out{opacity:0;pointer-events:none}
 .nosplash .splash{display:none}
 @keyframes juggle{0%{transform:rotate(-7deg) translateY(4px)}22%{transform:rotate(6deg) translateY(-8px)}44%{transform:rotate(-5deg) translateY(0)}64%{transform:rotate(3.5deg) translateY(-4px)}82%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 </style>
-<div class="splash" id="splash" aria-hidden="true"><img src="/baz.png" alt=""><p>Bazza Bakes</p></div>
+<div class="splash" id="splash" aria-hidden="true"><img src="/baz.png" alt=""><div class="word"><p class="w1"><span class="bb">B</span><span>a</span><span>z</span><span>z</span><span>a</span></p><p class="w2"><span class="bb">B</span><span>a</span><span>k</span><span>e</span><span>s</span></p></div></div>
 
 <style>
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:14px}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:10px;font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.mark{height:46px;width:auto;margin:-6px 0;transform-origin:50% 96%}
+.mark{height:44px;width:auto;transform-origin:50% 96%}
 .brand:active .mark{animation:juggle .7s ease-out}
 .rt{display:flex;align-items:center;gap:12px}
 .sync{font-size:12px;color:var(--soft);margin:0}
@@ -117,10 +127,23 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .arc{transition:stroke-dashoffset .6s ease}
 .float{position:relative;width:100%;margin:20px 0 0;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:20px 20px 20px;text-align:center}
 .pname{margin:0 0 2px;font-size:12px;color:var(--soft)}
-.nowbox{margin:-4px -4px 16px;padding:12px 14px;border-radius:14px;background:var(--wash);text-align:left}
-.nowbox span{display:block;font-size:12px;font-weight:600;color:var(--red);margin-bottom:2px}
-.nowbox p{margin:0;font-size:14px;line-height:1.45}
-.float h1{font-size:clamp(22px,2.6vw,26px)}
+.float{text-align:left!important}
+.pname{margin:0 0 14px!important}
+.tlx{display:grid;gap:0}
+.tlr{display:grid;grid-template-columns:16px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
+.tlr:last-child{padding-bottom:0}
+.tlr i{width:14px;height:14px;border-radius:50%;margin-top:3px;position:relative;z-index:1}
+.tlr.rn i{background:var(--red);box-shadow:0 0 0 4px rgba(207,42,39,.15)}
+.tlr.nxt i{background:#fff;border:2px solid var(--ink)}
+.tlr.rn:not(:last-child)::after{content:"";position:absolute;left:6px;top:20px;bottom:2px;width:2px;background:var(--line)}
+.lab{display:block;font-size:12px;font-weight:600;color:var(--red);margin-bottom:2px}
+.tlr.nxt .lab{color:var(--ink)}
+.hl{font-size:21px;font-weight:500;line-height:1.25;margin:0}
+.sub{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}
+.sub b{color:var(--ink);font-weight:500}
+.float .tiles{justify-content:flex-start;padding-left:30px}
+.float .flcall{margin-left:30px}
+
 .when{margin:4px 0 0;color:var(--soft);font-size:14px}
 .when b{color:var(--ink);font-weight:500}
 .when .late{color:var(--late);font-weight:500}
@@ -181,10 +204,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <div class="stage">
         <div class="plate" id="plate"></div>
         <div class="float">
-          <div class="nowbox" id="nowBox"><span>Right now</span><p id="nowT"></p></div>
           <p class="pname" id="pName"></p>
-          <h1 id="nTitle"></h1>
-          <p class="when" id="nAt"></p>
+          <div class="tlx">
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p></div></div>
+            <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
+          </div>
           <div class="tiles" id="tiles"></div>
           <div class="flcall" id="flCall" hidden><p class="flh" id="flH"></p><div class="tiles fltiles" id="flTiles"></div><p class="flt" id="flT"></p></div>
           <button class="pri" id="done" type="button">Done</button>
@@ -358,7 +382,7 @@ const $=id=>document.getElementById(id);
 (()=>{const sp=$('splash');if(document.documentElement.classList.contains('nosplash')){sp.remove();return}
   try{sessionStorage.setItem('bb-splash','1')}catch(e){}
   const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),320)},quick?500:1350)})();
+  setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),320)},quick?500:1700)})();
 const P=T=>2**((20-T)/6);
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
@@ -536,43 +560,73 @@ function bubbles(r,rise,seed){const R=rng(seed),n=Math.round(4+rise*18);let b=''
   for(let k=0;k<n;k++){const a=k*2.39996+R()*.5,d=Math.sqrt((k+.5)/n)*(r-13)*(.85+R()*.15),rr=1.6+R()*(1.5+rise*4.5);
     b+=`<circle cx="${(120+Math.cos(a)*d).toFixed(1)}" cy="${(120+Math.sin(a)*d).toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${INK}" stroke-width="${rr>4?2:1.6}"/>`}
   return b}
-function plate(ph,rise,prog,big,fold=0){
-  const C=2*Math.PI*112,line=`fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"`;let inner='';
-  if(ph==='jar'){ // starter jar from above: glass rim, thread ring, starter rising
-    const r=34+rise*36;
-    inner=`<path d="${blob(120,120,92,3,.02)}" fill="#fff" ${line} stroke-width="4"/><path d="${blob(120,120,82,5,.02)}" ${line} stroke-width="2" stroke-dasharray="3 7"/>
-      <path d="${blob(120,120,r,11,.06)}" fill="#fbf3e6" ${line} stroke-width="3.2"/>${bubbles(r,rise,19)}`}
-  else if(ph==='proof'){ // banneton: cane rings, floured dough dome
-    let rings='';for(let k=0;k<6;k++)rings+=`<path d="${blob(120,120,90-k*9,30+k,.015)}" ${line} stroke-width="${k?1.4:3.6}" opacity="${k?.55:1}"/>`;
-    const r=56+rise*12,R=rng(41);let flour='';for(let k=0;k<14;k++){const a=R()*6.28,d=Math.sqrt(R())*(r-10);flour+=`<circle cx="${(120+Math.cos(a)*d).toFixed(1)}" cy="${(120+Math.sin(a)*d).toFixed(1)}" r="1.4" fill="${INK}" opacity=".5"/>`}
-    inner=`<circle cx="120" cy="120" r="92" fill="#fff"/>${rings}<path d="${blob(120,120,r,47,.05)}" fill="#fbf3e6" ${line} stroke-width="3.2"/>${flour}`}
-  else if(ph==='bake'||ph==='cool'){ // the loaf, scored, like the icon's boules
-    inner=`<path d="${blob(120,122,78,61,.03,72)}" fill="#fbf3e6" ${line} stroke-width="4"/>
-      <path d="M86 96 C108 112 132 132 154 150" ${line} stroke-width="5"/><path d="M152 92 C134 110 112 132 90 152" ${line} stroke-width="5"/>
-      <path d="M92 92 C112 104 134 124 156 142" ${line} stroke-width="1.6" opacity=".6"/>`+
-      (ph==='cool'?`<path d="M104 34 c-6 -8 6 -12 0 -20M124 30 c-6 -8 6 -12 0 -20M144 34 c-6 -8 6 -12 0 -20" ${line} stroke-width="2.4" opacity=".7"/>`:'')}
-  else{ // dough in the bowl: grows towards the 75% target ring, bubbles multiply, fold seams fade after each fold
-    const r=44+rise*38;
-    inner=`<path d="${blob(120,120,98,2,.015)}" fill="#fff" ${line} stroke-width="4"/><path d="${blob(120,120,88,4,.015)}" ${line} stroke-width="1.6" opacity=".5"/>
-      <circle cx="120" cy="120" r="82" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="2 6" opacity=".45"/>
-      <path d="${blob(120,120,r,7,.03)}" fill="#fbf3e6" ${line} stroke-width="3.2"/>${bubbles(r,rise,13)}`+
-      (fold>0?`<path d="M${120-r*.6} ${120+r*.25} C${120-r*.25} ${120-r*.35} ${120+r*.25} ${120+r*.35} ${120+r*.6} ${120-r*.25}" ${line} stroke-width="2.4" opacity="${(fold*.8).toFixed(2)}"/>`:'')}
+// Side-on drawings, like looking at the bench: ph is what the dough is in right now
+let clipN=0;
+function plate(ph,rise,prog,big,fold=0,covered=false){
+  const cid='clip'+(++clipN),C=2*Math.PI*112,L=`fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"`,DOUGH='#fbf3e6';
+  const R=rng(17);let inner='';
+  const dots=(x0,x1,y0,y1,n,big)=>{let b='';for(let k=0;k<n;k++){const x=x0+R()*(x1-x0),y=y0+R()*(y1-y0),r=1.5+R()*big;b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" ${L} stroke-width="1.5"/>`}return b};
+  const tick=(x1,x2,y,label,anchor,tx)=>`<path d="M${x1} ${y}H${x2}" ${L} stroke-width="2.5"/><text x="${tx}" y="${y+4}" font-size="11" font-family="Poppins,sans-serif" fill="${INK}" text-anchor="${anchor}">${label}</text>`;
+  if(ph==='jar'&&!big){ // home card: the Kilner jar from above, lid flipped open on its wire clip
+    const r=40+rise*14;
+    inner=`<ellipse cx="172" cy="62" rx="50" ry="30" transform="rotate(-28 172 62)" fill="#fff" ${L} stroke-width="3.6"/><ellipse cx="172" cy="62" rx="40" ry="22" transform="rotate(-28 172 62)" ${L} stroke-width="1.6" opacity=".5"/>
+      <path d="M146 98 L160 84M164 108 L176 92" ${L} stroke-width="3"/>
+      <circle cx="112" cy="134" r="84" fill="#fff" ${L} stroke-width="3.6"/><circle cx="112" cy="134" r="74" fill="none" stroke="#e5793b" stroke-width="8"/>
+      <circle cx="112" cy="134" r="66" ${L} stroke-width="2.4"/>
+      <path d="${blob(112,134,r,23,.04)}" fill="${DOUGH}" ${L} stroke-width="2.8"/>
+      ${(()=>{let b='';const q=rng(29),n=Math.round(5+rise*14);for(let k=0;k<n;k++){const a=k*2.39996,d=Math.sqrt((k+.5)/n)*(r-9),rr=1.6+q()*(1.2+rise*3);b+=`<circle cx="${(112+Math.cos(a)*d).toFixed(1)}" cy="${(134+Math.sin(a)*d).toFixed(1)}" r="${rr.toFixed(1)}" ${L} stroke-width="1.6"/>`}return b})()}`}
+  else if(ph==='jar'){ // Kilner jar, rubber band at the starting level, starter rising to double
+    const start=160,top=start-rise*48;
+    inner=`<defs><clipPath id="${cid}"><path d="M84 78 H156 Q164 78 164 88 V182 Q164 194 152 194 H88 Q76 194 76 182 V88 Q76 78 84 78Z"/></clipPath></defs>
+      <g clip-path="url(#${cid})"><path d="M70 ${top+4} Q120 ${top-10} 170 ${top+4} V200 H70Z" fill="${DOUGH}"/>${dots(84,156,top+8,188,Math.round(4+rise*12),1+rise*2.5)}</g>
+      <path d="M70 ${top+4} Q120 ${top-10} 170 ${top+4}" ${L} stroke-width="2.6" clip-path="url(#${cid})"/>
+      <path d="M84 78 H156 Q164 78 164 88 V182 Q164 194 152 194 H88 Q76 194 76 182 V88 Q76 78 84 78Z" ${L} stroke-width="3.6"/>
+      <path d="M88 96 V150" ${L} stroke-width="2" opacity=".35"/>
+      <path d="M72 ${start} H168" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+      ${tick(166,176,start-48,'double','start',180)}
+      <path d="M80 66 Q120 56 160 66 L158 76 H82Z" fill="#fff" ${L} stroke-width="3"/>`}
+  else if(ph==='proof'){ // banneton from the side, dough doming over the rim
+    const dome=22+rise*16;
+    inner=`<path d="M58 132 Q120 ${132-dome*2} 182 132Z" fill="${DOUGH}" ${L} stroke-width="3"/>${dots(92,148,132-dome*.9,128,8,0)}
+      <path d="M52 132 H188 L172 186 Q170 192 162 192 H78 Q70 192 68 186Z" fill="#fff" ${L} stroke-width="3.6"/>
+      <path d="M56 146 H184M60 160 H180M64 174 H176" ${L} stroke-width="1.6" opacity=".6"/>`}
+  else if(ph==='pot'||ph==='potlid'){ // Dutch oven, lid on or off, loaf inside
+    inner=(ph==='pot'?`<path d="M62 150 C62 66 178 66 178 150Z" fill="${DOUGH}" ${L} stroke-width="3.4"/><path d="M92 98 C110 80 136 78 154 92" ${L} stroke-width="3.6"/><path d="M94 90 C112 73 134 71 152 83" ${L} stroke-width="1.6" opacity=".6"/>`:'')+`
+      <path d="M48 128 H192 V176 Q192 194 172 194 H68 Q48 194 48 176Z" fill="#fff" ${L} stroke-width="3.6"/><path d="M40 138 H48M192 138 H200" ${L} stroke-width="5"/>`+
+      (ph==='potlid'?`<path d="M44 128 Q120 74 196 128Z" fill="#fff" ${L} stroke-width="3.6"/><path d="M110 92 H130" ${L} stroke-width="7"/>`:`<path d="M112 78 c-6 -8 6 -12 0 -20M130 80 c-6 -8 6 -12 0 -20" ${L} stroke-width="2.2" opacity=".55"/>`)}
+  else if(ph==='rack'){ // loaf cooling on a wire rack
+    inner=`<path d="M60 160 C60 92 180 92 180 160Z" fill="${DOUGH}" ${L} stroke-width="3.6"/><path d="M90 116 C108 100 134 98 152 110" ${L} stroke-width="3.6"/><path d="M92 109 C110 94 132 92 150 102" ${L} stroke-width="1.6" opacity=".6"/>
+      ${dots(80,160,128,152,7,0)}<path d="M44 162 H196M52 162 V178M188 162 V178" ${L} stroke-width="3"/><path d="M60 166 H180" ${L} stroke-width="1.4" opacity=".5"/>
+      <path d="M100 74 c-6 -8 6 -12 0 -20M120 70 c-6 -8 6 -12 0 -20M140 74 c-6 -8 6 -12 0 -20" ${L} stroke-width="2.2" opacity=".55"/>`}
+  else{ // glass bowl from the side: start line, 75% line, dough domes up, bubbles through the glass, shower cap on top
+    const start=158,goal=104,lvl=start-(start-goal)*rise,dome=8+rise*10-(fold*6);
+    const bowl='M52 78 C54 150 74 192 120 192 C166 192 186 150 188 78';
+    inner=`<defs><clipPath id="${cid}"><path d="${bowl} Z"/></clipPath></defs>
+      <g clip-path="url(#${cid})"><path d="M40 ${lvl+6} Q120 ${lvl-dome} 200 ${lvl+6} V200 H40Z" fill="${DOUGH}"/>${dots(66,174,lvl+10,186,Math.round(5+rise*16),1+rise*3)}</g>
+      <path d="M40 ${lvl+6} Q120 ${lvl-dome} 200 ${lvl+6}" ${L} stroke-width="2.8" clip-path="url(#${cid})"/>
+      <path d="${bowl}" ${L} stroke-width="3.6"/><ellipse cx="120" cy="78" rx="68" ry="9" ${L} stroke-width="3"/>
+      <path d="M64 96 C66 130 74 156 86 170" ${L} stroke-width="2" opacity=".3"/>
+      <path d="M44 ${start} H56" ${L} stroke-width="2.5"/><text x="40" y="${start+4}" font-size="11" font-family="Poppins,sans-serif" fill="${INK}" text-anchor="end">start</text>
+      <path d="M184 ${goal} H196" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/><text x="200" y="${goal+4}" font-size="11" font-family="Poppins,sans-serif" fill="var(--red)">75%</text>`+
+      (covered?`<path d="M50 78 Q120 46 190 78" fill="#fff" fill-opacity=".55" ${L} stroke-width="2.4"/><path d="M52 80 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" ${L} stroke-width="2"/>`:'')}
   return `<svg viewBox="0 0 240 240" aria-hidden="true">
   ${big?`<circle cx="120" cy="120" r="112" fill="none" stroke="var(--line)" stroke-width="3"/><circle class="arc" cx="120" cy="120" r="112" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-prog)).toFixed(1)}" transform="rotate(-90 120 120)"/>`:''}
   ${inner}</svg>`;
 }
+// what the dough is in right now, and how far along it is
 function look(p){
-  const {i,rows,nx}=plan(p),now=Date.now();let ph='dough',rise=0,prog=0,fold=0;
-  if(p.type==='starter'){ph='jar';rise=!p.last?0:p.last==='feed'?.3+Math.min(1,(now-p.at)/Math.max(1,nx.time-p.at))*.4:.7}
-  else if(!nx)ph='cool';
-  else{ph=nx.id==='shape'?'dough':nx.ph==='starter'?'jar':nx.ph;
-    if(ph==='jar')rise=Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)));
-    const salt=p.log.salt;if(ph==='dough'&&salt&&['f1','f2','f3','shape'].includes(nx.id)){const sh=rows.find(r=>r.id==='shape').time;rise=Math.min(1,Math.max(0,(now-salt)/Math.max(1,sh-salt)))}
-    if(['salt','f1','f2','f3'].includes(p.last))fold=Math.max(0,1-(now-p.at)/(25*M));
-  }
-  if(nx&&i>=0)prog=Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)));
-  if(ph==='proof')rise=prog;if(!nx)prog=1;
-  return{ph,rise,prog,fold};
+  const {i,rows,nx}=plan(p),now=Date.now(),L=p.last,t=id=>(rows.find(r=>r.id===id)||{}).time;let ph='bowl',rise=0,prog=0,fold=0,covered=false;
+  const frac=(a,b)=>a&&b?Math.min(1,Math.max(0,(now-a)/Math.max(1,b-a))):0;
+  if(p.type==='starter'){ph='jar';rise=!L?.05:L==='feed'?frac(p.at,nx.time)*.5:.5}
+  else if(!L||L==='feed'){ph='jar';rise=L?frac(p.at,t('mix')):0}
+  else if(['mix','salt','f1','f2','f3'].includes(L)){ph='bowl';covered=true;rise=L==='mix'?0:frac(p.log.salt,t('shape'));
+    if(L!=='mix')fold=Math.max(0,1-(now-p.at)/(25*M))}
+  else if(L==='shape'||L==='heat'){ph='proof';rise=frac(p.at,t('bake'))}
+  else if(L==='bake')ph='potlid';
+  else if(L==='lid'||L==='off')ph='pot';
+  else ph='rack';
+  if(nx&&i>=0)prog=frac(p.at,nx.time);if(!nx)prog=1;
+  return{ph,rise,prog,fold,covered};
 }
 
 /* ---------- views ---------- */
@@ -596,14 +650,14 @@ function renderHome(){
   const live=D.projects.filter(p=>p.type==='starter'||plan(p).nx),done=D.projects.filter(p=>p.type==='loaf'&&!plan(p).nx);
   live.sort((a,b)=>(a.type==='starter')-(b.type==='starter')||(plan(a).nx.time-plan(b).nx.time));
   const nl=live.filter(p=>p.type==='loaf').length;$('hSub').textContent=nl?nl+(nl>1?' loaves':' loaf')+' on the go':'Nothing in the oven. Time to start one?';
-  $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span><span class="own"><span class="av${p.owner==='bel'?' bel':''}">${NAMES[p.owner][0]}</span>${NAMES[p.owner]}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
+  $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span><span class="own"><span class="av${p.owner==='bel'?' bel':''}">${NAMES[p.owner][0]}</span>${NAMES[p.owner]}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
   $('recent').hidden=!done.length;
   $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>`<div class="rc"><div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>Out ${fmt(p.log.cool||p.at)}</span></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`).join('');
 }
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';
-  $('pName').textContent=p.name+' · '+NAMES[p.owner]+(nx?' · next up':'');
-  const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowT').textContent=nt||'';
+  $('pName').textContent=p.name+' · looked after by '+NAMES[p.owner];
+  const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
     $('tiles').innerHTML=nx.k.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -618,7 +672,7 @@ function renderProj(p){
     $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;
   }
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
-  const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold);
+  const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
   const last=$('nLast');last.textContent=i<0?'':'Last: '+(rows.filter(r=>r.done).pop()||{t:''}).t.toLowerCase()+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+NAMES[p.by[p.last]]:'')+(p.extra?', plus '+p.extra+' min':'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
   const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':'Same day'} · ${NAMES[p.owner]}`:`${Tn}°C · ${NAMES[p.owner]}`;
@@ -654,21 +708,21 @@ function renderFlav(p,i,nx){
 }
 const WHERE={std:'at room temperature',4:'in the fridge (4°C)',17:'in a cool room (17°C)',20:'in the living room (20°C)',23:'in a warm spot (23°C)',25:'in the microwave with a just-boiled mug (25°C)'};
 function whereNow(p){const now=Date.now(),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],v=e?e.v:'std';return WHERE[v]||(v==='std'?WHERE.std:`at about ${v}°C`)}
-function nowText(p,i,nx,fr){
+function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right now
   const w=whereNow(p),L=p.last;
-  if(p.type==='starter')return !L?'In the jar and nearly empty. It needs a feed.':L==='feed'?`Waking up after its feed, lid resting loosely on top, ${w}.`:'Asleep in the fridge with the lid on.';
-  if(!nx)return '';
-  return {null:'Nothing started yet.',
-    feed:`Starter rising, lid resting loosely on top, ${w}.`,
-    mix:`Dough resting under the shower cap, ${w}.`,
-    salt:`Bulk rise between folds. Covered with the shower cap, ${w}.`,
-    f1:`Bulk rise between folds. Covered with the shower cap, ${w}.`,
-    f2:`Bulk rise between folds. Covered with the shower cap, ${w}.`,
-    f3:`Bulk rise, folds all done. Leave it covered and untouched ${w} until it's about 75% bigger.`,
-    shape:fr?'Cold proof in the banneton, covered, in the fridge.':`Final proof in the banneton, covered, ${w}.`,
-    heat:fr?'Still in the fridge while the oven heats up.':'Still proofing while the oven heats up.',
-    bake:'In the oven, lid on.',lid:'In the oven, lid off, crust browning.',off:'Resting in the switched-off oven, door ajar.',
-    cool:'Cooling on a rack. Hands off until it is cool.'}[String(L)]||'';
+  if(p.type==='starter')return !L?['Needs a feed','In the Kilner jar and nearly empty.']:L==='feed'?['Waking up after a feed',`Lid resting loosely on top, ${w}.`]:['Asleep in the fridge','Lid on, until the next feed.'];
+  if(!nx)return['Bread done','Out of the oven and cooled. Enjoy it.'];
+  return {null:['Not started yet','Feed the starter when you are ready to begin.'],
+    feed:['Starter rising',`Lid resting loosely on top, ${w}.`],
+    mix:['Dough resting',`Under the shower cap, ${w}.`],
+    salt:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
+    f1:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
+    f2:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
+    f3:['Bulk rise',`Folds all done. Covered and left alone ${w} until it's about 75% bigger.`],
+    shape:fr?['Cold proof','In the banneton, covered, in the fridge.']:['Final proof',`In the banneton, covered, ${w}.`],
+    heat:fr?['Cold proof, oven heating','Still in the fridge while the oven heats up.']:['Final proof, oven heating',`Still in the banneton, ${w}.`],
+    bake:['Baking, lid on','In the Dutch oven at 230°C fan.'],lid:['Baking, lid off','Crust browning at 220°C fan.'],off:['Resting in the oven','Oven off, door open a crack.'],
+    cool:['Cooling','On a rack. Hands off until it is cool.']}[String(L)]||null;
 }
 let moved=null;
 function renderWhere(p,i,nx,fr){
