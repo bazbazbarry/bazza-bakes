@@ -33,12 +33,25 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(sessionStorage.getItem('bb-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
 </head>
 <body>
+<style>
+.splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f8e6d2;transition:opacity .3s ease}
+.splash img{width:min(220px,56vw);transform-origin:50% 96%;animation:juggle 1.05s cubic-bezier(.45,.05,.4,1) both}
+.splash p{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:30px;color:#1f3a5f;animation:rise .5s .35s ease-out both}
+.splash.out{opacity:0;pointer-events:none}
+.nosplash .splash{display:none}
+@keyframes juggle{0%{transform:rotate(-7deg) translateY(4px)}22%{transform:rotate(6deg) translateY(-8px)}44%{transform:rotate(-5deg) translateY(0)}64%{transform:rotate(3.5deg) translateY(-4px)}82%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+</style>
+<div class="splash" id="splash" aria-hidden="true"><img src="/baz.png" alt=""><p>Bazza Bakes</p></div>
 
 <style>
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:14px}
-.brand{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.mark{height:46px;width:auto;margin:-6px 0;transform-origin:50% 96%}
+.brand:active .mark{animation:juggle .7s ease-out}
 .rt{display:flex;align-items:center;gap:12px}
 .sync{font-size:12px;color:var(--soft);margin:0}
 .pill{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--wash);font-size:13px;font-weight:500;white-space:nowrap}
@@ -50,7 +63,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </style>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#">Bazza Bakes</a>
+    <a class="brand" href="#"><img class="mark" src="/baz.png" alt="">Bazza Bakes</a>
     <div class="rt">
       <p class="sync" id="sync"></p>
       <button class="pill" id="meBtn" type="button" aria-label="Who's baking"><span class="av" id="meAv">B</span><span id="meName">Baz</span></button>
@@ -104,6 +117,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .arc{transition:stroke-dashoffset .6s ease}
 .float{position:relative;width:min(100%,440px);margin:20px auto 0;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:20px 20px 20px;text-align:center}
 .pname{margin:0 0 2px;font-size:12px;color:var(--soft)}
+.nowbox{margin:-4px -4px 16px;padding:12px 14px;border-radius:14px;background:var(--wash);text-align:left}
+.nowbox span{display:block;font-size:12px;font-weight:600;color:var(--red);margin-bottom:2px}
+.nowbox p{margin:0;font-size:14px;line-height:1.45}
 .float h1{font-size:clamp(22px,2.6vw,26px)}
 .when{margin:4px 0 0;color:var(--soft);font-size:14px}
 .when b{color:var(--ink);font-weight:500}
@@ -166,6 +182,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <div class="stage">
         <div class="plate" id="plate"></div>
         <div class="float">
+          <div class="nowbox" id="nowBox"><span>Right now</span><p id="nowT"></p></div>
           <p class="pname" id="pName"></p>
           <h1 id="nTitle"></h1>
           <p class="when" id="nAt"></p>
@@ -339,6 +356,10 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 <script>
 {
 const $=id=>document.getElementById(id);
+(()=>{const sp=$('splash');if(document.documentElement.classList.contains('nosplash')){sp.remove();return}
+  try{sessionStorage.setItem('bb-splash','1')}catch(e){}
+  const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),320)},quick?500:1350)})();
 const P=T=>2**((20-T)/6);
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
@@ -502,29 +523,57 @@ async function pull(){
 function setSync(t){$('sync').textContent=t}
 
 /* ---------- pictures ---------- */
-function plate(ph,rise,p,big){
-  const C=2*Math.PI*112;let inner='';
-  if(ph==='proof'){let r='';for(let k=0;k<7;k++)r+=`<circle cx="120" cy="120" r="${82-k*8}" fill="none" stroke="#a98055" stroke-opacity=".55" stroke-width="2.4"/>`;
-    inner=`<circle cx="120" cy="120" r="86" fill="#c9a274"/>${r}<circle cx="120" cy="120" r="${58+rise*6}" fill="url(#dg)"/><circle cx="120" cy="120" r="${58+rise*6}" fill="#fff" fill-opacity=".35"/>`}
-  else if(ph==='bake'||ph==='cool'){inner=`<ellipse cx="120" cy="124" rx="70" ry="62" fill="#000" fill-opacity=".12"/><ellipse cx="120" cy="118" rx="70" ry="62" fill="url(#cr)"/><path d="M78 92 C 104 106, 132 120, 160 146" fill="none" stroke="#f3dcb3" stroke-width="9" stroke-linecap="round"/><path d="M80 88 C 106 100, 134 114, 164 140" fill="none" stroke="#7a3f18" stroke-width="3" stroke-linecap="round" stroke-opacity=".5"/>`}
-  else if(ph==='jar'){const r=24+rise*40;inner=`<circle cx="120" cy="120" r="80" fill="#eef2f1" stroke="#cfd8d6" stroke-width="4"/><circle cx="120" cy="120" r="${r.toFixed(1)}" fill="url(#dg)"/>`+bub(r,rise)}
-  else{const r=44+rise*28;inner=`<circle cx="120" cy="120" r="${r.toFixed(1)}" fill="url(#dg)"/>`+bub(r,rise)}
-  return `<svg viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="st" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#f1f0ed"/><stop offset="1" stop-color="#cfcdc8"/></radialGradient><radialGradient id="dg" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fdf6e8"/><stop offset="1" stop-color="#ead5ae"/></radialGradient><radialGradient id="cr" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#d9a061"/><stop offset=".7" stop-color="#a5602b"/><stop offset="1" stop-color="#7d4219"/></radialGradient></defs>
-  ${big?`<circle cx="120" cy="120" r="112" fill="none" stroke="var(--line)" stroke-width="3"/><circle class="arc" cx="120" cy="120" r="112" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p)).toFixed(1)}" transform="rotate(-90 120 120)"/>`:''}
-  <circle cx="122" cy="126" r="98" fill="#000" fill-opacity=".07"/><circle cx="120" cy="120" r="98" fill="url(#st)"/><circle cx="120" cy="120" r="88" fill="#e6e4e0"/><circle cx="120" cy="120" r="86" fill="url(#st)" fill-opacity=".6"/>${inner}</svg>`;
+/* ---------- pictures: drawn in the same navy brush line as the app icon ---------- */
+const INK='#1f3a5f';
+function rng(seed){let x=seed%2147483647||7;return()=>(x=x*16807%2147483647)/2147483647}
+// a hand-drawn closed curve: a circle with a little wobble, smoothed through its points
+function blob(cx,cy,r,seed,amp=.035,ry){const R=rng(seed),n=14,pts=[];ry=ry||r;
+  for(let k=0;k<n;k++){const a=k/n*6.2832,w=1+(R()-.5)*2*amp;pts.push([cx+Math.cos(a)*r*w,cy+Math.sin(a)*ry*w])}
+  let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let k=0;k<n;k++){const p0=pts[(k-1+n)%n],p1=pts[k],p2=pts[(k+1)%n],p3=pts[(k+2)%n];
+    d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+  return d+'Z'}
+function bubbles(r,rise,seed){const R=rng(seed),n=Math.round(4+rise*18);let b='';
+  for(let k=0;k<n;k++){const a=k*2.39996+R()*.5,d=Math.sqrt((k+.5)/n)*(r-13)*(.85+R()*.15),rr=1.6+R()*(1.5+rise*4.5);
+    b+=`<circle cx="${(120+Math.cos(a)*d).toFixed(1)}" cy="${(120+Math.sin(a)*d).toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${INK}" stroke-width="${rr>4?2:1.6}"/>`}
+  return b}
+function plate(ph,rise,prog,big,fold=0){
+  const C=2*Math.PI*112,line=`fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"`;let inner='';
+  if(ph==='jar'){ // starter jar from above: glass rim, thread ring, starter rising
+    const r=34+rise*36;
+    inner=`<path d="${blob(120,120,92,3,.02)}" fill="#fff" ${line} stroke-width="4"/><path d="${blob(120,120,82,5,.02)}" ${line} stroke-width="2" stroke-dasharray="3 7"/>
+      <path d="${blob(120,120,r,11,.06)}" fill="#fbf3e6" ${line} stroke-width="3.2"/>${bubbles(r,rise,19)}`}
+  else if(ph==='proof'){ // banneton: cane rings, floured dough dome
+    let rings='';for(let k=0;k<6;k++)rings+=`<path d="${blob(120,120,90-k*9,30+k,.015)}" ${line} stroke-width="${k?1.4:3.6}" opacity="${k?.55:1}"/>`;
+    const r=56+rise*12,R=rng(41);let flour='';for(let k=0;k<14;k++){const a=R()*6.28,d=Math.sqrt(R())*(r-10);flour+=`<circle cx="${(120+Math.cos(a)*d).toFixed(1)}" cy="${(120+Math.sin(a)*d).toFixed(1)}" r="1.4" fill="${INK}" opacity=".5"/>`}
+    inner=`<circle cx="120" cy="120" r="92" fill="#fff"/>${rings}<path d="${blob(120,120,r,47,.05)}" fill="#fbf3e6" ${line} stroke-width="3.2"/>${flour}`}
+  else if(ph==='bake'||ph==='cool'){ // the loaf, scored, like the icon's boules
+    inner=`<path d="${blob(120,122,78,61,.03,72)}" fill="#fbf3e6" ${line} stroke-width="4"/>
+      <path d="M86 96 C108 112 132 132 154 150" ${line} stroke-width="5"/><path d="M152 92 C134 110 112 132 90 152" ${line} stroke-width="5"/>
+      <path d="M92 92 C112 104 134 124 156 142" ${line} stroke-width="1.6" opacity=".6"/>`+
+      (ph==='cool'?`<path d="M104 34 c-6 -8 6 -12 0 -20M124 30 c-6 -8 6 -12 0 -20M144 34 c-6 -8 6 -12 0 -20" ${line} stroke-width="2.4" opacity=".7"/>`:'')}
+  else{ // dough in the bowl: grows towards the 75% target ring, bubbles multiply, fold seams fade after each fold
+    const r=44+rise*38;
+    inner=`<path d="${blob(120,120,98,2,.015)}" fill="#fff" ${line} stroke-width="4"/><path d="${blob(120,120,88,4,.015)}" ${line} stroke-width="1.6" opacity=".5"/>
+      <circle cx="120" cy="120" r="82" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="2 6" opacity=".45"/>
+      <path d="${blob(120,120,r,7,.03)}" fill="#fbf3e6" ${line} stroke-width="3.2"/>${bubbles(r,rise,13)}`+
+      (fold>0?`<path d="M${120-r*.6} ${120+r*.25} C${120-r*.25} ${120-r*.35} ${120+r*.25} ${120+r*.35} ${120+r*.6} ${120-r*.25}" ${line} stroke-width="2.4" opacity="${(fold*.8).toFixed(2)}"/>`:'')}
+  return `<svg viewBox="0 0 240 240" aria-hidden="true">
+  ${big?`<circle cx="120" cy="120" r="112" fill="none" stroke="var(--line)" stroke-width="3"/><circle class="arc" cx="120" cy="120" r="112" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-prog)).toFixed(1)}" transform="rotate(-90 120 120)"/>`:''}
+  ${inner}</svg>`;
 }
-function bub(r,rise){let b='',s=7;for(let k=0;k<16;k++){s=s*16807%2147483647;const a=s/2147483647*6.283;s=s*16807%2147483647;const d=Math.sqrt(s/2147483647)*Math.max(4,r-10);s=s*16807%2147483647;const rr=1.5+s/2147483647*(2+rise*3);b+=`<circle cx="${(120+Math.cos(a)*d).toFixed(1)}" cy="${(120+Math.sin(a)*d).toFixed(1)}" r="${rr.toFixed(1)}" fill="#fff" fill-opacity=".7" stroke="#b88b55" stroke-opacity=".35"/>`}return b}
 function look(p){
-  const {i,rows,nx}=plan(p),now=Date.now();let ph='dough',rise=0,prog=0;
-  if(p.type==='starter'){ph='jar';rise=!p.last?0:p.last==='feed'?.45+Math.min(1,(now-p.at)/Math.max(1,nx.time-p.at))*.35:.75}
+  const {i,rows,nx}=plan(p),now=Date.now();let ph='dough',rise=0,prog=0,fold=0;
+  if(p.type==='starter'){ph='jar';rise=!p.last?0:p.last==='feed'?.3+Math.min(1,(now-p.at)/Math.max(1,nx.time-p.at))*.4:.7}
   else if(!nx)ph='cool';
   else{ph=nx.id==='shape'?'dough':nx.ph==='starter'?'jar':nx.ph;
-    if(ph==='jar')rise=.6;
+    if(ph==='jar')rise=Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)));
     const salt=p.log.salt;if(ph==='dough'&&salt&&['f1','f2','f3','shape'].includes(nx.id)){const sh=rows.find(r=>r.id==='shape').time;rise=Math.min(1,Math.max(0,(now-salt)/Math.max(1,sh-salt)))}
+    if(['salt','f1','f2','f3'].includes(p.last))fold=Math.max(0,1-(now-p.at)/(25*M));
   }
   if(nx&&i>=0)prog=Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)));
   if(ph==='proof')rise=prog;if(!nx)prog=1;
-  return{ph,rise,prog};
+  return{ph,rise,prog,fold};
 }
 
 /* ---------- views ---------- */
@@ -554,7 +603,8 @@ function renderHome(){
 }
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';
-  $('pName').textContent=p.name+' · '+NAMES[p.owner];
+  $('pName').textContent=p.name+' · '+NAMES[p.owner]+(nx?' · next up':'');
+  const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowT').textContent=nt||'';
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
     $('tiles').innerHTML=nx.k.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -569,7 +619,7 @@ function renderProj(p){
     $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;
   }
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
-  const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true);
+  const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold);
   const last=$('nLast');last.textContent=i<0?'':'Last: '+(rows.filter(r=>r.done).pop()||{t:''}).t.toLowerCase()+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+NAMES[p.by[p.last]]:'')+(p.extra?', plus '+p.extra+' min':'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
   const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':'Same day'} · ${NAMES[p.owner]}`:`${Tn}°C · ${NAMES[p.owner]}`;
@@ -594,11 +644,32 @@ function renderFlav(p,i,nx){
   const order=loafItems(p).map(x=>x.id),open=p.type==='loaf'&&nx&&i<order.indexOf('shape');
   const f=p.flavour;$('flav').hidden=!(open&&!f);
   $('flChip').hidden=!(p.type==='loaf'&&f);
-  if(f){const F=FLAV[f.id],eff=F&&F.fx&&f.at&&f.at[0]&&!['shape','bake'].includes(f.at[0]);$('flName').textContent=F?'Flavour: '+F.name+(f.at&&f.at[0]?', goes in at '+STEPNAME[f.at[0]]:'')+(eff?'. '+F.fx.note+' Already in the timings.':''):'Flavour: plain';$('flChange').hidden=!open}
+  if(f){const F=FLAV[f.id],order2=loafItems(p).map(x=>x.id),at=(f.at||[]).filter(Boolean),inNow=at.some(s=>order2.indexOf(s)<=i),left=at.filter(s=>order2.indexOf(s)>i);
+    const eff=F&&F.fx&&at[0]&&!['shape','bake'].includes(at[0])&&inNow?' '+F.fx.note+' Already in the timings.':'';
+    $('flName').textContent=!F?'This loaf: plain.':inNow?`This loaf: ${F.name}, added at ${STEPNAME[at[0]]}.${left.length?' Still to come at '+left.map(s=>STEPNAME[s]).join(' and ')+'.':''}${eff}`:`Flavour: ${F.name}, goes in at ${STEPNAME[at[0]]}.`;
+    $('flChange').hidden=!open||inNow}
   if(!open||f)return;
   const m=flUi[p.id];for(const b of $('flMode').children)b.setAttribute('aria-pressed',b.dataset.m===m);
   $('flList').innerHTML=!m||m==='plain'?'':Object.entries(FLAV).filter(([,F])=>F.mode===m).map(([id,F])=>{const at=flavourPlan(p,id),first=at[0];
     return `<button type="button" class="fo" data-f="${id}"${first?'':' disabled'}><b>${F.name}</b><span>${F.blurb}</span><i>${first?'Goes in at '+STEPNAME[first]+(at[1]?', then '+STEPNAME[at[1]]:''):'Too late for this loaf: it goes in at '+STEPNAME[F.adds[0].steps[0]]}</i></button>`}).join('');
+}
+const WHERE={std:'at room temperature',4:'in the fridge (4°C)',17:'in a cool room (17°C)',20:'in the living room (20°C)',23:'in a warm spot (23°C)',25:'in the microwave with a just-boiled mug (25°C)'};
+function whereNow(p){const now=Date.now(),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],v=e?e.v:'std';return WHERE[v]||(v==='std'?WHERE.std:`at about ${v}°C`)}
+function nowText(p,i,nx,fr){
+  const w=whereNow(p),L=p.last;
+  if(p.type==='starter')return !L?'In the jar and nearly empty. It needs a feed.':L==='feed'?`Waking up after its feed, lid resting loosely on top, ${w}.`:'Asleep in the fridge with the lid on.';
+  if(!nx)return '';
+  return {null:'Nothing started yet.',
+    feed:`Starter rising, lid resting loosely on top, ${w}.`,
+    mix:`Dough resting under the shower cap, ${w}.`,
+    salt:`Bulk rise between folds. Covered with the shower cap, ${w}.`,
+    f1:`Bulk rise between folds. Covered with the shower cap, ${w}.`,
+    f2:`Bulk rise between folds. Covered with the shower cap, ${w}.`,
+    f3:`Bulk rise, folds all done. Leave it covered and untouched ${w} until it's about 75% bigger.`,
+    shape:fr?'Cold proof in the banneton, covered, in the fridge.':`Final proof in the banneton, covered, ${w}.`,
+    heat:fr?'Still in the fridge while the oven heats up.':'Still proofing while the oven heats up.',
+    bake:'In the oven, lid on.',lid:'In the oven, lid off, crust browning.',off:'Resting in the switched-off oven, door ajar.',
+    cool:'Cooling on a rack. Hands off until it is cool.'}[String(L)]||'';
 }
 let moved=null;
 function renderWhere(p,i,nx,fr){
