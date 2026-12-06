@@ -127,6 +127,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <label for="sP0">Who's baking?</label>
   <div id="sPeople"><input class="sp" id="sP0" placeholder="Your name" autocomplete="given-name" maxlength="20"></div>
   <button class="addp" id="sAdd" type="button">+ Add another baker</button>
+  <label for="sStarter">What's your starter called? <span style="font-weight:400">(optional)</span></label>
+  <input id="sStarter" placeholder="Bubbles" autocomplete="off" maxlength="24">
   <button class="go" id="sGo" type="button">Start baking</button>
   <p class="err" id="sErr" hidden></p>
   <p class="or">Got a link or code from someone? Join their kitchen.</p>
@@ -139,6 +141,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <p class="banner" id="banner" hidden>Shared sync isn't connected yet, so bakes are saved on this phone only.</p>
   <div class="cards" id="cards"></div>
   <div class="addrow"><button class="addb" id="newLoaf" type="button">+ Start a new loaf</button></div>
+  <button class="bakedcard" id="bakedCard" type="button" hidden><img src="/baz.png" alt=""><span><small>Bazza Bakes</small><b id="bakedT">Baked 2026</b><i>Your year in sourdough. Tap to see it.</i></span></button>
   <section class="recent" id="recent" hidden><h2>Recent bakes</h2><div id="recentList"></div></section>
   <section class="comm" id="comm" hidden>
     <h2>Bazza Bakes community</h2>
@@ -207,6 +210,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .act{margin:0;font-size:15px;max-width:58ch}
 .cue{margin:10px 0 0;font-size:14px;color:var(--soft);max-width:58ch}
 .cue:empty{display:none}
+.rate{margin-top:20px;padding:16px;border-radius:18px;border:1.5px solid var(--red)}
+.rate .sg{flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags:empty{display:none}
+.tags button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.tags button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tags p{width:100%;margin:0 0 2px;font-size:12px;color:var(--soft)}
+.nameit{margin-top:20px;padding:16px;border-radius:18px;background:var(--wash)}
 .flav{margin-top:20px;padding:16px;border-radius:18px;border:1.5px solid var(--ink)}
 .flav .sg{margin-bottom:4px}
 .flist{display:grid;gap:8px;margin-top:10px}
@@ -259,6 +270,16 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <div class="howto">
         <p class="act" id="nAct"></p>
         <p class="cue" id="nCue"></p>
+        <div class="rate" id="rate" hidden>
+          <p class="wh" id="rateQ">How did it turn out?</p>
+          <div class="sg" id="rateB"><button type="button" data-r="great">Great</button><button type="button" data-r="good">Good</button><button type="button" data-r="failed">Didn't work out</button></div>
+          <div class="tags" id="rateT"></div>
+          <button class="link" type="button" id="rateU" hidden>Undo, carry on with it</button>
+        </div>
+        <div class="nameit" id="nameIt" hidden>
+          <p class="wh">Most bakers name their starter. What's yours called?</p>
+          <div class="row"><input type="text" id="nameIn" placeholder="Bubbles" maxlength="24" autocomplete="off" style="flex:1;width:auto;min-height:46px;border:0;border-radius:12px;background:#fff;padding:0 14px;font-size:16px"><button class="chip" type="button" id="nameGo" style="background:var(--ink);color:#fff;min-height:46px">Save</button></div>
+        </div>
         <div class="flav" id="flav" hidden>
           <p class="wh">Plain, or a little something?</p>
           <div class="sg" id="flMode"><button type="button" data-m="plain">Plain</button><button type="button" data-m="subtle">Subtle twist</button><button type="button" data-m="bold">Something bold</button></div>
@@ -376,6 +397,42 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 </style>
 <div class="toast" id="toast" role="alert" hidden><img src="/apple-touch-icon.png" alt=""><div><b id="tT"></b><span id="tS"></span></div><button type="button" id="tGo">Open</button></div>
 <button class="fab" id="fab" type="button" hidden>Done</button>
+<style>
+.bakedcard{display:flex;align-items:center;gap:16px;width:100%;margin-top:22px;padding:16px 18px;border:0;border-radius:22px;background:#f8e6d2;text-align:left;color:#1f3a5f}
+.bakedcard img{width:64px;flex:none}
+.bakedcard small{display:block;font-size:11px;font-weight:600;color:var(--red)}
+.bakedcard b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1.05}
+.bakedcard i{display:block;font-style:normal;font-size:13px;color:#1f3a5f;opacity:.75}
+.wr{position:fixed;inset:0;z-index:30;background:#f8e6d2;color:#1f3a5f;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+.wr .bars{display:flex;gap:4px;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+.wr .bars i{flex:1;height:3px;border-radius:2px;background:rgba(31,58,95,.18);overflow:hidden}
+.wr .bars i b{display:block;height:100%;width:0;background:#1f3a5f}
+.wr .bars i.on b{width:100%}
+.wr .bars i.now b{animation:fillbar 6s linear forwards}
+@keyframes fillbar{to{width:100%}}
+.wr .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0;font-size:12px;font-weight:600}
+.wr .top span{color:var(--red)}
+.wr .x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(31,58,95,.08);color:#1f3a5f;font-size:18px}
+.wr .slide{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 28px 60px;max-width:560px;margin:0 auto;width:100%}
+.wr .k{margin:0 0 10px;font-size:14px;font-weight:500;opacity:0;animation:wup .35s .05s ease-out forwards}
+.wr .n{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(96px,30vw,160px);line-height:.9;letter-spacing:-.03em;margin:0;font-variant-numeric:tabular-nums;opacity:0;animation:wup .35s .2s ease-out forwards}
+.wr .h{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,11vw,60px);line-height:1;letter-spacing:-.01em;margin:0;opacity:0;animation:wup .35s .2s ease-out forwards}
+.wr .t{margin:14px 0 0;font-size:18px;line-height:1.4;max-width:30ch;opacity:0;animation:wup .35s .38s ease-out forwards}
+.wr .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.wr .chips span{padding:10px 14px;border-radius:999px;background:#fff;font-size:15px;opacity:0;animation:wup .3s ease-out forwards}
+.wr .chips span b{font-weight:600;margin-right:4px}
+.wr .chips span.bad{background:transparent;border:1.5px solid #1f3a5f}
+.wr img.baz{width:min(200px,50vw);margin-bottom:20px;transform-origin:50% 96%;animation:juggle 1.05s cubic-bezier(.45,.05,.4,1) both}
+.wr .tap{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:12px;opacity:.55}
+@keyframes wup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wr .bars i.now b{animation:none;width:100%}}
+</style>
+<div class="wr" id="wr" hidden role="dialog" aria-label="Baked, your year in sourdough">
+  <div class="bars" id="wrBars"></div>
+  <div class="top"><span id="wrYear">Baked 2026</span><button class="x" id="wrX" type="button" aria-label="Close">×</button></div>
+  <div class="slide" id="wrSlide"></div>
+  <p class="tap">Tap to keep going</p>
+</div>
 <div class="scrim" id="scrim" hidden></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
   <div class="sh"><h2 id="shT">Settings</h2><button class="x" id="shX" type="button" aria-label="Close">×</button></div>
@@ -387,13 +444,14 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
       <div class="row"><span class="tval" id="tVal">20°C</span><input type="range" id="temp" min="4" max="28" step="0.5" value="20"></div>
       <p class="small">Used for timings whenever you choose "Not sure".</p>
     </div>
+    <div id="stOnly" class="f"><label for="stBorn">Birthday</label><input type="date" id="stBorn"><p class="small">When you first made it. Used for its age.</p></div>
     <div id="loafOnly">
       <div class="f"><span>Final proof</span><div class="sg" id="route"><button type="button" data-v="same">Same day</button><button type="button" data-v="fridge">Fridge overnight</button></div></div>
       <div class="f" id="bakeF"><label for="bakeAt">Bake next morning at</label><input type="time" id="bakeAt" value="08:00"></div>
       <div class="f"><span>Loaves</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
     </div>
     <button class="save" type="button" data-close>Done</button>
-    <button class="del" type="button" id="delP">Remove this bake</button>
+    <button class="del" type="button" id="delP">Abandon this bake</button>
   </div>
   <div id="mTime" hidden>
     <div class="f"><label for="eStep">Last thing done</label><select id="eStep"></select></div>
@@ -426,6 +484,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
       <p class="small" style="margin:0 0 8px">Anyone with this link can join and see your bakes.</p>
       <div class="row"><input type="text" id="kLink" readonly style="flex:1;width:auto;font-size:13px"><button class="chip" type="button" id="kCopy">Copy</button><button class="chip" type="button" id="kShare">Share</button></div>
       <p class="small" id="kCode"></p>
+      <button class="link" type="button" id="bakedPrev" style="margin-top:14px">Preview your Baked so far (draft)</button>
     </div>
     <button class="save" type="button" data-close>Done</button>
   </div>
@@ -480,11 +539,22 @@ function norm(p){
   if(p.tl)p.tl.sort((a,b)=>a.t-b.t);return p;
 }
 
+/* ---------- the starter: a named pet with a birthday and a feed count ---------- */
+const starterP=()=>D&&D.projects&&D.projects.find(p=>p.type==='starter');
+const named=()=>{const s=starterP();return !!(s&&s.name&&s.name!=='The starter')};
+const sname=()=>named()?starterP().name:'the starter';
+const Sname=()=>named()?starterP().name:'The starter';
+const lc=t=>named()&&t.startsWith(starterP().name)?t:t.charAt(0).toLowerCase()+t.slice(1);
+function ageOf(p){const b=p.born?new Date(p.born+'T12:00:00'):new Date(p.created||Date.now()),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;
+  if(m>=12){const y=Math.floor(m/12),r=m%12;return y+' year'+(y>1?'s':'')+(r?', '+r+' month'+(r>1?'s':''):'')}
+  if(m>=1)return m+' month'+(m>1?'s':'');const d=Math.max(0,Math.floor((n-b)/864e5));return d+' day'+(d===1?'':'s')}
+const feedsOf=p=>(p.feeds||[]).length;
+
 /* ---------- steps ---------- */
 function loafItems(p){
   const n=p.loaves,fr=p.route==='fridge',sf=sfOf(n),fold=t=>Math.max(t+20*M,solve(p,t,30,foldRate));
   return[
-  {id:'feed',ph:'starter',t:'Feed the starter',k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',e:t=>solve(p,t,540,rate)},
+  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',e:t=>solve(p,t,540,rate)},
   {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',e:t=>t+35*M},
   {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',e:fold},
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',e:fold},
@@ -499,8 +569,8 @@ function loafItems(p){
   {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',e:t=>t}];
 }
 function starterItems(p){return[
-  {id:'feed',ph:'starter',t:'Feed the starter',k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. If the jar is nearly empty, keep all of it. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',e:t=>solve(p,t,150,rate)},
-  {id:'fridge',ph:'starter',t:'Back in the fridge',k:[['Lid','on']],a:'Once it is bubbly and has risen by about half, put the lid on and put it back in the fridge.',c:'Baking in the next day? Leave it out to double instead.',e:t=>t+7*1440*M}];}
+  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. If the jar is nearly empty, keep all of it. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',e:t=>solve(p,t,150,rate)},
+  {id:'fridge',ph:'starter',t:Sname()+' back in the fridge',k:[['Lid','on']],a:'Once it is bubbly and has risen by about half, put the lid on and put it back in the fridge.',c:'Baking in the next day? Leave it out to double instead.',e:t=>t+7*1440*M}];}
 
 /* ---------- flavour: plain, a subtle twist or something bold, worked into the right steps ---------- */
 const LAM=(what)=>`Instead of a normal fold, laminate: wet the worktop, gently stretch the dough out into a thin rectangle, scatter over ${what}, fold it up like a letter, roll it up and pop it back in the bowl.`;
@@ -563,7 +633,7 @@ try{if(KID)localStorage.setItem('bazza-kid',KID);else KID=localStorage.getItem('
 if(KID&&qs.get('k')!==KID)history.replaceState(null,'','/?k='+KID+location.hash); // keep the kitchen in the address so Add to Home Screen keeps it
 const kq=()=>'?k='+encodeURIComponent(KID||'');
 const hasLegacy=(()=>{try{return !!(localStorage.getItem('bazza-v2')||localStorage.getItem('sourdough-planner-v1'))}catch(e){return false}})();
-function starterFor(owner){return{id:'starter',type:'starter',name:'The starter',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},temp:20,notes:'',extra:0}}
+function starterFor(owner,name){return{id:'starter',type:'starter',name:name||'The starter',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},temp:20,notes:'',extra:0}}
 let D=null,ver=0,online=false,me=null,U=null,cur=null;
 const LK=()=>'bazza-k-'+KID;
 function local(){try{return JSON.parse(localStorage.getItem(LK())||localStorage.getItem('bazza-v2'))}catch(e){return null}}
@@ -700,25 +770,29 @@ function render(){
 function status(p){
   const {i,nx}=plan(p),now=Date.now();
   if(!nx)return{line:'Bread done',b:'Done',s:'',late:false,done:true};
-  if(i<0)return{line:'Next: '+nx.t.toLowerCase(),b:'Now',s:'when ready',late:false};
+  if(i<0)return{line:'Next: '+lc(nx.t),b:'Now',s:'when ready',late:false};
   const m=(nx.time-now)/6e4,late=m<-.5;
-  return{line:'Next: '+nx.t.toLowerCase()+(nx.sub&&nx.id[0]==='f'?' ('+nx.sub.toLowerCase()+')':''),b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late};
+  return{line:'Next: '+lc(nx.t)+(nx.sub&&/^f\d$/.test(nx.id)?' ('+nx.sub.toLowerCase()+')':''),b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late};
 }
 function renderHome(){
   const h=new Date().getHours();$('hello').textContent=(h<12?'Morning':h<18?'Afternoon':'Evening')+(me?', '+nm(me):'');
-  const live=D.projects.filter(p=>p.type==='starter'||plan(p).nx),done=D.projects.filter(p=>p.type==='loaf'&&!plan(p).nx);
+  const gone=p=>p.outcome&&p.outcome.r==='abandoned';
+  const live=D.projects.filter(p=>p.type==='starter'||(plan(p).nx&&!gone(p))),done=D.projects.filter(p=>p.type==='loaf'&&(!plan(p).nx||gone(p))&&!p.hidden);
   live.sort((a,b)=>(a.type==='starter')-(b.type==='starter')||(plan(a).nx.time-plan(b).nx.time));
   const nl=live.filter(p=>p.type==='loaf').length;$('hSub').textContent=nl?nl+(nl>1?' loaves':' loaf')+' on the go':'Nothing in the oven. Time to start one?';
   $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span><span class="own">${av(p.owner)}${esc(nm(p.owner))}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
   $('recent').hidden=!done.length;
-  $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>`<div class="rc"><div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>Out ${fmt(p.log.cool||p.at)}</span></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`).join('');
+  const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
+  const OUT={great:'Great',good:'Good',failed:"Didn't work out"};
+  $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>{const r=p.outcome&&p.outcome.r;return `<div class="rc"><div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>${gone(p)?'Abandoned '+fmt(p.outcome.at):'Out '+fmt(p.log.cool||p.at)+(r?' · '+OUT[r]:' · tap to rate it')}</span></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`}).join('');
 }
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';
-  $('pName').textContent=p.name+' · looked after by '+nm(p.owner);
+  $('pName').textContent=p.type==='starter'?`${Sname()} · ${ageOf(p)} old · fed ${feedsOf(p)} time${feedsOf(p)===1?'':'s'} · looked after by ${nm(p.owner)}`:p.name+' · looked after by '+nm(p.owner);
+  $('nameIt').hidden=!(p.type==='starter'&&!named());
   const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
   if(nx){
-    $('nTitle').textContent=nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
+    $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
     $('tiles').innerHTML=nx.k.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
     $('flCall').hidden=!nx.fl;if(nx.fl){$('flH').textContent='+ '+nx.fl+' this step';$('flTiles').innerHTML=nx.flk.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');$('flT').textContent=nx.fla}
     if(i<0)$('nAt').textContent='Whenever you are ready';
@@ -730,9 +804,15 @@ function renderProj(p){
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
     $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;
   }
+  const ab=p.outcome&&p.outcome.r==='abandoned';
+  $('rate').hidden=!(isL&&(!nx||ab));
+  if(!$('rate').hidden){const r=p.outcome&&p.outcome.r;$('rateQ').textContent=ab?'You abandoned this bake.':r?'How it turned out':'How did it turn out?';
+    for(const b of $('rateB').children){b.setAttribute('aria-pressed',b.dataset.r===r);b.hidden=ab}$('rateU').hidden=!ab;
+    const T=ab?TAGS.abandoned:r==='failed'?TAGS.failed:r?TAGS.good:[],sel=(p.outcome&&p.outcome.tags)||[];
+    $('rateT').innerHTML=T.length?`<p>${ab?'What happened?':r==='failed'?'What went wrong? Pick any.':'What was good about it? Pick any.'}</p>`+T.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):''}
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
-  const last=$('nLast');last.textContent=i<0?'':'Last: '+(rows.filter(r=>r.done).pop()||{t:''}).t.toLowerCase()+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+nm(p.by[p.last]):'')+(p.extra?', plus '+p.extra+' min':'');
+  const last=$('nLast');last.textContent=i<0?'':'Last: '+lc((rows.filter(r=>r.done).pop()||{t:''}).t)+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+nm(p.by[p.last]):'')+(p.extra?', plus '+p.extra+' min':'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
   const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':'Same day'} · ${nm(p.owner)}`:`${Tn}°C · ${nm(p.owner)}`;
   $('sumH').textContent=isL?'This bake':'The jar';
@@ -769,7 +849,9 @@ const WHERE={std:'at room temperature',4:'in the fridge (4°C)',17:'in a cool ro
 function whereNow(p){const now=Date.now(),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],v=e?e.v:'std';return WHERE[v]||(v==='std'?WHERE.std:`at about ${v}°C`)}
 function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right now
   const w=whereNow(p),L=p.last;
-  if(p.type==='starter')return !L?['Needs a feed','In the Kilner jar and nearly empty.']:L==='feed'?['Waking up after a feed',`Lid resting loosely on top, ${w}.`]:['Asleep in the fridge','Lid on, until the next feed.'];
+  if(p.type==='starter'){const N=Sname(),days=p.log.feed?Math.floor((Date.now()-p.log.feed)/864e5):null,
+      health=days==null?'':days<=7?` Fed ${days?days+' day'+(days>1?'s':'')+' ago':'today'}, so it's in good shape.`:days<=14?` Last fed ${days} days ago. A feed soon will keep it strong.`:` Last fed ${days} days ago. It may need two feeds to get going again.`;
+    return !L?[N+' needs a feed','In the Kilner jar and nearly empty.']:L==='feed'?[N+' is rising',`Just fed. Lid resting loosely on top, ${w}.`]:[N+' is resting in the fridge','Lid on.'+health]}
   if(!nx)return['Bread done','Out of the oven and cooled. Enjoy it.'];
   return {null:['Not started yet','Feed the starter when you are ready to begin.'],
     feed:['Starter rising',`Lid resting loosely on top, ${w}.`],
@@ -799,7 +881,7 @@ function setTemp(v){
   upd(q=>{q.tl=(q.tl||[]).slice();const l=q.tl[q.tl.length-1];if(l&&now-l.t<2*M&&l.t<=now)l.v=v;else q.tl.push({t:now,v})});
   const after=plan(byId(cur)),pick=(pl,id)=>pl.rows.find(r=>r.id===id&&!r.done),parts=[];
   const nb=before.nx,na=after.nx;
-  if(nb&&na&&Math.abs(na.time-nb.time)>=M)parts.push(`${na.t}${na.sub&&na.id[0]==='f'?' ('+na.sub.toLowerCase()+')':''} now ${fmt(na.time)}, was ${fmt(nb.time)}`);
+  if(nb&&na&&Math.abs(na.time-nb.time)>=M)parts.push(`${na.t}${na.sub&&/^f\d$/.test(na.id)?' ('+na.sub.toLowerCase()+')':''} now ${fmt(na.time)}, was ${fmt(nb.time)}`);
   for(const id of ['shape','bake','fridge']){const b=pick(before,id),a=pick(after,id);if(a&&b&&a!==na&&a.id!==(na&&na.id)&&Math.abs(a.time-b.time)>=M)parts.push(`${a.t} now ${fmt(a.time)}, was ${fmt(b.time)}`)}
   moved={pid:p.id,at:now,text:parts.length?parts.join('. ')+'.':'No change to the times.'};render();
 }
@@ -833,7 +915,8 @@ function markDone(t){
   const id=nx.id,who=me||Object.keys(D.people)[0];
   act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;
     if(q.type==='starter'&&id==='feed'){q.log={feed:t};q.by={feed:who}}else{q.log=Object.assign({},q.log,{[id]:t});q.by=Object.assign({},q.by,{[id]:who})}
-    q.last=id;q.at=t;q.extra=0});
+    q.last=id;q.at=t;q.extra=0;if(nx.time)q.planned=Object.assign({},q.planned,{[id]:Math.round(nx.time)});
+    if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st)st.feeds=(st.feeds||[]).concat(t).slice(-500)}});
 }
 function undo(){if(!U)return;const prev=JSON.parse(U);U=null;act(d=>{d.projects=prev.projects;d.people=prev.people});U=null;render()}
 function upd(f){const id=cur;act(d=>{const q=d.projects.find(x=>x.id===id);if(q)f(q)})}
@@ -843,7 +926,7 @@ function open(mode){
   $('mSet').hidden=mode!=='set';$('mTime').hidden=!(mode==='earlier'||mode==='edit');$('mMe').hidden=mode!=='me';
   $('shT').textContent={set:'Settings',earlier:'When was it done?',edit:"Where it's at",me:'You'}[mode];
   const p=cur&&byId(cur);
-  if(mode==='set'&&p){$('pNameIn').value=p.name;$('loafOnly').hidden=p.type!=='loaf';$('delP').hidden=p.type!=='loaf';$('delP').textContent='Remove this bake';fillSet(p)}
+  if(mode==='set'&&p){$('pNameIn').value=p.name;$('loafOnly').hidden=p.type!=='loaf';$('stOnly').hidden=p.type!=='starter';$('stBorn').value=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);$('delP').hidden=p.type!=='loaf'||!!p.outcome;$('delP').textContent='Abandon this bake';fillSet(p)}
   if((mode==='earlier'||mode==='edit')&&p){const {it,nx}=plan(p);
     $('eStep').innerHTML='<option value="">Nothing yet</option>'+it.map(x=>`<option value="${x.id}">${x.t}${x.sub?', '+x.sub.toLowerCase():''}</option>`).join('');
     $('eStep').value=mode==='earlier'&&nx?nx.id:(p.last||'');
@@ -872,7 +955,7 @@ $('done').onclick=()=>markDone(Date.now());
 $('fab').onclick=()=>markDone(Date.now());
 let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
-function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=doneSeen||!cur||!nx;if(nx)$('fab').textContent='Done: '+nx.t.toLowerCase()}
+function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=doneSeen||!cur||!nx;if(nx)$('fab').textContent='Done: '+lc(nx.t)}
 $('steps').onclick=e=>{if(e.target.closest('[data-done]'))markDone(Date.now())};
 $('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setTemp(b.dataset.w==='std'?'std':+b.dataset.w)};
 $('wSel').onchange=e=>setTemp(+e.target.value);
@@ -895,7 +978,7 @@ $('owner').onclick=e=>{const v=e.target.dataset.v;if(!v)return;after(()=>upd(q=>
 $('route').onclick=e=>{const v=e.target.dataset.v;if(v)after(()=>upd(q=>{q.route=v}))()};
 $('loaves').onclick=e=>{const v=e.target.dataset.v;if(v)after(()=>upd(q=>{q.loaves=+v}))()};
 $('bakeAt').onchange=e=>{const v=e.target.value;if(v)upd(q=>{q.bakeAt=v})};
-$('delP').onclick=()=>{if($('delP').textContent!=='Tap again to remove'){$('delP').textContent='Tap again to remove';return}const id=cur;dropAlert(id);close();location.hash='';act(d=>{d.projects=d.projects.filter(x=>x.id!==id)})};
+$('delP').onclick=()=>{if($('delP').textContent!=='Tap again to abandon'){$('delP').textContent='Tap again to abandon';return}const id=cur;dropAlert(id);close();location.hash='';act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.outcome={r:'abandoned',at:Date.now(),by:me||Object.keys(d.people)[0]}})};
 let nT=null;$('notes').oninput=e=>{const v=e.target.value;clearTimeout(nT);nT=setTimeout(()=>upd(q=>{q.notes=v}),700)};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
 $('eSave').onclick=()=>{const id=$('eStep').value,v=$('eAt').value,t=v?+new Date(v):Date.now(),who=me||Object.keys(D.people)[0],pid=cur;close();
@@ -904,13 +987,18 @@ $('eSave').onclick=()=>{const id=$('eStep').value,v=$('eAt').value,t=v?+new Date
     const it=q.type==='loaf'?loafItems(q):starterItems(q),k=it.findIndex(x=>x.id===id),log={},by={};
     it.forEach((x,j)=>{if(j<k&&q.log[x.id]!=null){log[x.id]=q.log[x.id];if(q.by&&q.by[x.id])by[x.id]=q.by[x.id]}});
     log[id]=t;by[id]=who;Object.assign(q,{last:id,at:t,log,by,extra:0})})};
+$('rateB').onclick=e=>{const r=e.target.dataset.r;if(r)upd(q=>{const same=q.outcome&&q.outcome.r===r;q.outcome={r,at:(q.outcome&&q.outcome.at)||Date.now(),by:me||Object.keys(D.people)[0],tags:same?q.outcome.tags||[]:[]}})};
+$('rateT').onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;upd(q=>{if(!q.outcome)return;const a=(q.outcome.tags||[]).slice(),i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1);q.outcome=Object.assign({},q.outcome,{tags:a})})};
+$('rateU').onclick=()=>upd(q=>{delete q.outcome});
+$('nameGo').onclick=()=>{const v=$('nameIn').value.trim().slice(0,24);if(v)upd(q=>{q.name=v})};
+$('stBorn').onchange=e=>{const v=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v))upd(q=>{q.born=v})};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
-$('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{d.projects=d.projects.filter(x=>x.id!==id)})}};
+$('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('who').onclick=e=>{const v=e.target.dataset.v;if(!v)return;setMe(v);fillMe();render();refreshSub()};
 $('kName').onchange=e=>{const v=e.target.value.trim().slice(0,40);if(v)act(d=>{d.kitchen=Object.assign({},d.kitchen,{name:v})})};
 $('kPeople').onchange=e=>{const id=e.target.dataset.p,v=e.target.value.trim().slice(0,20);if(id&&v)act(d=>{d.people[id]=Object.assign({},d.people[id],{name:v})});fillMe()};
 const slug=(n,taken)=>{let b=(n.toLowerCase().replace(/[^a-z0-9]+/g,'')||'baker').slice(0,16),x=b,i=2;while(taken[x])x=b+(i++);return x};
-$('kAdd').onclick=()=>{const v=$('kNew').value.trim().slice(0,20);if(!v)return;const id=slug(v,D.people);act(d=>{d.people[id]={name:v,on:false}});$('kNew').value='';if(!me)setMe(id);fillMe()};
+$('kAdd').onclick=()=>{const v=$('kNew').value.trim().slice(0,20);if(!v)return;const id=slug(v,D.people);act(d=>{d.people[id]={name:v,on:false,joined:Date.now()}});$('kNew').value='';if(!me)setMe(id);fillMe()};
 $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kLink').value);$('kCopy').textContent='Copied'}catch(e){$('kLink').select()}};
 $('kShare').onclick=async()=>{const url=$('kLink').value,t=`Join ${(D.kitchen&&D.kitchen.name)||'my kitchen'} on Bazza Bakes`;try{if(navigator.share)await navigator.share({title:'Bazza Bakes',text:t,url});else{await navigator.clipboard.writeText(url);$('kShare').textContent='Link copied'}}catch(e){}};
 
@@ -953,10 +1041,10 @@ function syncAlerts(){
   if(!online||!D)return;const now=Date.now();
   for(const p of D.projects){
     const pp=D.people[p.owner],{i,nx}=plan(p);
-    if(pp&&pp.on&&nx&&i>=0&&nx.time>now+20000&&nx.time<now+7*864e5-6e4){
+    if(pp&&pp.on&&nx&&!p.outcome&&i>=0&&nx.time>now+20000&&nx.time<now+7*864e5-6e4){
       const key=p.owner+'|'+nx.id+'|'+Math.round(nx.time/6e4);if(sent[p.id]===key)continue;sent[p.id]=key;
-      sched({pid:p.id,person:p.owner,at:nx.time,key,title:nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'')+(nx.fl?' + '+nx.fl:''),body:p.name+'. '+(nx.fla?nx.fla+' ':'')+nx.a}).then(ok=>{if(!ok)delete sent[p.id];if(cur===p.id)alertLine(p)}).catch(()=>{delete sent[p.id]});
-    }else if((!nx||!pp||!pp.on)&&sent[p.id]!=='off'){sent[p.id]='off';sched({pid:p.id,cancel:true}).catch(()=>{})}
+      sched({pid:p.id,person:p.owner,at:nx.time,key,title:nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'')+(nx.fl?' + '+nx.fl:''),body:p.name+'. '+(nx.fla?nx.fla+' ':'')+nx.a}).then(ok=>{if(!ok)delete sent[p.id];if(cur===p.id)alertLine(p)}).catch(()=>{delete sent[p.id]});
+    }else if((!nx||p.outcome||!pp||!pp.on)&&sent[p.id]!=='off'){sent[p.id]='off';sched({pid:p.id,cancel:true}).catch(()=>{})}
   }
   const p=cur&&byId(cur);if(p)alertLine(p);
 }
@@ -995,9 +1083,9 @@ $('chimeT').onclick=()=>{unlock();chime()};
 const rung={};let tPid=null,tTimer=null;
 function dueWatch(){
   if(document.hidden||!D)return;const now=Date.now();
-  for(const p of D.projects){const {i,nx}=plan(p);if(!nx||i<0)continue;const key=p.id+'|'+nx.id+'|'+p.at;
+  for(const p of D.projects){if(p.outcome||p.hidden)continue;const {i,nx}=plan(p);if(!nx||i<0)continue;const key=p.id+'|'+nx.id+'|'+p.at;
     if(nx.time<=now&&now-nx.time<10*6e4&&!rung[key]){rung[key]=1;chime();
-      $('tT').textContent=nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('toast').hidden=false;
+      $('tT').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('toast').hidden=false;
       clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},20000);render();break}
     if(nx.time<=now&&!rung[key])rung[key]=1;}
 }
@@ -1006,6 +1094,67 @@ setInterval(dueWatch,5000);
 
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+/* ---------- Baked: the year in sourdough, story style ---------- */
+const TAGS={good:['Big oven spring','Open crumb','Great ear','Crisp crust','Nice and tangy','Mild and soft'],
+  failed:['Flat','Dense','Gummy inside','Burnt base','Stuck to the banneton','Over-proofed','Under-proofed'],
+  abandoned:['Ran out of time','Starter wasn\'t ready','Dough didn\'t rise','Something else']};
+const FNAME={plain:'plain',honey:'honey',oil:'olive oil',grain:'wholemeal and rye',sesame:'sesame',flaky:'flaky salt',cheese:'cheese and everything',olive:'olive and rosemary',seeded:'seeded'};
+function myYear(y){
+  const L=D.projects.filter(p=>p.type==='loaf'),inY=t=>t&&new Date(t).getFullYear()===y;
+  const baked=L.filter(p=>p.log&&inY(p.log.cool)&&!(p.outcome&&p.outcome.r==='abandoned'));
+  const n=p=>p.loaves||1,count=baked.reduce((a,p)=>a+n(p),0);
+  const failed=baked.filter(p=>p.outcome&&p.outcome.r==='failed').reduce((a,p)=>a+n(p),0);
+  const abandoned=L.filter(p=>p.outcome&&p.outcome.r==='abandoned'&&inY(p.outcome.at)).length;
+  const fl={};baked.filter(p=>!(p.outcome&&p.outcome.r==='failed')).forEach(p=>{const f=(p.flavour&&FLAV[p.flavour.id])?p.flavour.id:'plain';fl[f]=(fl[f]||0)+n(p)});
+  const who={};baked.forEach(p=>{const b=(p.by&&(p.by.cool||p.by.bake))||p.owner;who[b]=(who[b]||0)+n(p)});
+  const mon={};baked.forEach(p=>{const m=new Date(p.log.cool).getMonth();mon[m]=(mon[m]||0)+n(p)});
+  const best=Object.entries(mon).sort((a,b)=>b[1]-a[1])[0];
+  const rising=baked.reduce((a,p)=>a+(p.log.shape&&p.log.salt?Math.max(0,p.log.shape-p.log.salt):0),0)/36e5;
+  const great=baked.filter(p=>p.outcome&&p.outcome.r==='great').length;
+  const st=starterP(),feeds=st?(st.feeds||[]).filter(inY).length:0;
+  return{count,failed,abandoned,fl,who,best,rising,great,st,feeds};
+}
+let wrS=[],wrI=0,wrT=null;
+function slidesFor(y,g){
+  const me_=myYear(y),K=(D.kitchen&&D.kitchen.name)||'Your kitchen',S=[],num=(k,n,t)=>({k,n,t}),head=(k,h,t,extra)=>({k,h,t,extra});
+  S.push({intro:1,h:'Baked '+y,t:'A year of sourdough with Bazza Bakes.'});
+  if(g&&g.loaves){S.push(num('Across Bazza Bakes',g.loaves,'sourdough loaves came out of the oven this year.'));
+    S.push(num('Baked in',g.kitchens,g.kitchens===1?'kitchen. Just one, so far.':'different kitchens.'));
+    if(g.busiest)S.push(head('The busiest kitchen',g.busiest.name,`${g.busiest.loaves} loaves this year.${g.busiest.mine?' That\'s you!':''}`))}
+  if(!me_.count){S.push(head(K,'Your first loaf is waiting','Every bake you finish this year will show up here.'));}
+  else{
+    S.push(num(K+' baked',me_.count,me_.count===1?'loaf this year.':'loaves this year.'));
+    const parts=Object.entries(me_.fl).sort((a,b)=>b[1]-a[1]);
+    S.push({k:'What you baked',h:parts.length===1&&!me_.failed?`All ${FNAME[parts[0][0]]}`:'A bit of everything',chips:parts.map(([f,c])=>[c,FNAME[f]]).concat(me_.failed?[[me_.failed,"didn't work out",1]]:[]).concat(me_.abandoned?[[me_.abandoned,'abandoned',1]]:[])});
+    const bakers=Object.entries(me_.who).filter(([id])=>D.people[id]).sort((a,b)=>b[1]-a[1]);
+    if(bakers.length>1)S.push({k:'Who baked them',h:`${nm(bakers[0][0])} led the way`,chips:bakers.map(([id,c])=>[c,nm(id)])});
+    if(me_.rising>=1)S.push(num('Your dough spent',Math.round(me_.rising),'hours rising. Patience pays.'));
+    if(me_.best)S.push(head('Your busiest month',new Date(y,+me_.best[0],1).toLocaleDateString('en-GB',{month:'long'}),`${me_.best[1]} loa${me_.best[1]===1?'f':'ves'} in one month.`));
+    if(me_.great)S.push(num('Rated great',me_.great,me_.great===1?'loaf you were really proud of.':'loaves you were really proud of.'));
+  }
+  if(me_.st){const nmS=named()?me_.st.name:'Your starter';S.push(head(nmS,ageOf(me_.st)+' old',me_.feeds?`Fed ${me_.feeds} time${me_.feeds===1?'':'s'} this year and still going strong.`:'Still bubbling away in the fridge.'))}
+  S.push({intro:1,h:'Here\'s to '+(y+1),t:'More bakes, bigger ears, better crumb.'});
+  return S;
+}
+function tick(el,n){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||n<4){el.textContent=n;return}
+  const steps=14;let i=0;el.textContent=Math.round(n*.3);const iv=setInterval(()=>{i++;el.textContent=i>=steps?n:Math.round(n*(.3+.7*i/steps)+(Math.random()-.5)*n*.05);if(i>=steps)clearInterval(iv)},45)}
+function wrShow(i){
+  wrI=Math.max(0,Math.min(wrS.length-1,i));const x=wrS[wrI],el=$('wrSlide');
+  $('wrBars').innerHTML=wrS.map((_,k)=>`<i class="${k<wrI?'on':k===wrI?'now':''}"><b></b></i>`).join('');
+  el.innerHTML=x.intro?`<img class="baz" src="/baz.png" alt=""><p class="h">${esc(x.h)}</p><p class="t">${esc(x.t)}</p>`
+    :`<p class="k">${esc(x.k)}</p>`+(x.n!=null?`<p class="n" id="wrN">0</p>`:`<p class="h">${esc(x.h)}</p>`)+(x.t?`<p class="t">${esc(x.t)}</p>`:'')+
+     (x.chips?`<div class="chips">${x.chips.map((c,k)=>`<span class="${c[2]?'bad':''}" style="animation-delay:${.35+k*.08}s"><b>${c[0]}</b>${esc(c[1])}</span>`).join('')}</div>`:'');
+  if(x.n!=null)setTimeout(()=>{const n=$('wrN');if(n)tick(n,x.n)},200);
+  clearTimeout(wrT);wrT=setTimeout(()=>{if(wrI<wrS.length-1)wrShow(wrI+1)},6000);
+}
+async function openBaked(){
+  const y=new Date().getMonth()===0?new Date().getFullYear()-1:new Date().getFullYear();let g=null;
+  try{g=(await (await fetch('/api/stats'+kq()+'&y='+y)).json()).year}catch(e){}
+  wrS=slidesFor(y,g);$('wrYear').textContent='Baked '+y;$('wr').hidden=false;wrShow(0);
+}
+$('wr').onclick=e=>{if(e.target.closest('#wrX')){clearTimeout(wrT);$('wr').hidden=true;return}const left=e.clientX<innerWidth*.3;if(!left&&wrI===wrS.length-1){clearTimeout(wrT);$('wr').hidden=true;return}wrShow(wrI+(left?-1:1))};
+$('bakedCard').onclick=openBaked;$('bakedPrev').onclick=()=>{close();openBaked()};
+
 /* ---------- kitchens: start, join, and the community panel ---------- */
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json().catch(()=>({})));
 function showStart(){
@@ -1024,9 +1173,9 @@ $('sGo').onclick=async()=>{
   $('sGo').disabled=true;$('sGo').textContent='Setting up your kitchen...';
   try{
     const j=await post('/api/kitchen',{action:'create',name:name||names[0]+"'s kitchen"});if(!j.k)throw 0;
-    const people={};names.forEach(n=>{people[slug(n,people)]={name:n,on:false}});const first=Object.keys(people)[0];
+    const people={};names.forEach(n=>{people[slug(n,people)]={name:n,on:false,joined:Date.now()}});const first=Object.keys(people)[0];
     KID=j.k;try{localStorage.setItem('bazza-kid',KID)}catch(e){}
-    D={v:3,kitchen:{name:name||names[0]+"'s kitchen"},people,projects:[starterFor(first)]};
+    D={v:3,kitchen:{name:name||names[0]+"'s kitchen",created:Date.now()},people,projects:[starterFor(first,$('sStarter').value.trim().slice(0,24))]};
     const r=await api('PUT',{ver:0,data:D});if(r.status!==200)throw 0;
     setMe(first);keepLocal();location.replace('/?k='+KID);
   }catch(e){err.textContent='Could not set up the kitchen. Check your connection and try again.';err.hidden=false;$('sGo').disabled=false;$('sGo').textContent='Start baking'}
