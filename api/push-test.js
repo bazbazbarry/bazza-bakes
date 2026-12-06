@@ -6,7 +6,7 @@ module.exports = async (req, res) => {
   try {
     const b = await body(req);
     if (!PEOPLE.includes(b.person)) return res.status(400).json({ error: 'person' });
-    const sent = await pushTo(b.person, { title: 'Bazza Bakes', body: 'Alerts are working. This phone will go off when a step is due.', url: '/', tag: 'test' });
+    const sent = await pushTo(b.person, { title: 'Test alert', body: 'All set. This phone will go off when a step is due.', url: '/', tag: 'test' });
     return res.status(200).json({ sent });
   } catch (e) { return res.status(500).json({ error: String(e.message || e) }); }
 };
