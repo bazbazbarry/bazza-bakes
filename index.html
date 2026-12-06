@@ -117,6 +117,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .act{margin:0;font-size:15px;max-width:58ch}
 .cue{margin:10px 0 0;font-size:14px;color:var(--soft);max-width:58ch}
 .cue:empty{display:none}
+.where{margin-top:20px;padding:16px;border-radius:18px;background:var(--wash)}
+.wh{margin:0 0 10px;font-size:13px;font-weight:500}
+.wchips{display:flex;flex-wrap:wrap;gap:8px}
+.wchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;white-space:nowrap}
+.wchips button b{font-weight:500;color:var(--soft);margin-left:4px}
+.wchips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wchips button[aria-pressed=true] b{color:#fff;opacity:.7}
+.wrow{margin-top:10px}.wrow select{width:auto;min-height:40px;font-size:14px;padding:0 10px;background:var(--card)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .acts button{min-height:52px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--line);background:var(--card)}
 .acts .pri{background:var(--ink);border-color:var(--ink);color:#fff;flex:1 1 200px}
@@ -147,6 +155,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <div class="howto">
         <p class="act" id="nAct"></p>
         <p class="cue" id="nCue"></p>
+        <div class="where" id="where">
+          <p class="wh">Where's it sitting now?</p>
+          <div class="wchips" id="wChips"></div>
+          <div class="row wrow"><label for="wSel" class="small" style="margin:0">Or exact:</label><select id="wSel"></select></div>
+          <p class="small" id="wNote"></p>
+        </div>
         <div class="acts">
           <button class="pri" id="done" type="button">Done</button>
           <button id="later" type="button">Not ready, +30 min</button>
@@ -249,9 +263,9 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
     <div class="f"><label for="pNameIn">Name</label><input type="text" id="pNameIn" autocomplete="off"></div>
     <div class="f"><span>Looked after by</span><div class="sg" id="owner"><button type="button" data-v="baz">Baz</button><button type="button" data-v="bel">Bel</button></div><p class="small">Their phone gets the alerts for this one.</p></div>
     <div class="f">
-      <label for="temp">Temperature where it's sitting</label>
+      <label for="temp">Standard room temperature</label>
       <div class="row"><span class="tval" id="tVal">20°C</span><input type="range" id="temp" min="4" max="28" step="0.5" value="20"></div>
-      <div class="row"><button class="chip" type="button" data-t="20">Living room, 20°C</button><button class="chip" type="button" data-t="25">Microwave and mug, 25°C</button></div>
+      <p class="small">Used for timings whenever you choose "Not sure".</p>
     </div>
     <div id="loafOnly">
       <div class="f"><span>Final proof</span><div class="sg" id="route"><button type="button" data-v="same">Same day</button><button type="button" data-v="fridge">Fridge overnight</button></div></div>
@@ -307,16 +321,15 @@ const TIPS={loaf:['Use the fabric liner in the banneton. Bare cane sticks and te
 
 /* ---------- steps ---------- */
 function loafItems(p){
-  const n=p.loaves,T=p.temp,fr=p.route==='fridge',sf=sfOf(n);
-  const bulk=Math.round(450*P(T)),room=Math.round(100*2**((22-T)/6));
+  const n=p.loaves,fr=p.route==='fridge',sf=sfOf(n),B=x=>450*P(x);
   return[
-  {id:'feed',ph:'starter',t:'Feed the starter',k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',w:()=>Math.round(540*P(T))},
+  {id:'feed',ph:'starter',t:'Feed the starter',k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',w:(t,T)=>Math.round(540*P(T))},
   {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',w:()=>35},
   {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',w:()=>30},
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',w:()=>30},
   {id:'f2',ph:'dough',t:'Stretch and fold',sub:'Set 2 of 3',k:[['2 of 3','set'],['4','turns']],a:'Same again, a little gentler.',c:'',w:()=>30},
-  {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',w:()=>Math.max(30,bulk-90)},
-  {id:'shape',ph:'proof',t:'Shape',k:[['75%','risen'],['20 min','bench rest']],a:'Tip out, pre-shape into a round and rest uncovered. Shape tight and put it seam up into the lined banneton. '+(fr?'Cover and into the fridge.':'Cover and leave out.'),c:'Shape when it has risen about 75%: domed, jiggly, bubbles on top and sides.',w:t=>fr?Math.max(30,(nextAt(p.bakeAt,t+6*36e5)-36e5-t)/6e4):Math.max(10,room-30)},
+  {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',w:(t,T,Ts)=>Math.max(15,Math.round((1-['salt','f1','f2'].reduce((a,id)=>a+30/B(Ts[id]),0))*B(T)))},
+  {id:'shape',ph:'proof',t:'Shape',k:[['75%','risen'],['20 min','bench rest']],a:'Tip out, pre-shape into a round and rest uncovered. Shape tight and put it seam up into the lined banneton. '+(fr?'Cover and into the fridge.':'Cover and leave out.'),c:'Shape when it has risen about 75%: domed, jiggly, bubbles on top and sides.',w:(t,T)=>fr?Math.max(30,(nextAt(p.bakeAt,t+6*36e5)-36e5-t)/6e4):Math.max(10,Math.round(100*2**((22-T)/6))-30)},
   {id:'heat',ph:'proof',t:'Preheat the oven',k:[['230°C','fan'],['60 min','heat']],a:'Dutch oven in with its lid on.',c:fr?'The dough stays in the fridge until the oven is hot.':'The dough should be looking puffy and wobble when nudged.',w:()=>60},
   {id:'bake',ph:'bake',t:'Score and bake',k:[['230°C','fan'],['25 min','lid on']],a:'Turn out onto the sling. One long score end to end, centred. Lower in and put the lid on.',c:fr?'Straight from the fridge, no warming up.':'Poke test first: the dent should spring back slowly and not fully.',w:()=>25},
   {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',w:()=>30},
@@ -325,25 +338,26 @@ function loafItems(p){
   {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',w:()=>0}];
 }
 function starterItems(p){return[
-  {id:'feed',ph:'starter',t:'Feed the starter',k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. If the jar is nearly empty, keep all of it. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',w:()=>Math.round(150*P(p.temp))},
+  {id:'feed',ph:'starter',t:'Feed the starter',k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. If the jar is nearly empty, keep all of it. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',w:(t,T)=>Math.round(150*P(T))},
   {id:'fridge',ph:'starter',t:'Back in the fridge',k:[['Lid','on']],a:'Once it is bubbly and has risen by about half, put the lid on and put it back in the fridge.',c:'Baking in the next day? Leave it out to double instead.',w:()=>7*1440}];}
 
+function temps(p,it){const Ts={};let prev=null;for(const x of it){const v=p.temps&&p.temps[x.id];const T=v==null?(prev??p.temp):v==='std'?p.temp:+v;Ts[x.id]=T;prev=T}return Ts}
 function plan(p){
   const now=Date.now();
   if(p.type==='starter'){
-    const it=starterItems(p),R=(x,done,time)=>Object.assign({},x,{done,time});
-    if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,rows:[r0,R(it[1],0,now+it[0].w()*6e4)],nx:r0}}
-    if(p.last==='feed'){const r1=R(it[1],0,p.at+(it[0].w()+(p.extra||0))*6e4);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1}}
-    const r2=R(it[0],0,p.at+(7*1440+(p.extra||0))*6e4);r2.sub='Next feed';return{it,i:1,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
+    const it=starterItems(p),R=(x,done,time)=>Object.assign({},x,{done,time}),Ts=temps(p,it),fw=t=>it[0].w(t,Ts.feed,Ts);
+    if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,Ts,rows:[r0,R(it[1],0,now+fw(now)*6e4)],nx:r0}}
+    if(p.last==='feed'){const r1=R(it[1],0,p.at+(fw(p.at)+(p.extra||0))*6e4);return{it,i:0,Ts,rows:[R(it[0],1,p.at),r1],nx:r1}}
+    const r2=R(it[0],0,p.at+(7*1440+(p.extra||0))*6e4);r2.sub='Next feed';return{it,i:1,Ts,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
   }
-  const it=loafItems(p),i=it.findIndex(x=>x.id===p.last),rows=[];
+  const it=loafItems(p),i=it.findIndex(x=>x.id===p.last),rows=[],Ts=temps(p,it);
   let t=i<0?now:p.at;
   it.forEach((x,k)=>{
     if(k<i){rows.push(Object.assign({},x,{done:1,time:p.log[x.id]??null}));return}
-    if(k===i){rows.push(Object.assign({},x,{done:1,time:p.log[x.id]??p.at}));t=p.at+(x.w(p.at)+(p.extra||0))*6e4;return}
-    rows.push(Object.assign({},x,{done:0,time:t}));t+=x.w(t)*6e4;
+    if(k===i){rows.push(Object.assign({},x,{done:1,time:p.log[x.id]??p.at}));t=p.at+(x.w(p.at,Ts[x.id],Ts)+(p.extra||0))*6e4;return}
+    rows.push(Object.assign({},x,{done:0,time:t}));t+=x.w(t,Ts[x.id],Ts)*6e4;
   });
-  return{it,i,rows,nx:rows[i+1]};
+  return{it,i,Ts,rows,nx:rows[i+1]};
 }
 
 /* ---------- data ---------- */
@@ -462,10 +476,11 @@ function renderProj(p){
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
     $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;
   }
+  renderWhere(p,i,nx,fr);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true);
   const last=$('nLast');last.textContent=i<0?'':'Last: '+(rows.filter(r=>r.done).pop()||{t:''}).t.toLowerCase()+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+NAMES[p.by[p.last]]:'')+(p.extra?', plus '+p.extra+' min':'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
-  $('setSum').textContent=isL?`${p.temp}°C · ${fr?'Fridge':'Same day'} · ${NAMES[p.owner]}`:`${p.temp}°C · ${NAMES[p.owner]}`;
+  const Tn=plan(p).Ts[p.last]??p.temp;$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':'Same day'} · ${NAMES[p.owner]}`:`${Tn}°C · ${NAMES[p.owner]}`;
   $('sumH').textContent=isL?'This bake':'The jar';
   const g=id=>rows.find(r=>r.id===id);let o='';
   if(isL){const sh=g('shape'),bk=g('bake'),cl=g('cool');
@@ -479,6 +494,17 @@ function renderProj(p){
   $('tipList').innerHTML=TIPS[p.type].map(t=>`<li>${esc(t)}</li>`).join('');
   if(document.activeElement!==$('notes'))$('notes').value=p.notes||'';
   if(isL)draw(rows,p);
+}
+const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'Living room','20°'],[23,'Warm spot','23°'],[25,'Microwave and mug','25°']];
+function renderWhere(p,i,nx,fr){
+  const on=nx&&i>=0&&(p.type==='starter'?p.last==='feed':['feed','mix','salt','f1','f2','f3'].includes(p.last)||(p.last==='shape'&&!fr));
+  $('where').hidden=!on;if(!on)return;
+  const {it,Ts}=plan(p),T=Ts[p.last],ex=p.temps&&p.temps[p.last];let src=ex;
+  if(src==null){for(const x of it){if(x.id===p.last)break;const v=p.temps&&p.temps[x.id];if(v!=null)src=v}}
+  const sel=src==null?'std':String(src),carry=ex==null;
+  $('wChips').innerHTML=WH.map(([v,l,d])=>`<button type="button" data-w="${v}" aria-pressed="${sel===String(v)}">${l}${d?'<b>'+d+'</b>':''}</button>`).join('');
+  let o='';for(let t=4;t<=30;t++)o+=`<option value="${t}"${T===t?' selected':''}>${t}°C</option>`;$('wSel').innerHTML=o;
+  $('wNote').textContent=(sel==='std'?`Timings use your standard ${p.temp}°C`:`Timings worked out for ${T}°C`)+(carry&&src!=null?', carried on from the last step. Tap if it has moved.':'.');
 }
 function recipe(p){
   const n=p.loaves,sf=sfOf(n),r=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;
@@ -543,6 +569,8 @@ const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p
 
 $('done').onclick=()=>markDone(Date.now());
 $('steps').onclick=e=>{if(e.target.closest('[data-done]'))markDone(Date.now())};
+$('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const v=b.dataset.w==='std'?'std':+b.dataset.w;upd(q=>{q.temps=Object.assign({},q.temps,{[q.last]:v})})};
+$('wSel').onchange=e=>{const v=+e.target.value;upd(q=>{q.temps=Object.assign({},q.temps,{[q.last]:v})})};
 $('later').onclick=()=>upd(q=>{q.extra=(q.extra||0)+30});
 $('earlier').onclick=()=>open('earlier');
 $('editBtn').onclick=()=>open('edit');
@@ -553,9 +581,8 @@ $('shX').onclick=close;scrim.onclick=close;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('pNameIn').onchange=e=>{const v=e.target.value.trim().slice(0,40);if(v)upd(q=>{q.name=v})};
-$('temp').oninput=e=>{$('tVal').textContent=e.target.value+'°C'};
+$('temp').oninput=e=>{$('tVal').textContent=e.target.value+'°C'};$('temp').min=14;
 $('temp').onchange=after(()=>{const v=+$('temp').value;upd(q=>{q.temp=v})});
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=after(()=>{const v=+b.dataset.t;upd(q=>{q.temp=v})}));
 $('owner').onclick=e=>{const v=e.target.dataset.v;if(!v)return;const p=byId(cur),old=p&&p.owner;if(old&&old!==v)dropAlert(p.id,D.people[old]);after(()=>upd(q=>{q.owner=v}))()};
 $('route').onclick=e=>{const v=e.target.dataset.v;if(v)after(()=>upd(q=>{q.route=v}))()};
 $('loaves').onclick=e=>{const v=e.target.dataset.v;if(v)after(()=>upd(q=>{q.loaves=+v}))()};
