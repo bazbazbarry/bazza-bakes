@@ -117,6 +117,17 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .act{margin:0;font-size:15px;max-width:58ch}
 .cue{margin:10px 0 0;font-size:14px;color:var(--soft);max-width:58ch}
 .cue:empty{display:none}
+.flav{margin-top:20px;padding:16px;border-radius:18px;border:1.5px solid var(--ink)}
+.flav .sg{margin-bottom:4px}
+.flist{display:grid;gap:8px;margin-top:10px}
+.flist:empty{display:none}
+.fo{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.fo b{display:block;font-weight:500;font-size:15px}
+.fo span{display:block;color:var(--soft);font-size:13px;line-height:1.45}
+.fo i{display:block;font-style:normal;font-size:12px;color:var(--acc);margin-top:4px}
+.fo:disabled{opacity:.45}
+.fo:disabled i{color:var(--soft)}
+.flchip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--wash);font-size:13px}
 .where{margin-top:20px;padding:16px;border-radius:18px;background:var(--wash)}
 .wh{margin:0 0 10px;font-size:13px;font-weight:500}
 .wchips{display:flex;flex-wrap:wrap;gap:8px}
@@ -155,6 +166,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <div class="howto">
         <p class="act" id="nAct"></p>
         <p class="cue" id="nCue"></p>
+        <div class="flav" id="flav" hidden>
+          <p class="wh">Plain, or a little something?</p>
+          <div class="sg" id="flMode"><button type="button" data-m="plain">Plain</button><button type="button" data-m="subtle">Subtle twist</button><button type="button" data-m="bold">Something bold</button></div>
+          <div class="flist" id="flList"></div>
+        </div>
+        <div class="flchip" id="flChip" hidden><span id="flName"></span><button class="link" type="button" id="flChange">Change</button></div>
         <div class="where" id="where">
           <p class="wh">Where's it sitting now?</p>
           <div class="wchips" id="wChips"></div>
@@ -334,45 +351,96 @@ const CHK='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L1
 const TIPS={loaf:['Use the fabric liner in the banneton. Bare cane sticks and tears.','Let the bulk get to about 75% bigger before shaping.','One long score end to end, centred, so it doesn\'t lean.','Go a few minutes longer lid off for a darker crust. Core 98 to 99°C.','Warm spot: closed microwave with a just-boiled mug, refreshed, holds about 23.5 to 26°C.'],
  starter:['Lives in the Kilner jar in the fridge between bakes.','Feed it 1 part starter to 2 flour and 2 water, by weight, with water at about 27°C.','A nearly empty jar is fine. Keep whatever is left and feed it.','Bubbly and risen by about half after a feed means it is healthy.','Baking soon? Leave it out after feeding until it doubles and a spoonful floats.']};
 
+/* ---------- fermentation clock ----------
+   Every loaf keeps a temperature history p.tl = [{t, v}] (v is °C, or 'std' for the standard temperature).
+   Waits are measured in "minutes of work at 20°C"; each minute at another temperature counts for more or less,
+   so a change half way through only changes the time left from that moment on. */
+const M=6e4,rate=T=>1/P(T),foldRate=T=>1/Math.sqrt(P(T));
+const Tval=(p,v)=>v==null||v==='std'?p.temp:+v;
+function Tat(p,t){let v=null;for(const e of p.tl||[])if(e.t<=t)v=e.v;return Tval(p,v)}
+function solve(p,start,target,f){
+  const bs=(p.tl||[]).map(e=>e.t).filter(b=>b>start).sort((a,b)=>a-b);let cur=start,acc=0;
+  for(const b of bs){const r=f(Tat(p,cur)),inc=(b-cur)/M*r;if(acc+inc>=target)return cur+(target-acc)/r*M;acc+=inc;cur=b}
+  return cur+(target-acc)/f(Tat(p,cur))*M;
+}
+function norm(p){
+  if(p.temps){p.tl=p.tl||[];for(const [id,v] of Object.entries(p.temps)){const t=p.log&&p.log[id];if(t!=null)p.tl.push({t,v})}delete p.temps}
+  if(p.tl)p.tl.sort((a,b)=>a.t-b.t);return p;
+}
+
 /* ---------- steps ---------- */
 function loafItems(p){
-  const n=p.loaves,fr=p.route==='fridge',sf=sfOf(n),B=x=>450*P(x);
+  const n=p.loaves,fr=p.route==='fridge',sf=sfOf(n),fold=t=>Math.max(t+20*M,solve(p,t,30,foldRate));
   return[
-  {id:'feed',ph:'starter',t:'Feed the starter',k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',w:(t,T)=>Math.round(540*P(T))},
-  {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',w:()=>35},
-  {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',w:()=>30},
-  {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',w:()=>30},
-  {id:'f2',ph:'dough',t:'Stretch and fold',sub:'Set 2 of 3',k:[['2 of 3','set'],['4','turns']],a:'Same again, a little gentler.',c:'',w:()=>30},
-  {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',w:(t,T,Ts)=>Math.max(15,Math.round((1-['salt','f1','f2'].reduce((a,id)=>a+30/B(Ts[id]),0))*B(T)))},
-  {id:'shape',ph:'proof',t:'Shape',k:[['75%','risen'],['20 min','bench rest']],a:'Tip out, pre-shape into a round and rest uncovered. Shape tight and put it seam up into the lined banneton. '+(fr?'Cover and into the fridge.':'Cover and leave out.'),c:'Shape when it has risen about 75%: domed, jiggly, bubbles on top and sides.',w:(t,T)=>fr?Math.max(30,(nextAt(p.bakeAt,t+6*36e5)-36e5-t)/6e4):Math.max(10,Math.round(100*2**((22-T)/6))-30)},
-  {id:'heat',ph:'proof',t:'Preheat the oven',k:[['230°C','fan'],['60 min','heat']],a:'Dutch oven in with its lid on.',c:fr?'The dough stays in the fridge until the oven is hot.':'The dough should be looking puffy and wobble when nudged.',w:()=>60},
-  {id:'bake',ph:'bake',t:'Score and bake',k:[['230°C','fan'],['25 min','lid on']],a:'Turn out onto the sling. One long score end to end, centred. Lower in and put the lid on.',c:fr?'Straight from the fridge, no warming up.':'Poke test first: the dent should spring back slowly and not fully.',w:()=>25},
-  {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',w:()=>30},
-  {id:'off',ph:'bake',t:'Switch off',k:[['10 min','door ajar']],a:'Oven off. Leave the loaf on the shelf with the door open a crack.',c:'',w:()=>10},
-  {id:'cool',ph:'cool',t:'Out to cool',k:[['60 min','on a rack']],a:'Onto a rack. Give it at least an hour before cutting.',c:'',w:()=>60},
-  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',w:()=>0}];
+  {id:'feed',ph:'starter',t:'Feed the starter',k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',e:t=>solve(p,t,540,rate)},
+  {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',e:t=>t+35*M},
+  {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',e:fold},
+  {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',e:fold},
+  {id:'f2',ph:'dough',t:'Stretch and fold',sub:'Set 2 of 3',k:[['2 of 3','set'],['4','turns']],a:'Same again, a little gentler.',c:'',e:fold},
+  {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',e:(t,c)=>Math.max(t+15*M,solve(p,c.salt??t,450,rate))},
+  {id:'shape',ph:'proof',t:'Shape',k:[['75%','risen'],['20 min','bench rest']],a:'Tip out, pre-shape into a round and rest uncovered. Shape tight and put it seam up into the lined banneton. '+(fr?'Cover and into the fridge.':'Cover and leave out.'),c:'Shape when it has risen about 75%: domed, jiggly, bubbles on top and sides.',e:t=>fr?Math.max(t+30*M,nextAt(p.bakeAt,t+6*36e5)-36e5):Math.max(t+10*M,solve(p,t+30*M,126,rate)-60*M)},
+  {id:'heat',ph:'proof',t:'Preheat the oven',k:[['230°C','fan'],['60 min','heat']],a:'Dutch oven in with its lid on.',c:fr?'The dough stays in the fridge until the oven is hot.':'The dough should be looking puffy and wobble when nudged.',e:t=>t+60*M},
+  {id:'bake',ph:'bake',t:'Score and bake',k:[['230°C','fan'],['25 min','lid on']],a:'Turn out onto the sling. One long score end to end, centred. Lower in and put the lid on.',c:fr?'Straight from the fridge, no warming up.':'Poke test first: the dent should spring back slowly and not fully.',e:t=>t+25*M},
+  {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
+  {id:'off',ph:'bake',t:'Switch off',k:[['10 min','door ajar']],a:'Oven off. Leave the loaf on the shelf with the door open a crack.',c:'',e:t=>t+10*M},
+  {id:'cool',ph:'cool',t:'Out to cool',k:[['60 min','on a rack']],a:'Onto a rack. Give it at least an hour before cutting.',c:'',e:t=>t+60*M},
+  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',e:t=>t}];
 }
 function starterItems(p){return[
-  {id:'feed',ph:'starter',t:'Feed the starter',k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. If the jar is nearly empty, keep all of it. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',w:(t,T)=>Math.round(150*P(T))},
-  {id:'fridge',ph:'starter',t:'Back in the fridge',k:[['Lid','on']],a:'Once it is bubbly and has risen by about half, put the lid on and put it back in the fridge.',c:'Baking in the next day? Leave it out to double instead.',w:()=>7*1440}];}
+  {id:'feed',ph:'starter',t:'Feed the starter',k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. If the jar is nearly empty, keep all of it. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',e:t=>solve(p,t,150,rate)},
+  {id:'fridge',ph:'starter',t:'Back in the fridge',k:[['Lid','on']],a:'Once it is bubbly and has risen by about half, put the lid on and put it back in the fridge.',c:'Baking in the next day? Leave it out to double instead.',e:t=>t+7*1440*M}];}
 
-function temps(p,it){const Ts={};let prev=null;for(const x of it){const v=p.temps&&p.temps[x.id];const T=v==null?(prev??p.temp):v==='std'?p.temp:+v;Ts[x.id]=T;prev=T}return Ts}
+/* ---------- flavour: plain, a subtle twist or something bold, worked into the right steps ---------- */
+const LAM=(what)=>`Instead of a normal fold, laminate: wet the worktop, gently stretch the dough out into a thin rectangle, scatter over ${what}, fold it up like a letter, roll it up and pop it back in the bowl.`;
+const FLAV={
+  honey:{mode:'subtle',name:'Honey',blurb:'A hint of sweetness and a darker, more caramelised crust.',adds:[
+    {steps:['mix','f1','f2','f3'],v:(s,n)=>s==='mix'?{k:[[15*n+'g','honey']],a:`Stir ${15*n}g honey into the water along with the starter.`}:{k:[[10*n+'g','honey']],a:`Before this fold, loosen ${10*n}g honey with a teaspoon of warm water and spread it over the dough, then fold it in.`}}]},
+  oil:{mode:'subtle',name:'Olive oil',blurb:'A silkier, slightly richer crumb. Makes it a touch softer.',adds:[
+    {steps:['salt','f1','f2','f3'],v:(s,n)=>s==='salt'?{k:[[15*n+'g','olive oil']],a:`Add ${15*n}g extra virgin olive oil with the salt and squeeze it all in.`}:{k:[[10*n+'g','olive oil']],a:`Drizzle ${10*n}g olive oil over the dough and fold it in.`}}]},
+  grain:{mode:'subtle',name:'Wholemeal and rye',blurb:'Nuttier, deeper flavour and a slightly firmer crumb.',adds:[
+    {steps:['mix'],v:(s,n)=>({k:[[75*n+'g','wholemeal'],[25*n+'g','rye']],a:`Use ${400*n}g strong white, ${75*n}g wholemeal and ${25*n}g rye instead of all white, and add ${10*n}g extra water.`})}]},
+  sesame:{mode:'subtle',name:'Sesame crust',blurb:'A toasty, nutty crust. The crumb stays plain.',adds:[
+    {steps:['shape'],v:(s,n)=>({k:[[40*n+'g','sesame']],a:'After shaping, mist the top with water and roll it in sesame seeds before it goes into the banneton.'})}]},
+  flaky:{mode:'subtle',name:'Flaky salt top',blurb:'Little bursts of salt on the crust. Very subtle.',adds:[
+    {steps:['bake'],v:()=>({k:[['pinch','flaky salt']],a:'Straight after scoring, scatter a pinch of flaky sea salt over the top.'})}]},
+  cheese:{mode:'bold',name:'Cheese and everything',blurb:'Your favourite: pockets of melted cheddar with your everything seasoning.',adds:[
+    {steps:['f1','f2','f3'],v:(s,n)=>({k:[[100*n+'g','cheddar'],[n+' tbsp','everything']],a:LAM(`${100*n}g cubed mature cheddar and ${n} tbsp of your everything seasoning`),replace:1})},
+    {steps:['shape'],v:(s,n)=>({k:[[n+' tbsp','everything']],a:'After shaping, mist the top and roll it in more everything seasoning.'})}]},
+  olive:{mode:'bold',name:'Olive and rosemary',blurb:'Salty olives and fresh rosemary through the crumb.',adds:[
+    {steps:['f1','f2','f3'],v:(s,n)=>({k:[[80*n+'g','olives'],[n+' tbsp','rosemary']],a:LAM(`${80*n}g pitted Kalamata olives (halved and patted very dry) and ${n} tbsp chopped fresh rosemary`),replace:1})}]},
+  seeded:{mode:'bold',name:'Seeded',blurb:'Crunchy toasted seeds inside and out.',adds:[
+    {steps:['f1','f2','f3'],v:(s,n)=>({k:[[60*n+'g','seeds']],a:LAM(`${60*n}g lightly toasted mixed seeds (sunflower, pumpkin, linseed)`),replace:1})},
+    {steps:['shape'],v:(s,n)=>({k:[[30*n+'g','seeds']],a:'After shaping, mist the top and roll it in more seeds.'})}]}
+};
+const STEPNAME={mix:'the mix',salt:'the salt',f1:'fold 1',f2:'fold 2',f3:'the last fold',shape:'shaping',bake:'the bake'};
+function flavourPlan(p,id){ // which step each addition lands on, given where the loaf is now
+  const order=loafItems(p).map(x=>x.id),i=order.indexOf(p.last);
+  return FLAV[id].adds.map(ad=>ad.steps.find(s=>order.indexOf(s)>i)||null);
+}
+function applyFlavour(p,it){
+  const f=p.flavour&&FLAV[p.flavour.id];if(!f)return it;
+  f.adds.forEach((ad,j)=>{const sid=p.flavour.at&&p.flavour.at[j];const x=sid&&it.find(y=>y.id===sid);if(!x)return;
+    const v=ad.v(sid,p.loaves);x.k=x.k.concat(v.k);x.a=v.replace?v.a:/^Before|^Drizzle/.test(v.a)?v.a+' '+x.a:x.a+' '+v.a;x.fl=f.name;
+    if(v.replace)x.k=x.k.filter(t=>t[1]!=='turns')});
+  return it;
+}
+
 function plan(p){
   const now=Date.now();
   if(p.type==='starter'){
-    const it=starterItems(p),R=(x,done,time)=>Object.assign({},x,{done,time}),Ts=temps(p,it),fw=t=>it[0].w(t,Ts.feed,Ts);
-    if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,Ts,rows:[r0,R(it[1],0,now+fw(now)*6e4)],nx:r0}}
-    if(p.last==='feed'){const r1=R(it[1],0,p.at+(fw(p.at)+(p.extra||0))*6e4);return{it,i:0,Ts,rows:[R(it[0],1,p.at),r1],nx:r1}}
-    const r2=R(it[0],0,p.at+(7*1440+(p.extra||0))*6e4);r2.sub='Next feed';return{it,i:1,Ts,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
+    const it=starterItems(p),R=(x,done,time)=>Object.assign({},x,{done,time});
+    if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,rows:[r0,R(it[1],0,it[0].e(now))],nx:r0}}
+    if(p.last==='feed'){const r1=R(it[1],0,it[0].e(p.at)+(p.extra||0)*M);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1}}
+    const r2=R(it[0],0,p.at+(7*1440+(p.extra||0))*M);r2.sub='Next feed';return{it,i:1,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
   }
-  const it=loafItems(p),i=it.findIndex(x=>x.id===p.last),rows=[],Ts=temps(p,it);
+  const it=applyFlavour(p,loafItems(p)),i=it.findIndex(x=>x.id===p.last),rows=[],c={};
   let t=i<0?now:p.at;
   it.forEach((x,k)=>{
-    if(k<i){rows.push(Object.assign({},x,{done:1,time:p.log[x.id]??null}));return}
-    if(k===i){rows.push(Object.assign({},x,{done:1,time:p.log[x.id]??p.at}));t=p.at+(x.w(p.at,Ts[x.id],Ts)+(p.extra||0))*6e4;return}
-    rows.push(Object.assign({},x,{done:0,time:t}));t+=x.w(t,Ts[x.id],Ts)*6e4;
+    if(k<i){const tm=p.log[x.id]??null;rows.push(Object.assign({},x,{done:1,time:tm}));if(tm!=null)c[x.id]=tm;return}
+    if(k===i){const tm=p.log[x.id]??p.at;rows.push(Object.assign({},x,{done:1,time:tm}));c[x.id]=tm;t=x.e(p.at,c)+(p.extra||0)*M;return}
+    rows.push(Object.assign({},x,{done:0,time:t}));c[x.id]=t;t=x.e(t,c);
   });
-  return{it,i,Ts,rows,nx:rows[i+1]};
+  return{it,i,rows,nx:rows[i+1]};
 }
 
 /* ---------- data ---------- */
@@ -391,7 +459,7 @@ try{me=localStorage.getItem('bazza-me')}catch(e){}
 const LK='bazza-v2';
 function local(){try{return JSON.parse(localStorage.getItem(LK))}catch(e){return null}}
 function keepLocal(){try{localStorage.setItem(LK,JSON.stringify(D))}catch(e){}}
-D=local()||seed();
+D=local()||seed();D.projects.forEach(norm);
 
 async function api(method,body){const r=await fetch('/api/state',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});return{status:r.status,json:await r.json().catch(()=>({}))}}
 let busy=false,queue=[];
@@ -405,7 +473,7 @@ async function flush(){
   const fns=queue.splice(0);
   try{
     let r=await api('PUT',{ver,data:D});
-    for(let k=0;k<3&&r.status===409;k++){D=r.json.data||D;ver=r.json.ver;fns.forEach(f=>f(D));r=await api('PUT',{ver,data:D})}
+    for(let k=0;k<3&&r.status===409;k++){D=r.json.data||D;D.projects.forEach(norm);ver=r.json.ver;fns.forEach(f=>f(D));r=await api('PUT',{ver,data:D})}
     if(r.status===200){ver=r.json.ver;setSync('Synced')}else setSync('Not synced')
   }catch(e){setSync('Offline')}
   keepLocal();busy=false;render();if(queue.length)flush();
@@ -417,7 +485,7 @@ async function pull(){
     if(r.status!==200)return;
     online=true;$('banner').hidden=true;
     if(!r.json.data){const s=await api('PUT',{ver:r.json.ver,data:D});if(s.status===200)ver=s.json.ver;setSync('Synced');return}
-    if(r.json.ver!==ver){ver=r.json.ver;D=r.json.data;keepLocal();render()}
+    if(r.json.ver!==ver){ver=r.json.ver;D=r.json.data;D.projects.forEach(norm);keepLocal();render()}
     setSync('Synced');
   }catch(e){setSync('Offline')}
 }
@@ -489,11 +557,11 @@ function renderProj(p){
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
     $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;
   }
-  renderWhere(p,i,nx,fr);
+  renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true);
   const last=$('nLast');last.textContent=i<0?'':'Last: '+(rows.filter(r=>r.done).pop()||{t:''}).t.toLowerCase()+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+NAMES[p.by[p.last]]:'')+(p.extra?', plus '+p.extra+' min':'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
-  const Tn=plan(p).Ts[p.last]??p.temp;$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':'Same day'} · ${NAMES[p.owner]}`:`${Tn}°C · ${NAMES[p.owner]}`;
+  const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':'Same day'} · ${NAMES[p.owner]}`:`${Tn}°C · ${NAMES[p.owner]}`;
   $('sumH').textContent=isL?'This bake':'The jar';
   const g=id=>rows.find(r=>r.id===id);let o='';
   if(isL){const sh=g('shape'),bk=g('bake'),cl=g('cool');
@@ -501,7 +569,7 @@ function renderProj(p){
     if(fr&&sh.time&&bk.time){const h=(bk.time-sh.time)/36e5-.5;o+=`<div><span>In the fridge</span><b>${Math.round(h*2)/2} h</b>${h<8?'<span class="warn">Under 8 h</span>':h>16?'<span class="warn">Over 16 h</span>':''}</div>`}
   }else{o=`<div><span>Last fed</span><b>${p.log.feed?fmt(p.log.feed):'–'}</b></div><div><span>${p.last==='fridge'?'Next feed':'Fridge'}</span><b>${nx?fmt(nx.time):'–'}</b></div>`}
   $('sum').innerHTML=o;$('track').hidden=!isL;
-  $('steps').innerHTML=rows.map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+NAMES[p.by[r.id]]:'Done'):isN?'Up next':r.sub||'';
+  $('steps').innerHTML=rows.map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+NAMES[p.by[r.id]]:'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
   $('recipe').innerHTML=isL?recipe(p):`<tr><td class="s" colspan="2">Each feed</td></tr><tr><td>Starter</td><td class="n">25g</td></tr><tr><td>Strong white flour</td><td class="n">50g</td></tr><tr><td>Water at 27°C</td><td class="n">50g</td></tr><tr><td>Ratio</td><td class="n">1 : 2 : 2</td></tr>`;
   $('tipList').innerHTML=TIPS[p.type].map(t=>`<li>${esc(t)}</li>`).join('');
@@ -509,20 +577,43 @@ function renderProj(p){
   if(isL)draw(rows,p);
 }
 const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'Living room','20°'],[23,'Warm spot','23°'],[25,'Microwave and mug','25°']];
+const flUi={};
+function renderFlav(p,i,nx){
+  const order=loafItems(p).map(x=>x.id),open=p.type==='loaf'&&nx&&i<order.indexOf('shape');
+  const f=p.flavour;$('flav').hidden=!(open&&!f);
+  $('flChip').hidden=!(p.type==='loaf'&&f);
+  if(f){const F=FLAV[f.id];$('flName').textContent=F?'Flavour: '+F.name+(f.at&&f.at[0]?', goes in at '+STEPNAME[f.at[0]]:''):'Flavour: plain';$('flChange').hidden=!open}
+  if(!open||f)return;
+  const m=flUi[p.id];for(const b of $('flMode').children)b.setAttribute('aria-pressed',b.dataset.m===m);
+  $('flList').innerHTML=!m||m==='plain'?'':Object.entries(FLAV).filter(([,F])=>F.mode===m).map(([id,F])=>{const at=flavourPlan(p,id),first=at[0];
+    return `<button type="button" class="fo" data-f="${id}"${first?'':' disabled'}><b>${F.name}</b><span>${F.blurb}</span><i>${first?'Goes in at '+STEPNAME[first]+(at[1]?', then '+STEPNAME[at[1]]:''):'Too late for this loaf: it goes in at '+STEPNAME[F.adds[0].steps[0]]}</i></button>`}).join('');
+}
+let moved=null;
 function renderWhere(p,i,nx,fr){
   const on=nx&&i>=0&&(p.type==='starter'?p.last==='feed':['feed','mix','salt','f1','f2','f3'].includes(p.last)||(p.last==='shape'&&!fr));
   $('where').hidden=!on;if(!on)return;
-  const {it,Ts}=plan(p),T=Ts[p.last],ex=p.temps&&p.temps[p.last];let src=ex;
-  if(src==null){for(const x of it){if(x.id===p.last)break;const v=p.temps&&p.temps[x.id];if(v!=null)src=v}}
-  const sel=src==null?'std':String(src),carry=ex==null;
+  const now=Date.now(),T=Tat(p,now),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],sel=e?String(e.v):'std';
   $('wChips').innerHTML=WH.map(([v,l,d])=>`<button type="button" data-w="${v}" aria-pressed="${sel===String(v)}">${l}${d?'<b>'+d+'</b>':''}</button>`).join('');
   let o='';for(let t=4;t<=30;t++)o+=`<option value="${t}"${T===t?' selected':''}>${t}°C</option>`;$('wSel').innerHTML=o;
-  $('wNote').textContent=(sel==='std'?`Timings use your standard ${p.temp}°C`:`Timings worked out for ${T}°C`)+(carry&&src!=null?', carried on from the last step. Tap if it has moved.':'.');
+  if(moved&&moved.pid===p.id&&now-moved.at<5*M){$('wNote').textContent=moved.text;return}
+  const prev=tl.length>1?tl[tl.length-2]:null;
+  $('wNote').textContent=!e?`Using your standard ${p.temp}°C. Tap where it is and the times update from now.`:`${T}°C since ${fmt(e.t)}${prev?`, ${Tval(p,prev.v)}°C before that`:''}. Times count how long it spent at each temperature.`;
 }
+function setTemp(v){
+  const p=byId(cur);if(!p)return;const before=plan(p),now=Date.now();
+  upd(q=>{q.tl=(q.tl||[]).slice();const l=q.tl[q.tl.length-1];if(l&&now-l.t<2*M&&l.t<=now)l.v=v;else q.tl.push({t:now,v})});
+  const after=plan(byId(cur)),pick=(pl,id)=>pl.rows.find(r=>r.id===id&&!r.done),parts=[];
+  const nb=before.nx,na=after.nx;
+  if(nb&&na&&Math.abs(na.time-nb.time)>=M)parts.push(`${na.t}${na.sub&&na.id[0]==='f'?' ('+na.sub.toLowerCase()+')':''} now ${fmt(na.time)}, was ${fmt(nb.time)}`);
+  for(const id of ['shape','bake','fridge']){const b=pick(before,id),a=pick(after,id);if(a&&b&&a!==na&&a.id!==(na&&na.id)&&Math.abs(a.time-b.time)>=M)parts.push(`${a.t} now ${fmt(a.time)}, was ${fmt(b.time)}`)}
+  moved={pid:p.id,at:now,text:parts.length?parts.join('. ')+'.':'No change to the times.'};render();
+}
+function flavRecipe(p){const f=p.flavour&&FLAV[p.flavour.id];if(!f)return'';const r=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;let o=`<tr><td class="s" colspan="2">Flavour: ${f.name}</td></tr>`;
+  f.adds.forEach((ad,j)=>{const sid=p.flavour.at&&p.flavour.at[j];if(!sid)return;ad.v(sid,p.loaves).k.forEach(([a,b])=>{o+=r(b.charAt(0).toUpperCase()+b.slice(1)+', at '+STEPNAME[sid],a)})});return o}
 function recipe(p){
   const n=p.loaves,sf=sfOf(n),r=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;
   return `<tr><td class="s" colspan="2">Starter feed, the night before</td></tr>`+r('Starter',sf+'g')+r('Strong white flour',sf*2+'g')+r('Water at 27°C',sf*2+'g')+
-  `<tr><td class="s" colspan="2">Dough${n>1?', '+n+' loaves':''}</td></tr>`+r('Water at 28°C',350*n+'g')+r('Starter',100*n+'g')+r('Strong white flour',500*n+'g')+r('Salt',10*n+'g')+r('Water with the salt, 28°C','about '+10*n+'g')+r('Hydration','70%');
+  `<tr><td class="s" colspan="2">Dough${n>1?', '+n+' loaves':''}</td></tr>`+r('Water at 28°C',350*n+'g')+r('Starter',100*n+'g')+r('Strong white flour',500*n+'g')+r('Salt',10*n+'g')+r('Water with the salt, 28°C','about '+10*n+'g')+r('Hydration','70%')+flavRecipe(p);
 }
 const track=$('track');
 const SC={starter:'#e9d6a3',dough:'#e2b56d',proof:'#c08850',bake:'#7d4219',cool:'#d4cdc3'};
@@ -581,8 +672,11 @@ const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p
 
 $('done').onclick=()=>markDone(Date.now());
 $('steps').onclick=e=>{if(e.target.closest('[data-done]'))markDone(Date.now())};
-$('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const v=b.dataset.w==='std'?'std':+b.dataset.w;upd(q=>{q.temps=Object.assign({},q.temps,{[q.last]:v})})};
-$('wSel').onchange=e=>{const v=+e.target.value;upd(q=>{q.temps=Object.assign({},q.temps,{[q.last]:v})})};
+$('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setTemp(b.dataset.w==='std'?'std':+b.dataset.w)};
+$('wSel').onchange=e=>setTemp(+e.target.value);
+$('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
+$('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=flavourPlan(byId(cur),id);upd(q=>{q.flavour={id,at}})};
+$('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
 $('later').onclick=()=>upd(q=>{q.extra=(q.extra||0)+30});
 $('earlier').onclick=()=>open('earlier');
 $('editBtn').onclick=()=>open('edit');
