@@ -47,16 +47,17 @@ async function secret() {
 }
 
 // Send to every saved phone of one person; forget phones that have gone.
-async function pushTo(person, payload) {
+async function pushTo(kid, person, payload) {
   await vapid();
-  const subs = (await redis(['HGETALL', 'bb:subs:' + person])) || [];
+  const key = 'k:' + kid + ':subs:' + person;
+  const subs = (await redis(['HGETALL', key])) || [];
   let sent = 0;
   for (let i = 0; i < subs.length; i += 2) {
     try {
       await webpush.sendNotification(JSON.parse(subs[i + 1]), JSON.stringify(payload), { TTL: 3600, urgency: 'high' });
       sent++;
     } catch (e) {
-      if (e.statusCode === 404 || e.statusCode === 410) await redis(['HDEL', 'bb:subs:' + person, subs[i]]);
+      if (e.statusCode === 404 || e.statusCode === 410) await redis(['HDEL', key, subs[i]]);
     }
   }
   return sent;
@@ -67,6 +68,13 @@ async function body(req) {
   if (typeof b === 'string') b = JSON.parse(b || '{}');
   return b || {};
 }
-const PEOPLE = ['baz', 'bel'];
+const personOk = (p) => typeof p === 'string' && /^[a-z0-9_-]{1,24}$/.test(p);
+const kidOk = (k) => typeof k === 'string' && /^[a-z0-9]{8,16}$/.test(k);
+// a kitchen must exist before anything is stored against it
+async function kitchen(req) {
+  const k = (req.query && req.query.k) || (req.body && typeof req.body === 'object' && req.body.k);
+  if (!kidOk(k)) return null;
+  return (await redis(['SISMEMBER', 'bb:kitchens', k])) ? k : null;
+}
 
-module.exports = { redis, vapid, secret, pushTo, body, PEOPLE, QSTASH_TOKEN, QSTASH_URL };
+module.exports = { redis, vapid, secret, pushTo, body, personOk, kidOk, kitchen, QSTASH_TOKEN, QSTASH_URL };

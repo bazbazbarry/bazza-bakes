@@ -51,6 +51,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:10px;font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .mark{height:44px;width:auto;transform-origin:50% 96%}
+.bt{display:flex;flex-direction:column;min-width:0}
+.bt small{font-family:Poppins,sans-serif;font-size:11px;font-weight:500;color:var(--red);letter-spacing:0;line-height:1.2}
+.bt span{font-size:26px;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(100vw - 210px)}
 .brand:active .mark{animation:juggle .7s ease-out}
 .rt{display:flex;align-items:center;gap:12px}
 .sync{font-size:12px;color:var(--soft);margin:0}
@@ -59,11 +62,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;background:var(--ink);flex:none}
 .av.bel{background:var(--red)}
 #meBtn{padding:0 14px 0 9px}
-@media(max-width:520px){.sync{display:none}.brand{font-size:26px}}
+@media(max-width:520px){.sync{display:none}.bt span{font-size:23px}}
 </style>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#"><img class="mark" src="/baz.png" alt="">Bazza Bakes</a>
+    <a class="brand" href="#"><img class="mark" src="/baz.png" alt=""><span class="bt"><small>Bazza Bakes</small><span id="kTitle">Your kitchen</span></span></a>
     <div class="rt">
       <p class="sync" id="sync"></p>
       <button class="pill" id="meBtn" type="button" aria-label="Who's baking"><span class="av" id="meAv">B</span><span id="meName">Baz</span></button>
@@ -98,13 +101,61 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rc button{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;min-height:36px}
 .banner{margin:0 0 18px;padding:12px 16px;border-radius:14px;background:var(--wash);font-size:13px;color:var(--soft)}
 </style>
-<main id="home" class="wrap home">
+<style>
+.start{min-height:100svh;padding-top:calc(24px + env(safe-area-inset-top));display:flex;flex-direction:column;justify-content:center;padding-top:8px;padding-bottom:48px;max-width:520px}
+.start img{width:120px;margin:0 0 14px -6px}
+.start .ey{margin:0;font-size:12px;font-weight:600;color:var(--red)}
+.start h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,12vw,60px);line-height:1;letter-spacing:-.01em;margin:4px 0 10px}
+.start .lede{margin:0 0 24px;color:var(--soft);font-size:15px;max-width:40ch}
+.start label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:0 0 8px}
+.start input{width:100%;min-height:52px;padding:0 16px;border:0;border-radius:14px;background:var(--wash);font-size:16px;margin-bottom:10px}
+.start .addp{background:none;border:0;padding:0;min-height:36px;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-bottom:18px}
+.start .go{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:16px;font-weight:500;box-shadow:0 8px 20px rgba(207,42,39,.25)}
+.start .or{margin:30px 0 12px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
+.start .jrow{display:flex;gap:8px}.start .jrow input{margin:0}
+.start .jrow button{flex:none;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500}
+.start .count{margin:26px 0 0;font-size:13px;color:var(--soft)}
+.start .err{margin:8px 0 0;font-size:13px;color:var(--late)}
+</style>
+<main id="start" class="wrap start" hidden>
+  <img src="/baz.png" alt="">
+  <p class="ey">Bazza Bakes</p>
+  <h1>Start your kitchen</h1>
+  <p class="lede">Plan every loaf from feeding the starter to the first slice, with timings that follow your kitchen and alerts when each step is due.</p>
+  <label for="sName">Name your kitchen</label>
+  <input id="sName" placeholder="Catherine's kitchen" autocomplete="off" maxlength="40">
+  <label for="sP0">Who's baking?</label>
+  <div id="sPeople"><input class="sp" id="sP0" placeholder="Your name" autocomplete="given-name" maxlength="20"></div>
+  <button class="addp" id="sAdd" type="button">+ Add another baker</button>
+  <button class="go" id="sGo" type="button">Start baking</button>
+  <p class="err" id="sErr" hidden></p>
+  <p class="or">Got a link or code from someone? Join their kitchen.</p>
+  <div class="jrow"><input id="jCode" placeholder="Paste the link or code" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="jGo" type="button">Join</button></div>
+  <p class="err" id="jErr" hidden></p>
+  <p class="count" id="sCount"></p>
+</main>
+<main id="home" class="wrap home" hidden>
   <div class="hh"><h1 id="hello">Hello</h1><p id="hSub"></p></div>
   <p class="banner" id="banner" hidden>Shared sync isn't connected yet, so bakes are saved on this phone only.</p>
   <div class="cards" id="cards"></div>
   <div class="addrow"><button class="addb" id="newLoaf" type="button">+ Start a new loaf</button></div>
   <section class="recent" id="recent" hidden><h2>Recent bakes</h2><div id="recentList"></div></section>
+  <section class="comm" id="comm" hidden>
+    <h2>Bazza Bakes community</h2>
+    <div class="cstats" id="cStats"></div>
+    <div id="cList"></div>
+  </section>
 </main>
+<style>
+.comm{margin-top:40px}
+.comm h2{font-size:17px;margin-bottom:12px}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:10px;margin-bottom:12px}
+.cstats div{background:var(--wash);border-radius:16px;padding:12px 14px}
+.cstats b{display:block;font-size:24px;font-weight:500;line-height:1.1}
+.cstats span{font-size:12px;color:var(--soft)}
+.ck{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ck b{font-weight:500}.ck span{color:var(--soft);font-size:13px;text-align:right;white-space:nowrap}
+</style>
 
 <style>
 .crumb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:14px}
@@ -309,6 +360,9 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 .save{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px}
 .del{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:999px;background:transparent;color:var(--late);font-size:14px}
 .small{margin:8px 0 0;font-size:12px;color:var(--soft)}
+.wrapg{flex-wrap:wrap;border-radius:22px}
+.kp{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.kp input{flex:1;width:auto;min-height:44px}
 .pstate{margin:0;font-size:14px}
 .guide{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--wash);font-size:13px}
 .guide p{margin:0 0 6px}.guide ol{margin:0;padding-left:18px}.guide li{margin:3px 0}
@@ -327,7 +381,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
   <div class="sh"><h2 id="shT">Settings</h2><button class="x" id="shX" type="button" aria-label="Close">×</button></div>
   <div id="mSet">
     <div class="f"><label for="pNameIn">Name</label><input type="text" id="pNameIn" autocomplete="off"></div>
-    <div class="f"><span>Looked after by</span><div class="sg" id="owner"><button type="button" data-v="baz">Baz</button><button type="button" data-v="bel">Bels</button></div><p class="small">Their phone gets the alerts for this one.</p></div>
+    <div class="f"><span>Looked after by</span><div class="sg wrapg" id="owner"></div><p class="small">Their phone gets the alerts for this one.</p></div>
     <div class="f">
       <label for="temp">Standard room temperature</label>
       <div class="row"><span class="tval" id="tVal">20°C</span><input type="range" id="temp" min="4" max="28" step="0.5" value="20"></div>
@@ -348,7 +402,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
     <p class="small">Every time after this moves to match.</p>
   </div>
   <div id="mMe" hidden>
-    <div class="f"><span>Who's using this phone?</span><div class="sg" id="who"><button type="button" data-v="baz">Baz</button><button type="button" data-v="bel">Bels</button></div></div>
+    <div class="f"><span>Who's using this phone?</span><div class="sg wrapg" id="who"></div></div>
     <div class="f" id="pushF">
       <span>Alerts on this phone</span>
       <p class="pstate" id="pState">Checking...</p>
@@ -361,6 +415,17 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
       <p class="small" id="aStat"></p>
       <div class="row" style="margin-top:12px"><button class="chip" type="button" id="chimeT">Hear the in-app chime</button></div>
       <p class="small">With the app open on screen, it rings when a step is due. Your phone's silent switch mutes it.</p>
+    </div>
+    <div class="f kit">
+      <label for="kName">Kitchen name</label>
+      <input type="text" id="kName" maxlength="40" autocomplete="off">
+      <span style="margin-top:16px">Bakers</span>
+      <div id="kPeople"></div>
+      <div class="row" style="margin-top:8px"><input type="text" id="kNew" placeholder="Add a baker" maxlength="20" autocomplete="off" style="flex:1;width:auto"><button class="chip" type="button" id="kAdd">Add</button></div>
+      <span style="margin-top:16px">Share this kitchen</span>
+      <p class="small" style="margin:0 0 8px">Anyone with this link can join and see your bakes.</p>
+      <div class="row"><input type="text" id="kLink" readonly style="flex:1;width:auto;font-size:13px"><button class="chip" type="button" id="kCopy">Copy</button><button class="chip" type="button" id="kShare">Share</button></div>
+      <p class="small" id="kCode"></p>
     </div>
     <button class="save" type="button" data-close>Done</button>
   </div>
@@ -381,7 +446,10 @@ function fmt(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateS
 function dur(m){m=Math.round(Math.abs(m));if(m>=2880)return Math.round(m/1440)+' days';const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):r+' min'}
 function nextAt(v,after){const[h,m]=v.split(':').map(Number);const d=new Date(after);d.setHours(h,m,0,0);while(+d<after)d.setDate(d.getDate()+1);return +d}
 const sfOf=n=>Math.ceil((n*100+25)/25)*5;
-const NAMES={baz:'Baz',bel:'Bels'};
+const AVC=['#1b1b1b','#cf2a27','#8a4b22','#1f3a5f','#5b6b3a'];
+const nm=id=>(D&&D.people&&D.people[id]&&D.people[id].name)||'Someone';
+const avc=id=>AVC[Math.max(0,Object.keys((D&&D.people)||{}).indexOf(id))%AVC.length];
+const av=(id,cls='av')=>`<span class="${cls}" style="background:${avc(id)}">${esc(nm(id).charAt(0).toUpperCase())}</span>`;
 const IC={
  starter:'<path d="M8 4h8M7 7h10v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 12c2 1 4 1 5 0s3-1 5 0" fill="none" stroke="currentColor" stroke-width="1.6"/>',
  dough:'<path d="M3 11h18a9 7 0 0 1-18 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 11c0-3 2-5 5-5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
@@ -489,23 +557,21 @@ function plan(p){
 
 /* ---------- data ---------- */
 function blankLoaf(owner){const d=new Date();return{id:'l'+Date.now().toString(36),type:'loaf',name:d.toLocaleDateString('en-GB',{weekday:'long'})+' loaf',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},temp:20,route:'same',bakeAt:'08:00',loaves:1,notes:'',extra:0}}
-function seed(){
-  const d={v:2,people:{baz:{on:false,topic:''},bel:{on:false,topic:''}},projects:[]};
-  const l=blankLoaf('baz');l.name='Sunday loaf';
-  try{const o=JSON.parse(localStorage.getItem('sourdough-planner-v1'));if(o&&o.v===1){Object.assign(l,{last:o.last,at:o.at,log:o.log||{},temp:o.temp,route:o.route,bakeAt:o.bakeAt,loaves:o.loaves,notes:o.notes||'',extra:o.extra||0})}}catch(e){}
-  if(!l.last){const m=new Date();m.setHours(8,41,0,0);const f=new Date(m);f.setDate(f.getDate()-1);f.setHours(22,0,0,0);Object.assign(l,{last:'mix',at:+m,log:{feed:+f,mix:+m}})}
-  d.projects.push(l);
-  d.projects.push({id:'starter',type:'starter',name:'The starter',created:Date.now(),owner:'baz',last:null,at:Date.now(),log:{},by:{},temp:20,notes:'Nearly empty after this morning\'s loaf.',extra:0});
-  return d;
-}
+// The kitchen this phone belongs to comes from the link (?k=...) or what this phone remembers
+const qs=new URLSearchParams(location.search);let KID=qs.get('k');
+try{if(KID)localStorage.setItem('bazza-kid',KID);else KID=localStorage.getItem('bazza-kid')}catch(e){}
+if(KID&&qs.get('k')!==KID)history.replaceState(null,'','/?k='+KID+location.hash); // keep the kitchen in the address so Add to Home Screen keeps it
+const kq=()=>'?k='+encodeURIComponent(KID||'');
+const hasLegacy=(()=>{try{return !!(localStorage.getItem('bazza-v2')||localStorage.getItem('sourdough-planner-v1'))}catch(e){return false}})();
+function starterFor(owner){return{id:'starter',type:'starter',name:'The starter',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},temp:20,notes:'',extra:0}}
 let D=null,ver=0,online=false,me=null,U=null,cur=null;
-try{me=localStorage.getItem('bazza-me')}catch(e){}
-const LK='bazza-v2';
-function local(){try{return JSON.parse(localStorage.getItem(LK))}catch(e){return null}}
-function keepLocal(){try{localStorage.setItem(LK,JSON.stringify(D))}catch(e){}}
-D=local()||seed();D.projects.forEach(norm);
+const LK=()=>'bazza-k-'+KID;
+function local(){try{return JSON.parse(localStorage.getItem(LK())||localStorage.getItem('bazza-v2'))}catch(e){return null}}
+function keepLocal(){try{if(KID&&D)localStorage.setItem(LK(),JSON.stringify(D))}catch(e){}}
+function loadMe(){try{me=localStorage.getItem('bazza-me-'+KID)||localStorage.getItem('bazza-me')}catch(e){}if(me&&D&&D.people&&!D.people[me])me=null}
+function setMe(v){me=v;try{localStorage.setItem('bazza-me-'+KID,v)}catch(e){}}
 
-async function api(method,body){const r=await fetch('/api/state',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});return{status:r.status,json:await r.json().catch(()=>({}))}}
+async function api(method,body){const r=await fetch('/api/state'+kq(),{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});return{status:r.status,json:await r.json().catch(()=>({}))}}
 let busy=false,queue=[];
 function act(fn){
   U=JSON.stringify(D);fn(D);keepLocal();render();
@@ -523,13 +589,14 @@ async function flush(){
   keepLocal();busy=false;render();if(queue.length)flush();
 }
 async function pull(){
-  if(busy||queue.length||document.hidden)return;
+  if(!KID||busy||queue.length||document.hidden)return;
   try{const r=await api('GET');
+    if(r.status===404){try{localStorage.removeItem('bazza-kid')}catch(e){}KID=null;showStart();return}
     if(r.status===503){online=false;$('banner').hidden=false;return}
     if(r.status!==200)return;
     online=true;$('banner').hidden=true;
     if(!r.json.data){const s=await api('PUT',{ver:r.json.ver,data:D});if(s.status===200)ver=s.json.ver;setSync('Synced');return}
-    if(r.json.ver!==ver){ver=r.json.ver;D=r.json.data;D.projects.forEach(norm);keepLocal();render()}
+    if(r.json.ver!==ver){ver=r.json.ver;D=r.json.data;D.projects.forEach(norm);D.people=D.people||{};keepLocal();loadMe();render()}
     setSync('Synced');
   }catch(e){setSync('Offline')}
 }
@@ -621,9 +688,11 @@ function look(p){
 
 /* ---------- views ---------- */
 const byId=id=>D.projects.find(p=>p.id===id);
-function route(){if(typeof fabState==='function')setTimeout(fabState,0);const h=location.hash.slice(1);cur=h.startsWith('p-')&&byId(h.slice(2))?h.slice(2):null;document.body.classList.toggle('inproj',!!cur);$('home').hidden=!!cur;$('proj').hidden=!cur;render();window.scrollTo(0,0)}
+function route(){if(!D||!KID)return;if(typeof fabState==='function')setTimeout(fabState,0);const h=location.hash.slice(1);cur=h.startsWith('p-')&&byId(h.slice(2))?h.slice(2):null;document.body.classList.toggle('inproj',!!cur);$('home').hidden=!!cur;$('proj').hidden=!cur;render();window.scrollTo(0,0)}
 function render(){
-  $('meAv').textContent=me?NAMES[me][0]:'?';$('meAv').classList.toggle('bel',me==='bel');$('meName').textContent=me?NAMES[me]:'Who are you?';
+  if(!D||!KID)return;
+  $('kTitle').textContent=(D.kitchen&&D.kitchen.name)||'Your kitchen';document.title=((D.kitchen&&D.kitchen.name)||'')+' · Bazza Bakes';
+  $('meAv').textContent=me?nm(me).charAt(0).toUpperCase():'?';$('meAv').style.background=me?avc(me):'';$('meName').textContent=me?nm(me):'Who are you?';
   if(cur&&!byId(cur)){location.hash='';return}
   cur?renderProj(byId(cur)):renderHome();
   syncAlerts();
@@ -636,17 +705,17 @@ function status(p){
   return{line:'Next: '+nx.t.toLowerCase()+(nx.sub&&nx.id[0]==='f'?' ('+nx.sub.toLowerCase()+')':''),b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late};
 }
 function renderHome(){
-  const h=new Date().getHours();$('hello').textContent=(h<12?'Morning':h<18?'Afternoon':'Evening')+(me?', '+NAMES[me]:'');
+  const h=new Date().getHours();$('hello').textContent=(h<12?'Morning':h<18?'Afternoon':'Evening')+(me?', '+nm(me):'');
   const live=D.projects.filter(p=>p.type==='starter'||plan(p).nx),done=D.projects.filter(p=>p.type==='loaf'&&!plan(p).nx);
   live.sort((a,b)=>(a.type==='starter')-(b.type==='starter')||(plan(a).nx.time-plan(b).nx.time));
   const nl=live.filter(p=>p.type==='loaf').length;$('hSub').textContent=nl?nl+(nl>1?' loaves':' loaf')+' on the go':'Nothing in the oven. Time to start one?';
-  $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span><span class="own"><span class="av${p.owner==='bel'?' bel':''}">${NAMES[p.owner][0]}</span>${NAMES[p.owner]}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
+  $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span><span class="own">${av(p.owner)}${esc(nm(p.owner))}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
   $('recent').hidden=!done.length;
   $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>`<div class="rc"><div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>Out ${fmt(p.log.cool||p.at)}</span></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`).join('');
 }
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';
-  $('pName').textContent=p.name+' · looked after by '+NAMES[p.owner];
+  $('pName').textContent=p.name+' · looked after by '+nm(p.owner);
   const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
@@ -663,9 +732,9 @@ function renderProj(p){
   }
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
-  const last=$('nLast');last.textContent=i<0?'':'Last: '+(rows.filter(r=>r.done).pop()||{t:''}).t.toLowerCase()+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+NAMES[p.by[p.last]]:'')+(p.extra?', plus '+p.extra+' min':'');
+  const last=$('nLast');last.textContent=i<0?'':'Last: '+(rows.filter(r=>r.done).pop()||{t:''}).t.toLowerCase()+' at '+fmt(p.at)+(p.by&&p.by[p.last]?' by '+nm(p.by[p.last]):'')+(p.extra?', plus '+p.extra+' min':'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
-  const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':'Same day'} · ${NAMES[p.owner]}`:`${Tn}°C · ${NAMES[p.owner]}`;
+  const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':'Same day'} · ${nm(p.owner)}`:`${Tn}°C · ${nm(p.owner)}`;
   $('sumH').textContent=isL?'This bake':'The jar';
   const g=id=>rows.find(r=>r.id===id);let o='';
   if(isL){const sh=g('shape'),bk=g('bake'),cl=g('cool');
@@ -673,7 +742,7 @@ function renderProj(p){
     if(fr&&sh.time&&bk.time){const h=(bk.time-sh.time)/36e5-.5;o+=`<div><span>In the fridge</span><b>${Math.round(h*2)/2} h</b>${h<8?'<span class="warn">Under 8 h</span>':h>16?'<span class="warn">Over 16 h</span>':''}</div>`}
   }else{o=`<div><span>Last fed</span><b>${p.log.feed?fmt(p.log.feed):'–'}</b></div><div><span>${p.last==='fridge'?'Next feed':'Fridge'}</span><b>${nx?fmt(nx.time):'–'}</b></div>`}
   $('sum').innerHTML=o;$('track').hidden=!isL;
-  $('steps').innerHTML=rows.map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+NAMES[p.by[r.id]]:'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
+  $('steps').innerHTML=rows.map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
   $('recipe').innerHTML=isL?recipe(p):`<tr><td class="s" colspan="2">Each feed</td></tr><tr><td>Starter</td><td class="n">25g</td></tr><tr><td>Strong white flour</td><td class="n">50g</td></tr><tr><td>Water at 27°C</td><td class="n">50g</td></tr><tr><td>Ratio</td><td class="n">1 : 2 : 2</td></tr>`;
   $('tipList').innerHTML=TIPS[p.type].map(t=>`<li>${esc(t)}</li>`).join('');
@@ -761,7 +830,7 @@ const ro=new ResizeObserver(()=>{const p=cur&&byId(cur);if(p&&p.type==='loaf')dr
 function markDone(t){
   const p=byId(cur);if(!p)return;const {nx}=plan(p);
   if(!nx){location.hash='';return}
-  const id=nx.id,who=me||'baz';
+  const id=nx.id,who=me||Object.keys(D.people)[0];
   act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;
     if(q.type==='starter'&&id==='feed'){q.log={feed:t};q.by={feed:who}}else{q.log=Object.assign({},q.log,{[id]:t});q.by=Object.assign({},q.by,{[id]:who})}
     q.last=id;q.at=t;q.extra=0});
@@ -785,13 +854,16 @@ function open(mode){
 function close(){sheet.hidden=scrim.hidden=true}
 function fillSet(p){
   $('tVal').textContent=p.temp+'°C';$('temp').value=p.temp;
-  for(const b of $('owner').children)b.setAttribute('aria-pressed',b.dataset.v===p.owner);
+  $('owner').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===p.owner}">${esc(nm(id))}</button>`).join('');
   if(p.type==='loaf'){for(const b of $('route').children)b.setAttribute('aria-pressed',b.dataset.v===p.route);
     for(const b of $('loaves').children)b.setAttribute('aria-pressed',+b.dataset.v===p.loaves);
     $('bakeF').hidden=p.route!=='fridge';$('bakeAt').value=p.bakeAt}
 }
 function fillMe(){
-  for(const b of $('who').children)b.setAttribute('aria-pressed',b.dataset.v===me);
+  $('who').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===me}">${esc(nm(id))}</button>`).join('');
+  if(document.activeElement!==$('kName'))$('kName').value=(D.kitchen&&D.kitchen.name)||'';
+  $('kPeople').innerHTML=Object.keys(D.people).map(id=>`<div class="kp">${av(id)}<input type="text" data-p="${esc(id)}" value="${esc(nm(id))}" maxlength="20" aria-label="Baker name"></div>`).join('');
+  const link=location.origin+'/?k='+KID;$('kLink').value=link;$('kCode').textContent='Kitchen code: '+KID;
   $('pushF').hidden=!me;if(me)pushState();
 }
 const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
@@ -826,15 +898,21 @@ $('bakeAt').onchange=e=>{const v=e.target.value;if(v)upd(q=>{q.bakeAt=v})};
 $('delP').onclick=()=>{if($('delP').textContent!=='Tap again to remove'){$('delP').textContent='Tap again to remove';return}const id=cur;dropAlert(id);close();location.hash='';act(d=>{d.projects=d.projects.filter(x=>x.id!==id)})};
 let nT=null;$('notes').oninput=e=>{const v=e.target.value;clearTimeout(nT);nT=setTimeout(()=>upd(q=>{q.notes=v}),700)};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
-$('eSave').onclick=()=>{const id=$('eStep').value,v=$('eAt').value,t=v?+new Date(v):Date.now(),who=me||'baz',pid=cur;close();
+$('eSave').onclick=()=>{const id=$('eStep').value,v=$('eAt').value,t=v?+new Date(v):Date.now(),who=me||Object.keys(D.people)[0],pid=cur;close();
   act(d=>{const q=d.projects.find(x=>x.id===pid);if(!q)return;
     if(!id){Object.assign(q,{last:null,at:t,log:{},by:{},extra:0});return}
     const it=q.type==='loaf'?loafItems(q):starterItems(q),k=it.findIndex(x=>x.id===id),log={},by={};
     it.forEach((x,j)=>{if(j<k&&q.log[x.id]!=null){log[x.id]=q.log[x.id];if(q.by&&q.by[x.id])by[x.id]=q.by[x.id]}});
     log[id]=t;by[id]=who;Object.assign(q,{last:id,at:t,log,by,extra:0})})};
-$('newLoaf').onclick=()=>{const l=blankLoaf(me||'baz');const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
+$('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{d.projects=d.projects.filter(x=>x.id!==id)})}};
-$('who').onclick=e=>{const v=e.target.dataset.v;if(!v)return;me=v;try{localStorage.setItem('bazza-me',v)}catch(x){}fillMe();render();refreshSub()};
+$('who').onclick=e=>{const v=e.target.dataset.v;if(!v)return;setMe(v);fillMe();render();refreshSub()};
+$('kName').onchange=e=>{const v=e.target.value.trim().slice(0,40);if(v)act(d=>{d.kitchen=Object.assign({},d.kitchen,{name:v})})};
+$('kPeople').onchange=e=>{const id=e.target.dataset.p,v=e.target.value.trim().slice(0,20);if(id&&v)act(d=>{d.people[id]=Object.assign({},d.people[id],{name:v})});fillMe()};
+const slug=(n,taken)=>{let b=(n.toLowerCase().replace(/[^a-z0-9]+/g,'')||'baker').slice(0,16),x=b,i=2;while(taken[x])x=b+(i++);return x};
+$('kAdd').onclick=()=>{const v=$('kNew').value.trim().slice(0,20);if(!v)return;const id=slug(v,D.people);act(d=>{d.people[id]={name:v,on:false}});$('kNew').value='';if(!me)setMe(id);fillMe()};
+$('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kLink').value);$('kCopy').textContent='Copied'}catch(e){$('kLink').select()}};
+$('kShare').onclick=async()=>{const url=$('kLink').value,t=`Join ${(D.kitchen&&D.kitchen.name)||'my kitchen'} on Bazza Bakes`;try{if(navigator.share)await navigator.share({title:'Bazza Bakes',text:t,url});else{await navigator.clipboard.writeText(url);$('kShare').textContent='Link copied'}}catch(e){}};
 
 /* ---------- alerts: web push, one scheduled alert per bake, sent to whoever looks after it ---------- */
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -844,13 +922,13 @@ let swReg=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(r=>{swReg=r;refreshSub()}).catch(()=>{});
 function b64(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 async function getSub(){if(!swReg)swReg=await navigator.serviceWorker.ready;return swReg.pushManager.getSubscription()}
-async function refreshSub(){try{if(!me||!canPush||Notification.permission!=='granted')return;const sub=await getSub();if(sub)await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,sub})})}catch(e){}}
+async function refreshSub(){try{if(!me||!canPush||Notification.permission!=='granted')return;const sub=await getSub();if(sub)await fetch('/api/subscribe'+kq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,sub,others:Object.keys(D.people)})})}catch(e){}}
 async function pushState(){
   const st=$('pState'),on=$('pushBtns'),more=$('pushMore');$('iosGuide').hidden=true;on.hidden=false;more.hidden=true;
   if(!canPush){if(isIOS&&!standalone){st.textContent='Not on yet.';$('iosGuide').hidden=false;on.hidden=true}else{st.textContent='This browser can\'t show alerts. Try Safari or Chrome.';on.hidden=true}return}
   if(Notification.permission==='denied'){st.textContent='Alerts are blocked. Turn them on in Settings, Notifications, Bazza Bakes.';on.hidden=true;return}
   let sub=null;try{sub=Notification.permission==='granted'?await getSub():null}catch(e){}
-  if(sub){st.textContent='On. This phone goes off for anything '+NAMES[me]+' looks after.';on.hidden=true;more.hidden=false}else st.textContent='Off on this phone.';
+  if(sub){st.textContent='On. This phone goes off for anything '+nm(me)+' looks after.';on.hidden=true;more.hidden=false}else st.textContent='Off on this phone.';
 }
 $('pushOn').onclick=async()=>{
   if(!me)return;$('aStat').textContent='';
@@ -859,20 +937,20 @@ $('pushOn').onclick=async()=>{
     const k=await (await fetch('/api/push-key')).json();if(!k.key)throw 0;
     const reg=swReg||await navigator.serviceWorker.ready;
     const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});
-    const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,sub})});if(!r.ok)throw 0;
+    const r=await fetch('/api/subscribe'+kq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,sub,others:Object.keys(D.people)})});if(!r.ok)throw 0;
     const m=me;act(d=>{d.people[m].on=true});for(const x in sent)delete sent[x];
     $('aStat').textContent='Done. Tap "Send a test alert" to check.';
   }catch(e){$('aStat').textContent='Could not turn alerts on. Check your connection and try again.'}
   pushState();
 };
-$('pushTest').onclick=async()=>{$('aStat').textContent='Sending...';try{const r=await (await fetch('/api/push-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me})})).json();$('aStat').textContent=r.sent?'Sent. It should pop up in a moment.':'No phones found for '+NAMES[me]+'. Turn alerts on again.'}catch(e){$('aStat').textContent='Could not send'}};
-$('pushOff').onclick=async()=>{try{const sub=await getSub();if(sub){await fetch('/api/subscribe',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,endpoint:sub.endpoint})});await sub.unsubscribe()}}catch(e){}$('aStat').textContent='Turned off on this phone.';pushState()};
+$('pushTest').onclick=async()=>{$('aStat').textContent='Sending...';try{const r=await (await fetch('/api/push-test'+kq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me})})).json();$('aStat').textContent=r.sent?'Sent. It should pop up in a moment.':'No phones found for '+nm(me)+'. Turn alerts on again.'}catch(e){$('aStat').textContent='Could not send'}};
+$('pushOff').onclick=async()=>{try{const sub=await getSub();if(sub){await fetch('/api/subscribe'+kq(),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,endpoint:sub.endpoint})});await sub.unsubscribe()}}catch(e){}$('aStat').textContent='Turned off on this phone.';pushState()};
 
 const sent={};
-function sched(body){return fetch('/api/schedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok)}
+function sched(body){return fetch('/api/schedule'+kq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok)}
 function dropAlert(pid){delete sent[pid];if(online)sched({pid,cancel:true}).catch(()=>{})}
 function syncAlerts(){
-  if(!online)return;const now=Date.now();
+  if(!online||!D)return;const now=Date.now();
   for(const p of D.projects){
     const pp=D.people[p.owner],{i,nx}=plan(p);
     if(pp&&pp.on&&nx&&i>=0&&nx.time>now+20000&&nx.time<now+7*864e5-6e4){
@@ -884,8 +962,8 @@ function syncAlerts(){
 }
 function alertLine(p){const pp=D.people[p.owner],{nx,i}=plan(p),t=$('aLine');
   if(!online){t.textContent='';return}
-  if(!pp||!pp.on){t.textContent='Alerts are off for '+NAMES[p.owner]+'. Tap the name button at the top to turn them on.';return}
-  t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?NAMES[p.owner]+"'s phone will go off at "+fmt(nx.time):''}
+  if(!pp||!pp.on){t.textContent='Alerts are off for '+nm(p.owner)+'. Tap the name button at the top to turn them on.';return}
+  t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?nm(p.owner)+"'s phone will go off at "+fmt(nx.time):''}
 
 /* ---------- in-app chime: an old bakery door bell when a step comes due ---------- */
 let ac=null;
@@ -916,7 +994,7 @@ function chime(){
 $('chimeT').onclick=()=>{unlock();chime()};
 const rung={};let tPid=null,tTimer=null;
 function dueWatch(){
-  if(document.hidden)return;const now=Date.now();
+  if(document.hidden||!D)return;const now=Date.now();
   for(const p of D.projects){const {i,nx}=plan(p);if(!nx||i<0)continue;const key=p.id+'|'+nx.id+'|'+p.at;
     if(nx.time<=now&&now-nx.time<10*6e4&&!rung[key]){rung[key]=1;chime();
       $('tT').textContent=nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('toast').hidden=false;
@@ -928,10 +1006,51 @@ setInterval(dueWatch,5000);
 
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
-route();
-if(!me)open('me');
-pull();
-setInterval(()=>{pull();render()},15000);
+/* ---------- kitchens: start, join, and the community panel ---------- */
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json().catch(()=>({})));
+function showStart(){
+  $('start').hidden=false;$('home').hidden=true;$('proj').hidden=true;document.querySelector('.bar').hidden=true;
+  fetch('/api/stats').then(r=>r.json()).then(j=>{if(j.kitchens)$('sCount').textContent=`${j.kitchens} kitchen${j.kitchens>1?'s are':' is'} baking with Bazza Bakes.`}).catch(()=>{});
+}
+function startApp(){
+  $('start').hidden=true;document.querySelector('.bar').hidden=false;
+  D=local()||{v:3,kitchen:{name:''},people:{},projects:[]};D.people=D.people||{};D.projects.forEach(norm);loadMe();
+  route();pull().then(()=>{loadMe();if(!me&&D&&Object.keys(D.people).length)open('me');community()});
+}
+$('sAdd').onclick=()=>{const n=$('sPeople').children.length;if(n>=5)return;const i=document.createElement('input');i.className='sp';i.placeholder='Another baker';i.maxLength=20;$('sPeople').append(i);i.focus()};
+$('sGo').onclick=async()=>{
+  const name=$('sName').value.trim().slice(0,40),names=[...document.querySelectorAll('.sp')].map(x=>x.value.trim().slice(0,20)).filter(Boolean),err=$('sErr');err.hidden=true;
+  if(!names.length){err.textContent='Add at least your own name.';err.hidden=false;return}
+  $('sGo').disabled=true;$('sGo').textContent='Setting up your kitchen...';
+  try{
+    const j=await post('/api/kitchen',{action:'create',name:name||names[0]+"'s kitchen"});if(!j.k)throw 0;
+    const people={};names.forEach(n=>{people[slug(n,people)]={name:n,on:false}});const first=Object.keys(people)[0];
+    KID=j.k;try{localStorage.setItem('bazza-kid',KID)}catch(e){}
+    D={v:3,kitchen:{name:name||names[0]+"'s kitchen"},people,projects:[starterFor(first)]};
+    const r=await api('PUT',{ver:0,data:D});if(r.status!==200)throw 0;
+    setMe(first);keepLocal();location.replace('/?k='+KID);
+  }catch(e){err.textContent='Could not set up the kitchen. Check your connection and try again.';err.hidden=false;$('sGo').disabled=false;$('sGo').textContent='Start baking'}
+};
+$('jGo').onclick=async()=>{
+  const v=$('jCode').value.trim(),m=v.match(/[?&]k=([a-z0-9]+)/i),k=(m?m[1]:v).toLowerCase().replace(/[^a-z0-9]/g,''),err=$('jErr');err.hidden=true;
+  try{const j=await (await fetch('/api/kitchen?k='+encodeURIComponent(k))).json();if(!j.exists)throw 0;location.replace('/?k='+k)}
+  catch(e){err.textContent="Couldn't find that kitchen. Check the link or code.";err.hidden=false}
+};
+const ago=t=>{const m=(Date.now()-t)/6e4;return m<60?'active just now':m<1440?`active ${Math.round(m/60)} h ago`:`active ${Math.round(m/1440)} d ago`};
+async function community(){
+  try{const j=await (await fetch('/api/stats'+kq())).json();if(!j.list){$('comm').hidden=true;return}
+    $('comm').hidden=false;
+    $('cStats').innerHTML=[[j.kitchens,'kitchens'],[j.bakers,'bakers'],[j.loaves,'loaves baked'],[j.baking,'baking now']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+    $('cList').innerHTML=j.list.map(x=>`<div class="ck"><div><b>${esc(x.name)}</b>${x.mine?' (yours)':''}<br><span style="text-align:left">${x.bakers} baker${x.bakers===1?'':'s'} · ${x.loaves} loa${x.loaves===1?'f':'ves'} baked</span></div><span>${ago(x.last)}</span></div>`).join('');
+  }catch(e){}
+}
+(async()=>{
+  if(!KID&&hasLegacy){try{const j=await post('/api/kitchen',{action:'legacy'});if(j.k){KID=j.k;try{localStorage.setItem('bazza-kid',KID)}catch(e){}history.replaceState(null,'','/?k='+KID+location.hash)}}catch(e){}}
+  if(!KID){showStart();return}
+  startApp();
+})();
+setInterval(()=>{if(KID){pull();render()}},15000);
+setInterval(()=>{if(KID)community()},5*6e4);
 }
 </script>
 </body>

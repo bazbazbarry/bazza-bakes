@@ -1,40 +1,29 @@
-// Shared state for Bazza Bakes: one JSON document in Upstash Redis with a version number.
-// GET returns {ver, data}. PUT {ver, data} saves only if ver still matches, else 409 with the latest.
-// Find the Upstash REST credentials whatever prefix the Vercel integration gave them.
-const envKey = (re) => Object.keys(process.env).find((k) => re.test(k) && !/READ_ONLY/.test(k));
-const URL_ = process.env[envKey(/(KV_REST_API|REDIS_REST)_URL$/)];
-const TOKEN = process.env[envKey(/(KV_REST_API|REDIS_REST)_TOKEN$/)];
+// A kitchen's shared state: one JSON document per kitchen with a version number.
+// GET ?k= returns {ver, data}. PUT ?k= {ver, data} saves only if ver still matches, else 409 with the latest.
+const { redis, kitchen } = require('./_lib');
 const LUA = "local v=tonumber(redis.call('GET',KEYS[2]) or '0') if v~=tonumber(ARGV[1]) then return -1 end redis.call('SET',KEYS[1],ARGV[2]) return redis.call('INCR',KEYS[2])";
 
-async function redis(cmd) {
-  const r = await fetch(URL_, {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
-    body: JSON.stringify(cmd),
-  });
-  const j = await r.json();
-  if (j.error) throw new Error(j.error);
-  return j.result;
-}
-
-async function current() {
-  const [d, v] = await Promise.all([redis(['GET', 'bb:data']), redis(['GET', 'bb:ver'])]);
+async function current(k) {
+  const [d, v] = await Promise.all([redis(['GET', 'k:' + k + ':data']), redis(['GET', 'k:' + k + ':ver'])]);
   return { ver: Number(v || 0), data: d ? JSON.parse(d) : null };
 }
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (!URL_ || !TOKEN) return res.status(503).json({ error: 'no-db' });
   try {
-    if (req.method === 'GET') return res.status(200).json(await current());
+    const k = await kitchen(req);
+    if (!k) return res.status(404).json({ error: 'no-kitchen' });
+    if (req.method === 'GET') return res.status(200).json(await current(k));
     if (req.method === 'PUT') {
       let b = req.body;
       if (typeof b === 'string') b = JSON.parse(b);
       if (!b || typeof b.data !== 'object' || typeof b.ver !== 'number') return res.status(400).json({ error: 'bad-body' });
       const s = JSON.stringify(b.data);
       if (s.length > 200000) return res.status(413).json({ error: 'too-big' });
-      const nv = await redis(['EVAL', LUA, '2', 'bb:data', 'bb:ver', String(b.ver), s]);
-      if (nv === -1) return res.status(409).json(await current());
+      const nv = await redis(['EVAL', LUA, '2', 'k:' + k + ':data', 'k:' + k + ':ver', String(b.ver), s]);
+      if (nv === -1) return res.status(409).json(await current(k));
+      const name = b.data && b.data.kitchen && typeof b.data.kitchen.name === 'string' ? b.data.kitchen.name.slice(0, 60) : '';
+      await redis(['HSET', 'k:' + k + ':meta', 'last', String(Date.now()), 'name', name]);
       return res.status(200).json({ ver: nv });
     }
     res.setHeader('Allow', 'GET, PUT');
