@@ -227,6 +227,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tlx{display:grid;gap:0}
 .tlr{display:grid;grid-template-columns:16px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
 .tlr:last-child{padding-bottom:0}
+.left{margin:12px 0 2px;padding:12px 14px;border-radius:14px;background:#fff7f6;transition:box-shadow .3s}
+.left p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+.left b{font-size:20px;font-weight:500;color:var(--red);letter-spacing:-.01em}
+.left .bar{display:block;height:4px;border-radius:2px;background:rgba(207,42,39,.15);overflow:hidden}
+.left .bar i{display:block;height:100%;background:var(--red);border-radius:2px;transition:width .6s ease-out}
+.left.due b{color:var(--ink)}
+.left.flash{box-shadow:0 0 0 3px var(--red)}
 .tlr i{width:14px;height:14px;border-radius:50%;margin-top:3px;position:relative;z-index:1}
 .tlr.rn i{background:var(--red);box-shadow:0 0 0 4px rgba(207,42,39,.15)}
 .tlr.nxt i{background:#fff;border:2px solid var(--ink)}
@@ -336,7 +343,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -1102,6 +1109,11 @@ function renderProj(p){
   const gc=isG&&nx&&/^d\d+$/.test(nx.id)&&gDays(p)>=4;$('gCheck').hidden=!gc;
   if(gc){const v=(p.rise||{})['d'+gDays(p)];for(const b of $('gChk').children)b.setAttribute('aria-pressed',b.dataset.g===v)}
   const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
+  const showLeft=!!(nt&&nx&&i>=0&&nx.id!=='ready');$('nowLeft').hidden=!showLeft;
+  if(showLeft){const m=(nx.time-now)/6e4,due=m<1;$('nowLeft').classList.toggle('due',due);
+    $('nowLeftT').textContent=due?'Time to check':(m>=60?'About ':'')+dur(m)+' left';
+    $('nowLeftS').textContent=due?(isL&&['shape','bake','mix'].includes(nx.id)?'Use the checklist below.':'It should be ready.'):'until '+lc(nx.t)+', at '+fmt(nx.time);
+    $('nowBar').style.width=Math.round(Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)))*100)+'%'}
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
     const rd=p.type==='loaf'&&READY[nx.id]&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
@@ -1315,8 +1327,10 @@ $('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)r
 $('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
 $('nAt').onclick=e=>{if(e.target.id==='exReset')upd(q=>{q.extra=0})};
 $('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx)return;const ex=p.extra||0,base=nx.time-ex*M,want=Math.ceil((Date.now()+30*M-base)/M);
-  upd(q=>{q.extra=Math.max(ex+30,want)});toastMsg('Fine. Check again at '+fmt(Date.now()+30*M)+'.')};
-function toastMsg(t){$('tT').textContent=t;$('tS').textContent='';tPid=null;$('tGo').textContent='OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},4000)}
+  upd(q=>{q.extra=Math.max(ex+30,want)});const pp=D.people[p.owner],nn=plan(byId(cur)).nx,at=fmt(nn?nn.time:Date.now()+30*M);
+  toastMsg('Pushed back 30 min',pp&&pp.on&&online?`We'll alert ${p.owner===me?'you':nm(p.owner)} at ${at}.`:`Check it again at ${at}.`);
+  const l=$('nowLeft');l.classList.add('flash');setTimeout(()=>l.classList.remove('flash'),1400);window.scrollTo({top:0,behavior:'smooth'})};
+function toastMsg(t,sub){$('tT').textContent=t;$('tS').textContent=sub||'';tPid=null;$('tGo').textContent='OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},6000)}
 $('earlier').onclick=()=>open('earlier');
 $('editBtn').onclick=()=>open('edit');
 $('setBtn').onclick=()=>open('set');
