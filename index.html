@@ -312,7 +312,7 @@ function loafItems(p){
   return[
   {id:'feed',ph:'starter',t:'Feed the starter',k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',w:()=>Math.round(540*P(T))},
   {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',w:()=>35},
-  {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','warm water']],a:'Sprinkle over the salt and water, then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',w:()=>30},
+  {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',w:()=>30},
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',w:()=>30},
   {id:'f2',ph:'dough',t:'Stretch and fold',sub:'Set 2 of 3',k:[['2 of 3','set'],['4','turns']],a:'Same again, a little gentler.',c:'',w:()=>30},
   {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',w:()=>Math.max(30,bulk-90)},
@@ -483,7 +483,7 @@ function renderProj(p){
 function recipe(p){
   const n=p.loaves,sf=sfOf(n),r=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;
   return `<tr><td class="s" colspan="2">Starter feed, the night before</td></tr>`+r('Starter',sf+'g')+r('Strong white flour',sf*2+'g')+r('Water at 27°C',sf*2+'g')+
-  `<tr><td class="s" colspan="2">Dough${n>1?', '+n+' loaves':''}</td></tr>`+r('Water at 28°C',350*n+'g')+r('Starter',100*n+'g')+r('Strong white flour',500*n+'g')+r('Salt',10*n+'g')+r('Water with the salt','about '+10*n+'g')+r('Hydration','70%');
+  `<tr><td class="s" colspan="2">Dough${n>1?', '+n+' loaves':''}</td></tr>`+r('Water at 28°C',350*n+'g')+r('Starter',100*n+'g')+r('Strong white flour',500*n+'g')+r('Salt',10*n+'g')+r('Water with the salt, 28°C','about '+10*n+'g')+r('Hydration','70%');
 }
 const track=$('track');
 const SC={starter:'#e9d6a3',dough:'#e2b56d',proof:'#c08850',bake:'#7d4219',cool:'#d4cdc3'};
