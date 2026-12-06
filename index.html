@@ -105,6 +105,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
         <button id="earlier" type="button">Did it earlier</button>
       </div>
       <p class="last" id="nLast"></p>
+      <p class="last" id="aLine"></p>
     </div>
   </section>
 
@@ -195,7 +196,8 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--ink);height:44px}
 .sg{display:flex;padding:4px;gap:4px;border-radius:999px;background:var(--wash);width:fit-content;max-width:100%}
 .sg button{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:transparent;font-size:14px;color:var(--soft)}
 .sg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(40,30,20,.08)}
-select,input[type=time],input[type=datetime-local]{width:100%;min-height:50px;padding:0 14px;border:0;border-radius:14px;background:var(--wash);font-size:16px}
+#topic{flex:1;min-width:0}
+select,input[type=time],input[type=datetime-local],#topic{width:100%;min-height:50px;padding:0 14px;border:0;border-radius:14px;background:var(--wash);font-size:16px}
 .save{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
 .small{margin:8px 0 0;font-size:12px;color:var(--soft)}
 </style>
@@ -212,6 +214,15 @@ select,input[type=time],input[type=datetime-local]{width:100%;min-height:50px;pa
     <div class="f"><span>Final proof</span><div class="sg" id="route"><button type="button" data-v="same">Same day</button><button type="button" data-v="fridge">Fridge overnight</button></div></div>
     <div class="f" id="bakeF"><label for="bakeAt">Bake next morning at</label><input type="time" id="bakeAt" value="08:00"></div>
     <div class="f"><span>Loaves</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
+    <div class="f">
+      <span>Phone alerts</span>
+      <div class="sg" id="alerts"><button type="button" data-v="off">Off</button><button type="button" data-v="on">On</button></div>
+      <div id="alertBox">
+        <p class="small">Install the free ntfy app, tap +, and subscribe to this topic. Your phone then goes off when each next step is due.</p>
+        <div class="row" style="margin-top:8px"><input id="topic" aria-label="ntfy topic" autocomplete="off" spellcheck="false"><button class="chip" type="button" id="copyT">Copy</button></div>
+        <div class="row" style="margin-top:8px"><button class="chip" type="button" id="testA">Send a test alert</button><span class="small" id="aStat" style="margin:0"></span></div>
+      </div>
+    </div>
     <button class="save" type="button" data-close>Done</button>
   </div>
   <div id="mTime" hidden>
@@ -326,6 +337,7 @@ function render(){
   $('recipe').innerHTML=recipe();
   if(document.activeElement!==$('notes'))$('notes').value=S.notes||'';
   draw(rows);
+  if(typeof sched==='function')sched(nx,i);
 }
 
 function recipe(){
@@ -360,6 +372,28 @@ function markDone(t){const {nx}=plan();snap();
   else{S.log=Object.assign({},S.log,{[nx.id]:t});S.last=nx.id;S.at=t;S.extra=0}
   save()}
 
+const AK='bazza-alerts';let A={on:false,topic:''};
+try{A=Object.assign(A,JSON.parse(localStorage.getItem(AK))||{})}catch(e){}
+if(!A.topic)A.topic='bazza-bakes-'+Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,8);
+function saveA(){try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}}saveA();
+const NT=()=>'https://ntfy.sh/'+encodeURIComponent(A.topic.trim());
+let aKey='';
+async function sched(nx,i){
+  if(!A.on){$('aLine').textContent='';if(aKey&&aKey!=='off'){aKey='off';try{await fetch(NT()+'/next-step',{method:'DELETE'})}catch(e){}}aKey='off';return}
+  if(nx&&i>=0&&nx.time>Date.now()+15000){
+    const key=A.topic+nx.id+'@'+Math.round(nx.time/6e4);if(key===aKey)return;aKey=key;
+    const t=nx.t+(nx.id[0]==='f'&&nx.id.length===2?', set '+nx.id[1]+' of 3':'');
+    try{const r=await fetch(NT()+'/next-step',{method:'POST',body:nx.a,headers:{'Title':'Bazza Bakes: '+t,'At':String(Math.round(nx.time/1000)),'Priority':'high','Tags':'bread','Click':location.href.split('#')[0]}});
+      if(!r.ok)throw 0;$('aLine').textContent='Phone alert set for '+fmt(nx.time)}
+    catch(e){aKey='';$('aLine').textContent='Could not set the phone alert. Check your connection.'}
+  }else if(!nx&&aKey!=='done'){aKey='done';$('aLine').textContent='';try{await fetch(NT()+'/next-step',{method:'DELETE'})}catch(e){}}
+}
+function renderA(){for(const b of $('alerts').children)b.setAttribute('aria-pressed',(b.dataset.v==='on')===A.on);$('alertBox').hidden=!A.on;if(document.activeElement!==$('topic'))$('topic').value=A.topic}
+$('alerts').onclick=e=>{const v=e.target.dataset.v;if(!v)return;A.on=v==='on';saveA();renderA();const {nx,i}=plan();sched(nx,i)};
+$('topic').onchange=e=>{const v=e.target.value.trim().replace(/[^A-Za-z0-9_-]/g,'');if(v.length>=6){A.topic=v;aKey='';saveA()}renderA();const {nx,i}=plan();sched(nx,i)};
+$('copyT').onclick=async()=>{try{await navigator.clipboard.writeText(A.topic);$('aStat').textContent='Copied'}catch(e){$('topic').select()}};
+$('testA').onclick=async()=>{$('aStat').textContent='Sending...';try{const r=await fetch(NT(),{method:'POST',body:'Alerts are working. You will hear from me when the next step is due.',headers:{'Title':'Bazza Bakes test','Priority':'high','Tags':'bread'}});$('aStat').textContent=r.ok?'Sent. Check your phone.':'Could not send'}catch(e){$('aStat').textContent='Could not send'}};
+renderA();
 const sheet=$('sheet'),scrim=$('scrim');
 function open(mode){const {it,nx}=plan();$('mSet').hidden=mode!=='set';$('mTime').hidden=mode==='set';
   $('shT').textContent=mode==='set'?'Bake settings':mode==='earlier'?'When did you do it?':"Where you're at";
