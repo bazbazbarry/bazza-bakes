@@ -282,6 +282,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rdy ul{margin:0;padding-left:18px}.rdy li{font-size:14px;line-height:1.5;margin:4px 0}
 .rdy p.rx{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--soft)}.rdy p.rx b{color:var(--ink);font-weight:500}
 .when{margin:16px 0 0;max-width:58ch}
+.wline span{color:var(--soft)}.wline span b{color:var(--ink);font-weight:500}
+.wline{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:18px;background:var(--wash);font-size:14px}
+.wline button{border:0;background:none;font-size:14px;font-weight:500;text-decoration:underline;color:var(--ink);min-height:44px}
 .when .flh{color:var(--ink);margin:0 0 8px}
 .wo{display:block;width:100%;text-align:left;margin:0 0 8px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .wo[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -379,7 +382,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
         <details class="help" id="help" hidden><summary id="helpQ"></summary><div class="sg" id="helpB" hidden style="margin-top:8px"><button type="button" data-b="round">Round banneton</button><button type="button" data-b="oval">Oval banneton</button></div><ol id="helpL"></ol><p class="small" id="helpT"></p></details>
         <p class="cue" id="nCue"></p>
         <div class="rdy" id="rdy" hidden></div>
-        <div class="when" id="when" hidden><p class="flh">When do you want to bake?</p><div id="whenL"></div><p class="small">Ratings are a rule of thumb. Cold dough holds a score best, and a long cold proof adds flavour.</p></div>
+        <div class="when" id="when" hidden><div class="wline" id="whenLine" hidden></div><div id="whenFull"><p class="flh">When do you want to bake?</p><div id="whenL"></div><p class="small">Ratings are a rule of thumb. Cold dough holds a score best, and a long cold proof adds flavour.</p></div></div>
         <p class="nb" id="nNew" hidden></p>
         <p class="kt" id="kitTip" hidden></p>
         <div class="rate" id="rate" hidden>
@@ -1185,6 +1188,8 @@ function renderProj(p){
     if(hp){if(hb.dataset.k!==p.id+nx.id){hb.open=false;hb.dataset.k=p.id+nx.id}$('helpQ').textContent=hp.q;const bk=(D.kitchen&&D.kitchen.basket)||'round';$('helpB').hidden=!hp.by;if(hp.by)for(const b of $('helpB').children)b.setAttribute('aria-pressed',b.dataset.b===bk);
       $('helpL').innerHTML=(hp.by?hp.by[bk]:hp.l).map(x=>`<li>${esc(x)}</li>`).join('');$('helpT').textContent=hp.t||''}
     const wo=isL&&(nx.id==='shape'||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;
+    const compact=wo&&p.last==='shape'&&!whenOpen[p.id];$('whenLine').hidden=!compact;$('whenFull').hidden=compact;
+    if(compact){const w=whenOpts(p).find(x=>x.r===p.route)||{};$('whenLine').innerHTML=`<span>Baking <b>${w.at?fmt(w.at):''}</b> · ${({same:'same day',chill:'with a chill',fridge:'from the fridge'})[p.route]||''}</span><button type="button" id="whenChg">Change</button>`}
     if(wo)$('whenL').innerHTML=whenOpts(p).map(w=>`<button type="button" class="wo" data-r="${w.r}" aria-pressed="${p.route===w.r}"><b>${esc(w.t)}<i>${w.at?'Bake '+fmt(w.at):''}</i></b><span class="rt"><span>Ear <em>${dots(w.ear)}</em></span><span>Flavour <em>${dots(w.fl)}</em></span></span><span class="d">${esc(w.d)}</span></button>`).join('');
     const rd=p.type==='loaf'&&READY[nx.id]&&(i<0||(nx.time-now)/6e4<=30)&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
     if(rd)$('rdy').innerHTML=`<p class="flh">${rd.h}</p><ul>${rd.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="rx">${rd.x}</p>`;
@@ -1248,7 +1253,7 @@ function renderFlav(p,i,nx){
   const f=p.flavour;$('flav').hidden=!(open&&!f);
   $('flChip').hidden=!(p.type==='loaf'&&f);
   if(f){const F=FLAV[f.id],order2=loafItems(p).map(x=>x.id),at=(f.at||[]).filter(Boolean),inNow=at.some(s=>order2.indexOf(s)<=i),left=at.filter(s=>order2.indexOf(s)>i);
-    const eff=F&&F.fx&&at[0]&&!['shape','bake'].includes(at[0])&&inNow?' '+F.fx.note+' Already in the timings.':'';
+    const eff='';
     $('flName').textContent=!F?'This loaf: plain.':inNow?`This loaf: ${F.name}, added at ${STEPNAME[at[0]]}.${left.length?' Still to come at '+left.map(s=>STEPNAME[s]).join(' and ')+'.':''}${eff}`:`Flavour: ${F.name}, goes in at ${STEPNAME[at[0]]}.`;
     $('flChange').hidden=!open||inNow}
   if(!open||f)return;
@@ -1462,7 +1467,8 @@ $('kitFil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){kitF=b.datase
 $('kitList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
   act(d=>{d.kitchen=Object.assign({},d.kitchen,{kit:Object.assign(base,{[id]:!base[id]})})});fillKit()};
 $('helpB').onclick=e=>{const b=e.target.closest('[data-b]');if(b)act(d=>{d.kitchen=Object.assign({},d.kitchen,{basket:b.dataset.b})})};
-$('whenL').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||!cur)return;const r=b.dataset.r;upd(q=>{if(r==='fridge'&&q.route!=='fridge')q.bakeAt='08:00';q.route=r;q.extra=0})};
+const whenOpen={};$('whenLine').onclick=e=>{if(e.target.id==='whenChg'){whenOpen[cur]=1;render()}};
+$('whenL').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||!cur)return;const r=b.dataset.r;delete whenOpen[cur];upd(q=>{if(r==='fridge'&&q.route!=='fridge')q.bakeAt='08:00';q.route=r;q.extra=0})};
 $('jarB').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||!cur)return;upd(q=>{q.low=b.dataset.j==='1'})};
 $('gChk').onclick=e=>{const g=e.target.closest('[data-g]');if(!g||!cur)return;upd(q=>{q.rise=Object.assign({},q.rise,{['d'+gDays(q)]:g.dataset.g})})};
 $('newGrow').onclick=()=>{const g=growFor(me||Object.keys(D.people)[0]);act(d=>{d.projects.push(g)});location.hash='p-'+g.id};
@@ -1535,7 +1541,7 @@ function syncAlerts(){
 function alertLine(p){const pp=D.people[p.owner],{nx,i}=plan(p),t=$('aLine');
   if(!online){t.textContent='';return}
   if(!pp||!pp.on){t.innerHTML=p.owner===me?'<button class="link" type="button" data-alerts>Turn on alerts for this bake</button>':'';return}
-  t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?nm(p.owner)+"'s phone will go off at "+fmt(nx.time):''}
+  t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?(p.owner===me?'Alert set for ':nm(p.owner)+"'s alert: ")+fmt(nx.time):''}
 
 /* ---------- in-app chime: an old bakery door bell when a step comes due ---------- */
 let ac=null;
