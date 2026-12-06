@@ -123,6 +123,31 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .start .jrow button{flex:none;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500}
 .start .count{margin:26px 0 0;font-size:13px;color:var(--soft)}
 .start .err{margin:8px 0 0;font-size:13px;color:var(--late)}
+.start label .op{font-weight:400}
+.opts{display:grid;gap:8px;margin:0 0 20px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left;min-height:64px;padding:12px 16px;border-radius:16px;border:1.5px solid transparent;background:var(--wash);color:var(--ink);font-size:15px}
+.opts button b{font-weight:500}
+.opts button span{font-size:13px;line-height:1.35;color:var(--soft)}
+.opts button[aria-pressed=true]{background:var(--card);border-color:var(--ink)}
+.kchips{display:flex;flex-wrap:wrap;gap:8px}
+.kchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;color:var(--ink)}
+.kchips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.start .khint{margin:10px 0 24px;font-size:13px;color:var(--soft)}
+.kitrow{display:flex;align-items:center;gap:14px;width:100%;margin-top:18px;padding:14px 18px 14px 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);text-align:left;color:inherit}
+.kitrow .kic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--wash)}
+.kitrow .kic svg{width:28px;height:28px}
+.kitrow b{display:block;font-size:16px;font-weight:500}
+.kitrow i{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:2px}
+.kitrow .chev{margin-left:auto;font-size:22px;color:var(--soft)}
+.kg{margin:20px 0 4px;font-size:13px;font-weight:500;color:var(--soft)}
+.kitem{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.kitem b{display:block;font-size:15px;font-weight:500}
+.kitem span{display:block;font-size:13px;line-height:1.45;color:var(--soft);margin-top:2px}
+.kitem em{display:block;font-style:normal;font-size:12px;color:var(--acc);margin-top:3px}
+.kitem a{font-size:13px;color:var(--ink)}
+.kitem button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;color:var(--ink)}
+.kitem button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 </style>
 <main id="start" class="wrap start" hidden>
   <img src="/baz.png" alt="">
@@ -135,8 +160,22 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <label for="sP0">Who's baking?</label>
   <div id="sPeople"><input class="sp" id="sP0" placeholder="Your name" autocomplete="given-name" maxlength="20"></div>
   <button class="addp" id="sAdd" type="button">+ Add another baker</button>
-  <label for="sStarter">What's your starter called? <span style="font-weight:400">(optional)</span></label>
+  <label style="margin-top:14px">How much have you baked?</label>
+  <div class="opts" id="sLvl">
+    <button type="button" data-v="new" aria-pressed="false"><b>First time</b><span>Walk me through everything</span></button>
+    <button type="button" data-v="some" aria-pressed="false"><b>A few loaves</b><span>I know the basics</span></button>
+    <button type="button" data-v="lots" aria-pressed="false"><b>All the time</b><span>Just keep me on schedule</span></button>
+  </div>
+  <label>Got a sourdough starter?</label>
+  <div class="opts two" id="sHave">
+    <button type="button" data-v="yes" aria-pressed="false"><b>Yes</b><span>Bubbling away in a jar</span></button>
+    <button type="button" data-v="no" aria-pressed="false"><b>Not yet</b><span>We'll grow one together. About a week.</span></button>
+  </div>
+  <label for="sStarter" id="sStL">What's your starter called? <span class="op">(optional)</span></label>
   <input id="sStarter" placeholder="Bubbles" autocomplete="off" maxlength="24">
+  <label style="margin-top:14px">What's in your kitchen? <span class="op">Tap what you've got</span></label>
+  <div class="kchips" id="sKit"></div>
+  <p class="khint">The steps adapt to your kit, and point out what would make each stage easier.</p>
   <button class="go" id="sGo" type="button">Start baking</button>
   <p class="err" id="sErr" hidden></p>
   <p class="or">Got a link or code from someone? Join their kitchen.</p>
@@ -148,7 +187,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <div class="hh"><h1 id="hello">Hello</h1><p id="hSub"></p></div>
   <p class="banner" id="banner" hidden>Shared sync isn't connected yet, so bakes are saved on this phone only.</p>
   <div class="cards" id="cards"></div>
-  <div class="addrow"><button class="addb" id="newLoaf" type="button">+ Start a new loaf</button></div>
+  <div class="addrow"><button class="addb" id="newLoaf" type="button">+ Start a new loaf</button><button class="addb" id="newGrow" type="button" hidden>+ Make a starter from scratch</button></div>
+  <button class="kitrow" id="kitBtn" type="button"><span class="kic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-2 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#1f3a5f" stroke-width="1.8"/><path d="M11 15c1 1 2 1 3 0s2-1 3 0" fill="none" stroke="#cf2a27" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Your kit</b><i id="kitN">What helps at each stage</i></span><span class="chev">›</span></button>
   <button class="bakedcard" id="bakedCard" type="button" hidden><img src="/baz.png" alt=""><span><small>Bazza Bakes</small><b id="bakedT">Baked 2026</b><i>Your year in sourdough. Tap to see it.</i></span></button>
   <section class="recent" id="recent" hidden><h2>Recent bakes</h2><div id="recentList"></div></section>
   <section class="comm" id="comm" hidden>
@@ -221,6 +261,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fab{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:500;font-size:15px;box-shadow:0 10px 28px rgba(207,42,39,.35)}
 .act{margin:0;font-size:15px;max-width:58ch}
 .cue{margin:10px 0 0;font-size:14px;color:var(--soft);max-width:58ch}
+.nb{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--wash);font-size:14px;line-height:1.5;max-width:58ch}
+.nb b{font-weight:600}
+.kt{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--soft);max-width:58ch}
+.kt b{color:var(--ink);font-weight:500}.kt a{color:var(--ink)}
+.kt.need{padding:12px 14px;border-radius:14px;border:1.5px solid var(--red);background:#fff7f6;color:var(--ink)}
+.gcheck{margin:16px 0 0 30px;text-align:left}
+.gcheck .flh{color:var(--ink)}
 .cue:empty{display:none}
 .rate{margin-top:20px;padding:16px;border-radius:18px;border:1.5px solid var(--red)}
 .rate .sg{flex-wrap:wrap}
@@ -288,6 +335,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
           <div class="tiles" id="tiles"></div>
           <div class="lesson" id="lesson" hidden><p class="flh" id="lessonH">From your last loaf</p><div id="lessonT"></div></div>
           <div class="flcall" id="flCall" hidden><p class="flh" id="flH"></p><div class="tiles fltiles" id="flTiles"></div><p class="flt" id="flT"></p></div>
+          <div class="gcheck" id="gCheck" hidden><p class="flh">Since the last feed, it...</p><div class="sg wrapg" id="gChk"><button type="button" data-g="double">Doubled</button><button type="button" data-g="some">Rose a bit</button><button type="button" data-g="none">Barely moved</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
           <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button></div>
         </div>
@@ -295,6 +343,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <div class="howto">
         <p class="act" id="nAct"></p>
         <p class="cue" id="nCue"></p>
+        <p class="nb" id="nNew" hidden></p>
+        <p class="kt" id="kitTip" hidden></p>
         <div class="rate" id="rate" hidden>
           <p class="wh" id="rateQ">How did it turn out?</p>
           <div class="sg" id="rateB"><button type="button" data-r="great">Great</button><button type="button" data-r="good">Good</button><button type="button" data-r="failed">Didn't work out</button></div>
@@ -504,8 +554,15 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
     </div>
     <button class="save" type="button" data-close>Got it</button>
   </div>
+  <div id="mKit" hidden>
+    <p class="small" id="kitIntro" style="margin:-8px 0 4px"></p>
+    <div id="kitList"></div>
+    <p class="small" id="kitAff" hidden>Some links earn Bazza Bakes a small commission, at no extra cost to you.</p>
+    <button class="save" type="button" data-close style="margin-top:18px">Done</button>
+  </div>
   <div id="mMe" hidden>
     <div class="f"><span>Who's using this phone?</span><div class="sg wrapg" id="who"></div></div>
+    <div class="f" id="lvlF"><span>Your baking experience</span><div class="sg wrapg" id="lvl"><button type="button" data-v="new">First time</button><button type="button" data-v="some">A few loaves</button><button type="button" data-v="lots">All the time</button></div><p class="small">First time adds a plain-English explainer to each step.</p></div>
     <div class="f" id="pushF">
       <span>Alerts on this phone</span>
       <p class="pstate" id="pState">Checking...</p>
@@ -530,6 +587,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
       <p class="small" style="margin:0 0 8px">Anyone with this link can join and see your bakes.</p>
       <div class="row"><input type="text" id="kLink" readonly style="flex:1;width:auto;font-size:13px"><button class="chip" type="button" id="kCopy">Copy</button><button class="chip" type="button" id="kShare">Share</button></div>
       <p class="small" id="kCode"></p>
+      <button class="chip" type="button" id="kitOpen" style="margin-top:16px">Your kit</button>
       <button class="link" type="button" id="bakedPrev" style="margin-top:14px">Preview your Baked so far (draft)</button>
     </div>
     <button class="save" type="button" data-close>Done</button>
@@ -564,6 +622,7 @@ const IC={
 const TINT={starter:'--ts',dough:'--td',proof:'--tp',bake:'--tb',cool:'--tc'};
 const CHK='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TIPS={loaf:['Use the fabric liner in the banneton. Bare cane sticks and tears.','Let the bulk get to about 75% bigger before shaping.','One long score end to end, centred, so it doesn\'t lean.','Go a few minutes longer lid off for a darker crust. Core 98 to 99°C.','Warm spot: closed microwave with a just-boiled mug, refreshed, holds about 23.5 to 26°C.'],
+ grow:['Use a clean jar and scrape down the sides every day, so mould has nowhere to start.','Warmth speeds everything up. 22 to 26°C is the sweet spot.','Liquid on top (called hooch) means it is hungry. Pour it off, then feed.','Pink, orange or fuzzy patches are mould. Bin it and start again with a clean jar.','Very chlorinated tap water can slow it down. Filtered, or tap water left out overnight, helps.','Most starters take 7 to 14 days. Slow is normal, not failure.'],
  starter:['Lives in the Kilner jar in the fridge between bakes.','Feed it 1 part starter to 2 flour and 2 water, by weight, with water at about 27°C.','A nearly empty jar is fine. Keep whatever is left and feed it.','Bubbly and risen by about half after a feed means it is healthy.','Baking soon? Leave it out after feeding until it doubles and a spoonful floats.']};
 
 /* ---------- fermentation clock ----------
@@ -586,7 +645,7 @@ function norm(p){
 }
 
 /* ---------- the starter: a named pet with a birthday and a feed count ---------- */
-const starterP=()=>D&&D.projects&&D.projects.find(p=>p.type==='starter');
+const starterP=()=>D&&D.projects&&(D.projects.find(p=>p.type==='starter')||D.projects.find(p=>p.type==='grow'));
 const named=()=>{const s=starterP();return !!(s&&s.name&&s.name!=='The starter')};
 const sname=()=>named()?starterP().name:'the starter';
 const Sname=()=>named()?starterP().name:'The starter';
@@ -599,7 +658,7 @@ const feedsOf=p=>(p.feeds||[]).length;
 /* ---------- steps ---------- */
 function loafItems(p){
   const n=p.loaves,fr=p.route==='fridge',sf=sfOf(n),fold=t=>Math.max(t+20*M,solve(p,t,30,foldRate));
-  return[
+  return kitFit([
   {id:'feed',ph:'starter',t:'Feed '+sname(),k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',e:t=>solve(p,t,540,rate)},
   {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',e:t=>t+35*M},
   {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',e:fold},
@@ -612,11 +671,93 @@ function loafItems(p){
   {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
   {id:'off',ph:'bake',t:'Switch off',k:[['10 min','door ajar']],a:'Oven off. Leave the loaf on the shelf with the door open a crack.',c:'',e:t=>t+10*M},
   {id:'cool',ph:'cool',t:'Out to cool',k:[['60 min','on a rack']],a:'Onto a rack. Give it at least an hour before cutting.',c:'',e:t=>t+60*M},
-  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',e:t=>t}];
+  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',e:t=>t}]);
 }
 function starterItems(p){return[
   {id:'feed',ph:'starter',t:'Feed '+sname(),k:[['25g','starter'],['50g','flour'],['50g','water 27°C']],a:'Keep about 25g and discard the rest. If the jar is nearly empty, keep all of it. Add the flour and water, stir well and scrape down the sides. Rest the lid loosely on top.',c:'Then leave it out to wake up.',e:t=>solve(p,t,150,rate)},
   {id:'fridge',ph:'starter',t:Sname()+' back in the fridge',k:[['Lid','on']],a:'Once it is bubbly and has risen by about half, put the lid on and put it back in the fridge.',c:'Baking in the next day? Leave it out to double instead.',e:t=>t+7*1440*M}];}
+
+
+/* ---------- kit: what's in the kitchen. Steps adapt to it and say where something would help ---------- */
+const KIT=[
+ {id:'scales',g:0,s:'Scales',n:'Digital scales',w:'Sourdough is all done by weight. Cups and spoons are not accurate enough.',at:'Every step'},
+ {id:'jar',g:0,s:'Starter jar',n:'A clear jar for the starter',w:'A Kilner or any clear jar, so you can see it rise.',at:'The starter'},
+ {id:'bowl',g:0,s:'Big bowl',n:'A big mixing bowl',w:'Room for the dough to nearly double.',at:'Mixing and bulk'},
+ {id:'pot',g:0,s:'Dutch oven',n:'Dutch oven or lidded casserole',w:'Traps steam so the loaf rises tall and the crust goes glossy. The single biggest upgrade.',at:'Baking'},
+ {id:'banneton',g:1,s:'Banneton',n:'Banneton (proofing basket)',w:'Holds the shape while it proofs and gives the floury rings.',at:'Shaping and proofing'},
+ {id:'lame',g:1,s:'Lame',n:'Lame or razor blade',w:'A clean, confident score, which is what gets you an ear.',at:'Scoring'},
+ {id:'thermo',g:1,s:'Thermometer',n:'Probe thermometer',w:'Water at the right warmth, and proof the loaf is baked through.',at:'Mixing and baking'},
+ {id:'scraper',g:1,s:'Dough scraper',n:'Dough scraper',w:'Lifts and shapes sticky dough without tearing it.',at:'Mixing and shaping'},
+ {id:'sling',g:1,s:'Bread sling',n:'Bread sling or baking paper',w:'Lowers the dough into a very hot pot safely.',at:'Baking'},
+ {id:'rice',g:1,s:'Rice flour',n:'Rice flour',w:'Dust the basket with it. Dough sticks to it far less than to wheat flour.',at:'Proofing'},
+ {id:'duster',g:2,s:'Flour duster',n:'Flour duster',w:'An even dusting on the basket and the loaf, no clumps. Cheap and surprisingly good.',at:'Shaping and scoring'},
+ {id:'cap',g:2,s:'Shower caps',n:'Shower caps or a bowl cover',w:'Keeps the dough from drying out. Reusable and easy.',at:'Bulk'},
+ {id:'band',g:2,s:'Rubber band',n:'Rubber band',w:'Round the jar to mark where the starter began.',at:'The starter'},
+ {id:'rack',g:2,s:'Cooling rack',n:'Cooling rack',w:'Air all round so the base stays crisp.',at:'Cooling'},
+ {id:'knife',g:2,s:'Bread knife',n:'Bread knife',w:'Clean slices without squashing the crumb.',at:'Cutting'}];
+const KG=['Essentials','Makes it easier','Nice extras'];
+const kitOf=id=>KIT.find(k=>k.id===id);
+// Where to buy each item. Empty for now: add a URL (affiliate tag included, if any) and a "Get one" link appears
+const SHOP={};
+const kitKnown=()=>!!(D&&D.kitchen&&D.kitchen.kit);
+const has=id=>!kitKnown()||!!D.kitchen.kit[id];
+const KTIP={feed:['band'],mix:['scraper'],heat:['pot'],shape:['banneton','duster','rice'],bake:['lame','sling'],lid:['thermo'],cool:['rack'],cut:['knife']};
+function kitFit(it){
+  if(!kitKnown())return it;const g=id=>it.find(x=>x.id===id),rep=(x,a,b)=>{if(x)x.a=x.a.replace(a,b)};
+  if(!has('cap'))rep(g('mix'),'Shower cap on.','Cover with a plate or a damp tea towel.');
+  if(!has('banneton'))rep(g('shape'),'into the lined banneton','into a bowl lined with a clean tea towel, dusted well with flour');
+  if(!has('sling'))rep(g('bake'),'onto the sling','onto a sheet of baking paper');
+  if(!has('lame'))rep(g('bake'),'One long score','With a new razor blade or your sharpest knife, one long score');
+  if(!has('pot')){const h=g('heat'),b=g('bake'),l=g('lid');
+    h.a='A baking tray on the middle shelf and an empty roasting tin on the shelf below.';
+    b.a='Turn the dough out onto baking paper. '+(has('lame')?'One long score':'With a new razor blade or your sharpest knife, one long score')+' end to end, centred. Slide it onto the hot tray, pour a mug of just-boiled water into the tin below for steam and shut the door quickly.';
+    b.k=[['230°C','fan'],['25 min','with steam']];
+    l.t='Steam out';l.a='Carefully take out the tin of water and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.'}
+  if(!has('thermo')){const l=g('lid'),m=g('mix');l.k=[l.k[0],['Hollow','tap the base']];l.a=l.a.replace('until the core is up to temperature and','until')+' Tap the base: it should sound hollow.';
+    if(m)m.c=m.c+' No thermometer: the water should feel just warm on your wrist.'}
+  if(!has('rack'))rep(g('cool'),'Onto a rack.','Onto an oven shelf or grill rack, so air gets underneath.');
+  it.forEach(x=>{const k=(KTIP[x.id]||[]).find(k=>!has(k));if(k)x.kt=k;if(!has('scales')&&['feed','mix'].includes(x.id))x.kneed='scales'});
+  return it;
+}
+// plain-English explainers for first-timers, shown under each step
+const NB={
+ feed:'Your starter is flour and water full of wild yeast. Feeding it fresh flour wakes it up, so it is lively enough to raise the dough.',
+ mix:'The float test: drop a teaspoon of starter into a glass of water. If it floats, it is full of gas and ready to use.',
+ salt:'Next comes bulk, the main rise. Over the next few hours the dough gets bigger, softer and bubblier. The folds build strength without any kneading.',
+ f1:'Stretch and fold: with a wet hand, grab the edge of the dough, stretch it up until it resists, and fold it over the middle. Turn the bowl a quarter and repeat.',
+ f3:'How to judge 75% bigger: compare it with the mark or photo from now. It should look domed, wobble when you shake the bowl and have bubbles on the top and sides.',
+ shape:'Pre-shape: tip the dough out and tuck the edges under into a loose ball. Shape: flip it, fold the sides into the middle, roll it up and drag it towards you so the top goes tight. Tension makes it rise up, not out.',
+ bake:'Everything is very hot. Thick oven gloves on. Score fast and confidently: hesitating drags the dough.',
+ cool:'It is still cooking inside as it cools. Cut too soon and it will be gummy, however good it smells.',
+ d1:'A starter is just flour and water that wild yeast and bacteria move into. You feed it every day for about a week, until it is strong enough to raise bread.',
+ d3:'From today you throw some away before feeding. It feels wasteful, but it stops the jar overflowing and gives the yeast plenty of fresh food.',
+ d5:'You are looking for it to double within about 8 hours of a feed. The rubber band shows you where it started.'};
+const lvl=()=>me&&D&&D.people&&D.people[me]&&D.people[me].level;
+
+/* ---------- growing a starter from scratch: a daily feed until it doubles two days running ---------- */
+function growFor(owner,name){return{id:'g'+Date.now().toString(36),type:'grow',name:name||'The starter',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},rise:{},temp:20,notes:'',extra:0}}
+const gDays=p=>Object.keys(p.log||{}).filter(k=>/^d\d+$/.test(k)).length;
+function growReady(p){const N=gDays(p),r=p.rise||{};return N>=5&&r['d'+N]==='double'&&r['d'+(N-1)]==='double'}
+function growItems(p){
+  const N=gDays(p),ready=growReady(p),n=ready?N:Math.max(7,N+1),it=[],r=p.rise||{},lastR=r['d'+N];
+  for(let d=1;d<=n;d++){const early=d<=4,x={id:'d'+d,ph:'starter',e:t=>t+24*60*M};
+    x.t=d===1?(named()?'Start '+sname():'Start your starter'):'Day '+d+': feed '+sname();
+    if(d===1){x.k=[['50g','wholemeal or rye'],['50g','water 27°C']];x.a='In a clean jar, stir the flour and water into a thick paste. Scrape down the sides, mark the level with a rubber band and rest the lid loosely on top.';x.c='Somewhere warm, 22 to 26°C, is ideal. Near a radiator (not on it) or in the airing cupboard.'}
+    else if(d===2){x.k=[['50g','wholemeal or rye'],['50g','water 27°C']];x.a='No discarding yet. Add the flour and water, stir well, scrape down the sides and move the band to the new level.';x.c='A few bubbles, or nothing at all, are both normal today.'}
+    else{x.k=[['50g','keep'],['50g',early?'wholemeal or rye':'strong white'],['50g','water 27°C']];
+      x.a='Stir, then tip away all but about 50g (roughly 3 tablespoons). Add the flour and water, stir, scrape down the sides and move the band to the new level.';
+      x.c=d===3?'It may have bubbled up a lot, then gone quiet. That first burst is bacteria, not yeast yet. Keep going.'
+        :d===4?'Quiet and a bit smelly (cheese, nail varnish, old socks)? Completely normal. The yeast is just getting going.'
+        :d===5?'From today, strong white flour. Watch the band: you want it to double within about 8 hours.'
+        :d===N+1&&lastR==='none'&&d>=7?'Still sluggish? Normal for some. Move it somewhere warmer and swap 10g of the flour for rye. Some take two weeks.'
+        :d===N+1&&lastR==='some'?'Getting there. Once it doubles two days running, it is ready.'
+        :d===N+1&&lastR==='double'?'It doubled. One more day like that and it is ready.':'Keep it warm and keep going.'}
+    it.push(x)}
+  if(ready)it.push({id:'ready',ph:'starter',t:Sname()+' is ready',k:[['2 days','doubling'],['Float','test']],a:'Drop a teaspoon of it into a glass of water. If it floats, it is ready to bake with. Tap below and it becomes your starter, with its birthday on the day you started it.',c:'Not floating yet? Give it one more feed and try again tomorrow.',e:t=>t});
+  return it;
+}
+const itemsOf=q=>q.type==='loaf'?loafItems(q):q.type==='grow'?growItems(q):starterItems(q);
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 
 /* ---------- flavour: plain, a subtle twist or something bold, worked into the right steps ---------- */
 const LAM=(what)=>`Instead of a normal fold, laminate: wet the worktop, gently stretch the dough out into a thin rectangle, scatter over ${what}, fold it up like a letter, roll it up and pop it back in the bowl.`;
@@ -655,6 +796,13 @@ function applyFlavour(p,it){
 
 function plan(p){
   const now=Date.now();
+  if(p.type==='grow'){BOOST.delete(p);
+    const it=growItems(p),rows=[];let i=-1;
+    it.forEach((x,k)=>{if(p.log[x.id]!=null){rows.push(Object.assign({},x,{done:1,time:p.log[x.id]}));i=k}});
+    let t=p.last?p.at+(24*60+(p.extra||0))*M:now;
+    it.slice(i+1).forEach(x=>{rows.push(Object.assign({},x,{done:0,time:x.id==='ready'?Math.max(p.at,now-60*M):t}));t+=24*60*M});
+    return{it,i,rows,nx:rows[i+1]};
+  }
   if(p.type==='starter'){BOOST.delete(p);
     const it=starterItems(p),R=(x,done,time)=>Object.assign({},x,{done,time});
     if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,rows:[r0,R(it[1],0,it[0].e(now))],nx:r0}}
@@ -833,6 +981,7 @@ function look(p){
   const {i,rows,nx}=plan(p),now=Date.now(),L=p.last,t=id=>(rows.find(r=>r.id===id)||{}).time;let ph='bowl',rise=0,prog=0,fold=0,covered=false;
   const frac=(a,b)=>a&&b?Math.min(1,Math.max(0,(now-a)/Math.max(1,b-a))):0;
   if(p.type==='starter'){ph='jar';rise=!L?.05:L==='feed'?frac(p.at,nx.time)*.5:.5}
+  else if(p.type==='grow'){ph='jar';rise=!L?.03:nx.id==='ready'?.95:frac(p.at,nx.time)*(gDays(p)>=5?.9:.4)}
   else if(!L||L==='feed'){ph='jar';rise=L?frac(p.at,t('mix')):0}
   else if(['mix','salt','f1','f2','f3'].includes(L)){ph='bowl';covered=true;rise=L==='mix'?0:frac(p.log.salt,t('shape'));
     if(L!=='mix')fold=Math.max(0,1-(now-p.at)/(25*M))}
@@ -858,6 +1007,8 @@ function render(){
 function status(p){
   const {i,nx}=plan(p),now=Date.now();
   if(!nx)return{line:'Bread done',b:'Done',s:'',late:false,done:true};
+  if(nx.id==='ready')return{line:'Ready to bake with',b:'Ready',s:'float test',late:false};
+  if(p.type==='grow'&&i>=0&&nx){const m=(nx.time-now)/6e4,late=m<-.5;return{line:'Day '+gDays(p)+' of about 7 · next: day '+(gDays(p)+1)+' feed',b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late}}
   if(i<0)return p.startAt&&p.startAt>now?{line:'Planned: '+lc(nx.t),b:fmt(nx.time),s:'in '+dur((nx.time-now)/6e4),late:false}:{line:'Next: '+lc(nx.t),b:'Now',s:'when ready',late:false};
   const m=(nx.time-now)/6e4,late=m<-.5;
   return{line:'Next: '+lc(nx.t)+(nx.sub&&/^f\d$/.test(nx.id)?' ('+nx.sub.toLowerCase()+')':''),b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late};
@@ -865,9 +1016,12 @@ function status(p){
 function renderHome(){
   const h=new Date().getHours();$('hello').textContent=(h<12?'Morning':h<18?'Afternoon':'Evening')+(me?', '+nm(me):'');
   const gone=p=>p.outcome&&p.outcome.r==='abandoned';
-  const live=D.projects.filter(p=>p.type==='starter'||(plan(p).nx&&!gone(p))),done=D.projects.filter(p=>p.type==='loaf'&&(!plan(p).nx||gone(p))&&!p.hidden);
-  live.sort((a,b)=>(a.type==='starter')-(b.type==='starter')||(plan(a).nx.time-plan(b).nx.time));
-  const nl=live.filter(p=>p.type==='loaf').length;$('hSub').textContent=nl?nl+(nl>1?' loaves':' loaf')+' on the go':'Nothing in the oven. Time to start one?';
+  const live=D.projects.filter(p=>p.type!=='loaf'||(plan(p).nx&&!gone(p))),done=D.projects.filter(p=>p.type==='loaf'&&(!plan(p).nx||gone(p))&&!p.hidden);
+  live.sort((a,b)=>(a.type!=='loaf')-(b.type!=='loaf')||(plan(a).nx.time-plan(b).nx.time));
+  const nl=live.filter(p=>p.type==='loaf').length,gr=D.projects.find(p=>p.type==='grow');
+  $('hSub').textContent=nl?nl+(nl>1?' loaves':' loaf')+' on the go':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
+  $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');
+  const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'What helps at each stage';
   $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span><span class="own">${av(p.owner)}${esc(nm(p.owner))}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
   $('recent').hidden=!done.length;
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
@@ -876,23 +1030,30 @@ function renderHome(){
 }
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';
-  $('pName').textContent=p.type==='starter'?`${Sname()} · ${ageOf(p)} old · fed ${feedsOf(p)} time${feedsOf(p)===1?'':'s'} · looked after by ${nm(p.owner)}`:p.name+' · looked after by '+nm(p.owner);
-  $('nameIt').hidden=!(p.type==='starter'&&!named());
+  const isG=p.type==='grow';
+  $('pName').textContent=isG?`${Sname()} · ${nx&&nx.id==='ready'?'ready to bake with':'day '+gDays(p)+' of about 7'} · looked after by ${nm(p.owner)}`:p.type==='starter'?`${Sname()} · ${ageOf(p)} old · fed ${feedsOf(p)} time${feedsOf(p)===1?'':'s'} · looked after by ${nm(p.owner)}`:p.name+' · looked after by '+nm(p.owner);
+  $('nameIt').hidden=!((p.type==='starter'||isG)&&!named());
+  const gc=isG&&nx&&/^d\d+$/.test(nx.id)&&gDays(p)>=4;$('gCheck').hidden=!gc;
+  if(gc){const v=(p.rise||{})['d'+gDays(p)];for(const b of $('gChk').children)b.setAttribute('aria-pressed',b.dataset.g===v)}
   const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
+    const nb=lvl()==='new'&&NB[nx.id];$('nNew').hidden=!nb;if(nb)$('nNew').innerHTML='<b>First time?</b> '+esc(nb);
+    const kk=nx.kneed||nx.kt,K=kk&&kitOf(kk),url=K&&SHOP[K.id];$('kitTip').hidden=!K;$('kitTip').className='kt'+(nx.kneed?' need':'');
+    if(K)$('kitTip').innerHTML=(nx.kneed?`<b>You'll need ${esc(K.n.toLowerCase())}.</b> `:`<b>Would make this easier: ${esc(K.n.toLowerCase())}.</b> `)+esc(K.w)+(url?` <a href="${esc(url)}" target="_blank" rel="sponsored noopener">Get one</a>`:'');
     $('tiles').innerHTML=nx.k.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
     const ls=isL?lessons(p):[],now_=ls.filter(l=>l.step===nx.id),up=i<0||p.last==='feed'?ls:[];
     const show=now_.length?now_:up;$('lesson').hidden=!show.length;
     if(show.length){$('lessonH').textContent=now_.length?'From your last loaf':`${show.length} thing${show.length>1?'s':''} to watch, from your last loaf`;
       $('lessonT').innerHTML=show.map(l=>`<p class="li">${now_.length?'':`<b>At ${esc(STEPNAME[l.step]||l.step)}:</b> `}${esc(l.text)}</p>`).join('')}
     $('flCall').hidden=!nx.fl;if(nx.fl){$('flH').textContent='+ '+nx.fl+' this step';$('flTiles').innerHTML=nx.flk.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');$('flT').textContent=nx.fla}
-    if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start at <b>${fmt(nx.time)}</b> · in ${dur((nx.time-now)/6e4)}${p.target?` · bread out ${fmt(p.target)}`:''}`:'Whenever you are ready';
+    if(nx.id==='ready')$('nAt').textContent='Whenever you are ready';
+    else if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start at <b>${fmt(nx.time)}</b> · in ${dur((nx.time-now)/6e4)}${p.target?` · bread out ${fmt(p.target)}`:''}`:'Whenever you are ready';
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b> · in ${dur(m)}`:`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`}
-    $('done').textContent=i<0?'Start: done it':'Done';
+    $('done').textContent=nx.id==='ready'?'Make it my starter':i<0?'Start: done it':'Done';
     $('later').hidden=!(['mix','shape','fridge'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
-    $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;
+    $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('kitTip').hidden=true;
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
     $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;$('planBtn').hidden=true;
   }
@@ -918,11 +1079,12 @@ function renderProj(p){
   if(isL){const sh=g('shape'),bk=g('bake'),cl=g('cool');
     o=`<div><span>Shape</span><b>${sh.time?fmt(sh.time):'–'}</b></div><div><span>In the oven</span><b>${bk.time?fmt(bk.time):'–'}</b></div><div><span>Out</span><b>${cl.time?fmt(cl.time):'–'}</b></div>`;
     if(fr&&sh.time&&bk.time){const h=(bk.time-sh.time)/36e5-.5;o+=`<div><span>In the fridge</span><b>${Math.round(h*2)/2} h</b>${h<8?'<span class="warn">Under 8 h</span>':h>16?'<span class="warn">Over 16 h</span>':''}</div>`}
-  }else{o=`<div><span>Last fed</span><b>${p.log.feed?fmt(p.log.feed):'–'}</b></div><div><span>${p.last==='fridge'?'Next feed':'Fridge'}</span><b>${nx?fmt(nx.time):'–'}</b></div>`}
+  }else if(isG){o=`<div><span>Day</span><b>${gDays(p)||'–'}</b></div><div><span>${nx&&nx.id==='ready'?'Status':'Next feed'}</span><b>${nx?nx.id==='ready'?'Ready':fmt(nx.time):'–'}</b></div>`}
+  else{o=`<div><span>Last fed</span><b>${p.log.feed?fmt(p.log.feed):'–'}</b></div><div><span>${p.last==='fridge'?'Next feed':'Fridge'}</span><b>${nx?fmt(nx.time):'–'}</b></div>`}
   $('sum').innerHTML=o;$('track').hidden=!isL;
   $('steps').innerHTML=rows.map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
-  $('recipe').innerHTML=isL?recipe(p):`<tr><td class="s" colspan="2">Each feed</td></tr><tr><td>Starter</td><td class="n">25g</td></tr><tr><td>Strong white flour</td><td class="n">50g</td></tr><tr><td>Water at 27°C</td><td class="n">50g</td></tr><tr><td>Ratio</td><td class="n">1 : 2 : 2</td></tr>`;
+  $('recipe').innerHTML=isL?recipe(p):isG?growRecipe():`<tr><td class="s" colspan="2">Each feed</td></tr><tr><td>Starter</td><td class="n">25g</td></tr><tr><td>Strong white flour</td><td class="n">50g</td></tr><tr><td>Water at 27°C</td><td class="n">50g</td></tr><tr><td>Ratio</td><td class="n">1 : 2 : 2</td></tr>`;
   $('tipList').innerHTML=TIPS[p.type].map(t=>`<li>${esc(t)}</li>`).join('');
   if(document.activeElement!==$('notes'))$('notes').value=p.notes||'';
   if(isL)draw(rows,p);
@@ -946,11 +1108,17 @@ function renderFlav(p,i,nx){
 const WHERE={std:'at room temperature',4:'in the fridge (4°C)',17:'in a cool room (17°C)',20:'in the living room (20°C)',23:'in a warm spot (23°C)',25:'in the microwave with a just-boiled mug (25°C)'};
 function whereNow(p){const now=Date.now(),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],v=e?e.v:'std';return WHERE[v]||(v==='std'?WHERE.std:`at about ${v}°C`)}
 function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right now
-  const w=whereNow(p),L=p.last;
+  const w=whereNow(p),L=p.last,bask=has('banneton')?'banneton':'lined bowl';
+  if(p.type==='grow'){if(!L)return['Day 1','Grab a clean jar, some wholemeal or rye flour and warm water. Five minutes, tops.'];
+    if(nx&&nx.id==='ready')return['Doubled two days running',`Fed ${fmt(p.at)}. Strong enough to raise bread now.`];
+    return['Day '+gDays(p)+' of about 7',`Fed ${fmt(p.at)}. Lid resting loosely on top, somewhere warm.`]}
   if(p.type==='starter'){const N=Sname(),days=p.log.feed?Math.floor((Date.now()-p.log.feed)/864e5):null,
       health=days==null?'':days<=7?` Fed ${days?days+' day'+(days>1?'s':'')+' ago':'today'}, so it's in good shape.`:days<=14?` Last fed ${days} days ago. A feed soon will keep it strong.`:` Last fed ${days} days ago. It may need two feeds to get going again.`;
+    if(!L&&p.grew)return[N+' is ready','Feed it and leave it out to bake with, or feed it and pop it in the fridge.'];
     return !L?[N+' needs a feed','In the Kilner jar and nearly empty.']:L==='feed'?[N+' is rising',`Just fed. Lid resting loosely on top, ${w}.`]:[N+' is resting in the fridge','Lid on.'+health]}
   if(!nx)return['Bread done','Out of the oven and cooled. Enjoy it.'];
+  const gr=D.projects.find(x=>x.type==='grow');
+  if(!L&&gr&&!D.projects.some(x=>x.type==='starter'))return['Starter still growing',`${Sname()} isn't ready to bake with yet. Keep up the daily feeds and it'll tell you when.`];
   return {null:p.startAt&&p.startAt>Date.now()?['Planned',`Feed ${sname()} at ${fmt(p.startAt)} to have bread out ${fmt(p.target)}.`]:['Not started yet',`Feed ${sname()} when you're ready to begin.`],
     feed:['Starter rising',`Lid resting loosely on top, ${w}.`],
     mix:['Dough resting',`Under the shower cap, ${w}.`],
@@ -958,9 +1126,9 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
     f1:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
     f2:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
     f3:['Bulk rise',`Folds all done. Covered and left alone ${w} until it's about 75% bigger.`],
-    shape:fr?['Cold proof','In the banneton, covered, in the fridge.']:['Final proof',`In the banneton, covered, ${w}.`],
-    heat:fr?['Cold proof, oven heating','Still in the fridge while the oven heats up.']:['Final proof, oven heating',`Still in the banneton, ${w}.`],
-    bake:['Baking, lid on','In the Dutch oven at 230°C fan.'],lid:['Baking, lid off','Crust browning at 220°C fan.'],off:['Resting in the oven','Oven off, door open a crack.'],
+    shape:fr?['Cold proof',`In the ${bask}, covered, in the fridge.`]:['Final proof',`In the ${bask}, covered, ${w}.`],
+    heat:fr?['Cold proof, oven heating','Still in the fridge while the oven heats up.']:['Final proof, oven heating',`Still in the ${bask}, ${w}.`],
+    bake:has('pot')?['Baking, lid on','In the Dutch oven at 230°C fan.']:['Baking, with steam','On the hot tray at 230°C fan.'],lid:has('pot')?['Baking, lid off','Crust browning at 220°C fan.']:['Baking, steam out','Crust browning at 220°C fan.'],off:['Resting in the oven','Oven off, door open a crack.'],
     cool:['Cooling','On a rack. Hands off until it is cool.']}[String(L)]||null;
 }
 let moved=null;
@@ -985,6 +1153,10 @@ function setTemp(v){
 }
 function flavRecipe(p){const f=p.flavour&&FLAV[p.flavour.id];if(!f)return'';const r=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;let o=`<tr><td class="s" colspan="2">Flavour: ${f.name}</td></tr>`;
   f.adds.forEach((ad,j)=>{const sid=p.flavour.at&&p.flavour.at[j];if(!sid)return;ad.v(sid,p.loaves).k.forEach(([a,b])=>{o+=r(b.charAt(0).toUpperCase()+b.slice(1)+', at '+STEPNAME[sid],a)})});return o}
+function growRecipe(){const r=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;
+  return `<tr><td class="s" colspan="2">Days 1 and 2</td></tr>`+r('Wholemeal or rye flour','50g')+r('Water at 27°C','50g')+
+  `<tr><td class="s" colspan="2">Days 3 and 4</td></tr>`+r('Keep','50g')+r('Wholemeal or rye flour','50g')+r('Water at 27°C','50g')+
+  `<tr><td class="s" colspan="2">Day 5 until it's ready</td></tr>`+r('Keep','50g')+r('Strong white flour','50g')+r('Water at 27°C','50g')+r('Ready when','doubles 2 days running')}
 function recipe(p){
   const n=p.loaves,sf=sfOf(n),r=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;
   return `<tr><td class="s" colspan="2">Starter feed, the night before</td></tr>`+r('Starter',sf+'g')+r('Strong white flour',sf*2+'g')+r('Water at 27°C',sf*2+'g')+
@@ -1011,25 +1183,29 @@ function markDone(t){
   const p=byId(cur);if(!p)return;const {nx}=plan(p);
   if(!nx){location.hash='';return}
   const id=nx.id,who=me||Object.keys(D.people)[0];
+  if(id==='ready'){act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;const d1=q.log.d1||q.created;
+    q.grew={days:gDays(q),from:d1,to:t,rise:q.rise||{}};q.type='starter';q.born=ymd(d1);q.last=null;q.at=t;q.log={};q.by={};q.extra=0;delete q.rise});return}
   act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;
     if(q.type==='starter'&&id==='feed'){q.log={feed:t};q.by={feed:who}}else{q.log=Object.assign({},q.log,{[id]:t});q.by=Object.assign({},q.by,{[id]:who})}
     q.last=id;q.at=t;q.extra=0;if(nx.time)q.planned=Object.assign({},q.planned,{[id]:Math.round(nx.time)});
-    if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st)st.feeds=(st.feeds||[]).concat(t).slice(-500)}});
+    if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st)st.feeds=(st.feeds||[]).concat(t).slice(-500)}
+    if(q.type==='grow')q.feeds=(q.feeds||[]).concat(t).slice(-500)});
 }
 function undo(){if(!U)return;const prev=JSON.parse(U);U=null;act(d=>{d.projects=prev.projects;d.people=prev.people});U=null;render()}
 function upd(f){const id=cur;act(d=>{const q=d.projects.find(x=>x.id===id);if(q)f(q)})}
 
 const sheet=$('sheet'),scrim=$('scrim');
 function open(mode){
-  $('mSet').hidden=mode!=='set';$('mTime').hidden=!(mode==='earlier'||mode==='edit');$('mMe').hidden=mode!=='me';$('mPhoto').hidden=mode!=='photo';
-  $('shT').textContent={set:'Settings',earlier:'When was it done?',edit:"Where it's at",me:'You',photo:'How to shoot your loaf'}[mode];
+  $('mSet').hidden=mode!=='set';$('mTime').hidden=!(mode==='earlier'||mode==='edit');$('mMe').hidden=mode!=='me';$('mPhoto').hidden=mode!=='photo';$('mKit').hidden=mode!=='kit';
+  $('shT').textContent={set:'Settings',earlier:'When was it done?',edit:"Where it's at",me:'You',photo:'How to shoot your loaf',kit:'Your kit'}[mode];
   const p=cur&&byId(cur);
   if(mode==='set'&&p){$('pNameIn').value=p.name;$('loafOnly').hidden=p.type!=='loaf';$('stOnly').hidden=p.type!=='starter';$('stBorn').value=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);$('delP').hidden=p.type!=='loaf'||!!p.outcome;$('delP').textContent='Abandon this bake';fillSet(p)}
   if((mode==='earlier'||mode==='edit')&&p){const {it,nx}=plan(p);
-    $('eStep').innerHTML='<option value="">Nothing yet</option>'+it.map(x=>`<option value="${x.id}">${x.t}${x.sub?', '+x.sub.toLowerCase():''}</option>`).join('');
+    $('eStep').innerHTML='<option value="">Nothing yet</option>'+it.map(x=>`<option value="${x.id}">${x.t}${x.sub&&/^f\d$/.test(x.id)?', '+x.sub.toLowerCase():''}</option>`).join('');
     $('eStep').value=mode==='earlier'&&nx?nx.id:(p.last||'');
     const d=new Date();$('eAt').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${hm(d)}`}
   if(mode==='me')fillMe();
+  if(mode==='kit')fillKit();
   sheet.hidden=scrim.hidden=false;$('shX').focus();
 }
 function close(){sheet.hidden=scrim.hidden=true}
@@ -1048,6 +1224,12 @@ function fillMe(){
   $('kPeople').innerHTML=Object.keys(D.people).map(id=>`<div class="kp">${av(id)}<input type="text" data-p="${esc(id)}" value="${esc(nm(id))}" maxlength="20" aria-label="Baker name"></div>`).join('');
   const link=location.origin+'/?k='+KID;$('kLink').value=link;$('kCode').textContent='Kitchen code: '+KID;
   $('pushF').hidden=!me;if(me)pushState();
+  $('lvlF').hidden=!me;if(me)for(const b of $('lvl').children)b.setAttribute('aria-pressed',b.dataset.v===lvl());
+}
+function fillKit(){
+  $('kitIntro').textContent=kitKnown()?'Tick what you have. The steps adapt to your kit and say where something would help.':"We've assumed you've got the lot. Untick anything you haven't, and the steps will work around it.";
+  $('kitList').innerHTML=KG.map((g,gi)=>`<p class="kg">${g}</p>`+KIT.filter(k=>k.g===gi).map(k=>`<div class="kitem"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span><em>${esc(k.at)}${SHOP[k.id]?` · <a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a>`:''}</em></div><button type="button" data-k="${k.id}" aria-pressed="${has(k.id)}">${has(k.id)?'Got it':'Have it?'}</button></div>`).join('')).join('');
+  $('kitAff').hidden=!Object.keys(SHOP).length;
 }
 const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
 
@@ -1084,7 +1266,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.query
 $('eSave').onclick=()=>{const id=$('eStep').value,v=$('eAt').value,t=v?+new Date(v):Date.now(),who=me||Object.keys(D.people)[0],pid=cur;close();
   act(d=>{const q=d.projects.find(x=>x.id===pid);if(!q)return;
     if(!id){Object.assign(q,{last:null,at:t,log:{},by:{},extra:0});return}
-    const it=q.type==='loaf'?loafItems(q):starterItems(q),k=it.findIndex(x=>x.id===id),log={},by={};
+    const it=itemsOf(q),k=it.findIndex(x=>x.id===id),log={},by={};
     it.forEach((x,j)=>{if(j<k&&q.log[x.id]!=null){log[x.id]=q.log[x.id];if(q.by&&q.by[x.id])by[x.id]=q.by[x.id]}});
     log[id]=t;by[id]=who;Object.assign(q,{last:id,at:t,log,by,extra:0})})};
 $('rateB').onclick=e=>{const r=e.target.dataset.r;if(r)upd(q=>{const same=q.outcome&&q.outcome.r===r;q.outcome={r,at:(q.outcome&&q.outcome.at)||Date.now(),by:me||Object.keys(D.people)[0],tags:same?q.outcome.tags||[]:[],ear:q.outcome&&q.outcome.ear,lessons:lessons(q).map(l=>l.key)}})};
@@ -1107,6 +1289,12 @@ $('again').onclick=()=>{const p=byId(cur);if(!p)return;const l=blankLoaf(me||Obj
   const same=D.projects.filter(x=>x.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
+$('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
+$('kitBtn').onclick=()=>open('kit');$('kitOpen').onclick=()=>open('kit');
+$('kitList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
+  act(d=>{d.kitchen=Object.assign({},d.kitchen,{kit:Object.assign(base,{[id]:!base[id]})})});fillKit()};
+$('gChk').onclick=e=>{const g=e.target.closest('[data-g]');if(!g||!cur)return;upd(q=>{q.rise=Object.assign({},q.rise,{['d'+gDays(q)]:g.dataset.g})})};
+$('newGrow').onclick=()=>{const g=growFor(me||Object.keys(D.people)[0]);act(d=>{d.projects.push(g)});location.hash='p-'+g.id};
 $('who').onclick=e=>{const v=e.target.dataset.v;if(!v)return;setMe(v);fillMe();render();refreshSub()};
 const kNames=()=>Object.values(D.people).map(x=>x.name);
 const saveK=()=>{const pre=nameUI($('kName'),$('kPoss'),$('kPrev'),kNames(),false);if(pre)act(d=>{d.kitchen=Object.assign({},d.kitchen,{name:kFull(pre)})})};
@@ -1201,7 +1389,7 @@ $('chimeT').onclick=()=>{unlock();chime()};
 const rung={};let tPid=null,tTimer=null;
 function dueWatch(){
   if(document.hidden||!D)return;const now=Date.now();
-  for(const p of D.projects){if(p.outcome||p.hidden)continue;const {i,nx}=plan(p);if(!nx||i<0)continue;const key=p.id+'|'+nx.id+'|'+p.at;
+  for(const p of D.projects){if(p.outcome||p.hidden)continue;const {i,nx}=plan(p);if(!nx||i<0||nx.id==='ready')continue;const key=p.id+'|'+nx.id+'|'+p.at;
     if(nx.time<=now&&now-nx.time<10*6e4&&!rung[key]){rung[key]=1;chime();
       $('tT').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('toast').hidden=false;
       clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},20000);render();break}
@@ -1305,6 +1493,13 @@ function startApp(){
   D=local()||{v:3,kitchen:{name:''},people:{},projects:[]};D.people=D.people||{};D.projects.forEach(norm);loadMe();
   route();pull().then(()=>{loadMe();if(location.hash.startsWith('#p-')&&!cur)route();if(!me&&D&&Object.keys(D.people).length)open('me');community()});
 }
+const SS={lvl:null,have:null,kit:{}};
+$('sKit').innerHTML=KIT.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="false">${esc(k.s)}</button>`).join('');
+const pick=(box,v)=>{for(const b of box.children)b.setAttribute('aria-pressed',b.dataset.v===v)};
+const setHave=v=>{SS.have=v;pick($('sHave'),v);$('sStL').innerHTML=v==='no'?'Name your starter-to-be <span class="op">(optional)</span>':'What\'s your starter called? <span class="op">(optional)</span>';$('sGo').textContent=v==='no'?'Start my kitchen':'Start baking'};
+$('sLvl').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;SS.lvl=b.dataset.v;pick($('sLvl'),SS.lvl);if(SS.lvl==='new'&&!SS.have)setHave('no')};
+$('sHave').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setHave(b.dataset.v)};
+$('sKit').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));SS.kit[b.dataset.k]=on};
 const sNames=()=>[...document.querySelectorAll('.sp')].map(x=>x.value.trim()).filter(Boolean);
 $('sName').oninput=()=>nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),true);
 $('sPeople').oninput=()=>nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),true);
@@ -1317,11 +1512,15 @@ $('sGo').onclick=async()=>{
   try{
     const j=await post('/api/kitchen',{action:'create',name:name||names[0]+"'s kitchen"});if(!j.k)throw 0;
     const people={};names.forEach(n=>{people[slug(n,people)]={name:n,on:false,joined:Date.now()}});const first=Object.keys(people)[0];
+    if(SS.lvl)people[first].level=SS.lvl;
     KID=j.k;try{localStorage.setItem('bazza-kid',KID)}catch(e){}
-    D={v:3,kitchen:{name:name||names[0]+"'s kitchen",created:Date.now()},people,projects:[starterFor(first,$('sStarter').value.trim().slice(0,24))]};
+    const kitchen={name:name||names[0]+"'s kitchen",created:Date.now()},touched=Object.values(SS.kit).some(Boolean);
+    if(touched||SS.lvl==='new'||SS.lvl==='some')kitchen.kit=Object.fromEntries(KIT.map(k=>[k.id,!!SS.kit[k.id]]));
+    const sn=$('sStarter').value.trim().slice(0,24);
+    D={v:3,kitchen,people,projects:[SS.have==='no'?growFor(first,sn):starterFor(first,sn)]};
     const r=await api('PUT',{ver:0,data:D});if(r.status!==200)throw 0;
     setMe(first);keepLocal();location.replace('/?k='+KID);
-  }catch(e){err.textContent='Could not set up the kitchen. Check your connection and try again.';err.hidden=false;$('sGo').disabled=false;$('sGo').textContent='Start baking'}
+  }catch(e){err.textContent='Could not set up the kitchen. Check your connection and try again.';err.hidden=false;$('sGo').disabled=false;$('sGo').textContent=SS.have==='no'?'Start my kitchen':'Start baking'}
 };
 $('jGo').onclick=async()=>{
   const v=$('jCode').value.trim(),m=v.match(/[?&]k=([a-z0-9]+)/i),k=(m?m[1]:v).toLowerCase().replace(/[^a-z0-9]/g,''),err=$('jErr');err.hidden=true;
