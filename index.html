@@ -148,6 +148,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kitem a{font-size:13px;color:var(--ink)}
 .kitem button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;color:var(--ink)}
 .kitem button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#kTitle.long{font-size:clamp(20px,5.6vw,26px)}
 </style>
 <main id="start" class="wrap start" hidden>
   <img src="/baz.png" alt="">
@@ -330,6 +331,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fo i{display:block;font-style:normal;font-size:12px;color:var(--acc);margin-top:4px}
 .fo:disabled{opacity:.45}
 .fo:disabled i{color:var(--soft)}
+.meta{margin-top:20px;padding:0 16px;border-radius:18px;background:var(--wash);overflow:hidden;max-width:58ch}
+.meta .mr{display:flex;align-items:center;gap:12px;min-height:50px;margin-top:-1px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);padding:4px 0}
+.meta .mr::before{content:attr(data-l);flex:none;width:76px;color:var(--soft);font-size:13px}
+.meta .mr:empty,.meta [hidden]{display:none!important}
+.meta .mr button,.meta .mr b{margin-left:auto;border:0;background:none;padding:0;font-size:13px;font-weight:500;color:var(--ink);text-decoration:underline;min-height:40px;white-space:nowrap;cursor:pointer}
+.meta .where{margin:0;padding:0;background:none;border-radius:0;margin-top:-1px;border-top:1px solid var(--line)}
+.meta .where .mr{border-top:0;margin-top:0}
+.meta .where[open]{padding-bottom:14px}
 .flchip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--wash);font-size:13px}
 .where{margin-top:16px;padding:0 16px;border-radius:18px;background:var(--wash)}
 .where[open]{padding-bottom:16px}
@@ -382,7 +391,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
         <details class="help" id="help" hidden><summary id="helpQ"></summary><div class="sg" id="helpB" hidden style="margin-top:8px"><button type="button" data-b="round">Round banneton</button><button type="button" data-b="oval">Oval banneton</button></div><ol id="helpL"></ol><p class="small" id="helpT"></p></details>
         <p class="cue" id="nCue"></p>
         <div class="rdy" id="rdy" hidden></div>
-        <div class="when" id="when" hidden><div class="wline" id="whenLine" hidden></div><div id="whenFull"><p class="flh">When do you want to bake?</p><div id="whenL"></div><p class="small">Ratings are a rule of thumb. Cold dough holds a score best, and a long cold proof adds flavour.</p></div></div>
+        <div class="when" id="when" hidden><div id="whenFull"><p class="flh">When do you want to bake?</p><div id="whenL"></div><p class="small">Ratings are a rule of thumb. Cold dough holds a score best, and a long cold proof adds flavour.</p></div></div>
         <p class="nb" id="nNew" hidden></p>
         <p class="kt" id="kitTip" hidden></p>
         <div class="rate" id="rate" hidden>
@@ -409,14 +418,18 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
           <div class="sg" id="flMode"><button type="button" data-m="plain">Plain</button><button type="button" data-m="subtle">Subtle twist</button><button type="button" data-m="bold">Something bold</button></div>
           <div class="flist" id="flList"></div>
         </div>
-        <div class="flchip" id="flChip" hidden><span id="flName"></span><button class="link" type="button" id="flChange">Change</button></div>
-        <details class="where" id="where"><summary class="wsum"><span id="wSum"></span><b>Change</b></summary>
+        <div class="meta" id="meta">
+        <div class="mr" data-l="Baking" id="whenLine" hidden></div>
+        <div class="mr" data-l="Bread out" id="outLine"></div>
+        <div class="mr" data-l="Flavour" id="flChip" hidden><span id="flName"></span><button type="button" id="flChange">Change</button></div>
+        <details class="where" id="where"><summary class="wsum mr" data-l="Sitting"><span id="wSum"></span><b>Change</b></summary>
           <div class="wchips" id="wChips"></div>
           <div class="row wrow"><label for="wSel" class="small" style="margin:0">Or exact:</label><select id="wSel"></select></div>
           <p class="small" id="wNote"></p>
         </details>
-        <p class="last" id="nLast"></p>
-        <p class="last" id="aLine"></p>
+        <div class="mr" data-l="Last step" id="nLast"></div>
+        <div class="mr" data-l="Alert" id="aLine"></div>
+        </div>
       </div>
     </section>
 
@@ -436,6 +449,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tick{position:absolute;top:20px;font-size:11px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
 .now{position:absolute;top:-5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--card);border:2px solid var(--red);box-shadow:var(--sh)}
 .steps{list-style:none;margin:0;padding:0}
+.stfold button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0;border:0;background:none;font-size:14px;color:var(--soft);text-align:left}
+.stfold svg{width:16px;height:16px}.stfold span{margin-left:auto;color:var(--ink);font-weight:500;text-decoration:underline}
+.fold>summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;font-size:20px;font-weight:500;list-style:none;cursor:pointer}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"›";font-size:24px;color:var(--soft);transition:transform .2s}
+.fold[open]>summary::after{transform:rotate(90deg)}
 .st{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 0}
 .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;position:relative}
 .ic svg{width:24px;height:24px;color:#3a3129}
@@ -468,7 +487,7 @@ textarea{width:100%;min-height:150px;border:0;border-radius:16px;padding:14px 16
         <div class="ch"><h2>Steps</h2><button class="link" id="editBtn" type="button">Change where I'm at</button></div>
         <ol class="steps" id="steps"></ol>
       </section>
-      <section>
+      <section><details class="fold" id="recFold"><summary>Recipe, tips and notes</summary>
         <div class="tabs" role="tablist">
           <button role="tab" type="button" data-tab="recipe" aria-selected="true">Recipe</button>
           <button role="tab" type="button" data-tab="tips" aria-selected="false">Tips</button>
@@ -477,7 +496,7 @@ textarea{width:100%;min-height:150px;border:0;border-radius:16px;padding:14px 16
         <div data-pane="recipe"><table><tbody id="recipe"></tbody></table></div>
         <div data-pane="tips" hidden><ul class="tips" id="tipList"></ul></div>
         <div data-pane="notes" hidden><textarea id="notes" aria-label="Notes" placeholder="How it looked, timings, anything to remember..."></textarea></div>
-      </section>
+      </details></section>
     </div>
   </main>
 </div>
@@ -1136,7 +1155,7 @@ const byId=id=>D.projects.find(p=>p.id===id);
 function route(){if(!D||!KID)return;if(typeof fabState==='function')setTimeout(fabState,0);const h=location.hash.slice(1);cur=h.startsWith('p-')&&byId(h.slice(2))?h.slice(2):null;document.body.classList.toggle('inproj',!!cur);$('home').hidden=!!cur;$('proj').hidden=!cur;render();window.scrollTo(0,0)}
 function render(){
   if(!D||!KID)return;
-  $('kTitle').textContent=(D.kitchen&&D.kitchen.name)||'Your kitchen';document.title=((D.kitchen&&D.kitchen.name)||'')+' · Bazza Bakes';
+  $('kTitle').textContent=(D.kitchen&&D.kitchen.name)||'Your kitchen';$('kTitle').classList.toggle('long',$('kTitle').textContent.length>16);document.title=((D.kitchen&&D.kitchen.name)||'')+' · Bazza Bakes';
   $('meAv').textContent=me?nm(me).charAt(0).toUpperCase():'?';$('meAv').style.background=me?avc(me):'';$('meName').textContent=me?'':'Who are you?';$('meName').hidden=!!me;
   if(cur&&!byId(cur)){location.hash='';return}
   cur?renderProj(byId(cur)):renderHome();
@@ -1160,7 +1179,7 @@ function renderHome(){
   $('hSub').textContent=nl?nl+(nl>1?' loaves':' loaf')+' on the go':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
   $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');
   const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
-  $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span><span class="own">${av(p.owner)}${esc(nm(p.owner))}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
+  $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p);return `<a class="pc" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span>${p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:''}</div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`}).join('');
   $('recent').hidden=!done.length;
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
   const OUT={great:'Great',good:'Good',failed:"Didn't work out"};
@@ -1189,7 +1208,7 @@ function renderProj(p){
       $('helpL').innerHTML=(hp.by?hp.by[bk]:hp.l).map(x=>`<li>${esc(x)}</li>`).join('');$('helpT').textContent=hp.t||''}
     const wo=isL&&(nx.id==='shape'||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;
     const compact=wo&&p.last==='shape'&&!whenOpen[p.id];$('whenLine').hidden=!compact;$('whenFull').hidden=compact;
-    if(compact){const w=whenOpts(p).find(x=>x.r===p.route)||{};$('whenLine').innerHTML=`<span>Baking <b>${w.at?fmt(w.at):''}</b> · ${({same:'same day',chill:'with a chill',fridge:'from the fridge'})[p.route]||''}</span><button type="button" id="whenChg">Change</button>`}
+    if(compact){const w=whenOpts(p).find(x=>x.r===p.route)||{};$('whenLine').innerHTML=`<span>${w.at?fmt(w.at):''}, ${({same:'same day',chill:'after a chill',fridge:'from the fridge'})[p.route]||''}</span><button type="button" id="whenChg">Change</button>`}
     if(wo)$('whenL').innerHTML=whenOpts(p).map(w=>`<button type="button" class="wo" data-r="${w.r}" aria-pressed="${p.route===w.r}"><b>${esc(w.t)}<i>${w.at?'Bake '+fmt(w.at):''}</i></b><span class="rt"><span>Ear <em>${dots(w.ear)}</em></span><span>Flavour <em>${dots(w.fl)}</em></span></span><span class="d">${esc(w.d)}</span></button>`).join('');
     const rd=p.type==='loaf'&&READY[nx.id]&&(i<0||(nx.time-now)/6e4<=30)&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
     if(rd)$('rdy').innerHTML=`<p class="flh">${rd.h}</p><ul>${rd.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="rx">${rd.x}</p>`;
@@ -1227,7 +1246,7 @@ function renderProj(p){
       (fixed.length&&(ear||sel.length)?`<p style="margin-top:8px;color:var(--ink)">Better than last time: ${fixed.map(l=>l.key.startsWith('ear:')?'you got an ear':esc(l.key.toLowerCase())+' sorted').join(', ')}.</p>`:'')}
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
-  const last=$('nLast');last.textContent=i<0?'':'Last: '+lc((rows.filter(r=>r.done).pop()||{t:''}).t)+' at '+fmt(p.at)+(p.by&&p.by[p.last]&&p.by[p.last]!==me?' by '+nm(p.by[p.last]):'')+(p.extra?', plus '+p.extra+' min':'');
+  const last=$('nLast');const lt=(rows.filter(r=>r.done).pop()||{t:''}).t;last.textContent=i<0?'':lt+', '+fmt(p.at)+(p.by&&p.by[p.last]&&p.by[p.last]!==me?' by '+nm(p.by[p.last]):'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
   const Tn=Tat(p,Date.now());$('setSum').textContent=isL?`${Tn}°C · ${fr?'Fridge':p.route==='chill'?'Chill':'Same day'}`:`${Tn}°C`;
   $('sumH').textContent=isL?'This bake':'The jar';
@@ -1237,8 +1256,12 @@ function renderProj(p){
     if(fr&&sh.time&&bk.time){const h=(bk.time-sh.time)/36e5-.5;o+=`<div><span>In the fridge</span><b>${Math.round(h*2)/2} h</b>${h<8?'<span class="warn">Under 8 h</span>':h>16?'<span class="warn">Over 16 h</span>':''}</div>`}
   }else if(isG){o=`<div><span>Day</span><b>${gDays(p)||'–'}</b></div><div><span>${nx&&nx.id==='ready'?'Status':'Next feed'}</span><b>${nx?nx.id==='ready'?'Ready':fmt(nx.time):'–'}</b></div>`}
   else{o=`<div><span>Last fed</span><b>${p.log.feed?fmt(p.log.feed):'–'}</b></div><div><span>${p.last==='fridge'?'Next feed':'Fridge'}</span><b>${nx?fmt(nx.time):'–'}</b></div>`}
-  $('sum').innerHTML=o;$('track').hidden=!isL;$('sumSec').hidden=!isL;
-  $('steps').innerHTML=rows.map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
+  $('sum').innerHTML=o;$('track').hidden=!isL;$('sumSec').hidden=true;
+  {const cl=isL&&rows.find(r=>r.id==='cool'),sh=rows.find(r=>r.id==='shape'),bk=rows.find(r=>r.id==='bake');let w='';
+   if(fr&&sh&&sh.time&&bk&&bk.time&&!bk.done){const h=(bk.time-sh.time)/36e5-.5;if(h<8)w=' · under 8 h in the fridge';else if(h>16)w=' · over 16 h in the fridge'}
+   $('outLine').textContent=cl&&cl.time&&!cl.done&&i>=0?fmt(cl.time)+w:''}
+  const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id];
+  $('steps').innerHTML=(fold?`<li class="stfold"><button type="button" data-showdone>${CHK} ${nd} steps done <span>Show</span></button></li>`:'')+rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
   $('recipe').innerHTML=isL?recipe(p):isG?growRecipe():`<tr><td class="s" colspan="2">Each feed</td></tr><tr><td>Starter</td><td class="n">25g</td></tr><tr><td>Strong white flour</td><td class="n">50g</td></tr><tr><td>Water at 27°C</td><td class="n">50g</td></tr><tr><td>Ratio</td><td class="n">1 : 2 : 2</td></tr>`;
   $('tipList').innerHTML=TIPS[p.type].map(t=>`<li>${esc(t)}</li>`).join('');
@@ -1254,7 +1277,7 @@ function renderFlav(p,i,nx){
   $('flChip').hidden=!(p.type==='loaf'&&f);
   if(f){const F=FLAV[f.id],order2=loafItems(p).map(x=>x.id),at=(f.at||[]).filter(Boolean),inNow=at.some(s=>order2.indexOf(s)<=i),left=at.filter(s=>order2.indexOf(s)>i);
     const eff='';
-    $('flName').textContent=!F?'This loaf: plain.':inNow?`This loaf: ${F.name}, added at ${STEPNAME[at[0]]}.${left.length?' Still to come at '+left.map(s=>STEPNAME[s]).join(' and ')+'.':''}${eff}`:`Flavour: ${F.name}, goes in at ${STEPNAME[at[0]]}.`;
+    $('flName').textContent=!F?'Plain':inNow?`${F.name}, at ${STEPNAME[at[0]]}${left.length?', then '+left.map(s=>STEPNAME[s]).join(' and '):''}`:`${F.name}, goes in at ${STEPNAME[at[0]]}`;
     $('flChange').hidden=!open||inNow}
   if(!open||f)return;
   const m=flUi[p.id];for(const b of $('flMode').children)b.setAttribute('aria-pressed',b.dataset.m===m);
@@ -1294,7 +1317,7 @@ function renderWhere(p,i,nx,fr){
   const on=nx&&i>=0&&(p.type==='starter'?p.last==='feed':['feed','mix','salt','f1','f2','f3'].includes(p.last)||(p.last==='shape'&&!fr));
   $('where').hidden=!on;if(!on)return;
   const now=Date.now(),T=Tat(p,now),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],sel=e?String(e.v):'std';
-  $('wSum').textContent='Sitting '+whereNow(p).replace(/^at room temperature$/,'at room temperature ('+p.temp+'°C)');
+  $('wSum').textContent=whereNow(p).replace(/^at room temperature$/,'room temperature, '+p.temp+'°C').replace(/^(in|at) (the |a )?/,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/ \((\d+)°C\)$/,', $1°C');
   $('wChips').innerHTML=WH.map(([v,l,d])=>`<button type="button" data-w="${v}" aria-pressed="${sel===String(v)}">${l}${d?'<b>'+d+'</b>':''}</button>`).join('');
   let o='';for(let t=4;t<=30;t++)o+=`<option value="${t}"${T===t?' selected':''}>${t}°C</option>`;$('wSel').innerHTML=o;
   if(moved&&moved.pid===p.id&&now-moved.at<5*M){$('wNote').textContent=moved.text;return}
@@ -1403,7 +1426,8 @@ $('fab').onclick=()=>markDone(Date.now());
 let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
 function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=doneSeen||!cur||!nx||(nx.time&&nx.time-Date.now()>30*M&&p.last!=null);if(nx)$('fab').textContent='Done: '+lc(nx.t)}
-$('steps').onclick=e=>{if(e.target.closest('[data-done]'))markDone(Date.now())};
+const stepsOpen={};
+$('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=1;render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
 $('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setTemp(b.dataset.w==='std'?'std':+b.dataset.w)};
 $('wSel').onchange=e=>setTemp(+e.target.value);
 $('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
@@ -1540,8 +1564,8 @@ function syncAlerts(){
 }
 function alertLine(p){const pp=D.people[p.owner],{nx,i}=plan(p),t=$('aLine');
   if(!online){t.textContent='';return}
-  if(!pp||!pp.on){t.innerHTML=p.owner===me?'<button class="link" type="button" data-alerts>Turn on alerts for this bake</button>':'';return}
-  t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?(p.owner===me?'Alert set for ':nm(p.owner)+"'s alert: ")+fmt(nx.time):''}
+  if(!pp||!pp.on){t.innerHTML=p.owner===me?'<span>Off</span><button type="button" data-alerts>Turn on</button>':'';return}
+  t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?(p.owner===me?'':nm(p.owner)+', ')+fmt(nx.time):''}
 
 /* ---------- in-app chime: an old bakery door bell when a step comes due ---------- */
 let ac=null;
