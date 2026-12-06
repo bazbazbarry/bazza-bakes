@@ -45,6 +45,20 @@ module.exports = async (req, res) => {
       await redis(['HSET', 'k:' + k + ':meta', 'name', d.kitchen.name, 'created', String(Date.now()), 'last', String(Date.now())]);
       return res.status(200).json({ k });
     }
+    if (b.action === 'delete') {
+      // Delete a kitchen and everything in it: bakes, photos, alert subscriptions, scheduled alerts.
+      const k = b.k;
+      if (!kidOk(k) || !(await redis(['SISMEMBER', 'bb:kitchens', k]))) return res.status(404).json({ error: 'not-found' });
+      if (k === (await redis(['GET', 'bb:legacy']))) return res.status(403).json({ error: 'protected' });
+      await redis(['SREM', 'bb:kitchens', k]);
+      let cur = '0';
+      do {
+        const [next, keys] = await redis(['SCAN', cur, 'MATCH', 'k:' + k + ':*', 'COUNT', '500']);
+        if (keys.length) await redis(['DEL', ...keys]);
+        cur = next;
+      } while (cur !== '0');
+      return res.status(200).json({ ok: true });
+    }
     return res.status(400).json({ error: 'action' });
   } catch (e) {
     return res.status(500).json({ error: String((e && e.message) || e) });

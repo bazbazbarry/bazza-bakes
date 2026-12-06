@@ -641,6 +641,8 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
       <p class="small" id="kCode"></p>
       <button class="chip" type="button" id="kitOpen" style="margin-top:16px">Your kit</button>
       <button class="chip" type="button" data-about style="margin-top:16px">About Bazza Bakes</button>
+      <button class="del" type="button" id="kDel" style="margin-top:18px">Delete this kitchen</button>
+      <p class="small" id="kDelT" hidden></p>
       <button class="link" type="button" id="bakedPrev" hidden style="margin-top:14px">Preview your Baked so far (draft)</button>
     </div>
     <button class="save" type="button" data-close>Done</button>
@@ -1257,7 +1259,7 @@ function open(mode){
     $('eStep').innerHTML='<option value="">Nothing yet</option>'+it.map(x=>`<option value="${x.id}">${x.t}${x.sub&&/^f\d$/.test(x.id)?', '+x.sub.toLowerCase():''}</option>`).join('');
     $('eStep').value=mode==='earlier'&&nx?nx.id:(p.last||'');
     const d=new Date();$('eAt').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${hm(d)}`}
-  if(mode==='me')fillMe();
+  if(mode==='me'){fillMe();$('kDel').dataset.armed='';$('kDel').textContent='Delete this kitchen';$('kDelT').hidden=true}
   if(mode==='kit')fillKit();
   sheet.hidden=scrim.hidden=false;$('shX').focus();
 }
@@ -1357,6 +1359,13 @@ $('kPoss').onclick=()=>{$('kPoss').setAttribute('aria-pressed',String($('kPoss')
 $('kPeople').onchange=e=>{const id=e.target.dataset.p,v=e.target.value.trim().slice(0,20);if(id&&v)act(d=>{d.people[id]=Object.assign({},d.people[id],{name:v})});fillMe()};
 const slug=(n,taken)=>{let b=(n.toLowerCase().replace(/[^a-z0-9]+/g,'')||'baker').slice(0,16),x=b,i=2;while(taken[x])x=b+(i++);return x};
 $('kAdd').onclick=()=>{const v=$('kNew').value.trim().slice(0,20);if(!v)return;const id=slug(v,D.people);act(d=>{d.people[id]={name:v,on:false,joined:Date.now()}});$('kNew').value='';if(!me)setMe(id);fillMe()};
+$('kDel').onclick=async()=>{const b=$('kDel'),t=$('kDelT');
+  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to delete it for everyone';t.hidden=false;t.textContent='This deletes every bake, photo and starter in '+((D.kitchen&&D.kitchen.name)||'this kitchen')+', for everyone in it. It can\'t be undone.';return}
+  b.disabled=true;b.textContent='Deleting...';
+  try{const j=await post('/api/kitchen',{action:'delete',k:KID});if(j.error==='protected'){t.textContent="This is the original kitchen, so it can't be deleted.";b.disabled=false;b.textContent='Delete this kitchen';b.dataset.armed='';return}if(!j.ok)throw 0;
+    try{for(const x of ['bazza-kid','bazza-k-'+KID,'bazza-me-'+KID])localStorage.removeItem(x)}catch(e){}
+    location.replace('/')}
+  catch(e){t.textContent='Could not delete it. Check your connection and try again.';b.disabled=false;b.textContent='Delete this kitchen';b.dataset.armed=''}};
 $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kLink').value);$('kCopy').textContent='Copied'}catch(e){$('kLink').select()}};
 $('kShare').onclick=async()=>{const url=$('kLink').value,t=`Join ${(D.kitchen&&D.kitchen.name)||'my kitchen'} on Bazza Bakes`;try{if(navigator.share)await navigator.share({title:'Bazza Bakes',text:t,url});else{await navigator.clipboard.writeText(url);$('kShare').textContent='Link copied'}}catch(e){}};
 
