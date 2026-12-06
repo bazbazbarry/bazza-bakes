@@ -1117,7 +1117,8 @@ function renderProj(p){
     $('flCall').hidden=!nx.fl;if(nx.fl){$('flH').textContent='+ '+nx.fl+' this step';$('flTiles').innerHTML=nx.flk.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');$('flT').textContent=nx.fla}
     if(nx.id==='ready')$('nAt').textContent='Whenever you are ready';
     else if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start at <b>${fmt(nx.time)}</b> · in ${dur((nx.time-now)/6e4)}${p.target?` · bread out ${fmt(p.target)}`:''}`:'Whenever you are ready';
-    else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b> · in ${dur(m)}`:`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`}
+    else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b> · in ${dur(m)}`:`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
+      if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
     $('done').textContent=nx.id==='ready'?'Make it my starter':i<0?'Start: done it':'Done';
     $('later').hidden=!(['mix','shape','fridge'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
@@ -1312,6 +1313,7 @@ $('wSel').onchange=e=>setTemp(+e.target.value);
 $('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
 $('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=flavourPlan(byId(cur),id);upd(q=>{q.flavour={id,at}})};
 $('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
+$('nAt').onclick=e=>{if(e.target.id==='exReset')upd(q=>{q.extra=0})};
 $('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx)return;const ex=p.extra||0,base=nx.time-ex*M,want=Math.ceil((Date.now()+30*M-base)/M);
   upd(q=>{q.extra=Math.max(ex+30,want)});toastMsg('Fine. Check again at '+fmt(Date.now()+30*M)+'.')};
 function toastMsg(t){$('tT').textContent=t;$('tS').textContent='';tPid=null;$('tGo').textContent='OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},4000)}
