@@ -259,6 +259,14 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 .guide{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--wash);font-size:13px}
 .guide p{margin:0 0 6px}.guide ol{margin:0;padding-left:18px}.guide li{margin:3px 0}
 </style>
+<style>
+.toast{position:fixed;z-index:7;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.25);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translate(-50%,-30px);opacity:0}}
+.toast img{width:40px;height:40px;border-radius:10px;flex:none}
+.toast div{flex:1;line-height:1.35}.toast b{display:block;font-weight:500}.toast span{font-size:13px;opacity:.7}
+.toast button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:var(--ink);font-weight:500;font-size:13px}
+</style>
+<div class="toast" id="toast" role="alert" hidden><img src="/apple-touch-icon.png" alt=""><div><b id="tT"></b><span id="tS"></span></div><button type="button" id="tGo">Open</button></div>
 <div class="scrim" id="scrim" hidden></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
   <div class="sh"><h2 id="shT">Settings</h2><button class="x" id="shX" type="button" aria-label="Close">×</button></div>
@@ -296,6 +304,8 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
       <div class="row" id="pushBtns" style="margin-top:10px"><button class="save" type="button" id="pushOn" style="flex:1 1 100%">Turn on alerts</button></div>
       <div class="row" id="pushMore" style="margin-top:10px" hidden><button class="chip" type="button" id="pushTest">Send a test alert</button><button class="chip" type="button" id="pushOff">Turn off on this phone</button></div>
       <p class="small" id="aStat"></p>
+      <div class="row" style="margin-top:12px"><button class="chip" type="button" id="chimeT">Hear the in-app chime</button></div>
+      <p class="small">With the app open on screen, it rings when a step is due. Your phone's silent switch mutes it.</p>
     </div>
     <button class="save" type="button" data-close>Done</button>
   </div>
@@ -652,6 +662,30 @@ function alertLine(p){const pp=D.people[p.owner],{nx,i}=plan(p),t=$('aLine');
   if(!online){t.textContent='';return}
   if(!pp||!pp.on){t.textContent='Alerts are off for '+NAMES[p.owner]+'. Tap the name button at the top to turn them on.';return}
   t.textContent=nx&&i>=0&&nx.time>Date.now()&&sent[p.id]&&sent[p.id]!=='off'?NAMES[p.owner]+"'s phone will go off at "+fmt(nx.time):''}
+
+/* ---------- in-app chime: a little shop-door bell when a step comes due ---------- */
+let ac=null;
+function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+document.addEventListener('pointerdown',unlock,{passive:true});
+function chime(){
+  if(!ac)return;const t0=ac.currentTime+.05,out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);
+  [[1318.5,0],[1975.5,.16],[2637,.32],[1975.5,.62],[2637,.78]].forEach(([f,d],k)=>{
+    [[1,.28],[2.76,.07],[5.4,.025]].forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+      g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(v*(k>2?.8:1),t0+d+.008);g.gain.exponentialRampToValueAtTime(.0005,t0+d+(m===1?1.6:.5));
+      o.connect(g);g.connect(out);o.start(t0+d);o.stop(t0+d+1.7)})});
+}
+$('chimeT').onclick=()=>{unlock();chime()};
+const rung={};let tPid=null,tTimer=null;
+function dueWatch(){
+  if(document.hidden)return;const now=Date.now();
+  for(const p of D.projects){const {i,nx}=plan(p);if(!nx||i<0)continue;const key=p.id+'|'+nx.id+'|'+p.at;
+    if(nx.time<=now&&now-nx.time<10*6e4&&!rung[key]){rung[key]=1;chime();
+      $('tT').textContent=nx.t+(nx.sub&&nx.id[0]==='f'?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('toast').hidden=false;
+      clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},20000);render();break}
+    if(nx.time<=now&&!rung[key])rung[key]=1;}
+}
+$('tGo').onclick=()=>{$('toast').hidden=true;if(tPid)location.hash='p-'+tPid};
+setInterval(dueWatch,5000);
 
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
