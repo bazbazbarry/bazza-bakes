@@ -384,8 +384,23 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .cue:empty{display:none}
 .rate{margin-top:20px;padding:16px;border-radius:18px;border:1.5px solid var(--red)}
 .rate .sg{flex-wrap:wrap}
+.cam{position:fixed;inset:0;z-index:80;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom))}
+.cfr{position:relative;width:min(100vw,calc((100svh - 190px)*9/16));aspect-ratio:9/16;overflow:hidden;border-radius:18px;background:#000}
+.cfr video,.cfr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cgd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clvl{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(255,255,255,.8)}
+.clvl i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;transition:transform .08s linear}
+.clvl.ok{border-color:#6fd18a}.clvl.ok i{background:#6fd18a}
+.ctip{margin:0;min-height:40px;max-width:32ch;text-align:center;font-size:14px;line-height:1.45;opacity:.9}
+.cbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(100vw,420px);padding:0 24px}
+.cbar .clink{justify-self:start;border:0;background:none;color:#fff;font-size:15px;min-height:44px;cursor:pointer}
+.cbar .clink:last-child{justify-self:end}
+.shut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #111}
+.shut:active{transform:scale(.94)}
+.cuse{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:500;font-size:15px}
+.fph{margin:14px 0 0}.fph .phs{margin-top:8px}
 .phs{display:grid;grid-template-columns:repeat(2,minmax(0,112px));gap:12px}
-.slot{display:block;cursor:pointer;text-align:center;font-size:13px}
+.slot{display:block;cursor:pointer;text-align:center;font-size:13px;border:0;background:none;padding:0;color:inherit;width:100%}
 .slot b{display:block;font-weight:500;margin-top:6px}
 .pi{display:grid;place-items:center;aspect-ratio:9/16;border-radius:14px;background:var(--wash) center/cover no-repeat;border:1.5px dashed #d9d5ce;color:var(--soft);font-size:28px;overflow:hidden}
 .pi.has{border:0}
@@ -455,7 +470,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><div class="fph" id="fPh" hidden><p class="flh">Photos</p><div class="phs"><button type="button" class="slot" data-cam="top"><span class="pi" id="fpTop"></span><b>Top-down<br><small>before cutting</small></b></button><button type="button" class="slot" data-cam="crumb"><span class="pi" id="fpCrumb"></span><b>The crumb<br><small>once it's cut</small></b></button></div></div><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Need it warm for guests? Let it cool fully, then 5 to 8 minutes in a 180°C oven brings the crust back. Don't use the fridge to speed it up: it goes stale faster.</p></details>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
@@ -484,8 +499,8 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
           <div class="ph" id="phBox">
             <p class="wh" style="margin-top:16px">Photos <button class="link" type="button" id="phHow">How to shoot them</button></p>
             <div class="phs">
-              <label class="slot" id="slotTop"><input type="file" accept="image/*" data-kind="top" hidden><span class="pi" id="piTop"></span><b>Top-down</b></label>
-              <label class="slot" id="slotCrumb"><input type="file" accept="image/*" data-kind="crumb" hidden><span class="pi" id="piCrumb"></span><b>The crumb</b></label>
+              <button type="button" class="slot" data-cam="top"><span class="pi" id="piTop"></span><b>Top-down</b></button>
+              <button type="button" class="slot" data-cam="crumb"><span class="pi" id="piCrumb"></span><b>The crumb</b></button>
             </div>
             <p class="small" id="phStat"></p>
           </div>
@@ -705,6 +720,12 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
  </div>
 </div>
 <div class="scrim" id="scrim" hidden></div>
+<div class="cam" id="cam" hidden>
+  <div class="cfr" id="cFr"><video id="cV" playsinline muted autoplay></video><img id="cImg" hidden alt=""><svg class="cgd" id="cGd" viewBox="0 0 90 160" preserveAspectRatio="none" aria-hidden="true"></svg><div class="clvl" id="cLvl" hidden><i></i></div></div>
+  <p class="ctip" id="cTip"></p>
+  <div class="cbar" id="cShoot"><button type="button" class="clink" id="cX">Cancel</button><button type="button" class="shut" id="cShut" aria-label="Take photo"></button><label class="clink">Library<input type="file" accept="image/*" id="cFile" hidden></label></div>
+  <div class="cbar" id="cAfter" hidden><button type="button" class="clink" id="cRe">Retake</button><button type="button" class="cuse" id="cUse">Use photo</button><button type="button" class="clink" id="cSave">Save copy</button></div>
+</div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
   <div class="sh"><h2 id="shT">Settings</h2><button class="x" id="shX" type="button" aria-label="Close">×</button></div>
   <div id="mSet">
@@ -733,10 +754,10 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
     <p class="small">Every time after this moves to match.</p>
   </div>
   <div id="mPhoto" hidden>
-    <p class="small" style="margin:0 0 14px;font-size:14px;color:var(--ink)">Shoot every loaf the same way, so your photos sit with everyone else's as one set. Hold the phone upright: the app crops each photo to 1080 × 1920 portrait.</p>
+    <p class="small" style="margin:0 0 14px;font-size:14px;color:var(--ink)">Shoot every loaf the same way, so your photos sit with everyone else's as one set. Take them in the app: it frames 9:16 portrait, shows a guide for each shot and a level so the top-down is truly flat.</p>
     <div class="guide2">
       <div><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="1" y="1" width="88" height="158" rx="8" fill="#f4f3f0" stroke="#1f3a5f" stroke-width="2"/><circle cx="45" cy="80" r="26" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2.4"/><path d="M33 70 L57 90M57 70 L33 90" stroke="#1f3a5f" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 V44M45 116 V146" stroke="#cf2a27" stroke-width="1.4" stroke-dasharray="3 3"/></svg>
-        <b>1. Top-down</b><ul><li>The whole loaf, from straight above with the phone flat</li><li>Loaf in the centre, a hand's width of space all round</li><li>Plain, light worktop, board or linen, nothing else in shot</li><li>Window daylight, no flash</li></ul></div>
+        <b>1. Top-down</b><ul><li>The whole loaf, from straight above with the phone flat</li><li>Loaf in the centre, a hand's width of space all round</li><li>The surface fills the whole frame, edge to edge: worktop, board, linen or table. No edges, nothing else in shot</li><li>Window daylight, no flash</li></ul></div>
       <div><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="1" y="1" width="88" height="158" rx="8" fill="#f4f3f0" stroke="#1f3a5f" stroke-width="2"/><path d="M1 102 H89" stroke="#1f3a5f" stroke-width="1.2" opacity=".4"/><path d="M17 102 C17 62 73 62 73 102Z" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2.4"/><circle cx="34" cy="88" r="3" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="48" cy="80" r="4" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="58" cy="92" r="2.5" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="42" cy="95" r="2" fill="none" stroke="#1f3a5f" stroke-width="1.4"/></svg>
         <b>2. The crumb</b><ul><li>Once fully cool, cut through the middle</li><li>Stand one half with the cut face to the camera</li><li>Shoot straight on, level with the loaf, centred with space round it</li><li>Same plain, light background, daylight from the side</li></ul></div>
     </div>
@@ -865,7 +886,7 @@ function loafItems(p){
   {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
   {id:'off',ph:'bake',t:'Crisp the crust',k:[],a:'Turn the oven off. Lift the loaf out of the pot onto the bare oven shelf. Prop the door open a crack and leave it 10 minutes.',c:'',e:t=>t+10*M},
   {id:'cool',ph:'cool',t:'Out to cool',k:[['3 h','on a rack']],a:'Onto a rack, uncovered. Leave it 3 hours before cutting: the crumb is still setting and the flavour still developing.',c:'',e:t=>t+180*M},
-  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Serrated bread knife, long gentle strokes, no pressing down. Cut through the middle first. Then tap Done and say how it turned out.',c:'',e:t=>t}]);
+  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Top-down photo first, before you cut. Serrated bread knife, long gentle strokes, no pressing down. Cut through the middle, then the crumb photo. Tap Done and say how it turned out.',c:'',e:t=>t}]);
 }
 function starterItems(p){return[
   p.low?{id:'feed',ph:'starter',t:'Feed '+sname(),k:[['All','of what\'s left'],['25g','flour'],['25g','water 27°C']],a:'Don\'t throw anything away. Scrape down the sides with a spoon so every bit is at the bottom of the jar. Add the flour and water, stir well and rest the lid loosely on top. Leave it out on the side.',c:'With so little starter it takes longer to wake up. Leave it out until it is bubbly and risen by about half, usually 5 to 8 hours, then it goes in the fridge.',e:t=>solve(p,t,375,rate)}
@@ -1335,6 +1356,7 @@ function renderProj(p){
   {const cs=isL&&nx&&nx.id==='cut'&&!fs&&i>=0;$('coolScale').hidden=!cs;
    if(cs){const out=p.log.cool||p.at,row=(t,hh,txt,best)=>`<div class="${best?'best':''}"><b>${hh<4?hh+' h':'4 h +'}<small>${t}</small></b><span>${txt}</span></div>`;
      $('csRows').innerHTML=row(fmt(out+36e5),1,'Still warm inside. Tears rather than slices and a bit gummy. Fine for tearing and eating warm with butter.')+row(fmt(out+2*36e5),2,'Mostly set. Slightly soft in the very middle. Cut thick slices and it holds up. The best compromise.')+row(fmt(out+3*36e5),3,'Fully set. Clean slices, the best texture and flavour.',1)+row('',4,'Flavour keeps deepening for a few hours more. The crust softens a little.')}}
+  {const sh=!!fs&&isL&&nx.id==='cut';$('fPh').hidden=!sh;if(sh){const ph=p.photos||{};for(const [kind,el] of [['top','fpTop'],['crumb','fpCrumb']]){const v=ph[kind];$(el).classList.toggle('has',!!v);$(el).style.backgroundImage=v?`url("${photoUrl(p.id,kind,v)}")`:'';$(el).textContent=v?'':'+'}}}
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
@@ -1596,10 +1618,33 @@ $('rateB').onclick=e=>{const r=e.target.dataset.r;if(r)upd(q=>{const same=q.outc
 $('rateT').onclick=e=>{const ea=e.target.dataset&&e.target.dataset.ear;if(ea){upd(q=>{if(q.outcome)q.outcome=Object.assign({},q.outcome,{ear:ea})});return}
   const t=e.target.dataset&&e.target.dataset.t;if(!t)return;upd(q=>{if(!q.outcome)return;const a=(q.outcome.tags||[]).slice(),i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1);q.outcome=Object.assign({},q.outcome,{tags:a})})};
 $('phHow').onclick=e=>{e.preventDefault();open('photo')};
-$('phBox').onchange=async e=>{const f=e.target.files&&e.target.files[0],kind=e.target.dataset.kind,pid=cur;if(!f||!kind)return;$('phStat').textContent='Saving photo...';
-  try{const data=await crop916(f);const r=await fetch(`/api/photo${kq()}&pid=${encodeURIComponent(pid)}&kind=${kind}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});if(!r.ok)throw 0;
-    const v=Date.now();act(d=>{const q=d.projects.find(x=>x.id===pid);if(q)q.photos=Object.assign({},q.photos,{[kind]:v})});$('phStat').textContent=''}
-  catch(x){$('phStat').textContent="Couldn't save that photo. Try again."}e.target.value=''};
+async function savePhoto(pid,kind,data){
+  const r=await fetch(`/api/photo${kq()}&pid=${encodeURIComponent(pid)}&kind=${kind}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});if(!r.ok)throw 0;
+  const v=Date.now();act(d=>{const q=d.projects.find(x=>x.id===pid);if(q)q.photos=Object.assign({},q.photos,{[kind]:v})})}
+// in-app camera: 9:16 frame, a guide for each shot, and a level so top-downs are truly flat
+const CAMG={top:{g:'<circle cx="45" cy="80" r="31" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/>',tip:'Phone flat, straight above. Loaf in the circle, the surface filling every edge of the frame.',lv:1},
+  crumb:{g:'<path d="M0 104 H90" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/><path d="M16 104 C16 60 74 60 74 104" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/>',tip:'Cut face to the camera, phone upright and level with the loaf. Table along the line, the same surface behind.',lv:2}};
+let camS=null,camK=null,camP=null,camD=null,camO=null;
+function camOrient(e){const L=$('cLvl');if(e.beta==null)return;const dy=camK==='top'?e.beta:e.beta-90,dx=e.gamma,ok=Math.abs(dx)<4&&Math.abs(dy)<4,c=v=>Math.max(-15,Math.min(15,v));
+  L.hidden=false;L.classList.toggle('ok',ok);L.firstChild.style.transform=`translate(${c(dx)}px,${c(dy)}px)`;$('cTip').textContent=ok?(camK==='top'?'Flat. Take it.':'Level. Take it.'):CAMG[camK].tip}
+async function camOpen(kind){camK=kind;camP=cur;camD=null;const C=CAMG[kind];$('cGd').innerHTML=C.g;$('cTip').textContent=C.tip;$('cLvl').hidden=true;
+  $('cam').hidden=false;$('cShoot').hidden=false;$('cAfter').hidden=true;$('cImg').hidden=true;$('cV').hidden=false;$('cGd').style.display='';document.body.style.overflow='hidden';
+  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+  window.addEventListener('deviceorientation',camOrient);
+  try{camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});$('cV').srcObject=camS}
+  catch(e){$('cTip').textContent='Camera not available here. Pick one from your library instead.';$('cShut').disabled=true}}
+function camStop(){if(camS)camS.getTracks().forEach(t=>t.stop());camS=null;$('cV').srcObject=null;window.removeEventListener('deviceorientation',camOrient)}
+function camClose(){camStop();$('cam').hidden=true;$('cShut').disabled=false;document.body.style.overflow=''}
+function camDraw(src,w,h){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),sc=Math.max(W/w,H/h);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(src,(W-w*sc)/2,(H-h*sc)/2,w*sc,h*sc);
+  for(const q of [.8,.7,.6,.5]){const d=c.toDataURL('image/jpeg',q);if(d.length<850000)return d}return c.toDataURL('image/jpeg',.4)}
+function camShow(d){camD=d;camStop();$('cImg').src=d;$('cImg').hidden=false;$('cV').hidden=true;$('cGd').style.display='none';$('cLvl').hidden=true;$('cShoot').hidden=true;$('cAfter').hidden=false;$('cTip').textContent='Happy with it?';$('cUse').disabled=false;$('cUse').textContent='Use photo'}
+$('cShut').onclick=()=>{const v=$('cV');if(!v.videoWidth)return;camShow(camDraw(v,v.videoWidth,v.videoHeight))};
+$('cFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)camShow(await crop916(f))};
+$('cX').onclick=camClose;
+$('cRe').onclick=()=>camOpen(camK);
+$('cUse').onclick=async()=>{if(!camD)return;$('cUse').disabled=true;$('cUse').textContent='Saving...';try{await savePhoto(camP,camK,camD);camClose()}catch(e){$('cTip').textContent="Couldn't save that photo. Try again.";$('cUse').disabled=false;$('cUse').textContent='Use photo'}};
+$('cSave').onclick=async()=>{if(!camD)return;try{const b=await (await fetch(camD)).blob(),f=new File([b],`bazza-${camK}.jpg`,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=camD;a.download=f.name;a.click()}}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cam]');if(b)camOpen(b.dataset.cam)});
 $('rateU').onclick=()=>upd(q=>{delete q.outcome});
 $('nameLink').onclick=()=>{$('nameRow').hidden=false;$('nameLink').hidden=true;$('nameIn').focus()};
 $('nameGo').onclick=()=>{const v=$('nameIn').value.trim().slice(0,24);if(v)upd(q=>{q.name=v})};
