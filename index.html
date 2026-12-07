@@ -307,6 +307,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fchk .flh{color:var(--red);margin:0 0 6px}
 .fchk ul{margin:0;padding-left:18px}.fchk li{font-size:15px;line-height:1.5;margin:5px 0;color:var(--ink)}
 .fchk .rx{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
+.fthen{margin:18px 0 0;color:var(--ink)}
 .fsteps{list-style:none;counter-reset:f;margin:10px 0 0;padding:0}
 .fsteps li{counter-increment:f;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.45;color:var(--ink)}
 .fsteps li:first-child{border-top:0}
@@ -421,7 +422,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -430,7 +431,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
           <div class="gcheck" id="gCheck" hidden><p class="flh">Since the last feed, it...</p><div class="sg wrapg" id="gChk"><button type="button" data-g="double">Doubled</button><button type="button" data-g="some">Rose a bit</button><button type="button" data-g="none">Barely moved</button></div></div>
           <div class="gcheck" id="jarQ" hidden><p class="flh">How much is in the jar?</p><div class="sg" id="jarB"><button type="button" data-j="0">25g or more</button><button type="button" data-j="1">Scrapings</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
-          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="fxOff" type="button" hidden>Show everything</button></div>
+          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>Show everything</button></div>
         </div>
       </div>
       <div class="howto">
@@ -829,7 +830,7 @@ function loafItems(p){
   {id:'heat',ph:'proof',t:'Preheat the oven',k:[['230°C','fan'],['60 min','heat']],a:'Dutch oven in with its lid on.',c:fr||ch?'The dough stays in the fridge until the oven is hot.':'The dough should be looking puffy and wobble when nudged.',e:t=>t+60*M},
   {id:'bake',ph:'bake',t:'Score and bake',k:[['230°C','fan'],['25 min','lid on']],a:'Turn out onto the sling. One long score end to end, centred. Lower in and put the lid on.',c:fr||ch?'Straight from the fridge, no warming up.':'Poke test first: the dent should spring back slowly and not fully.',e:t=>t+25*M},
   {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
-  {id:'off',ph:'bake',t:'Switch off',k:[['10 min','door ajar']],a:'Oven off. Leave the loaf on the shelf with the door open a crack.',c:'',e:t=>t+10*M},
+  {id:'off',ph:'bake',t:'Crisp the crust',k:[],a:'Turn the oven off. Lift the loaf out of the pot onto the bare oven shelf. Prop the door open a crack and leave it 10 minutes.',c:'',e:t=>t+10*M},
   {id:'cool',ph:'cool',t:'Out to cool',k:[['60 min','on a rack']],a:'Onto a rack. Give it at least an hour before cutting.',c:'',e:t=>t+60*M},
   {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',e:t=>t}]);
 }
@@ -869,7 +870,7 @@ function kitFit(it){
   if(!has('banneton'))rep(g('shape'),'into the lined banneton','into a bowl lined with a clean tea towel, dusted well with flour');
   if(!has('sling'))rep(g('bake'),'onto the sling','onto a sheet of baking paper');
   if(!has('lame'))rep(g('bake'),'One long score','With a new razor blade or your sharpest knife, one long score');
-  if(!has('pot')){const h=g('heat'),b=g('bake'),l=g('lid');
+  if(!has('pot')){const h=g('heat'),b=g('bake'),l=g('lid'),o=g('off');o.a='Turn the oven off. Slide the loaf off the tray onto the bare oven shelf. Prop the door open a crack and leave it 10 minutes.';
     h.a='A baking tray on the middle shelf and an empty roasting tin on the shelf below.';
     b.a='Turn the dough out onto baking paper. '+(has('lame')?'One long score':'With a new razor blade or your sharpest knife, one long score')+' end to end, centred. Slide it onto the hot tray, pour a mug of just-boiled water into the tin below for steam and shut the door quickly.';
     b.k=[['230°C','fan'],['25 min','with steam']];
@@ -1291,7 +1292,7 @@ function renderProj(p){
   $('proj').classList.toggle('fx',!!fs);$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
   if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
-  const cue=fs&&!fc&&!FCUSTOM.has(nx.id)&&nx.c;$('fCue').hidden=!cue;$('fCue').textContent=cue||'';
+  const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;$('fCue').textContent=cue||'';
   if(fs){$('nowBox').hidden=false;$('nowH').textContent=fc&&fc.t||$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}
   if(nx){const W=!fs;
     $('nAct').hidden=true;$('nCue').hidden=true;$('rdy').hidden=true;   // the focus card carries these when it's time
@@ -1376,7 +1377,7 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
     shape:fr?['Cold proof',`In the ${bask}, covered, in the fridge. It keeps happily until morning, up to about 24 hours, so there's no rush.`]:['Final proof',`In the ${bask}, covered, ${w}.`],
     chill:['Chilling in the fridge',`In the ${bask}, shower cap on. Firming up so it holds a clean score.`],
     heat:fr||p.route==='chill'?['Cold proof, oven heating','Still in the fridge while the oven heats up. Bake it straight from cold for the cleanest score.']:['Final proof, oven heating',`Still in the ${bask}, ${w}.`],
-    bake:has('pot')?['Baking, lid on','In the Dutch oven at 230°C fan.']:['Baking, with steam','On the hot tray at 230°C fan.'],lid:has('pot')?['Baking, lid off','Crust browning at 220°C fan.']:['Baking, steam out','Crust browning at 220°C fan.'],off:['Resting in the oven','Oven off, door open a crack.'],
+    bake:has('pot')?['Baking, lid on','In the Dutch oven at 230°C fan.']:['Baking, with steam','On the hot tray at 230°C fan.'],lid:has('pot')?['Baking, lid off','Crust browning at 220°C fan.']:['Baking, steam out','Crust browning at 220°C fan.'],off:['Crisping in the oven','Oven off, door open a crack. Onto a rack when the timer is up.'],
     cool:['Cooling','On a rack. Hands off until it is cool.']}[String(L)]||null;
 }
 let moved=null;
@@ -1494,9 +1495,10 @@ let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
 function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=doneSeen||!cur||!nx||(nx.time&&nx.time-Date.now()>30*M&&p.last!=null);if(nx)$('fab').textContent='Done: '+lc(nx.t)}
 const stepsOpen={},fxOff={};
+$('skipOff').onclick=()=>{const t=Date.now();markDone(t);markDone(t)};
 $('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
 // focus mode steps: the hands-on moments, one action per line
-const FCHK={off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.'})};
+const FCHK={off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.',then:'Done? Crisp the crust',w:'Why: the dry heat drives off the last steam, so the crust stays crisp as it cools instead of going soft. Optional. Want a softer crust? Skip it.'})};
 const FCUSTOM=new Set(['bake','lid']);
 function focusSteps(p,nx){
   const pot=has('pot'),sl=has('sling'),cold=p.route==='fridge'||p.route==='chill';
