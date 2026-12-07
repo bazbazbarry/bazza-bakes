@@ -1448,7 +1448,7 @@ function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=done
 const stepsOpen={},fxOff={};
 $('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
 // focus mode steps: the hands-on moments, one action per line
-const FCHK={off:()=>({t:'Is it done?',h:'Check before the oven goes off',l:['<b>Colour:</b> deep chestnut all over, darker than feels safe. The ear and score edges almost mahogany. Pale gold sides or base: not yet.',...(has('thermo')?['<b>Core:</b> 98–99°C in the middle. The surest check.']:[]),'<b>Knock the base:</b> hollow, not a dull thud.','<b>Crust:</b> firm and stiff when you press the sides, not soft or bendy.'],x:'<b>Not there?</b> Tap "Not done, +5 min" and check again. <b>Top dark but the middle not there?</b> Loose foil on top, then +5. In doubt, give it the 5: the crust softens as it cools.'})};
+const FCHK={off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.'})};
 const FOCUS=new Set(['salt','f1','f2','f3','shape','chill','heat','bake','lid','off','cool']);
 function focusSteps(p,nx){
   if(!FOCUS.has(nx.id))return null;
