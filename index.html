@@ -682,20 +682,21 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
   <div class="sh"><h2 id="shT">Settings</h2><button class="x" id="shX" type="button" aria-label="Close">×</button></div>
   <div id="mSet">
-    <div class="f"><label for="pNameIn">Name</label><input type="text" id="pNameIn" autocomplete="off"></div>
-    <div class="f"><span>Looked after by</span><div class="sg wrapg" id="owner"></div><p class="small">Their phone gets the alerts for this one.</p></div>
-    <div class="f">
-      <label for="temp">Standard room temperature</label>
+    <div id="loafOnly">
+      <div class="f" id="loavesF"><span>How many loaves?</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><p class="small">Sets the quantities. Can't change once the dough is mixed.</p></div>
+      <div class="f" id="routeF"><span>When do you want to bake?</span><div class="sg" id="route"><button type="button" data-v="same">Same day</button><button type="button" data-v="chill">Same day, chilled</button><button type="button" data-v="fridge">Next morning</button></div><p class="small">You can change this when you shape it.</p></div>
+      <div class="f" id="bakeF"><label for="bakeAt">Next morning, bake at</label><input type="time" id="bakeAt" value="08:00"></div>
+      <div class="f" id="tgtF"><label for="tgt">Or, want bread by a set time?</label><div class="row"><input type="datetime-local" id="tgt" style="flex:1;width:auto"><button class="chip" type="button" id="tgtGo" style="background:var(--ink);color:#fff;min-height:48px">Plan it</button></div><p class="small" id="tgtNote">Works backwards to tell you when to feed the starter.</p></div>
+    </div>
+    <div class="f" id="tempF">
+      <label for="temp">How warm is your kitchen?</label>
       <div class="row"><span class="tval" id="tVal">20°C</span><input type="range" id="temp" min="4" max="28" step="0.5" value="20"></div>
-      <p class="small">Used for timings whenever you choose "Not sure".</p>
+      <p class="small">Timings start from this. As you go, tell us where it's sitting and they adjust.</p>
     </div>
     <div id="stOnly" class="f"><label for="stBorn">Birthday</label><input type="date" id="stBorn"><p class="small">When you first made it. Used for its age.</p></div>
-    <div id="loafOnly">
-      <div class="f"><span>Final proof</span><div class="sg" id="route"><button type="button" data-v="same">Same day</button><button type="button" data-v="chill">Chill, bake tonight</button><button type="button" data-v="fridge">Fridge overnight</button></div></div>
-      <div class="f" id="bakeF"><label for="bakeAt">Bake next morning at</label><input type="time" id="bakeAt" value="08:00"></div>
-      <div class="f" id="tgtF"><label for="tgt">Bread out of the oven by</label><div class="row"><input type="datetime-local" id="tgt" style="flex:1;width:auto"><button class="chip" type="button" id="tgtGo" style="background:var(--ink);color:#fff;min-height:48px">Plan it</button></div><p class="small" id="tgtNote">Works backwards to tell you when to feed the starter.</p></div>
-      <div class="f"><span>Loaves</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
-    </div>
+    <div class="f" id="ownerF"><span>Alerts go to</span><div class="sg wrapg" id="owner"></div></div>
+    <div class="f" id="nameF"><label for="pNameIn">Name</label><input type="text" id="pNameIn" autocomplete="off"></div>
+    <button class="chip" type="button" id="setEdit" style="width:100%;min-height:48px;margin-top:4px">Change where I'm at</button>
     <button class="save" type="button" data-close>Done</button>
     <button class="del" type="button" id="delP">Abandon this bake</button>
   </div>
@@ -1453,7 +1454,7 @@ function upd(f){const id=cur;act(d=>{const q=d.projects.find(x=>x.id===id);if(q)
 const sheet=$('sheet'),scrim=$('scrim');
 function open(mode){
   $('mSet').hidden=mode!=='set';$('mTime').hidden=!(mode==='earlier'||mode==='edit');$('mMe').hidden=mode!=='me';$('mPhoto').hidden=mode!=='photo';$('mKit').hidden=mode!=='kit';
-  $('shT').textContent={set:'Settings',earlier:'When was it done?',edit:"Where it's at",me:'You',photo:'How to shoot your loaf',kit:'Your kit'}[mode];
+  $('shT').textContent={set:(byId(cur)||{}).type==='loaf'?'This bake':'Settings',earlier:'When was it done?',edit:"Where it's at",me:'You',photo:'How to shoot your loaf',kit:'Your kit'}[mode];
   const p=cur&&byId(cur);
   if(mode==='set'&&p){$('pNameIn').value=p.name;$('loafOnly').hidden=p.type!=='loaf';$('stOnly').hidden=p.type!=='starter';$('stBorn').value=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);$('delP').hidden=p.type!=='loaf'||!!p.outcome;$('delP').textContent='Abandon this bake';fillSet(p)}
   if((mode==='earlier'||mode==='edit')&&p){const {it,nx}=plan(p);
@@ -1470,13 +1471,16 @@ function close(){sheet.hidden=scrim.hidden=true;sheet.style.transform='';sheet.s
   sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sheet.style.transform=`translateX(-50%) translateY(${dy}px)`},{passive:true});
   sh.addEventListener('touchend',()=>{if(y0==null)return;y0=null;sheet.style.transition='transform .2s';if(dy>90)close();else sheet.style.transform=''})})();
 function fillSet(p){
+  const L=p.type==='loaf',started=!!p.last,mixed=L&&p.log&&p.log.mix!=null,{nx}=plan(p),busy=!!nx&&started;
+  $('loavesF').hidden=!L||mixed;$('routeF').hidden=!L||started;$('tempF').hidden=L&&started;
+  $('ownerF').hidden=Object.keys(D.people).length<2;$('nameF').hidden=L&&busy;$('setEdit').hidden=!busy;
   $('tgtF').hidden=!!p.last;if(document.activeElement!==$('tgt')){const d=new Date(p.target||Date.now()+30*36e5);$('tgt').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${hm(d)}`}
   if(p.target&&!p.last&&p.startAt)$('tgtNote').textContent=`Start by feeding ${sname()} at ${fmt(p.startAt)}.`;
   $('tVal').textContent=p.temp+'°C';$('temp').value=p.temp;
   $('owner').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===p.owner}">${esc(nm(id))}</button>`).join('');
   if(p.type==='loaf'){for(const b of $('route').children)b.setAttribute('aria-pressed',b.dataset.v===p.route);
     for(const b of $('loaves').children)b.setAttribute('aria-pressed',+b.dataset.v===p.loaves);
-    $('bakeF').hidden=p.route!=='fridge';$('bakeAt').value=p.bakeAt}
+    $('bakeF').hidden=started||p.route!=='fridge';$('bakeAt').value=p.bakeAt}
 }
 function fillMe(){
   $('who').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===me}">${esc(nm(id))}</button>`).join('');
@@ -1531,7 +1535,7 @@ $('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx
   const l=$('nowLeft');l.classList.add('flash');setTimeout(()=>l.classList.remove('flash'),1400);window.scrollTo({top:0,behavior:'smooth'})};
 function toastMsg(t,sub){$('tT').textContent=t;$('tS').textContent=sub||'';tPid=null;$('tGo').textContent='OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},6000)}
 $('earlier').onclick=()=>open('earlier');
-$('editBtn').onclick=()=>open('edit');
+$('editBtn').onclick=$('setEdit').onclick=()=>open('edit');
 $('setBtn').onclick=()=>open('set');
 $('meBtn').onclick=()=>open('me');
 $('back').onclick=()=>{location.hash=''};
