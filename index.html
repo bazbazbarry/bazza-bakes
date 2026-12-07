@@ -398,7 +398,17 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .shut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #111}
 .shut:active{transform:scale(.94)}
 .cuse{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:500;font-size:15px}
-.ffig{display:block;margin:10px 0 0}.ffig svg{display:block;width:100%;max-width:240px;height:auto}.fcam{display:flex;align-items:center;gap:14px;margin-top:10px}
+.ffig{display:block;margin:10px 0 0}.ffig svg{display:block;width:100%;max-width:240px;height:auto}.rvh{margin:18px 0 4px;font-size:14px;color:var(--soft)}
+.rq{padding:14px 0;border-top:1px solid var(--line)}.rq:first-of-type{border-top:0}
+.rqh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}.rqh b{font-weight:500;font-size:16px}.rqh span{font-size:12px;color:var(--soft)}
+.ro{display:grid;gap:8px}
+.rate .ro button{display:grid;justify-items:center;align-content:start;gap:6px;min-height:0;margin:0;padding:10px 4px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:12px;line-height:1.3;color:var(--ink);text-align:center}
+.ro button svg{width:48px;height:30px}
+.rate .ro button[aria-pressed=true]{border-color:var(--ink);background:var(--wash);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rate .rqh b,.rate .rsum p,.rate .rsum b{color:var(--ink)}.rate .rsum .small{color:var(--soft)}.rate .rsum .flh{color:var(--red)}
+.rvx{margin:10px 0 0;font-size:14px;line-height:1.5}.rvx.good{color:#2f7a45}.rvx.fix{color:var(--red)}
+.rsum{margin-top:6px;padding:16px;border-radius:16px;background:var(--wash)}.rsum p{margin:6px 0;font-size:14px;line-height:1.5}.rsum .flh{margin-top:0}
+.fcam{display:flex;align-items:center;gap:14px;margin-top:10px}
 .fcb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
 .fcb svg{width:18px;height:18px}
 .fcl{border:0;background:none;padding:0;min-height:44px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
@@ -499,8 +509,6 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="rate" id="rate" hidden>
           <p class="wh" id="rateQ">How did it turn out?</p>
           <div class="sg" id="rateB"><button type="button" data-r="great">Great</button><button type="button" data-r="good">Good</button><button type="button" data-r="failed">Didn't work out</button></div>
-          <div class="tags" id="rateT"></div>
-          <button class="link" type="button" id="rateU" hidden>Undo, carry on with it</button>
           <div class="ph" id="phBox">
             <p class="wh" style="margin-top:16px">Photos <button class="link" type="button" id="phHow">How to shoot them</button></p>
             <div class="phs">
@@ -509,6 +517,9 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
             </div>
             <p class="small" id="phStat"></p>
           </div>
+          <div class="tags" id="rateT"></div>
+          <button class="link" type="button" id="rateU" hidden>Undo, carry on with it</button>
+
           <button class="chip" type="button" id="again" style="margin-top:12px">Bake this again</button>
         </div>
         <div class="nameit" id="nameIt" hidden>
@@ -1096,17 +1107,43 @@ const ADVICE={
   'ear:none':{step:'bake',text:"Your last loaf didn't get an ear. Score at a shallow angle (about 30°), about 1cm deep and end to end. Cold dough holds the cut best, and keeping the lid on for the first 25 minutes gives it the steam to open."},
   'ear:small':{step:'bake',text:"Your last loaf's ear was small. Go a touch deeper and keep the blade low, about 30°, end to end."}
 };
+/* ---------- self-review: four looks at the photos, each with a verdict and a fix that carries forward ---------- */
+const XS=(d)=>`<svg viewBox="0 0 48 30" aria-hidden="true">${d}</svg>`,LN='fill="#fbf3e6" stroke="#1f3a5f" stroke-width="1.6" stroke-linejoin="round"';
+const RV=[
+ {k:'ear',q:'The ear',w:'Top edge of the cut half',o:[
+  ['big','Big ear',XS(`<path d="M6 27 C6 12 16 7 26 7 L36 2 L33 9 C40 12 42 19 42 27Z" ${LN}/>`),'good','A proper ear: the blade angle and depth were right.'],
+  ['small','Small lip',XS(`<path d="M6 27 C6 12 16 7 26 7 L31 5 L31 8 C40 11 42 19 42 27Z" ${LN}/>`),'ok','Close. Go a touch deeper with the blade lower, about 30°.'],
+  ['split','Split open, no flap',XS(`<path d="M6 27 C6 12 14 7 21 7 L24 12 L27 7 C34 7 42 12 42 27Z" ${LN}/>`),'fix','It rose, but the cut was jagged or too upright, so it burst straight up. A fresh razor blade at 30°, one quick pass.'],
+  ['none','Barely opened',XS(`<path d="M6 27 C6 12 15 8 24 8 C33 8 42 12 42 27Z" ${LN}/>`),'fix','The score was too shallow to open, or it over-proofed. About 1cm deep, end to end.']]},
+ {k:'col',q:'Crust colour',w:'Your top-down photo',o:[
+  ['pale','Pale gold',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#d9a45a"/>'),'fix','Under-coloured, so less flavour. 5 to 10 minutes longer with the lid off.'],
+  ['deep','Deep chestnut',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#7a3b1c"/>'),'good','Spot on: that colour is where the flavour is.'],
+  ['dark','Black in places',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#2b1a12"/>'),'ok','A little far. Take the lid off 5 minutes sooner, or drop to 210°C.']]},
+ {k:'rise',q:'Rise',w:'The cut half, side-on',o:[
+  ['tall','Tall and domed',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/>`),'good','Great oven spring: good shaping and a well-timed proof.'],
+  ['low','A bit low',XS(`<path d="M5 27 C5 14 43 14 43 27Z" ${LN}/>`),'ok','Shape it tighter, so the skin feels taut before it goes in the basket.'],
+  ['flat','Flat, spread out',XS(`<path d="M3 27 C3 20 45 20 45 27Z" ${LN}/>`),'fix','Usually over-proofed or loosely shaped. Shape a little earlier and tighter.']]},
+ {k:'crumb',q:'Crumb',w:'The cut face',o:[
+  ['open','Open and even',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><circle cx="16" cy="19" r="2.6" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="26" cy="16" r="3.2" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="33" cy="22" r="2" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="22" cy="23" r="1.6" fill="none" stroke="#1f3a5f" stroke-width="1.2"/>`),'good','Well fermented and well baked.'],
+  ['tight','Tight and dense',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M14 18h1M20 16h1M27 17h1M33 20h1M17 23h1M24 22h1M30 24h1" stroke="#1f3a5f" stroke-width="1.4" stroke-linecap="round"/>`),'fix','Under-proofed. Let the bulk rise go the full 75% bigger, even past the timer.'],
+  ['tunnels','Big holes under the crust',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M12 15 C18 11 30 11 36 15 C30 17 18 17 12 15Z" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><path d="M16 22h1M23 23h1M30 22h1" stroke="#1f3a5f" stroke-width="1.4" stroke-linecap="round"/>`),'fix','Under-proofed, or air trapped when shaping. A longer bulk, and press out big bubbles before you shape.'],
+  ['gummy','Gummy or wet-looking',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M10 20 C18 17 30 17 38 20 L39 25 L9 25Z" fill="#c9b9a0" opacity=".7"/>`),'fix','Under-baked or cut warm. Bake until 98 to 99°C inside, then cool 3 hours.']]}];
+const RVX=['Burst somewhere else','Stuck to the banneton','Burnt base'];
+const RVSTEP={ear:'bake',col:'lid',rise:'shape',crumb:'f3'};
+RV.forEach(g=>g.o.forEach(([v,l,,st,t])=>{if(st!=='good')ADVICE['rv:'+g.k+':'+v]={step:g.k==='crumb'&&v==='gummy'?'lid':RVSTEP[g.k],text:'Last time: '+l.toLowerCase()+'. '+t}}));
+ADVICE['Burst somewhere else']={step:'bake',text:'Last time it burst somewhere other than the score. Run the score the whole length, end to end, and about 1cm deep, so the rise has one clear way out.'};
+const rvKeys=o=>{const v=(o&&o.review)||{};return RV.flatMap(g=>{const x=g.o.find(z=>z[0]===v[g.k]);return x&&x[3]!=='good'?['rv:'+g.k+':'+x[0]]:[]})};
 const rated=p=>p.type==='loaf'&&p.outcome&&['great','good','failed'].includes(p.outcome.r);
 function lessons(p){
   const before=p.created||Date.now(),prev=D.projects.filter(x=>x!==p&&rated(x)&&x.outcome.at<before).sort((a,b)=>b.outcome.at-a.outcome.at)[0];
   if(!prev)return[];
-  const keys=(prev.outcome.tags||[]).filter(t=>ADVICE[t]).concat(prev.outcome.ear&&prev.outcome.ear!=='big'?['ear:'+prev.outcome.ear]:[]);
+  const keys=(prev.outcome.tags||[]).filter(t=>ADVICE[t]).concat(prev.outcome.review?rvKeys(prev.outcome):prev.outcome.ear&&prev.outcome.ear!=='big'?['ear:'+prev.outcome.ear]:[]);
   return keys.map(k=>Object.assign({key:k,from:prev},ADVICE[k]));
 }
 function bulkF(p){ // nudges bulk timing from how earlier loaves turned out
   if(!D||!D.projects)return 1;let f=1;
   D.projects.filter(x=>x!==p&&rated(x)&&x.outcome.at<(p.created||Date.now())).sort((a,b)=>a.outcome.at-b.outcome.at).forEach(x=>{const t=x.outcome.tags||[];
-    if(t.includes('Dense')||t.includes('Under-proofed'))f*=1.08;else if(t.includes('Over-proofed'))f*=.92;else if(x.outcome.r==='great')f=1+(f-1)*.8});
+    const cr=x.outcome.review&&x.outcome.review.crumb;if(t.includes('Dense')||t.includes('Under-proofed')||cr==='tight'||cr==='tunnels')f*=1.08;else if(t.includes('Over-proofed'))f*=.92;else if(x.outcome.r==='great')f=1+(f-1)*.8});
   return Math.min(1.3,Math.max(.8,f));
 }
 
@@ -1371,10 +1408,7 @@ function renderProj(p){
     $('phBox').hidden=ab;const ph=p.photos||{};
     for(const [kind,el] of [['top','piTop'],['crumb','piCrumb']]){const v=ph[kind];$(el).classList.toggle('has',!!v);$(el).parentNode.dataset[v?'view':'cam']=kind;delete $(el).parentNode.dataset[v?'cam':'view'];$(el).style.backgroundImage=v?`url("${photoUrl(p.id,kind,v)}")`:'';$(el).textContent=v?'':'+'}
     $('again').hidden=false;
-    const ear=p.outcome&&p.outcome.ear,ls=lessons(p),fixed=r&&!ab?ls.filter(l=>l.key.startsWith('ear:')?ear==='big':!sel.includes(l.key)):[];
-    $('rateT').innerHTML=(r&&!ab?`<p>The ear</p>`+[['big','Big ear'],['small','Small ear'],['none','No ear']].map(([v,l])=>`<button type="button" data-ear="${v}" aria-pressed="${ear===v}">${l}</button>`).join(''):'')+
-      (T.length?`<p style="margin-top:8px">${ab?'What happened?':r==='failed'?'What went wrong? Pick any.':'How was it? Pick any.'}</p>`+T.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):'')+
-      (fixed.length&&(ear||sel.length)?`<p style="margin-top:8px;color:var(--ink)">Better than last time: ${fixed.map(l=>l.key.startsWith('ear:')?'you got an ear':esc(l.key.toLowerCase())+' sorted').join(', ')}.</p>`:'')}
+    $('rateT').innerHTML=r&&!ab?rvHTML(p):T.length?`<p>What happened?</p>`+T.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):''}
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
   const last=$('nLast');const lt=(rows.filter(r=>r.done).pop()||{t:''}).t;last.textContent=i<0?'':lt+', '+fmt(p.at)+(p.by&&p.by[p.last]&&p.by[p.last]!==me?' by '+nm(p.by[p.last]):'');
@@ -1625,6 +1659,13 @@ $('rateB').onclick=e=>{const r=e.target.dataset.r;if(r)upd(q=>{const same=q.outc
 $('rateT').onclick=e=>{const ea=e.target.dataset&&e.target.dataset.ear;if(ea){upd(q=>{if(q.outcome)q.outcome=Object.assign({},q.outcome,{ear:ea})});return}
   const t=e.target.dataset&&e.target.dataset.t;if(!t)return;upd(q=>{if(!q.outcome)return;const a=(q.outcome.tags||[]).slice(),i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1);q.outcome=Object.assign({},q.outcome,{tags:a})})};
 $('phHow').onclick=e=>{e.preventDefault();open('photo')};
+function rvHTML(p){const o=p.outcome||{},v=o.review||{},sel=o.tags||[],ph=p.photos||{};
+  const qs=RV.map(g=>{const x=g.o.find(z=>z[0]===v[g.k]);return `<div class="rq"><p class="rqh"><b>${g.q}</b><span>${g.w}</span></p><div class="ro" style="grid-template-columns:repeat(${g.o.length},minmax(0,1fr))">${g.o.map(([val,l,svg])=>`<button type="button" data-rk="${g.k}" data-rv="${val}" aria-pressed="${v[g.k]===val}">${svg}<span>${l}</span></button>`).join('')}</div>${x?`<p class="rvx ${x[3]}">${x[3]==='good'?'✓ ':''}${x[4]}</p>`:''}</div>`}).join('');
+  const done=RV.filter(g=>v[g.k]),fixes=['crumb','rise','ear','col'].map(k=>RV.find(g=>g.k===k)).map(g=>[g,g.o.find(z=>z[0]===v[g.k])]).filter(([g,x])=>x&&x[3]!=='good'),goods=RV.map(g=>[g,g.o.find(z=>z[0]===v[g.k])]).filter(([g,x])=>x&&x[3]==='good');
+  const ls=lessons(p),now=rvKeys(o).concat(sel),fixed=done.length?ls.filter(l=>!now.includes(l.key)&&!(l.key.startsWith('ear:')&&v.ear==='big')&&(!l.key.startsWith('rv:')||v[l.key.split(':')[1]])):[];
+  const sum=done.length===RV.length?`<div class="rsum"><p class="flh">Your review</p>${goods.length?`<p><b>Nailed:</b> ${goods.map(([g,x])=>g.q.toLowerCase()).join(', ')}.</p>`:''}${fixes.length?`<p><b>Next time, focus on ${fixes[0][0].q.toLowerCase()}:</b> ${fixes[0][1][4]}</p>${fixes.length>1?`<p class="small">Also: ${fixes.slice(1).map(([g])=>g.q.toLowerCase()).join(', ')}.</p>`:''}<p class="small">These show up at the right step on your next loaf.</p>`:'<p>Nothing to fix. Bake it exactly the same way again.</p>'}${fixed.length?`<p><b>Better than last time:</b> ${[...new Set(fixed.map(l=>l.key.startsWith('rv:')?RV.find(g=>g.k===l.key.split(':')[1]).q.toLowerCase():l.key.startsWith('ear:')?'the ear':l.key.toLowerCase()))].join(', ')} sorted.</p>`:''}</div>`:'';
+  return `<p class="rvh">Review it${ph.top||ph.crumb?' against your photos':''}. Pick what you see.</p>`+qs+`<div class="rq"><p class="rqh"><b>Anything else?</b></p><div class="tags" style="margin-top:6px">${RVX.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join('')}</div></div>`+sum}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b)return;const k=b.dataset.rk,val=b.dataset.rv;upd(q=>{if(!q.outcome)return;const rv=Object.assign({},q.outcome.review);rv[k]=rv[k]===val?undefined:val;q.outcome=Object.assign({},q.outcome,{review:rv})})});
 function camRow(p,x){const v=(p.photos||{})[x.cam],sk=x.skip&&p.skipSide&&!v;
   return `<span class="fcam">${v?`<button type="button" class="fth" data-view="${x.cam}" style="background-image:url('${photoUrl(p.id,x.cam,v)}')" aria-label="View photo"></button><button type="button" class="fcl" data-cam="${x.cam}">Retake</button>`:sk?`<span class="fsk">Skipped</span><button type="button" class="fcl" data-cam="${x.cam}">Take it anyway</button>`:`<button type="button" class="fcb" data-cam="${x.cam}">${CAMI} Take photo</button>${x.skip?'<button type="button" class="fcl" data-skipside>Skip</button>':''}`}</span>`}
 const CUTFIG='<span class="ffig"><svg viewBox="0 0 240 150" aria-hidden="true"><circle cx="66" cy="75" r="56" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2"/><path d="M33 64 Q66 52 99 64" fill="none" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/><path d="M66 6 V144" stroke="#cf2a27" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M102 62 L144 44" stroke="#1f3a5f" stroke-width="1.2"/><text x="148" y="44" font-size="13" fill="#1f3a5f" dominant-baseline="middle">Your score</text><path d="M70 120 L144 118" stroke="#cf2a27" stroke-width="1.2"/><text x="148" y="118" font-size="13" fill="#cf2a27" font-weight="600" dominant-baseline="middle">Cut here</text></svg></span>';
