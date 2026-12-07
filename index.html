@@ -277,6 +277,12 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .prep .flh{color:var(--ink);margin:0 0 6px}
 .prep ul{margin:0;padding-left:18px}.prep li{font-size:14px;line-height:1.5;margin:4px 0;color:var(--ink)}
 .help{margin:10px 0 0;max-width:58ch}
+.cscale{margin:4px 0 14px 30px}
+.cs{display:grid;gap:0;margin-top:4px}
+.cs div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.cs div:first-child{border-top:0}
+.cs b{font-weight:500}.cs small{display:block;font-size:12px;font-weight:400;color:var(--soft)}.cs div.best b,.cs div.best span{color:var(--red)}
+.cs span{color:var(--ink)}
 .help summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;cursor:pointer;list-style:none}
 .help summary::-webkit-details-marker{display:none}
 .help summary::after{content:"›";font-size:18px;text-decoration:none;transition:transform .2s;display:inline-block}
@@ -432,6 +438,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
           <p class="pname" id="pName"></p>
           <div class="tlx">
             <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+            <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Need it warm for guests? Let it cool fully, then 5 to 8 minutes in a 180°C oven brings the crust back. Don't use the fridge to speed it up: it goes stale faster.</p></details>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -1309,6 +1316,9 @@ function renderProj(p){
     $('tiles').hidden=W;if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
     $('kitTip').hidden=$('kitTip').hidden||!(W&&nx.kneed)}                    // only "you'll need", and only ahead of time
   else{$('nAct').hidden=false;$('tiles').hidden=false}
+  {const cs=isL&&nx&&nx.id==='cut'&&!fs&&i>=0;$('coolScale').hidden=!cs;
+   if(cs){const out=p.log.cool||p.at,row=(t,hh,txt,best)=>`<div class="${best?'best':''}"><b>${hh<4?hh+' h':'4 h +'}<small>${t}</small></b><span>${txt}</span></div>`;
+     $('csRows').innerHTML=row(fmt(out+36e5),1,'Still warm inside. Tears rather than slices and a bit gummy. Fine for tearing and eating warm with butter.')+row(fmt(out+2*36e5),2,'Mostly set. Slightly soft in the very middle. Cut thick slices and it holds up. The best compromise.')+row(fmt(out+3*36e5),3,'Fully set. Clean slices, the best texture and flavour.',1)+row('',4,'Flavour keeps deepening for a few hours more. The crust softens a little.')}}
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
