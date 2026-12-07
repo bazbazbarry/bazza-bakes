@@ -264,6 +264,16 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .howto{padding:24px 4px 0}
 .float .pri{display:block;width:100%;min-height:54px;margin-top:18px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:500;font-size:16px;box-shadow:0 8px 20px rgba(207,42,39,.25)}
 .float .pri:active{transform:scale(.98)}
+/* focus mode: when a hands-on step is due, the card becomes just the steps */
+#proj.fx .plate,#proj.fx #nxBox,#proj.fx #nowT,#proj.fx #nowLeft,#proj.fx #prep,#proj.fx .gcheck,#proj.fx .howto,#proj.fx .side{display:none!important}
+#proj.fx .float{margin-top:0}
+#proj.fx .tlr.rn{grid-template-columns:minmax(0,1fr);padding-bottom:0}
+#proj.fx .tlr.rn>i,#proj.fx .tlr.rn::after{display:none}
+#proj.fx .hl{font-size:26px}
+.fsteps{list-style:none;counter-reset:f;margin:10px 0 0;padding:0}
+.fsteps li{counter-increment:f;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.45;color:var(--ink)}
+.fsteps li:first-child{border-top:0}
+.fsteps li::before{content:counter(f);width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
 .secs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
 .secs button{background:none;border:0;min-height:36px;padding:0 4px;color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .lesson{margin:16px 0 0 30px;padding:14px;border-radius:16px;border:1.5px solid var(--ink);background:#fff;text-align:left}
@@ -374,7 +384,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><ol class="fsteps" id="fSteps" hidden></ol><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -383,7 +393,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
           <div class="gcheck" id="gCheck" hidden><p class="flh">Since the last feed, it...</p><div class="sg wrapg" id="gChk"><button type="button" data-g="double">Doubled</button><button type="button" data-g="some">Rose a bit</button><button type="button" data-g="none">Barely moved</button></div></div>
           <div class="gcheck" id="jarQ" hidden><p class="flh">How much is in the jar?</p><div class="sg" id="jarB"><button type="button" data-j="0">25g or more</button><button type="button" data-j="1">Scrapings</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
-          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button></div>
+          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="fxOff" type="button" hidden>Show everything</button></div>
         </div>
       </div>
       <div class="howto">
@@ -1232,6 +1242,10 @@ function renderProj(p){
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
     $('done').textContent='Back to all bakes';$('later').hidden=true;$('earlier').hidden=true;$('planBtn').hidden=true;
   }
+  const fs=isL&&nx&&i>=0&&!p.outcome&&nx.time<=now&&!fxOff[p.id+nx.id]?focusSteps(p,nx):null;
+  $('proj').classList.toggle('fx',!!fs);$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;
+  $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
+  if(fs){$('nowBox').hidden=false;$('nowH').textContent=$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
   if(!$('rate').hidden){const r=p.outcome&&p.outcome.r;$('rateQ').textContent=ab?'You abandoned this bake.':r?'How it turned out':'How did it turn out?';
@@ -1426,7 +1440,22 @@ $('fab').onclick=()=>markDone(Date.now());
 let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
 function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=doneSeen||!cur||!nx||(nx.time&&nx.time-Date.now()>30*M&&p.last!=null);if(nx)$('fab').textContent='Done: '+lc(nx.t)}
-const stepsOpen={};
+const stepsOpen={},fxOff={};
+$('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
+// focus mode steps: the hands-on moments, one action per line
+const FOCUS=new Set(['salt','f1','f2','f3','shape','chill','heat','bake','lid','off','cool']);
+function focusSteps(p,nx){
+  if(!FOCUS.has(nx.id))return null;
+  const pot=has('pot'),sl=has('sling'),cold=p.route==='fridge'||p.route==='chill';
+  if(nx.id==='bake')return[...(cold?[]:['Poke test first: the dent should spring back slowly. Springs straight back? Give it 20 to 30 minutes.']),
+    pot?'Oven gloves on. Pot out, lid off.':'Oven gloves on.',
+    `Dough ${cold?'straight from the fridge, ':''}turned out onto ${sl?'the sling':'a sheet of baking paper'}.`,
+    'A light dust of flour on top.',
+    `${has('lame')?'With your lame':'With a new razor blade or your sharpest knife'}, one score end to end: shallow angle, about 1cm deep, one quick pass.`,
+    pot?`Lower it in with the ${sl?'sling':'paper'}, lid on, back in the oven.`:'Slide it onto the hot tray, a mug of just-boiled water into the tin below, door shut fast.'];
+  if(nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
+  return nx.a.split(/(?<=\.)\s+/).filter(Boolean);
+}
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=1;render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
 $('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setTemp(b.dataset.w==='std'?'std':+b.dataset.w)};
 $('wSel').onchange=e=>setTemp(+e.target.value);
