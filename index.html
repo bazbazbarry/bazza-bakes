@@ -404,7 +404,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .fcl{border:0;background:none;padding:0;min-height:44px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .fth{width:44px;height:78px;border:0;border-radius:10px;background:var(--wash) center/cover no-repeat;padding:0}
 .fsk{font-size:14px;color:var(--soft)}
-.phs{display:grid;grid-template-columns:repeat(3,minmax(0,100px));gap:12px}
+.phs{display:grid;grid-template-columns:repeat(2,minmax(0,112px));gap:12px}
 .slot{display:block;cursor:pointer;text-align:center;font-size:13px;border:0;background:none;padding:0;color:inherit;width:100%}
 .slot b{display:block;font-weight:500;margin-top:6px}
 .pi{display:grid;place-items:center;aspect-ratio:9/16;border-radius:14px;background:var(--wash) center/cover no-repeat;border:1.5px dashed #d9d5ce;color:var(--soft);font-size:28px;overflow:hidden}
@@ -505,7 +505,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
             <p class="wh" style="margin-top:16px">Photos <button class="link" type="button" id="phHow">How to shoot them</button></p>
             <div class="phs">
               <button type="button" class="slot" data-cam="top"><span class="pi" id="piTop"></span><b>Top-down</b></button>
-              <button type="button" class="slot" data-cam="side"><span class="pi" id="piSide"></span><b>Side-on</b></button><button type="button" class="slot" data-cam="crumb"><span class="pi" id="piCrumb"></span><b>The crumb</b></button>
+              <button type="button" class="slot" data-cam="crumb"><span class="pi" id="piCrumb"></span><b>The crumb</b></button>
             </div>
             <p class="small" id="phStat"></p>
           </div>
@@ -764,9 +764,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
       <div><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="1" y="1" width="88" height="158" rx="8" fill="#f4f3f0" stroke="#1f3a5f" stroke-width="2"/><circle cx="45" cy="80" r="26" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2.4"/><path d="M33 70 L57 90M57 70 L33 90" stroke="#1f3a5f" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 V44M45 116 V146" stroke="#cf2a27" stroke-width="1.4" stroke-dasharray="3 3"/></svg>
         <b>1. Top-down</b><ul><li>Before cutting. The whole loaf, from straight above with the phone flat</li><li>Loaf in the centre, a hand's width of space all round</li><li>The surface fills the whole frame, edge to edge: worktop, board, linen or table. No edges, nothing else in shot</li><li>Window daylight, no flash</li></ul></div>
       <div><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="1" y="1" width="88" height="158" rx="8" fill="#f4f3f0" stroke="#1f3a5f" stroke-width="2"/><path d="M1 102 H89" stroke="#1f3a5f" stroke-width="1.2" opacity=".4"/><path d="M17 102 C17 62 73 62 73 102Z" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2.4"/><circle cx="34" cy="88" r="3" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="48" cy="80" r="4" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="58" cy="92" r="2.5" fill="none" stroke="#1f3a5f" stroke-width="1.4"/><circle cx="42" cy="95" r="2" fill="none" stroke="#1f3a5f" stroke-width="1.4"/></svg>
-        <b>2. Side-on, for the ear</b> <span class="small">(optional)</span><ul><li>Before cutting. Turn the loaf so the ear, the raised flap along the score, faces you in profile</li><li>Phone upright, level with the table</li><li>Pull it to the front edge and shoot across the table at a plain wall, or stand a board or tray behind it</li><li>Daylight from the side shows the ear's shape</li></ul></div>
-      <div><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="1" y="1" width="88" height="158" rx="8" fill="#f4f3f0" stroke="#1f3a5f" stroke-width="2"/><path d="M1 102 H89" stroke="#1f3a5f" stroke-width="1.2" opacity=".4"/><path d="M17 102 C17 62 73 62 73 102Z" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2.4"/></svg>
-        <b>3. The crumb</b><ul><li>Cut it straight down the middle, end to end</li><li>Stand one half with the cut face to the camera</li><li>Shoot straight on, level with the loaf, centred with space round it</li><li>Same surface, daylight from the side</li></ul></div>
+        <b>2. The crumb</b><ul><li>Cut it down the middle, across the score</li><li>Stand one half with the cut face to the camera, the ear at the top</li><li>Shoot straight on, level with the loaf: one photo shows the crumb, the rise and the ear</li><li>Same surface, daylight from the side</li></ul></div>
     </div>
     <button class="save" type="button" data-close>Got it</button>
   </div>
@@ -893,7 +891,7 @@ function loafItems(p){
   {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
   {id:'off',ph:'bake',t:'Crisp the crust',k:[],a:'Turn the oven off. Lift the loaf out of the pot onto the bare oven shelf. Prop the door open a crack and leave it 10 minutes.',c:'',e:t=>t+10*M},
   {id:'cool',ph:'cool',t:'Out to cool',k:[['3 h','on a rack']],a:'Onto a rack, uncovered. Leave it 3 hours before cutting: the crumb is still setting and the flavour still developing.',c:'',e:t=>t+180*M},
-  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Photos first, before the knife goes in. Then cut it straight down the middle, end to end, and photograph the crumb on one half. Tap Done and say how it turned out.',c:'',e:t=>t}]);
+  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Top-down photo first, before the knife goes in. Then cut it down the middle, across the score, and photograph the cut face of one half. Tap Done and say how it turned out.',c:'',e:t=>t}]);
 }
 function starterItems(p){return[
   p.low?{id:'feed',ph:'starter',t:'Feed '+sname(),k:[['All','of what\'s left'],['25g','flour'],['25g','water 27°C']],a:'Don\'t throw anything away. Scrape down the sides with a spoon so every bit is at the bottom of the jar. Add the flour and water, stir well and rest the lid loosely on top. Leave it out on the side.',c:'With so little starter it takes longer to wake up. Leave it out until it is bubbly and risen by about half, usually 5 to 8 hours, then it goes in the fridge.',e:t=>solve(p,t,375,rate)}
@@ -1370,7 +1368,7 @@ function renderProj(p){
     for(const b of $('rateB').children){b.setAttribute('aria-pressed',b.dataset.r===r);b.hidden=ab}$('rateU').hidden=!ab;
     const T=ab?TAGS.abandoned:r==='failed'?TAGS.failed:r?TAGS.good:[],sel=(p.outcome&&p.outcome.tags)||[];
     $('phBox').hidden=ab;const ph=p.photos||{};
-    for(const [kind,el] of [['top','piTop'],['side','piSide'],['crumb','piCrumb']]){const v=ph[kind];$(el).classList.toggle('has',!!v);$(el).style.backgroundImage=v?`url("${photoUrl(p.id,kind,v)}")`:'';$(el).textContent=v?'':'+'}
+    for(const [kind,el] of [['top','piTop'],['crumb','piCrumb']]){const v=ph[kind];$(el).classList.toggle('has',!!v);$(el).style.backgroundImage=v?`url("${photoUrl(p.id,kind,v)}")`:'';$(el).textContent=v?'':'+'}
     $('again').hidden=false;
     const ear=p.outcome&&p.outcome.ear,ls=lessons(p),fixed=r&&!ab?ls.filter(l=>l.key.startsWith('ear:')?ear==='big':!sel.includes(l.key)):[];
     $('rateT').innerHTML=(r&&!ab?`<p>The ear</p>`+[['big','Big ear'],['small','Small ear'],['none','No ear']].map(([v,l])=>`<button type="button" data-ear="${v}" aria-pressed="${ear===v}">${l}</button>`).join(''):'')+
@@ -1579,8 +1577,8 @@ function focusSteps(p,nx){
     'A light dust of flour on top.',
     `${has('lame')?'With your lame':'With a new razor blade or your sharpest knife'}, one score end to end: shallow angle, about 1cm deep, one quick pass.`,
     pot?`Lower it in with the ${sl?'sling':'paper'}, lid on, back in the oven.`:'Slide it onto the hot tray, a mug of just-boiled water into the tin below, door shut fast.'];
-  if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},{t:'Side-on photo, for the ear. Optional.',cam:'side',skip:1},
-    'Cut it straight down the middle, end to end: serrated bread knife, long gentle strokes, no pressing down.',{t:'Crumb photo: one half, cut face to the camera.',cam:'crumb'},'Tap Done and say how it turned out.'];
+  if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
+    'Cut it straight down the middle, across the score: serrated bread knife, long gentle strokes, no pressing down.',{t:'Crumb photo: one half, cut face to the camera, the ear at the top. One shot shows the crumb, the rise and the ear.',cam:'crumb'},'Tap Done and say how it turned out.'];
   if(p.type==='loaf'&&nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
   return (nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);
 }
@@ -1635,8 +1633,7 @@ async function savePhoto(pid,kind,data){
   const v=Date.now();act(d=>{const q=d.projects.find(x=>x.id===pid);if(q)q.photos=Object.assign({},q.photos,{[kind]:v})})}
 // in-app camera: 9:16 frame, a guide for each shot, and a level so top-downs are truly flat
 const CAMG={top:{g:'<circle cx="45" cy="80" r="31" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/>',tip:'Phone flat, straight above. Loaf in the circle, the surface filling every edge of the frame.',lv:1},
-  crumb:{g:'<path d="M0 104 H90" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/><path d="M16 104 C16 60 74 60 74 104" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/>',tip:'One half, cut face to the camera. Phone upright and level with the loaf, table along the line.',lv:2},
-  side:{g:'<path d="M0 108 H90" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/><path d="M12 108 C12 84 22 74 40 72 L50 66 L54 72 C70 74 78 86 78 108" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/>',tip:'Loaf side-on, ear facing you in profile. Phone upright, level with the table. Shoot across the table at a plain wall, or stand a board behind it.',lv:2}};
+  crumb:{g:'<path d="M0 104 H90" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/><path d="M16 104 C16 70 30 62 44 61 L54 54 L56 62 C68 66 74 82 74 104" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/>',tip:'One half, cut face to the camera, the ear at the top. Phone upright and level with the loaf, table along the line.',lv:2}};
 let camS=null,camK=null,camP=null,camD=null,camO=null;
 function camOrient(e){const L=$('cLvl');if(e.beta==null)return;const dy=camK==='top'?e.beta:e.beta-90,dx=e.gamma,ok=Math.abs(dx)<4&&Math.abs(dy)<4,c=v=>Math.max(-15,Math.min(15,v));
   L.hidden=false;L.classList.toggle('ok',ok);L.firstChild.style.transform=`translate(${c(dx)}px,${c(dy)}px)`;$('cTip').textContent=ok?(camK==='top'?'Flat. Take it.':'Level. Take it.'):CAMG[camK].tip}
