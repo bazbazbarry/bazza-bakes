@@ -186,7 +186,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <button type="button" data-v="join" aria-pressed="false"><b>Yes, join theirs</b><span>Share one kitchen and see each other's bakes</span></button>
   </div>
   <div id="sJoin" hidden>
-    <p class="khint" style="margin-top:0">Ask them to send you their kitchen link. On their phone: tap their name at the top right, then <b>Share</b> under Share this kitchen. Opening that link brings you straight in.</p>
+    <p class="khint" style="margin-top:0">Ask them for their kitchen link: on their phone, tap their name at the top right, then <b>Share</b>. Opening it brings you straight in.</p>
     <label for="jCode">Or paste the link or code here</label>
     <div class="jrow"><input id="jCode" placeholder="Paste the link or code" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="jGo" type="button">Join</button></div>
     <p class="err" id="jErr" hidden></p>
@@ -398,7 +398,9 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .shut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #111}
 .shut:active{transform:scale(.94)}
 .cuse{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:500;font-size:15px}
-.ffig{display:block;margin:10px 0 0}.ffig svg{display:block;width:100%;max-width:240px;height:auto}.rvh{margin:18px 0 4px;font-size:14px;color:var(--soft)}
+.ffig{display:block;margin:10px 0 0}.ffig svg{display:block;width:100%;max-width:240px;height:auto}.rvh{margin:18px 0 4px;font-size:13px;color:var(--soft)}
+.rate .rrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;width:100%;min-height:48px;margin:0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font-size:14px;color:var(--ink)}
+.rrow b{font-weight:500}.rrow span{color:var(--soft)}.rrow span.good{color:#2f7a45}.rrow span.fix,.rrow span.ok{color:var(--red)}.rrow i{font-style:normal;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .rq{padding:14px 0;border-top:1px solid var(--line)}.rq:first-of-type{border-top:0}
 .rqh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}.rqh b{font-weight:500;font-size:16px}.rqh span{font-size:12px;color:var(--soft)}
 .ro{display:grid;gap:8px}
@@ -407,7 +409,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .rate .ro button[aria-pressed=true]{border-color:var(--ink);background:var(--wash);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .rate .rqh b,.rate .rsum p,.rate .rsum b{color:var(--ink)}.rate .rsum .small{color:var(--soft)}.rate .rsum .flh{color:var(--red)}
 .rvx{margin:10px 0 0;font-size:14px;line-height:1.5}.rvx.good{color:#2f7a45}.rvx.fix{color:var(--red)}
-.rsum{margin-top:6px;padding:16px;border-radius:16px;background:var(--wash)}.rsum p{margin:6px 0;font-size:14px;line-height:1.5}.rsum .flh{margin-top:0}
+.rsum{margin-top:12px;padding:16px;border-radius:16px;background:var(--wash)}.rsum p{margin:6px 0;font-size:14px;line-height:1.5}.rsum .flh{margin-top:0}
 .fcam{display:flex;align-items:center;gap:14px;margin-top:10px}
 .fcb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
 .fcb svg{width:18px;height:18px}
@@ -486,7 +488,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
           <p class="pname" id="pName"></p>
           <div class="tlx">
             <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
-            <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Need it warm for guests? Let it cool fully, then 5 to 8 minutes in a 180°C oven brings the crust back. Don't use the fridge to speed it up: it goes stale faster.</p></details>
+            <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -1111,24 +1113,24 @@ const ADVICE={
 const XS=(d)=>`<svg viewBox="0 0 48 30" aria-hidden="true">${d}</svg>`,LN='fill="#fbf3e6" stroke="#1f3a5f" stroke-width="1.6" stroke-linejoin="round"';
 const RV=[
  {k:'ear',q:'The ear',w:'Top edge of the cut half',o:[
-  ['big','Big ear',XS(`<path d="M6 27 C6 12 16 7 26 7 L36 2 L33 9 C40 12 42 19 42 27Z" ${LN}/>`),'good','A proper ear: the blade angle and depth were right.'],
-  ['small','Small lip',XS(`<path d="M6 27 C6 12 16 7 26 7 L31 5 L31 8 C40 11 42 19 42 27Z" ${LN}/>`),'ok','Close. Go a touch deeper with the blade lower, about 30°.'],
-  ['split','Split open, no flap',XS(`<path d="M6 27 C6 12 14 7 21 7 L24 12 L27 7 C34 7 42 12 42 27Z" ${LN}/>`),'fix','It rose, but the cut was jagged or too upright, so it burst straight up. A fresh razor blade at 30°, one quick pass.'],
-  ['none','Barely opened',XS(`<path d="M6 27 C6 12 15 8 24 8 C33 8 42 12 42 27Z" ${LN}/>`),'fix','The score was too shallow to open, or it over-proofed. About 1cm deep, end to end.']]},
+  ['big','Big ear',XS(`<path d="M6 27 C6 12 16 7 26 7 L36 2 L33 9 C40 12 42 19 42 27Z" ${LN}/>`),'good','Blade angle and depth were right.'],
+  ['small','Small lip',XS(`<path d="M6 27 C6 12 16 7 26 7 L31 5 L31 8 C40 11 42 19 42 27Z" ${LN}/>`),'ok','Close. A touch deeper, blade lower (about 30°).'],
+  ['split','Split open, no flap',XS(`<path d="M6 27 C6 12 14 7 21 7 L24 12 L27 7 C34 7 42 12 42 27Z" ${LN}/>`),'fix','It rose, but the cut was jagged or too upright. A fresh razor blade at 30°, one quick pass.'],
+  ['none','Barely opened',XS(`<path d="M6 27 C6 12 15 8 24 8 C33 8 42 12 42 27Z" ${LN}/>`),'fix','Too shallow, or over-proofed. Cut about 1cm deep, end to end.']]},
  {k:'col',q:'Crust colour',w:'Your top-down photo',o:[
-  ['pale','Pale gold',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#d9a45a"/>'),'fix','Under-coloured, so less flavour. 5 to 10 minutes longer with the lid off.'],
-  ['deep','Deep chestnut',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#7a3b1c"/>'),'good','Spot on: that colour is where the flavour is.'],
-  ['dark','Black in places',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#2b1a12"/>'),'ok','A little far. Take the lid off 5 minutes sooner, or drop to 210°C.']]},
+  ['pale','Pale gold',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#d9a45a"/>'),'fix','5 to 10 minutes more with the lid off.'],
+  ['deep','Deep chestnut',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#7a3b1c"/>'),'good','Spot on. That colour is the flavour.'],
+  ['dark','Black in places',XS('<rect x="4" y="4" width="40" height="22" rx="6" fill="#2b1a12"/>'),'ok','Lid off 5 minutes sooner, or bake at 210°C.']]},
  {k:'rise',q:'Rise',w:'The cut half, side-on',o:[
-  ['tall','Tall and domed',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/>`),'good','Great oven spring: good shaping and a well-timed proof.'],
-  ['low','A bit low',XS(`<path d="M5 27 C5 14 43 14 43 27Z" ${LN}/>`),'ok','Shape it tighter, so the skin feels taut before it goes in the basket.'],
-  ['flat','Flat, spread out',XS(`<path d="M3 27 C3 20 45 20 45 27Z" ${LN}/>`),'fix','Usually over-proofed or loosely shaped. Shape a little earlier and tighter.']]},
+  ['tall','Tall and domed',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/>`),'good','Good shaping, well-timed proof.'],
+  ['low','A bit low',XS(`<path d="M5 27 C5 14 43 14 43 27Z" ${LN}/>`),'ok','Shape tighter, until the skin feels taut.'],
+  ['flat','Flat, spread out',XS(`<path d="M3 27 C3 20 45 20 45 27Z" ${LN}/>`),'fix','Over-proofed or loosely shaped. Shape earlier and tighter.']]},
  {k:'crumb',q:'Crumb',w:'The cut face',o:[
-  ['open','Open and even',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><circle cx="16" cy="19" r="2.6" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="26" cy="16" r="3.2" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="33" cy="22" r="2" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="22" cy="23" r="1.6" fill="none" stroke="#1f3a5f" stroke-width="1.2"/>`),'good','Well fermented and well baked.'],
-  ['tight','Tight and dense',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M14 18h1M20 16h1M27 17h1M33 20h1M17 23h1M24 22h1M30 24h1" stroke="#1f3a5f" stroke-width="1.4" stroke-linecap="round"/>`),'fix','Under-proofed. Let the bulk rise go the full 75% bigger, even past the timer.'],
-  ['tunnels','Big holes under the crust',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M12 15 C18 11 30 11 36 15 C30 17 18 17 12 15Z" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><path d="M16 22h1M23 23h1M30 22h1" stroke="#1f3a5f" stroke-width="1.4" stroke-linecap="round"/>`),'fix','Under-proofed, or air trapped when shaping. A longer bulk, and press out big bubbles before you shape.'],
-  ['gummy','Gummy or wet-looking',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M10 20 C18 17 30 17 38 20 L39 25 L9 25Z" fill="#c9b9a0" opacity=".7"/>`),'fix','Under-baked or cut warm. Bake until 98 to 99°C inside, then cool 3 hours.']]}];
-const RVX=['Burst somewhere else','Stuck to the banneton','Burnt base'];
+  ['open','Open and even',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><circle cx="16" cy="19" r="2.6" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="26" cy="16" r="3.2" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="33" cy="22" r="2" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><circle cx="22" cy="23" r="1.6" fill="none" stroke="#1f3a5f" stroke-width="1.2"/>`),'good','Well fermented, well baked.'],
+  ['tight','Tight and dense',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M14 18h1M20 16h1M27 17h1M33 20h1M17 23h1M24 22h1M30 24h1" stroke="#1f3a5f" stroke-width="1.4" stroke-linecap="round"/>`),'fix','Under-proofed. Let the bulk reach 75% bigger, even past the timer.'],
+  ['tunnels','Big holes under the crust',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M12 15 C18 11 30 11 36 15 C30 17 18 17 12 15Z" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><path d="M16 22h1M23 23h1M30 22h1" stroke="#1f3a5f" stroke-width="1.4" stroke-linecap="round"/>`),'fix','Under-proofed or trapped air. Longer bulk; press out big bubbles before shaping.'],
+  ['gummy','Gummy or wet-looking',XS(`<path d="M6 27 C6 8 42 8 42 27Z" ${LN}/><path d="M10 20 C18 17 30 17 38 20 L39 25 L9 25Z" fill="#c9b9a0" opacity=".7"/>`),'fix','Under-baked or cut warm. 98–99°C inside, then 3 hours cooling.']]}];
+const RVX=['Burst somewhere else','Stuck to the banneton','Burnt base'],RVXF={'Burst somewhere else':'Score the full length, about 1cm deep.','Stuck to the banneton':'Dust the liner well with rice flour.','Burnt base':'A tray on the shelf below the pot.'};
 const RVSTEP={ear:'bake',col:'lid',rise:'shape',crumb:'f3'};
 RV.forEach(g=>g.o.forEach(([v,l,,st,t])=>{if(st!=='good')ADVICE['rv:'+g.k+':'+v]={step:g.k==='crumb'&&v==='gummy'?'lid':RVSTEP[g.k],text:'Last time: '+l.toLowerCase()+'. '+t}}));
 ADVICE['Burst somewhere else']={step:'bake',text:'Last time it burst somewhere other than the score. Run the score the whole length, end to end, and about 1cm deep, so the rise has one clear way out.'};
@@ -1395,10 +1397,10 @@ function renderProj(p){
     $('nAct').hidden=true;$('nCue').hidden=true;$('rdy').hidden=true;   // the focus card carries these when it's time
     $('tiles').hidden=W;if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
     $('kitTip').hidden=$('kitTip').hidden||!(W&&nx.kneed)}                    // only "you'll need", and only ahead of time
-  else{$('nAct').hidden=false;$('tiles').hidden=false}
+  else{$('nAct').hidden=true;$('tiles').hidden=false}
   {const cs=isL&&nx&&nx.id==='cut'&&!fs&&i>=0;$('coolScale').hidden=!cs;
    if(cs){const out=p.log.cool||p.at,row=(t,hh,txt,best)=>`<div class="${best?'best':''}"><b>${hh<4?hh+' h':'4 h +'}<small>${t}</small></b><span>${txt}</span></div>`;
-     $('csRows').innerHTML=row(fmt(out+36e5),1,'Still warm inside. Tears rather than slices and a bit gummy. Fine for tearing and eating warm with butter.')+row(fmt(out+2*36e5),2,'Mostly set. Slightly soft in the very middle. Cut thick slices and it holds up. The best compromise.')+row(fmt(out+3*36e5),3,'Fully set. Clean slices, the best texture and flavour.',1)+row('',4,'Flavour keeps deepening for a few hours more. The crust softens a little.')}}
+     $('csRows').innerHTML=row(fmt(out+36e5),1,'Warm inside. Tears, a bit gummy. Fine torn, with butter.')+row(fmt(out+2*36e5),2,'Mostly set, soft in the middle. Cut thick. The best compromise.')+row(fmt(out+3*36e5),3,'Fully set. Clean slices, best texture and flavour.',1)+row('',4,'Flavour keeps deepening. Crust softens a little.')}}
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
@@ -1603,7 +1605,7 @@ $('skipOff').onclick=()=>{const t=Date.now();markDone(t);markDone(t)};
 $('fxOn').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){delete fxOff[cur+nx.id];render()}};
 $('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
 // focus mode steps: the hands-on moments, one action per line
-const FCHK={cut:()=>({t:'Cool enough to cut?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 35°C or below.']:[]),'<b>Feel the base:</b> no warmth left at all.','<b>Press the sides:</b> crust firm, nothing soft or steamy.'],x:'<b>Still warm?</b> Tap "Not yet, +30 min". Cut warm and the crumb turns gummy, even on a perfect bake.',then:'Then, in this order',w:''}),off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.',then:'Done? Crisp the crust',w:'Why: the dry heat drives off the last steam, so the crust stays crisp as it cools instead of going soft. Optional. Want a softer crust? Skip it.'})};
+const FCHK={cut:()=>({t:'Cool enough to cut?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 35°C or below.']:[]),'<b>Feel the base:</b> no warmth left at all.','<b>Press the sides:</b> crust firm, nothing soft or steamy.'],x:'<b>Still warm?</b> Tap "Not yet, +30 min". Cut warm and it turns gummy.',then:'Then, in this order',w:''}),off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.',then:'Done? Crisp the crust',w:'Optional. It dries the crust so it stays crisp as it cools. Skip it for a softer crust.'})};
 const FCUSTOM=new Set(['bake','lid','cut']);
 function focusSteps(p,nx){
   const pot=has('pot'),sl=has('sling'),cold=p.route==='fridge'||p.route==='chill';
@@ -1613,7 +1615,7 @@ function focusSteps(p,nx){
     `${has('lame')?'With your lame':'With a new razor blade or your sharpest knife'}, one score end to end: shallow angle, about 1cm deep, one quick pass.`,
     pot?`Lower it in with the ${sl?'sling':'paper'}, lid on, back in the oven.`:'Slide it onto the hot tray, a mug of just-boiled water into the tin below, door shut fast.'];
   if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
-    {t:'Cut it in half across the score, so your cut and the score make a cross, as below. Serrated bread knife, long gentle strokes, no pressing down.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to the camera, the ear at the top. One shot shows the crumb, the rise and the ear.',cam:'crumb'},'Tap Done and say how it turned out.'];
+    {t:'Cut it in half across the score, making a cross. Serrated knife, long gentle strokes, no pressing.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to camera, ear at the top.',cam:'crumb'},'Tap Done and say how it turned out.'];
   if(p.type==='loaf'&&nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
   return (nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);
 }
@@ -1659,13 +1661,19 @@ $('rateB').onclick=e=>{const r=e.target.dataset.r;if(r)upd(q=>{const same=q.outc
 $('rateT').onclick=e=>{const ea=e.target.dataset&&e.target.dataset.ear;if(ea){upd(q=>{if(q.outcome)q.outcome=Object.assign({},q.outcome,{ear:ea})});return}
   const t=e.target.dataset&&e.target.dataset.t;if(!t)return;upd(q=>{if(!q.outcome)return;const a=(q.outcome.tags||[]).slice(),i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1);q.outcome=Object.assign({},q.outcome,{tags:a})})};
 $('phHow').onclick=e=>{e.preventDefault();open('photo')};
-function rvHTML(p){const o=p.outcome||{},v=o.review||{},sel=o.tags||[],ph=p.photos||{};
-  const qs=RV.map(g=>{const x=g.o.find(z=>z[0]===v[g.k]);return `<div class="rq"><p class="rqh"><b>${g.q}</b><span>${g.w}</span></p><div class="ro" style="grid-template-columns:repeat(${g.o.length},minmax(0,1fr))">${g.o.map(([val,l,svg])=>`<button type="button" data-rk="${g.k}" data-rv="${val}" aria-pressed="${v[g.k]===val}">${svg}<span>${l}</span></button>`).join('')}</div>${x?`<p class="rvx ${x[3]}">${x[3]==='good'?'✓ ':''}${x[4]}</p>`:''}</div>`}).join('');
-  const done=RV.filter(g=>v[g.k]),fixes=['crumb','rise','ear','col'].map(k=>RV.find(g=>g.k===k)).map(g=>[g,g.o.find(z=>z[0]===v[g.k])]).filter(([g,x])=>x&&x[3]!=='good'),goods=RV.map(g=>[g,g.o.find(z=>z[0]===v[g.k])]).filter(([g,x])=>x&&x[3]==='good');
-  const ls=lessons(p),now=rvKeys(o).concat(sel),fixed=done.length?ls.filter(l=>!now.includes(l.key)&&!(l.key.startsWith('ear:')&&v.ear==='big')&&(!l.key.startsWith('rv:')||v[l.key.split(':')[1]])):[];
-  const sum=done.length===RV.length?`<div class="rsum"><p class="flh">Your review</p>${goods.length?`<p><b>Nailed:</b> ${goods.map(([g,x])=>g.q.toLowerCase()).join(', ')}.</p>`:''}${fixes.length?`<p><b>Next time, focus on ${fixes[0][0].q.toLowerCase()}:</b> ${fixes[0][1][4]}</p>${fixes.length>1?`<p class="small">Also: ${fixes.slice(1).map(([g])=>g.q.toLowerCase()).join(', ')}.</p>`:''}<p class="small">These show up at the right step on your next loaf.</p>`:'<p>Nothing to fix. Bake it exactly the same way again.</p>'}${fixed.length?`<p><b>Better than last time:</b> ${[...new Set(fixed.map(l=>l.key.startsWith('rv:')?RV.find(g=>g.k===l.key.split(':')[1]).q.toLowerCase():l.key.startsWith('ear:')?'the ear':l.key.toLowerCase()))].join(', ')} sorted.</p>`:''}</div>`:'';
-  return `<p class="rvh">Review it${ph.top||ph.crumb?' against your photos':''}. Pick what you see.</p>`+qs+`<div class="rq"><p class="rqh"><b>Anything else?</b></p><div class="tags" style="margin-top:6px">${RVX.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join('')}</div></div>`+sum}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b)return;const k=b.dataset.rk,val=b.dataset.rv;upd(q=>{if(!q.outcome)return;const rv=Object.assign({},q.outcome.review);rv[k]=rv[k]===val?undefined:val;q.outcome=Object.assign({},q.outcome,{review:rv})})});
+const rvOpen={};
+function rvHTML(p){const o=p.outcome||{},v=o.review||{},sel=o.tags||[],ph=p.photos||{},op=rvOpen[p.id],nextK=(RV.find(g=>!v[g.k])||{}).k,cur_=op||nextK,nDone=RV.filter(g=>v[g.k]).length;
+  const qs=RV.map(g=>{const x=g.o.find(z=>z[0]===v[g.k]);
+    if(g.k===cur_)return `<div class="rq"><p class="rqh"><b>${g.q}</b><span>${g.w}</span></p><div class="ro" style="grid-template-columns:repeat(${g.o.length},minmax(0,1fr))">${g.o.map(([val,l,svg])=>`<button type="button" data-rk="${g.k}" data-rv="${val}" aria-pressed="${v[g.k]===val}">${svg}<span>${l}</span></button>`).join('')}</div></div>`;
+    return x?`<button type="button" class="rrow" data-rchg="${g.k}"><b>${g.q}</b><span class="${x[3]}">${x[3]==='good'?'✓ ':''}${x[1]}</span><i>Change</i></button>`:''}).join('');
+  const all=nDone===RV.length&&!op,fixes=['crumb','rise','ear','col'].map(k=>RV.find(g=>g.k===k)).map(g=>[g,g.o.find(z=>z[0]===v[g.k])]).filter(([g,x])=>x&&x[3]!=='good'),goods=RV.map(g=>[g,g.o.find(z=>z[0]===v[g.k])]).filter(([g,x])=>x&&x[3]==='good');
+  sel.filter(t=>RVXF[t]).forEach(t=>fixes.push([{q:{'Burst somewhere else':'The burst','Stuck to the banneton':'Sticking','Burnt base':'The base'}[t]},[0,0,0,'fix',RVXF[t]]]));
+  const ls=lessons(p),now=rvKeys(o).concat(sel),fixed=all?ls.filter(l=>!now.includes(l.key)&&!(l.key.startsWith('ear:')&&v.ear==='big')):[];
+  const sum=all?`<div class="rsum"><p class="flh">Your review</p>${goods.length?`<p><b>Nailed:</b> ${goods.map(([g])=>g.q.toLowerCase()).join(', ')}.</p>`:''}${fixes.length?`<p><b>Next time, ${fixes[0][0].q.toLowerCase()}:</b> ${fixes[0][1][4]}</p>${fixes.length>1?fixes.slice(1).map(([g,x])=>`<p><b>Then ${g.q.toLowerCase()}:</b> ${x[4]}</p>`).join(''):''}<p class="small">You'll see this again at the right step next time.</p>`:'<p>Nothing to fix. Bake it exactly the same way again.</p>'}${fixed.length?`<p><b>Better than last time:</b> ${[...new Set(fixed.map(l=>l.key.startsWith('rv:')?RV.find(g=>g.k===l.key.split(':')[1]).q.toLowerCase():l.key.startsWith('ear:')?'the ear':l.key.toLowerCase()))].join(', ')}.</p>`:''}</div>`:'';
+  const extra=all?`<div class="rq"><p class="rqh"><b>Anything else?</b></p><div class="tags" style="margin-top:6px">${RVX.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join('')}</div></div>`:'';
+  return (all?'':`<p class="rvh">Review it${ph.top||ph.crumb?' against your photos':''} · ${Math.min(nDone+1,RV.length)} of ${RV.length}</p>`)+qs+extra+sum}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-rchg]');if(c){rvOpen[cur]=c.dataset.rchg;render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b)return;const k=b.dataset.rk,val=b.dataset.rv;delete rvOpen[cur];upd(q=>{if(!q.outcome)return;const rv=Object.assign({},q.outcome.review);rv[k]=val;q.outcome=Object.assign({},q.outcome,{review:rv})})});
 function camRow(p,x){const v=(p.photos||{})[x.cam],sk=x.skip&&p.skipSide&&!v;
   return `<span class="fcam">${v?`<button type="button" class="fth" data-view="${x.cam}" style="background-image:url('${photoUrl(p.id,x.cam,v)}')" aria-label="View photo"></button><button type="button" class="fcl" data-cam="${x.cam}">Retake</button>`:sk?`<span class="fsk">Skipped</span><button type="button" class="fcl" data-cam="${x.cam}">Take it anyway</button>`:`<button type="button" class="fcb" data-cam="${x.cam}">${CAMI} Take photo</button>${x.skip?'<button type="button" class="fcl" data-skipside>Skip</button>':''}`}</span>`}
 const CUTFIG='<span class="ffig"><svg viewBox="0 0 240 150" aria-hidden="true"><circle cx="66" cy="75" r="56" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2"/><path d="M33 64 Q66 52 99 64" fill="none" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/><path d="M66 6 V144" stroke="#cf2a27" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M102 62 L144 44" stroke="#1f3a5f" stroke-width="1.2"/><text x="148" y="44" font-size="13" fill="#1f3a5f" dominant-baseline="middle">Your score</text><path d="M70 120 L144 118" stroke="#cf2a27" stroke-width="1.2"/><text x="148" y="118" font-size="13" fill="#cf2a27" font-weight="600" dominant-baseline="middle">Cut here</text></svg></span>';
