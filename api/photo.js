@@ -1,7 +1,7 @@
-// Loaf photos: one top-down and one crumb shot per loaf, already cropped to 1080x1920 JPEG by the app.
+// Loaf photos: top-down, optional side-on (the ear) and crumb shots per loaf, already cropped to 1080x1920 JPEG by the app.
 // POST ?k=&pid=&kind= {data:'data:image/jpeg;base64,...'}  GET ?k=&pid=&kind=  DELETE ?k=&pid=&kind=
 const { redis, body, kitchen } = require('./_lib');
-const KINDS = ['top', 'crumb'];
+const KINDS = ['top', 'side', 'crumb'];
 
 module.exports = async (req, res) => {
   try {
