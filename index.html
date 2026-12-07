@@ -1327,7 +1327,7 @@ function renderProj(p){
   $('sum').innerHTML=o;$('track').hidden=!isL;$('sumSec').hidden=true;
   {const cl=isL&&rows.find(r=>r.id==='cool'),sh=rows.find(r=>r.id==='shape'),bk=rows.find(r=>r.id==='bake');let w='';
    if(fr&&sh&&sh.time&&bk&&bk.time&&!bk.done){const h=(bk.time-sh.time)/36e5-.5;if(h<8)w=' · under 8 h in the fridge';else if(h>16)w=' · over 16 h in the fridge'}
-   $('outLine').textContent=cl&&cl.time&&!cl.done&&i>=0?fmt(cl.time)+w:''}
+   $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&i>=0&&nx&&nx.id!=='cool'&&!fs)$('nAt').insertAdjacentHTML('beforeend',` · bread out ${fmt(cl.time)}${w}`)}
   const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id];
   $('steps').innerHTML=(fold?`<li class="stfold"><button type="button" data-showdone>${CHK} ${nd} steps done <span>Show</span></button></li>`:'')+rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
