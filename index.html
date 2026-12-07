@@ -270,6 +270,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #proj.fx .tlr.rn{grid-template-columns:minmax(0,1fr);padding-bottom:0}
 #proj.fx .tlr.rn>i,#proj.fx .tlr.rn::after{display:none}
 #proj.fx .hl{font-size:26px}
+.fchk{margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#fff7f6}
+.fchk .flh{color:var(--red);margin:0 0 6px}
+.fchk ul{margin:0;padding-left:18px}.fchk li{font-size:15px;line-height:1.5;margin:5px 0;color:var(--ink)}
+.fchk .rx{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
 .fsteps{list-style:none;counter-reset:f;margin:10px 0 0;padding:0}
 .fsteps li{counter-increment:f;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.45;color:var(--ink)}
 .fsteps li:first-child{border-top:0}
@@ -384,7 +388,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><ol class="fsteps" id="fSteps" hidden></ol><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><ol class="fsteps" id="fSteps" hidden></ol><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -1236,7 +1240,7 @@ function renderProj(p){
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b> · in ${dur(m)}`:`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
     $('done').textContent=nx.id==='ready'?'Make it my starter':i<0?'Start: done it':'Done';
-    $('later').hidden=!(['mix','pre','fridge'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
+    $('later').hidden=!(['mix','pre','fridge','off'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':'Not ready, +30 min';$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('when').hidden=true;$('kitTip').hidden=true;
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
@@ -1245,7 +1249,8 @@ function renderProj(p){
   const fs=isL&&nx&&i>=0&&!p.outcome&&nx.time<=now&&!fxOff[p.id+nx.id]?focusSteps(p,nx):null;
   $('proj').classList.toggle('fx',!!fs);$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
-  if(fs){$('nowBox').hidden=false;$('nowH').textContent=$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}
+  const fc=fs&&FCHK[nx.id]&&FCHK[nx.id]();$('fChk').hidden=!fc;if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
+  if(fs){$('nowBox').hidden=false;$('nowH').textContent=fc?fc.t:$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
   if(!$('rate').hidden){const r=p.outcome&&p.outcome.r;$('rateQ').textContent=ab?'You abandoned this bake.':r?'How it turned out':'How did it turn out?';
@@ -1443,6 +1448,7 @@ function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=done
 const stepsOpen={},fxOff={};
 $('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
 // focus mode steps: the hands-on moments, one action per line
+const FCHK={off:()=>({t:'Is it done?',h:'Check before the oven goes off',l:['<b>Colour:</b> deep chestnut all over, darker than feels safe. The ear and score edges almost mahogany. Pale gold sides or base: not yet.',...(has('thermo')?['<b>Core:</b> 98–99°C in the middle. The surest check.']:[]),'<b>Knock the base:</b> hollow, not a dull thud.','<b>Crust:</b> firm and stiff when you press the sides, not soft or bendy.'],x:'<b>Not there?</b> Tap "Not done, +5 min" and check again. <b>Top dark but the middle not there?</b> Loose foil on top, then +5. In doubt, give it the 5: the crust softens as it cools.'})};
 const FOCUS=new Set(['salt','f1','f2','f3','shape','chill','heat','bake','lid','off','cool']);
 function focusSteps(p,nx){
   if(!FOCUS.has(nx.id))return null;
@@ -1464,9 +1470,9 @@ $('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)r
 $('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
 $('aLine').onclick=e=>{if(e.target.closest('[data-alerts]'))open('me')};
 $('nAt').onclick=e=>{if(e.target.id==='exReset')upd(q=>{q.extra=0})};
-$('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx)return;const ex=p.extra||0,base=nx.time-ex*M,want=Math.ceil((Date.now()+30*M-base)/M);
-  upd(q=>{q.extra=Math.max(ex+30,want)});const pp=D.people[p.owner],nn=plan(byId(cur)).nx,at=fmt(nn?nn.time:Date.now()+30*M);
-  toastMsg('Pushed back 30 min',pp&&pp.on&&online?`We'll alert ${p.owner===me?'you':nm(p.owner)} at ${at}.`:`Check it again at ${at}.`);
+$('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx)return;const ad=nx.id==='off'?5:30,ex=p.extra||0,base=nx.time-ex*M,want=Math.ceil((Date.now()+ad*M-base)/M);
+  upd(q=>{q.extra=Math.max(ex+ad,want)});const pp=D.people[p.owner],nn=plan(byId(cur)).nx,at=fmt(nn?nn.time:Date.now()+30*M);
+  toastMsg(`${nx.id==='off'?'Another':'Pushed back'} ${ad} min`,pp&&pp.on&&online?`We'll alert ${p.owner===me?'you':nm(p.owner)} at ${at}.`:`Check it again at ${at}.`);
   const l=$('nowLeft');l.classList.add('flash');setTimeout(()=>l.classList.remove('flash'),1400);window.scrollTo({top:0,behavior:'smooth'})};
 function toastMsg(t,sub){$('tT').textContent=t;$('tS').textContent=sub||'';tPid=null;$('tGo').textContent='OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},6000)}
 $('earlier').onclick=()=>open('earlier');
