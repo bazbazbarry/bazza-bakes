@@ -93,6 +93,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pcr b{display:block;font-weight:500;font-size:18px}
 .pcr span{font-size:12px;color:var(--soft)}
 .pcr .late{color:var(--late);font-weight:500}
+.invite{display:grid;gap:6px;margin:0 0 16px;padding:18px;border-radius:22px;background:#1f3a5f;color:#f8e6d2}
+.invite b{font-size:17px;font-weight:500}.invite span{font-size:14px;line-height:1.5;opacity:.85}
+.invite .row{display:flex;align-items:center;gap:16px;margin-top:8px}
+.invite .ib{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#f8e6d2;color:#1f3a5f;font-weight:500}
+.invite .link{color:#f8e6d2;opacity:.8}
 .hero{display:block;padding:20px;border-radius:26px;background:var(--card);box-shadow:var(--sh);border:1px solid var(--line);color:inherit;text-decoration:none}
 .hero:active{transform:scale(.99)}
 .hero .hx{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center}
@@ -139,6 +144,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .start .or{margin:30px 0 12px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
 .start .jrow{display:flex;gap:8px}.start .jrow input{margin:0}
 .start .jrow button{flex:none;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500}
+.start .q1{margin:0 0 12px;font-size:17px;font-weight:500;color:var(--ink)}
+.start .fork{margin-bottom:22px}
 .start .count{margin:26px 0 0;font-size:13px;color:var(--soft)}
 .start .err{margin:8px 0 0;font-size:13px;color:var(--late)}
 .start label .op{font-weight:400}
@@ -171,14 +178,26 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <main id="start" class="wrap start" hidden>
   <img src="/baz.png" alt="">
   <p class="ey">Bazza Bakes</p>
-  <h1>Start your kitchen</h1>
+  <h1>Welcome in</h1>
   <p class="lede">Plan every loaf from feeding the starter to the first slice, with timings that follow your kitchen and alerts when each step is due.</p>
+  <p class="q1">Has someone you live with already set up Bazza Bakes?</p>
+  <div class="opts two fork" id="sFork">
+    <button type="button" data-v="new" aria-pressed="false"><b>No, I'm first</b><span>Start a kitchen for your home</span></button>
+    <button type="button" data-v="join" aria-pressed="false"><b>Yes, join theirs</b><span>Share one kitchen and see each other's bakes</span></button>
+  </div>
+  <div id="sJoin" hidden>
+    <p class="khint" style="margin-top:0">Ask them to send you their kitchen link. On their phone: tap their name at the top right, then <b>Share</b> under Share this kitchen. Opening that link brings you straight in.</p>
+    <label for="jCode">Or paste the link or code here</label>
+    <div class="jrow"><input id="jCode" placeholder="Paste the link or code" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="jGo" type="button">Join</button></div>
+    <p class="err" id="jErr" hidden></p>
+  </div>
+  <div id="sNew" hidden>
   <label for="sName">Name your kitchen</label>
   <div class="sfx"><input id="sName" placeholder="Catherine" autocomplete="off" maxlength="30"><span>kitchen</span></div>
   <div class="prev"><span id="sPrev">Shows as: Your kitchen</span><button type="button" class="poss" id="sPoss" aria-pressed="false">Add ’s</button></div>
   <label for="sP0">Who's baking?</label>
   <div id="sPeople"><input class="sp" id="sP0" placeholder="Your name" autocomplete="given-name" maxlength="20"></div>
-  <button class="addp" id="sAdd" type="button">+ Add another baker</button>
+  <button class="addp" id="sAdd" type="button">+ Add another baker</button><p class="khint" id="sAddT" hidden style="margin:-10px 0 18px">Next you'll get a link to send them, so they join this kitchen rather than starting their own.</p>
   <label style="margin-top:14px">How much have you baked?</label>
   <div class="opts" id="sLvl">
     <button type="button" data-v="new" aria-pressed="false"><b>First time</b><span>Walk me through everything</span></button>
@@ -193,15 +212,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <input id="sStarter" hidden>
   <button class="go" id="sGo" type="button">Start baking</button>
   <p class="err" id="sErr" hidden></p>
-  <p class="or">Got a link or code from someone? Join their kitchen.</p>
-  <div class="jrow"><input id="jCode" placeholder="Paste the link or code" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="jGo" type="button">Join</button></div>
-  <p class="err" id="jErr" hidden></p>
+  </div>
   <p class="count" id="sCount"></p>
   <button class="alink" type="button" data-about style="margin-left:0">Who the hell is Bazza?</button>
 </main>
 <main id="home" class="wrap home" hidden>
   <div class="hh"><h1 id="hello">Hello</h1><p id="hSub"></p></div>
   <p class="banner" id="banner" hidden>Shared sync isn't connected yet, so bakes are saved on this phone only.</p>
+  <div class="invite" id="invite" hidden><b id="invH">Bake with someone at home?</b><span id="invT">Send them your kitchen link so you share one kitchen, rather than each starting your own.</span><div class="row"><button type="button" class="ib" id="invGo">Send the link</button><button type="button" class="link" id="invX">Not now</button></div></div>
   <div class="cards" id="cards"></div>
   <div class="addrow"><button class="addb" id="newLoaf" type="button">+ Start a new loaf</button><button class="addb" id="newGrow" type="button" hidden>+ Make a starter from scratch</button></div>
   <button class="kitrow" id="kitBtn" type="button"><span class="kic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-2 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#1f3a5f" stroke-width="1.8"/><path d="M11 15c1 1 2 1 3 0s2-1 3 0" fill="none" stroke="#cf2a27" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Your kit</b><i id="kitN">What helps at each stage</i></span><span class="chev">›</span></button>
@@ -1240,7 +1258,7 @@ function renderHome(){
   const nl=live.filter(p=>p.type==='loaf').length,gr=D.projects.find(p=>p.type==='grow');
   $('hSub').textContent=nl?'':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
   $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');
-  $('kitBtn').hidden=kitKnown();$('kitLink').hidden=!kitKnown();const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
+  renderInvite();$('kitBtn').hidden=kitKnown();$('kitLink').hidden=!kitKnown();const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
   $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
     if(p.type!=='loaf')return `<a class="srow" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`;
     const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,pr=go?Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at))):0;
@@ -1623,6 +1641,13 @@ $('kDel').onclick=async()=>{const b=$('kDel'),t=$('kDelT');
     location.replace('/')}
   catch(e){t.textContent='Could not delete it. Check your connection and try again.';b.disabled=false;b.textContent='Delete this kitchen';b.dataset.armed=''}};
 $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kLink').value);$('kCopy').textContent='Copied'}catch(e){$('kLink').select()}};
+function renderInvite(){let v=null;try{v=localStorage.getItem('bazza-inv-'+KID)}catch(e){}
+  if(v===null||v==='x'){$('invite').hidden=true;return}const n=JSON.parse(v)||[];
+  $('invite').hidden=false;$('invH').textContent=n.length?`Get ${n.join(' and ')} in`:'Bake with someone at home?';
+  $('invT').textContent=n.length?`Send ${n.length>1?'them':n[0]} your kitchen link now, so you share this kitchen rather than each starting your own.`:'Send them your kitchen link so you share one kitchen, rather than each starting your own.'}
+async function shareKitchen(btn){const url=location.origin+'/?k='+KID,t=`Join ${(D.kitchen&&D.kitchen.name)||'my kitchen'} on Bazza Bakes. Open this link, don't start your own:`;try{if(navigator.share)await navigator.share({title:'Bazza Bakes',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);btn.textContent='Link copied'}}catch(e){}}
+$('invGo').onclick=async()=>{await shareKitchen($('invGo'));try{localStorage.setItem('bazza-inv-'+KID,'x')}catch(e){}renderInvite()};
+$('invX').onclick=()=>{try{localStorage.setItem('bazza-inv-'+KID,'x')}catch(e){}renderInvite()};
 $('kShare').onclick=async()=>{const url=$('kLink').value,t=`Join ${(D.kitchen&&D.kitchen.name)||'my kitchen'} on Bazza Bakes`;try{if(navigator.share)await navigator.share({title:'Bazza Bakes',text:t,url});else{await navigator.clipboard.writeText(url);$('kShare').textContent='Link copied'}}catch(e){}};
 
 /* ---------- alerts: web push, one scheduled alert per bake, sent to whoever looks after it ---------- */
@@ -1830,7 +1855,8 @@ const sNames=()=>[...document.querySelectorAll('.sp')].map(x=>x.value.trim()).fi
 $('sName').oninput=()=>nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),true);
 $('sPeople').oninput=()=>nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),true);
 $('sPoss').onclick=()=>{$('sPoss').setAttribute('aria-pressed',String($('sPoss').getAttribute('aria-pressed')!=='true'));nameUI($('sName'),$('sPoss'),$('sPrev'),sNames(),false)};
-$('sAdd').onclick=()=>{const n=$('sPeople').children.length;if(n>=5)return;const i=document.createElement('input');i.className='sp';i.placeholder='Another baker';i.maxLength=20;$('sPeople').append(i);i.focus()};
+$('sAdd').onclick=()=>{const n=$('sPeople').children.length;if(n>=5)return;$('sAddT').hidden=false;const i=document.createElement('input');i.className='sp';i.placeholder='Another baker';i.maxLength=20;$('sPeople').append(i);i.focus()};
+$('sFork').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;for(const x of $('sFork').children)x.setAttribute('aria-pressed',x===b);$('sNew').hidden=b.dataset.v!=='new';$('sJoin').hidden=b.dataset.v!=='join';(b.dataset.v==='join'?$('jCode'):$('sName')).focus()};
 $('sGo').onclick=async()=>{
   const sPre=nameUI($('sName'),$('sPoss'),$('sPrev'),[...document.querySelectorAll('.sp')].map(x=>x.value.trim()),false),name=sPre?kFull(sPre):'',names=[...document.querySelectorAll('.sp')].map(x=>x.value.trim().slice(0,20)).filter(Boolean),err=$('sErr');err.hidden=true;
   if(!names.length){err.textContent='Add at least your own name.';err.hidden=false;return}
@@ -1845,6 +1871,7 @@ $('sGo').onclick=async()=>{
     const sn=$('sStarter').value.trim().slice(0,24);
     D={v:3,kitchen,people,projects:[SS.have==='no'?growFor(first,sn):starterFor(first,sn)]};
     const r=await api('PUT',{ver:0,data:D});if(r.status!==200)throw 0;
+    try{localStorage.setItem('bazza-inv-'+KID,JSON.stringify(names.slice(1)))}catch(e){}
     setMe(first);keepLocal();location.replace('/?k='+KID);
   }catch(e){err.textContent='Could not set up the kitchen. Check your connection and try again.';err.hidden=false;$('sGo').disabled=false;$('sGo').textContent=SS.have==='no'?'Start my kitchen':'Start baking'}
 };
