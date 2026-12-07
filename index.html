@@ -1199,7 +1199,7 @@ function renderProj(p){
   if(showLeft){const m=(nx.time-now)/6e4,due=m<=0;$('nowLeft').classList.toggle('due',due);
     $('nowLeftT').textContent=due?'Time to check':m<1?'Under a minute left':(m>=60?'About ':'')+dur(Math.ceil(m))+' left';
     $('nowLeftS').textContent=due?(isL&&['pre','bake','mix'].includes(nx.id)?'Use the checklist below.':'It should be ready.'):'';
-    const pr=isL&&PREP[nx.id]&&m<=45;$('prep').hidden=!pr;if(pr){$('prepH').textContent=pr.h;$('prepL').innerHTML=pr.l(p).map(x=>`<li>${esc(x)}</li>`).join('')}
+    const pr=isL&&m<=45&&PREP[nx.id];$('prep').hidden=!pr;if(pr){$('prepH').textContent=pr.h;$('prepL').innerHTML=pr.l(p).map(x=>`<li>${esc(x)}</li>`).join('')}
     $('nowBar').style.width=Math.round(Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)))*100)+'%'}
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
