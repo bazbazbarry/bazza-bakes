@@ -225,7 +225,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cline{margin:-4px 0 6px;font-size:13px;color:var(--soft)}
 .ck .live{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-weight:500}
 .ck .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(207,42,39,.15)}
-.cmore{border:0;background:none;padding:12px 0 0;font-size:13px;text-decoration:underline;color:var(--ink)}
+.cmore{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:12px 0 0;min-height:44px;font-size:13px;font-weight:500;color:var(--ink)}
 .cempty{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .bbcard{position:relative;display:block;width:100%;margin-top:28px;padding:22px 22px 20px;border:0;border-radius:24px;background:#1f3a5f;color:#f8e6d2;text-align:left;overflow:hidden}
 .bbcard b{display:block;font:400 34px/1 'Instrument Serif',serif;margin:12px 0 8px}
@@ -283,10 +283,10 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .cs div:first-child{border-top:0}
 .cs b{font-weight:500}.cs small{display:block;font-size:12px;font-weight:400;color:var(--soft)}.cs div.best b,.cs div.best span{color:var(--red)}
 .cs span{color:var(--ink)}
-.help summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;cursor:pointer;list-style:none}
+.help summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.chev,.help summary::after,.fold>summary::after,.wsum b::after,.stfold span::after,.tgl::after{content:"";display:inline-block;flex:none;width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.help[open] summary::after,.fold[open]>summary::after,.where[open] .wsum b::after,.stfold.open span::after,.tgl.open::after{transform:translateY(2px) rotate(-135deg)}
 .help summary::-webkit-details-marker{display:none}
-.help summary::after{content:"›";font-size:18px;text-decoration:none;transition:transform .2s;display:inline-block}
-.help[open] summary::after{transform:rotate(90deg)}
 .help ol{margin:6px 0 0;padding-left:20px}.help li{font-size:14px;line-height:1.55;margin:6px 0}
 .help .small{margin-top:8px}
 .tlr i{width:14px;height:14px;border-radius:50%;margin-top:3px;position:relative;z-index:1}
@@ -407,8 +407,8 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .where[open]{padding-bottom:16px}
 .wsum{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;font-size:14px;cursor:pointer;list-style:none}
 .wsum::-webkit-details-marker{display:none}
-.wsum b{font-weight:500;text-decoration:underline;white-space:nowrap}
-.where[open] .wsum b{visibility:hidden}
+.wsum b{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
+.wsum b::before{content:"Change"}.where[open] .wsum b::before{content:"Close"}
 .wh{margin:0 0 10px;font-size:13px;font-weight:500}
 .wchips{display:flex;flex-wrap:wrap;gap:8px}
 .wchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;white-space:nowrap}
@@ -447,7 +447,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
           <div class="gcheck" id="gCheck" hidden><p class="flh">Since the last feed, it...</p><div class="sg wrapg" id="gChk"><button type="button" data-g="double">Doubled</button><button type="button" data-g="some">Rose a bit</button><button type="button" data-g="none">Barely moved</button></div></div>
           <div class="gcheck" id="jarQ" hidden><p class="flh">How much is in the jar?</p><div class="sg" id="jarB"><button type="button" data-j="0">25g or more</button><button type="button" data-j="1">Scrapings</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
-          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>Show everything</button><button id="undoBtn" type="button" hidden></button></div>
+          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>Show everything</button><button id="fxOn" type="button" hidden>Back to just the steps</button><button id="undoBtn" type="button" hidden></button></div>
         </div>
       </div>
       <div class="howto">
@@ -455,7 +455,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <details class="help" id="help" hidden><summary id="helpQ"></summary><div class="sg" id="helpB" hidden style="margin-top:8px"><button type="button" data-b="round">Round banneton</button><button type="button" data-b="oval">Oval banneton</button></div><ol id="helpL"></ol><p class="small" id="helpT"></p></details>
         <p class="cue" id="nCue"></p>
         <div class="rdy" id="rdy" hidden></div>
-        <div class="when" id="when" hidden><div id="whenFull"><p class="flh">When do you want to bake?</p><div id="whenL"></div><p class="small">Ratings are a rule of thumb. Cold dough holds a score best, and a long cold proof adds flavour.</p></div></div>
+        <div class="when" id="when" hidden><div id="whenFull"><p class="flh" style="display:flex;justify-content:space-between;align-items:center">When do you want to bake?<button type="button" class="link tgl open" id="whenX" hidden style="display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;min-height:40px">Close</button></p><div id="whenL"></div><p class="small">Ratings are a rule of thumb. Cold dough holds a score best, and a long cold proof adds flavour.</p></div></div>
         <p class="nb" id="nNew" hidden></p>
         <p class="kt" id="kitTip" hidden></p>
         <div class="rate" id="rate" hidden>
@@ -486,7 +486,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="mr" data-l="Baking" id="whenLine" hidden></div>
         <div class="mr" data-l="Bread out" id="outLine"></div>
         <div class="mr" data-l="Flavour" id="flChip" hidden><span id="flName"></span><button type="button" id="flChange">Change</button></div>
-        <details class="where" id="where"><summary class="wsum mr" data-l="Sitting"><span id="wSum"></span><b>Change</b></summary>
+        <details class="where" id="where"><summary class="wsum mr" data-l="Sitting"><span id="wSum"></span><b></b></summary>
           <div class="wchips" id="wChips"></div>
           <div class="row wrow"><label for="wSel" class="small" style="margin:0">Or exact:</label><select id="wSel"></select></div>
           <p class="small" id="wNote"></p>
@@ -514,11 +514,9 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .now{position:absolute;top:-5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--card);border:2px solid var(--red);box-shadow:var(--sh)}
 .steps{list-style:none;margin:0;padding:0}
 .stfold button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0;border:0;background:none;font-size:14px;color:var(--soft);text-align:left}
-.stfold svg{width:16px;height:16px}.stfold span{margin-left:auto;color:var(--ink);font-weight:500;text-decoration:underline}
-.fold>summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;font-size:20px;font-weight:500;list-style:none;cursor:pointer}
+.stfold svg{width:16px;height:16px}.stfold span{display:inline-flex;align-items:center;gap:8px;margin-left:auto;color:var(--ink);font-weight:500}
+.fold>summary{display:flex;justify-content:space-between;align-items:center;padding-right:4px;min-height:56px;font-size:20px;font-weight:500;list-style:none;cursor:pointer}
 .fold>summary::-webkit-details-marker{display:none}
-.fold>summary::after{content:"›";font-size:24px;color:var(--soft);transition:transform .2s}
-.fold[open]>summary::after{transform:rotate(90deg)}
 .st{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 0}
 .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;position:relative}
 .ic svg{width:24px;height:24px;color:#3a3129}
@@ -1276,7 +1274,7 @@ function renderProj(p){
     if(hp){if(hb.dataset.k!==p.id+nx.id){hb.open=false;hb.dataset.k=p.id+nx.id}$('helpQ').textContent=hp.q;const bk=(D.kitchen&&D.kitchen.basket)||'round';$('helpB').hidden=!hp.by;if(hp.by)for(const b of $('helpB').children)b.setAttribute('aria-pressed',b.dataset.b===bk);
       $('helpL').innerHTML=(hp.by?hp.by[bk]:hp.l).map(x=>`<li>${esc(x)}</li>`).join('');$('helpT').textContent=hp.t||''}
     const wo=isL&&(nx.id==='shape'||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;
-    const compact=wo&&p.last==='shape'&&!whenOpen[p.id];$('whenLine').hidden=!compact;$('whenFull').hidden=compact;
+    const compact=wo&&p.last==='shape'&&!whenOpen[p.id];$('whenLine').hidden=!compact;$('whenFull').hidden=compact;$('whenX').hidden=!(wo&&p.last==='shape'&&whenOpen[p.id]);
     if(compact){const w=whenOpts(p).find(x=>x.r===p.route)||{};$('whenLine').innerHTML=`<span>${w.at?fmt(w.at):''}, ${({same:'same day',chill:'after a chill',fridge:'from the fridge'})[p.route]||''}</span><button type="button" id="whenChg">Change</button>`}
     if(wo)$('whenL').innerHTML=whenOpts(p).map(w=>`<button type="button" class="wo" data-r="${w.r}" aria-pressed="${p.route===w.r}"><b>${esc(w.t)}<i>${w.at?'Bake '+fmt(w.at):''}</i></b><span class="rt"><span>Ear <em>${dots(w.ear)}</em></span><span>Flavour <em>${dots(w.fl)}</em></span></span><span class="d">${esc(w.d)}</span></button>`).join('');
     const rd=p.type==='loaf'&&READY[nx.id]&&(i<0||(nx.time-now)/6e4<=30)&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
@@ -1303,7 +1301,7 @@ function renderProj(p){
   }
   // two states: waiting (status only) and due (focus: just what to do)
   const due=nx&&!p.outcome&&(i>=0?nx.time<=now:!(p.startAt&&p.startAt>now));
-  const fs=due&&!fxOff[p.id+nx.id]?focusSteps(p,nx):null;
+  const fs=due&&!fxOff[p.id+nx.id]?focusSteps(p,nx):null;if(nx&&['off','cut'].includes(nx.id)&&!due)$('later').hidden=true;$('fxOn').hidden=!(due&&fxOff[p.id+nx.id]);
   const rd=fs&&isL&&!FCHK[nx.id]&&READY[nx.id]&&!(nx.id==='bake'&&(fr||p.route==='chill'))?READY[nx.id]:null;
   const fc=fs&&(FCHK[nx.id]?FCHK[nx.id]():rd?{t:$('nTitle').textContent,h:rd.h,l:rd.l,x:rd.x}:null);
   $('proj').classList.toggle('fx',!!fs);$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
@@ -1348,8 +1346,8 @@ function renderProj(p){
   {const cl=isL&&rows.find(r=>r.id==='cool'),sh=rows.find(r=>r.id==='shape'),bk=rows.find(r=>r.id==='bake');let w='';
    if(fr&&sh&&sh.time&&bk&&bk.time&&!bk.done){const h=(bk.time-sh.time)/36e5-.5;if(h<8)w=' · under 8 h in the fridge';else if(h>16)w=' · over 16 h in the fridge'}
    $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&i>=0&&nx&&nx.id!=='cool'&&!fs)$('nAt').insertAdjacentHTML('beforeend',` · bread out ${fmt(cl.time)}${w}`)}
-  const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id];
-  $('steps').innerHTML=(fold?`<li class="stfold"><button type="button" data-showdone>${CHK} ${nd} steps done <span>Show</span></button></li>`:'')+rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
+  const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id],unf=nd>1&&stepsOpen[p.id];
+  $('steps').innerHTML=(nd>1?`<li class="stfold${unf?' open':''}"><button type="button" data-showdone>${CHK} ${nd} steps done <span>${unf?'Hide':'Show'}</span></button></li>`:'')+rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
   $('recipe').innerHTML=isL?recipe(p):isG?growRecipe():`<tr><td class="s" colspan="2">Each feed</td></tr><tr><td>Starter</td><td class="n">25g</td></tr><tr><td>Strong white flour</td><td class="n">50g</td></tr><tr><td>Water at 27°C</td><td class="n">50g</td></tr><tr><td>Ratio</td><td class="n">1 : 2 : 2</td></tr>`;
   $('tipList').innerHTML=TIPS[p.type].map(t=>`<li>${esc(t)}</li>`).join('');
@@ -1523,6 +1521,7 @@ $('undoBtn').onclick=()=>undo();
 document.addEventListener('pointerdown',e=>{const m=e.target.closest('.mark,.pmark,.brand,.ptw');if(!m)return;const i=m.matches('img')?m:m.querySelector('.mark,.pmark');if(!i)return;i.classList.remove('jg');void i.offsetWidth;i.classList.add('jg')});
 document.addEventListener('animationend',e=>{if(e.target.classList&&e.target.classList.contains('jg'))e.target.classList.remove('jg')});
 $('skipOff').onclick=()=>{const t=Date.now();markDone(t);markDone(t)};
+$('fxOn').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){delete fxOff[cur+nx.id];render()}};
 $('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
 // focus mode steps: the hands-on moments, one action per line
 const FCHK={cut:()=>({t:'Cool enough to cut?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 35°C or below.']:[]),'<b>Feel the base:</b> no warmth left at all.','<b>Press the sides:</b> crust firm, nothing soft or steamy.'],x:'<b>Still warm?</b> Tap "Not yet, +30 min". Cut warm and the crumb turns gummy, even on a perfect bake.',then:'Then cut it',w:''}),off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.',then:'Done? Crisp the crust',w:'Why: the dry heat drives off the last steam, so the crust stays crisp as it cools instead of going soft. Optional. Want a softer crust? Skip it.'})};
@@ -1538,7 +1537,7 @@ function focusSteps(p,nx){
   return (nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);
 }
 
-$('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=1;render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
+$('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
 $('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setTemp(b.dataset.w==='std'?'std':+b.dataset.w)};
 $('wSel').onchange=e=>setTemp(+e.target.value);
 $('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
@@ -1602,7 +1601,7 @@ $('kitFil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){kitF=b.datase
 $('kitList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
   act(d=>{d.kitchen=Object.assign({},d.kitchen,{kit:Object.assign(base,{[id]:!base[id]})})});fillKit()};
 $('helpB').onclick=e=>{const b=e.target.closest('[data-b]');if(b)act(d=>{d.kitchen=Object.assign({},d.kitchen,{basket:b.dataset.b})})};
-const whenOpen={};$('whenLine').onclick=e=>{if(e.target.id==='whenChg'){whenOpen[cur]=1;render()}};
+const whenOpen={};$('whenX').onclick=()=>{delete whenOpen[cur];render()};$('whenLine').onclick=e=>{if(e.target.id==='whenChg'){whenOpen[cur]=1;render()}};
 $('whenL').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||!cur)return;const r=b.dataset.r;delete whenOpen[cur];upd(q=>{if(r==='fridge'&&q.route!=='fridge')q.bakeAt='08:00';q.route=r;q.extra=0})};
 $('jarB').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||!cur)return;upd(q=>{q.low=b.dataset.j==='1'})};
 $('gChk').onclick=e=>{const g=e.target.closest('[data-g]');if(!g||!cur)return;upd(q=>{q.rise=Object.assign({},q.rise,{['d'+gDays(q)]:g.dataset.g})})};
@@ -1864,10 +1863,10 @@ function renderComm(){const j=comm;if(!j)return;
   const row=x=>`<div class="ck"><div><b>${esc(x.name)}</b>${x.mine?' (yours)':''}<br><span style="text-align:left">${x.bakers} baker${x.bakers===1?'':'s'} · ${x.loaves?x.loaves+' loa'+(x.loaves===1?'f':'ves')+' baked':x.baking?'first loaf on the go':'nothing baked yet'}</span></div>${x.baking?`<span class="live">${x.baking>1?x.baking+' baking':'Baking'}</span>`:`<span>${ago(x.last)}</span>`}</div>`;
   if(cTab==='now'){const L=j.list.filter(x=>x.baking);$('cList').innerHTML=L.length?L.map(row).join(''):'<p class="cempty">No one is mid-bake right now.</p>';return}
   const L=j.list.slice().sort((a,b)=>(b.baking>0)-(a.baking>0)||b.last-a.last),n=cAll?L.length:6;
-  $('cList').innerHTML=L.slice(0,n).map(row).join('')+(L.length>n?`<button class="cmore" type="button" data-call>Show all ${L.length}</button>`:'');
+  $('cList').innerHTML=L.slice(0,n).map(row).join('')+(L.length>6?`<button class="cmore tgl${cAll?' open':''}" type="button" data-call>${cAll?'Show fewer':'Show all '+L.length}</button>`:'');
 }
 $('cTabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cTab=b.dataset.c;renderComm()}};
-$('cList').onclick=e=>{if(e.target.closest('[data-call]')){cAll=true;renderComm()}};
+$('cList').onclick=e=>{if(e.target.closest('[data-call]')){cAll=!cAll;renderComm()}};
 async function community(){
   try{const j=await (await fetch('/api/stats'+kq())).json();isAdmin=!!j.list;$('bakedPrev').hidden=!isAdmin;if(!j.list){$('comm').hidden=true;return}
     $('comm').hidden=false;
