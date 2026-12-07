@@ -245,7 +245,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .crumb{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding-top:6px;padding-bottom:14px}
 body.inproj .bar{display:none}
 body.inproj .crumb{padding-top:calc(18px + env(safe-area-inset-top))}
-.ptitle{font-size:18px;font-weight:500;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptw{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.pmark{height:34px;width:auto;flex:none;transform-origin:50% 96%}
+.ptw:active .pmark{animation:juggle .7s ease-out}
+.ptitle{font:400 26px/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crumb .back,.crumb #setBtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;background:var(--wash)}
 .crumb #setBtn svg{width:18px;height:18px}
 .back{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;font-weight:500;font-size:14px}
@@ -418,7 +421,7 @@ body.inproj .crumb{padding-top:calc(18px + env(safe-area-inset-top))}
 </style>
 <div id="proj" hidden>
   <div class="wrap crumb">
-    <button class="back" id="back" type="button" aria-label="All bakes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="ptitle" id="pTitle"></h1>
+    <button class="back" id="back" type="button" aria-label="All bakes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptw"><img class="pmark" src="/baz.png" alt=""><h1 class="ptitle" id="pTitle"></h1></div>
     <button class="pill" id="setBtn" type="button" aria-label="Bake settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M12 4h2M2 12h2M7 12h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.5" cy="4" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="12" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="setSum" hidden></span></button>
   </div>
   <main class="wrap app">
@@ -437,7 +440,7 @@ body.inproj .crumb{padding-top:calc(18px + env(safe-area-inset-top))}
           <div class="gcheck" id="gCheck" hidden><p class="flh">Since the last feed, it...</p><div class="sg wrapg" id="gChk"><button type="button" data-g="double">Doubled</button><button type="button" data-g="some">Rose a bit</button><button type="button" data-g="none">Barely moved</button></div></div>
           <div class="gcheck" id="jarQ" hidden><p class="flh">How much is in the jar?</p><div class="sg" id="jarB"><button type="button" data-j="0">25g or more</button><button type="button" data-j="1">Scrapings</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
-          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>Show everything</button></div>
+          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>Show everything</button><button id="undoBtn" type="button" hidden></button></div>
         </div>
       </div>
       <div class="howto">
@@ -1080,7 +1083,7 @@ if(KID&&qs.get('k')!==KID)history.replaceState(null,'','/?k='+KID+location.hash)
 const kq=()=>'?k='+encodeURIComponent(KID||'');
 const hasLegacy=(()=>{try{return !!(localStorage.getItem('bazza-v2')||localStorage.getItem('sourdough-planner-v1'))}catch(e){return false}})();
 function starterFor(owner,name){return{id:'starter',type:'starter',name:name||'The starter',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},temp:20,notes:'',extra:0}}
-let D=null,ver=0,online=false,me=null,U=null,cur=null;
+let D=null,ver=0,online=false,me=null,U=null,cur=null,UD=null,pUD=null;
 const LK=()=>'bazza-k-'+KID;
 function local(){try{return JSON.parse(localStorage.getItem(LK())||localStorage.getItem('bazza-v2'))}catch(e){return null}}
 function keepLocal(){try{if(KID&&D)localStorage.setItem(LK(),JSON.stringify(D))}catch(e){}}
@@ -1090,7 +1093,7 @@ function setMe(v){me=v;try{localStorage.setItem('bazza-me-'+KID,v)}catch(e){}}
 async function api(method,body){const r=await fetch('/api/state'+kq(),{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});return{status:r.status,json:await r.json().catch(()=>({}))}}
 let busy=false,queue=[];
 function act(fn){
-  U=JSON.stringify(D);fn(D);keepLocal();render();
+  U=JSON.stringify(D);UD=pUD;pUD=null;fn(D);keepLocal();render();
   if(!online)return;
   queue.push(fn);flush();
 }
@@ -1306,7 +1309,7 @@ function renderProj(p){
     $('tiles').hidden=W;if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
     $('kitTip').hidden=$('kitTip').hidden||!(W&&nx.kneed)}                    // only "you'll need", and only ahead of time
   else{$('nAct').hidden=false;$('tiles').hidden=false}
-  $('nLast').hidden=!U;                                                    // only when there's something to undo
+  $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
   if(!$('rate').hidden){const r=p.outcome&&p.outcome.r;$('rateQ').textContent=ab?'You abandoned this bake.':r?'How it turned out':'How did it turn out?';
@@ -1439,7 +1442,7 @@ const ro=new ResizeObserver(()=>{const p=cur&&byId(cur);if(p&&p.type==='loaf')dr
 function markDone(t){
   const p=byId(cur);if(!p)return;const {nx}=plan(p);
   if(!nx){location.hash='';return}
-  const id=nx.id,who=me||Object.keys(D.people)[0];
+  const id=nx.id,who=me||Object.keys(D.people)[0];pUD={pid:cur,t:nx.t,at:Date.now()};
   if(id==='ready'){act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;const d1=q.log.d1||q.created;
     q.grew={days:gDays(q),from:d1,to:t,rise:q.rise||{}};q.type='starter';q.born=ymd(d1);q.last=null;q.at=t;q.log={};q.by={};q.extra=0;delete q.rise});return}
   act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;
@@ -1448,7 +1451,7 @@ function markDone(t){
     if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st)st.feeds=(st.feeds||[]).concat(t).slice(-500)}
     if(q.type==='grow')q.feeds=(q.feeds||[]).concat(t).slice(-500)});
 }
-function undo(){if(!U)return;const prev=JSON.parse(U);U=null;act(d=>{d.projects=prev.projects;d.people=prev.people});U=null;render()}
+function undo(){if(!U)return;UD=null;const prev=JSON.parse(U);U=null;act(d=>{d.projects=prev.projects;d.people=prev.people});U=null;render()}
 function upd(f){const id=cur;act(d=>{const q=d.projects.find(x=>x.id===id);if(q)f(q)})}
 
 const sheet=$('sheet'),scrim=$('scrim');
@@ -1505,6 +1508,7 @@ let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
 function fabState(){const p=cur&&byId(cur),nx=p&&plan(p).nx;$('fab').hidden=doneSeen||!cur||!nx||(nx.time&&nx.time-Date.now()>30*M&&p.last!=null);if(nx)$('fab').textContent='Done: '+lc(nx.t)}
 const stepsOpen={},fxOff={};
+$('undoBtn').onclick=()=>undo();
 $('skipOff').onclick=()=>{const t=Date.now();markDone(t);markDone(t)};
 $('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
 // focus mode steps: the hands-on moments, one action per line
