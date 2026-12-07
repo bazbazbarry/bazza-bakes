@@ -841,8 +841,8 @@ function loafItems(p){
   {id:'bake',ph:'bake',t:'Score and bake',k:[['230°C','fan'],['25 min','lid on']],a:'Turn out onto the sling. One long score end to end, centred. Lower in and put the lid on.',c:fr||ch?'Straight from the fridge, no warming up.':'Poke test first: the dent should spring back slowly and not fully.',e:t=>t+25*M},
   {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
   {id:'off',ph:'bake',t:'Crisp the crust',k:[],a:'Turn the oven off. Lift the loaf out of the pot onto the bare oven shelf. Prop the door open a crack and leave it 10 minutes.',c:'',e:t=>t+10*M},
-  {id:'cool',ph:'cool',t:'Out to cool',k:[['60 min','on a rack']],a:'Onto a rack. Give it at least an hour before cutting.',c:'',e:t=>t+60*M},
-  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Slice, eat, and jot down how it went in Notes.',c:'',e:t=>t}]);
+  {id:'cool',ph:'cool',t:'Out to cool',k:[['3 h','on a rack']],a:'Onto a rack, uncovered. Leave it 3 hours before cutting: the crumb is still setting and the flavour still developing.',c:'',e:t=>t+180*M},
+  {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Serrated bread knife, long gentle strokes, no pressing down. Cut through the middle first. Then tap Done and say how it turned out.',c:'',e:t=>t}]);
 }
 function starterItems(p){return[
   p.low?{id:'feed',ph:'starter',t:'Feed '+sname(),k:[['All','of what\'s left'],['25g','flour'],['25g','water 27°C']],a:'Don\'t throw anything away. Scrape down the sides with a spoon so every bit is at the bottom of the jar. Add the flour and water, stir well and rest the lid loosely on top. Leave it out on the side.',c:'With so little starter it takes longer to wake up. Leave it out until it is bubbly and risen by about half, usually 5 to 8 hours, then it goes in the fridge.',e:t=>solve(p,t,375,rate)}
@@ -1288,7 +1288,7 @@ function renderProj(p){
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b>`+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
     $('done').textContent=nx.id==='ready'?'Make it my starter':i<0?'Start: done it':'Done';
-    $('later').hidden=!(['mix','pre','fridge','off'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':'Not ready, +30 min';$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
+    $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':nx.id==='cut'?'Not yet, +30 min':'Not ready, +30 min';$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('when').hidden=true;$('kitTip').hidden=true;
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
@@ -1388,7 +1388,7 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
     chill:['Chilling in the fridge',`In the ${bask}, shower cap on. Firming up so it holds a clean score.`],
     heat:fr||p.route==='chill'?['Cold proof, oven heating','Still in the fridge while the oven heats up. Bake it straight from cold for the cleanest score.']:['Final proof, oven heating',`Still in the ${bask}, ${w}.`],
     bake:has('pot')?['Baking, lid on','In the Dutch oven at 230°C fan.']:['Baking, with steam','On the hot tray at 230°C fan.'],lid:has('pot')?['Baking, lid off','Crust browning at 220°C fan.']:['Baking, steam out','Crust browning at 220°C fan.'],off:['Crisping in the oven','Oven off, door open a crack. Onto a rack when the timer is up.'],
-    cool:['Cooling','On a rack. Hands off until it is cool.']}[String(L)]||null;
+    cool:['Cooling','On a rack, uncovered. Hands off: it is still setting inside.']}[String(L)]||null;
 }
 let moved=null;
 function renderWhere(p,i,nx,fr){
@@ -1515,7 +1515,7 @@ document.addEventListener('animationend',e=>{if(e.target.classList&&e.target.cla
 $('skipOff').onclick=()=>{const t=Date.now();markDone(t);markDone(t)};
 $('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
 // focus mode steps: the hands-on moments, one action per line
-const FCHK={off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.',then:'Done? Crisp the crust',w:'Why: the dry heat drives off the last steam, so the crust stays crisp as it cools instead of going soft. Optional. Want a softer crust? Skip it.'})};
+const FCHK={cut:()=>({t:'Cool enough to cut?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 35°C or below.']:[]),'<b>Feel the base:</b> no warmth left at all.','<b>Press the sides:</b> crust firm, nothing soft or steamy.'],x:'<b>Still warm?</b> Tap "Not yet, +30 min". Cut warm and the crumb turns gummy, even on a perfect bake.',then:'Then cut it',w:''}),off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.',then:'Done? Crisp the crust',w:'Why: the dry heat drives off the last steam, so the crust stays crisp as it cools instead of going soft. Optional. Want a softer crust? Skip it.'})};
 const FCUSTOM=new Set(['bake','lid']);
 function focusSteps(p,nx){
   const pot=has('pot'),sl=has('sling'),cold=p.route==='fridge'||p.route==='chill';
