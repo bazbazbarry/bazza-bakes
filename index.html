@@ -729,6 +729,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
   <div class="cfr" id="cFr"><video id="cV" playsinline muted autoplay></video><img id="cImg" hidden alt=""><svg class="cgd" id="cGd" viewBox="0 0 90 160" preserveAspectRatio="none" aria-hidden="true"></svg><div class="clvl" id="cLvl" hidden><i></i></div></div>
   <p class="ctip" id="cTip"></p>
   <div class="cbar" id="cShoot"><button type="button" class="clink" id="cX">Cancel</button><button type="button" class="shut" id="cShut" aria-label="Take photo"></button><label class="clink">Library<input type="file" accept="image/*" id="cFile" hidden></label></div>
+  <div class="cbar" id="cViewB" hidden><button type="button" class="clink" id="cVX">Close</button><button type="button" class="cuse" id="cVSave">Save copy</button><button type="button" class="clink" id="cVRe">Retake</button></div>
   <div class="cbar" id="cAfter" hidden><button type="button" class="clink" id="cRe">Retake</button><button type="button" class="cuse" id="cUse">Use photo</button><button type="button" class="clink" id="cSave">Save copy</button></div>
 </div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
@@ -1368,7 +1369,7 @@ function renderProj(p){
     for(const b of $('rateB').children){b.setAttribute('aria-pressed',b.dataset.r===r);b.hidden=ab}$('rateU').hidden=!ab;
     const T=ab?TAGS.abandoned:r==='failed'?TAGS.failed:r?TAGS.good:[],sel=(p.outcome&&p.outcome.tags)||[];
     $('phBox').hidden=ab;const ph=p.photos||{};
-    for(const [kind,el] of [['top','piTop'],['crumb','piCrumb']]){const v=ph[kind];$(el).classList.toggle('has',!!v);$(el).style.backgroundImage=v?`url("${photoUrl(p.id,kind,v)}")`:'';$(el).textContent=v?'':'+'}
+    for(const [kind,el] of [['top','piTop'],['crumb','piCrumb']]){const v=ph[kind];$(el).classList.toggle('has',!!v);$(el).parentNode.dataset[v?'view':'cam']=kind;delete $(el).parentNode.dataset[v?'cam':'view'];$(el).style.backgroundImage=v?`url("${photoUrl(p.id,kind,v)}")`:'';$(el).textContent=v?'':'+'}
     $('again').hidden=false;
     const ear=p.outcome&&p.outcome.ear,ls=lessons(p),fixed=r&&!ab?ls.filter(l=>l.key.startsWith('ear:')?ear==='big':!sel.includes(l.key)):[];
     $('rateT').innerHTML=(r&&!ab?`<p>The ear</p>`+[['big','Big ear'],['small','Small ear'],['none','No ear']].map(([v,l])=>`<button type="button" data-ear="${v}" aria-pressed="${ear===v}">${l}</button>`).join(''):'')+
@@ -1625,7 +1626,7 @@ $('rateT').onclick=e=>{const ea=e.target.dataset&&e.target.dataset.ear;if(ea){up
   const t=e.target.dataset&&e.target.dataset.t;if(!t)return;upd(q=>{if(!q.outcome)return;const a=(q.outcome.tags||[]).slice(),i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1);q.outcome=Object.assign({},q.outcome,{tags:a})})};
 $('phHow').onclick=e=>{e.preventDefault();open('photo')};
 function camRow(p,x){const v=(p.photos||{})[x.cam],sk=x.skip&&p.skipSide&&!v;
-  return `<span class="fcam">${v?`<button type="button" class="fth" data-cam="${x.cam}" style="background-image:url('${photoUrl(p.id,x.cam,v)}')" aria-label="Retake"></button><button type="button" class="fcl" data-cam="${x.cam}">Retake</button>`:sk?`<span class="fsk">Skipped</span><button type="button" class="fcl" data-cam="${x.cam}">Take it anyway</button>`:`<button type="button" class="fcb" data-cam="${x.cam}">${CAMI} Take photo</button>${x.skip?'<button type="button" class="fcl" data-skipside>Skip</button>':''}`}</span>`}
+  return `<span class="fcam">${v?`<button type="button" class="fth" data-view="${x.cam}" style="background-image:url('${photoUrl(p.id,x.cam,v)}')" aria-label="View photo"></button><button type="button" class="fcl" data-view="${x.cam}">View</button><button type="button" class="fcl" data-cam="${x.cam}">Retake</button>`:sk?`<span class="fsk">Skipped</span><button type="button" class="fcl" data-cam="${x.cam}">Take it anyway</button>`:`<button type="button" class="fcb" data-cam="${x.cam}">${CAMI} Take photo</button>${x.skip?'<button type="button" class="fcl" data-skipside>Skip</button>':''}`}</span>`}
 const CUTFIG='<span class="ffig"><svg viewBox="0 0 240 150" aria-hidden="true"><circle cx="66" cy="75" r="56" fill="#fbf3e6" stroke="#1f3a5f" stroke-width="2"/><path d="M33 64 Q66 52 99 64" fill="none" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/><path d="M66 6 V144" stroke="#cf2a27" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M102 62 L144 44" stroke="#1f3a5f" stroke-width="1.2"/><text x="148" y="44" font-size="13" fill="#1f3a5f" dominant-baseline="middle">Your score</text><path d="M70 120 L144 118" stroke="#cf2a27" stroke-width="1.2"/><text x="148" y="118" font-size="13" fill="#cf2a27" font-weight="600" dominant-baseline="middle">Cut here</text></svg></span>';
 const CAMI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.4-2h5.2l1.4 2h3v9.5H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 document.addEventListener('click',e=>{if(e.target.closest('[data-skipside]'))upd(q=>{q.skipSide=true})});
@@ -1639,7 +1640,7 @@ let camS=null,camK=null,camP=null,camD=null,camO=null;
 function camOrient(e){const L=$('cLvl');if(e.beta==null)return;const dy=camK==='top'?e.beta:e.beta-90,dx=e.gamma,ok=Math.abs(dx)<4&&Math.abs(dy)<4,c=v=>Math.max(-15,Math.min(15,v));
   L.hidden=false;L.classList.toggle('ok',ok);L.firstChild.style.transform=`translate(${c(dx)}px,${c(dy)}px)`;$('cTip').textContent=ok?(camK==='top'?'Flat. Take it.':'Level. Take it.'):CAMG[camK].tip}
 async function camOpen(kind){camK=kind;camP=cur;camD=null;const C=CAMG[kind];$('cGd').innerHTML=C.g;$('cTip').textContent=C.tip;$('cLvl').hidden=true;
-  $('cam').hidden=false;$('cShoot').hidden=false;$('cAfter').hidden=true;$('cImg').hidden=true;$('cV').hidden=false;$('cGd').style.display='';document.body.style.overflow='hidden';
+  $('cam').hidden=false;$('cShoot').hidden=false;$('cAfter').hidden=true;$('cViewB').hidden=true;$('cImg').hidden=true;$('cV').hidden=false;$('cGd').style.display='';document.body.style.overflow='hidden';
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
   window.addEventListener('deviceorientation',camOrient);
   try{camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});$('cV').srcObject=camS}
@@ -1654,8 +1655,15 @@ $('cFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target
 $('cX').onclick=camClose;
 $('cRe').onclick=()=>camOpen(camK);
 $('cUse').onclick=async()=>{if(!camD)return;$('cUse').disabled=true;$('cUse').textContent='Saving...';try{await savePhoto(camP,camK,camD);camClose()}catch(e){$('cTip').textContent="Couldn't save that photo. Try again.";$('cUse').disabled=false;$('cUse').textContent='Use photo'}};
-$('cSave').onclick=async()=>{if(!camD)return;try{const b=await (await fetch(camD)).blob(),f=new File([b],`bazza-${camK}.jpg`,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=camD;a.download=f.name;a.click()}}catch(e){}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cam]');if(b)camOpen(b.dataset.cam)});
+$('cSave').onclick=()=>{if(camD)camShare(camD)};
+document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){camView(v.dataset.view);return}const b=e.target.closest('[data-cam]');if(b)camOpen(b.dataset.cam)});
+function camView(kind){const p=byId(cur),v=p&&(p.photos||{})[kind];if(!v)return;camK=kind;camP=cur;camD=null;
+  $('cam').hidden=false;document.body.style.overflow='hidden';$('cV').hidden=true;$('cGd').style.display='none';$('cLvl').hidden=true;
+  $('cImg').src=photoUrl(p.id,kind,v);$('cImg').hidden=false;$('cShoot').hidden=true;$('cAfter').hidden=true;$('cViewB').hidden=false;$('cTip').textContent=kind==='top'?'Top-down':'The crumb'}
+async function camShare(src){try{const b=await (await fetch(src)).blob(),f=new File([b],`bazza-${camK}.jpg`,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}}catch(e){}}
+$('cVX').onclick=()=>{$('cViewB').hidden=true;camClose()};
+$('cVSave').onclick=()=>camShare($('cImg').src);
+$('cVRe').onclick=()=>{$('cViewB').hidden=true;camOpen(camK)};
 $('rateU').onclick=()=>upd(q=>{delete q.outcome});
 $('nameLink').onclick=()=>{$('nameRow').hidden=false;$('nameLink').hidden=true;$('nameIn').focus()};
 $('nameGo').onclick=()=>{const v=$('nameIn').value.trim().slice(0,24);if(v)upd(q=>{q.name=v})};
