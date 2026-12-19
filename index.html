@@ -421,7 +421,8 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .slot b{display:block;font-weight:500;margin-top:6px}
 .pi{display:grid;place-items:center;aspect-ratio:9/16;border-radius:14px;background:var(--wash) center/cover no-repeat;border:1.5px dashed #d9d5ce;color:var(--soft);font-size:28px;overflow:hidden}
 .pi.has{border:0}
-.rc .tn{width:44px;aspect-ratio:9/16;border-radius:8px;background:var(--wash) center/cover;flex:none;margin-right:12px}
+.rc>div:first-child{display:flex;align-items:center}
+.rc .tn{width:72px;aspect-ratio:9/16;padding:0;border:0;border-radius:12px;background:var(--wash) center/cover no-repeat;flex:none;margin-right:16px;cursor:pointer}
 .rc>div:first-child{display:flex;align-items:center}
 .guide2 svg{width:100%;max-width:150px;display:block;margin:0 auto 8px}
 .guide2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
@@ -1334,7 +1335,7 @@ function renderHome(){
   $('recent').hidden=!done.length;
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
   const OUT={great:'Great',good:'Good',failed:"Didn't work out"};
-  $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>{const r=p.outcome&&p.outcome.r;const ph=p.photos||{},pk=ph.crumb?'crumb':ph.top?'top':null;return `<div class="rc"><div>${pk?`<span class="tn" style="background-image:url('${photoUrl(p.id,pk,ph[pk])}')"></span>`:''}<div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>${gone(p)?'Abandoned '+fmt(p.outcome.at):'Out '+fmt(p.log.cool||p.at)+(r?' · '+OUT[r]:' · tap to rate it')}</span></div></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`}).join('');
+  $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>{const r=p.outcome&&p.outcome.r;const ph=p.photos||{},pk=ph.top?'top':ph.crumb?'crumb':null;return `<div class="rc"><div>${pk?`<button type="button" class="tn" data-view="${pk}" data-pid="${esc(p.id)}" aria-label="View photo" style="background-image:url('${photoUrl(p.id,pk,ph[pk])}')"></button>`:''}<div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>${gone(p)?'Abandoned '+fmt(p.outcome.at):'Out '+fmt(p.log.cool||p.at)+(r?' · '+OUT[r]:' · tap to rate it')}</span></div></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`}).join('');
 }
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';
@@ -1705,10 +1706,10 @@ $('cX').onclick=camClose;
 $('cRe').onclick=()=>camOpen(camK);
 $('cUse').onclick=async()=>{if(!camD)return;$('cUse').disabled=true;$('cUse').textContent='Saving...';try{await savePhoto(camP,camK,camD);camClose()}catch(e){$('cTip').textContent="Couldn't save that photo. Try again.";$('cUse').disabled=false;$('cUse').textContent='Use photo'}};
 $('cSave').onclick=()=>{if(camD)camShare(camD)};
-document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){camView(v.dataset.view);return}const b=e.target.closest('[data-cam]');if(b)camOpen(b.dataset.cam)});
-function camView(kind){const p=byId(cur),v=p&&(p.photos||{})[kind];if(!v)return;camK=kind;camP=cur;camD=null;
+document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){camView(v.dataset.view,v.dataset.pid);return}const b=e.target.closest('[data-cam]');if(b)camOpen(b.dataset.cam)});
+function camView(kind,pid){pid=pid||cur;const p=byId(pid),v=p&&(p.photos||{})[kind];if(!v)return;camK=kind;camP=pid;camD=null;
   $('cam').hidden=false;document.body.style.overflow='hidden';$('cV').hidden=true;$('cGd').style.display='none';$('cLvl').hidden=true;
-  $('cImg').src=photoUrl(p.id,kind,v);$('cImg').hidden=false;$('cShoot').hidden=true;$('cAfter').hidden=true;$('cViewB').hidden=false;$('cTip').textContent=kind==='top'?'Top-down':'The crumb'}
+  $('cImg').src=photoUrl(p.id,kind,v);$('cImg').hidden=false;$('cShoot').hidden=true;$('cAfter').hidden=true;$('cViewB').hidden=false;$('cVRe').style.visibility=pid===cur?'':'hidden';$('cTip').textContent=pid===cur?(kind==='top'?'Top-down':'The crumb'):p.name}
 async function camShare(src){try{const b=await (await fetch(src)).blob(),f=new File([b],`bazza-${camK}.jpg`,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}}catch(e){}}
 $('cVX').onclick=()=>{$('cViewB').hidden=true;camClose()};
 $('cVSave').onclick=()=>camShare($('cImg').src);
