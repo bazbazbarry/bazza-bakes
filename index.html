@@ -1475,7 +1475,7 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
     pre:['Bench rest','Pre-shaped and resting on the worktop, uncovered and unfloured, for about 20 minutes. Leave it alone.'],
     shape:fr?['Cold proof',`In the ${bask}, covered, in the fridge. It keeps happily until morning, up to about 24 hours, so there's no rush.`]:['Final proof',`In the ${bask}, covered, ${w}.`],
     chill:['Chilling in the fridge',`In the ${bask}, shower cap on. Firming up so it holds a clean score.`],
-    heat:fr||p.route==='chill'?['Cold proof, oven heating','Still in the fridge while the oven heats up. Bake it straight from cold for the cleanest score.']:['Final proof, oven heating',`Still in the ${bask}, ${w}.`],
+    heat:fr||p.route==='chill'?['Oven heating to 230°C fan','250°C without fan. The dough stays in the fridge until then: straight from cold scores cleanest.']:['Oven heating to 230°C fan',`250°C without fan. The dough stays in the ${bask}, ${w}.`],
     bake:has('pot')?['Baking, lid on','In the Dutch oven at 230°C fan.']:['Baking, with steam','On the hot tray at 230°C fan.'],lid:has('pot')?['Baking, lid off','Crust browning at 220°C fan.']:['Baking, steam out','Crust browning at 220°C fan.'],off:['Crisping in the oven','Oven off, door open a crack. Onto a rack when the timer is up.'],
     cool:['Cooling','On a rack, uncovered. Hands off: it is still setting inside.']}[String(L)]||null;
 }
