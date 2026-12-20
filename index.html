@@ -414,6 +414,9 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .byrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.byrow select,.byrow input{width:100%;min-width:0;min-height:48px;font-size:16px}.byrow button{grid-column:1/-1}.byrow select{padding:0 10px}
 .byrow input,.byrow select{box-sizing:border-box;-webkit-appearance:none;appearance:none}.bychg{margin-top:8px;padding:0;min-height:40px;border:0;background:none;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 .bynote ul{margin:6px 0 0;padding-left:18px}.bynote li{margin:3px 0}.byrow button{min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px}
+#nowBox .where{margin:10px 0 0;border-radius:14px}
+#proj.fx #where{display:none!important}
+.wwarn{color:var(--red)!important}
 .night{margin:0 0 16px 30px;padding:16px;border-radius:16px;background:#1f3a5f;color:#f8e6d2}
 .night .flh{color:#f8e6d2;margin:0 0 4px}.night p{margin:0 0 10px;font-size:14px;line-height:1.45;opacity:.9}
 .night button{display:block;width:100%;margin:8px 0 0;padding:12px 14px;border:0;border-radius:14px;background:#f8e6d2;color:#1f3a5f;text-align:left;font-size:14px;line-height:1.4}
@@ -497,7 +500,11 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum mr" data-l="Sitting"><span id="wSum"></span><b></b></summary>
+          <div class="wchips" id="wChips"></div>
+          <div class="row wrow"><label for="wSel" class="small" style="margin:0">Or exact:</label><select id="wSel"></select></div>
+          <p class="small" id="wNote"></p>
+        </details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
             <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
@@ -550,11 +557,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="mr" data-l="Baking" id="whenLine" hidden></div>
         <div class="mr" data-l="Bread out" id="outLine"></div>
         <div class="mr" data-l="Flavour" id="flChip" hidden><span id="flName"></span><button type="button" id="flChange">Change</button></div>
-        <details class="where" id="where"><summary class="wsum mr" data-l="Sitting"><span id="wSum"></span><b></b></summary>
-          <div class="wchips" id="wChips"></div>
-          <div class="row wrow"><label for="wSel" class="small" style="margin:0">Or exact:</label><select id="wSel"></select></div>
-          <p class="small" id="wNote"></p>
-        </details>
+
         <div class="mr" data-l="Last step" id="nLast"></div>
         <div class="mr" data-l="Alert" id="aLine"></div>
         </div>
@@ -1429,7 +1432,7 @@ function renderProj(p){
    const S=starterP(),fresh=isL&&i<0&&nx&&nx.id==='feed'&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!linked(S);
    $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Fed ${Sname()} at ${fmt(S.at)}? Use that feed`}
   $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
-  $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} lands at ${fmt(nb.time)}. Set a time and it'll replan.`;$('byOut').hidden=!p.byNote;$('byOut').innerHTML=p.byNote||'';const ed=!p.byNote||byEdit[p.id];$('byForm').hidden=!ed;$('byChg').hidden=ed;$('byWarn').hidden=$('byWarn').hidden||!ed}
+  $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} lands at ${fmt(nb.time)}. Set a time and it'll replan.`;const bn=byNoteOf(p);$('byOut').hidden=!bn;$('byOut').innerHTML=bn;const ed=!bn||byEdit[p.id];$('byForm').hidden=!ed;$('byChg').hidden=ed;$('byWarn').hidden=$('byWarn').hidden||!ed}
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
@@ -1465,7 +1468,7 @@ function renderProj(p){
   if(isL)draw(rows,p);
   if(typeof fabState==='function')fabState();
 }
-const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'Living room','20°'],[23,'Warm spot','23°'],[25,'Microwave and mug','25°']];
+const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'Living room','20°'],[23,'Warm spot','23°'],[25,'Microwave and mug','25°'],[30,'By the oven or Aga','30°']];
 const flUi={};
 function renderFlav(p,i,nx){
   const order=loafItems(p).map(x=>x.id),open=p.type==='loaf'&&nx&&i<order.indexOf('pre');
@@ -1518,8 +1521,10 @@ function renderWhere(p,i,nx,fr){
   $('wSum').textContent=whereNow(p).replace(/^at room temperature$/,'room temperature, '+p.temp+'°C').replace(/^(in|at) (the |a )?/,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/ \((\d+)°C\)$/,', $1°C');
   $('wChips').innerHTML=WH.map(([v,l,d])=>`<button type="button" data-w="${v}" aria-pressed="${sel===String(v)}">${l}${d?'<b>'+d+'</b>':''}</button>`).join('');
   let o='';for(let t=4;t<=30;t++)o+=`<option value="${t}"${T===t?' selected':''}>${t}°C</option>`;$('wSel').innerHTML=o;
-  if(moved&&moved.pid===p.id&&now-moved.at<5*M){$('wNote').textContent=moved.text;return}
   const prev=tl.length>1?tl[tl.length-2]:null;
+  const ph=p.type==='starter'||p.last==='feed'?'s':'d',warn=T>=29?(ph==='s'?`Fine for the starter, but it'll peak fast. Start checking it from ${fmt(nx.time-45*M)}.`:`Too warm for the dough: it rises fast and goes slack and sour. Aim for 24 to 27°C, a little further away.`):T>=28&&ph==='d'?'Warm. Check the dough early: it can rise faster than the timer.':T<=16&&T>6?'Cool, so everything will take much longer.':'';
+  const mv=moved&&moved.pid===p.id&&now-moved.at<5*M?moved.text:'';
+  $('wNote').classList.toggle('wwarn',!!warn);if(warn||mv){$('wNote').textContent=[mv,warn].filter(Boolean).join(' ');return}
   $('wNote').textContent=!e?`Using your standard ${p.temp}°C. Tap where it is and the times update from now.`:`${T}°C since ${fmt(e.t)}${prev?`, ${Tval(p,prev.v)}°C before that`:''}. Times count how long it spent at each temperature.`;
 }
 function setTemp(v){
@@ -1778,6 +1783,14 @@ function byPlans(p,T){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),h
   if(['f3','cbulk','wake','pre'].includes(p.last))C.pop();
   return C.map(c=>{const {rows}=plan(c.q),bad=rows.find(r=>!r.done&&r.time&&!['cut'].includes(r.id)&&QH(r.time)),out=(rows.find(r=>r.id==='cool')||{}).time,sh=(rows.find(r=>r.id==='shape')||{}).time;
     const shortProof=c.q.route==='fridge'&&sh&&bk-sh<6*36e5;return Object.assign(c,{bad,out,ok:!bad&&!shortProof&&out&&out<=T+5*M})})}
+function byNoteOf(p){if(!p.byT&&!p.byNote)return '';if(!p.byT)return p.byNote;
+  const {rows}=plan(p),now=Date.now(),at=id=>{const x=rows.find(r=>r.id===id&&!r.done);return x&&x.time?fmt(x.time):''},out=(rows.find(r=>r.id==='cool')||{}).time,T=Tat(p,now),L=[];
+  if(T>=24&&p.last==='feed')L.push(T>=29?`Keep it by the warmth (${T}°C). The starter will be quick.`:'Somewhere warm: the microwave, switched off, with a mug of just-boiled water swapped every hour.');
+  if(at('mix'))L.push(`Mix about ${at('mix')}, when the starter floats`);
+  if(p.coldBulk){if(at('cbulk'))L.push(`Into the fridge by ${at('cbulk')}`);if(at('wake'))L.push(`Out at ${at('wake')}, shape about ${at('shape')}`)}else if(at('shape'))L.push(`Shape by ${at('shape')}, then the fridge overnight`);
+  if(at('heat'))L.push(`Oven on ${at('heat')}, bake ${at('bake')}`);
+  const late=out&&out>p.byT+10*M,bad=nightOf(p).bad;
+  return `<b>Bread out ${fmt(out)}</b>${p.byMiss?` (earliest that works for ${fmt(p.byT)})`:late?` <span style="color:var(--red)">· later than your ${fmt(p.byT)}</span>`:''}${bad?`<br><span style="color:var(--red)">${esc(bad.t)} now lands at ${fmt(bad.time)}. Change the time to replan.</span>`:''}<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 const byEdit={};$('byChg').onclick=()=>{byEdit[cur]=1;render()};
 $('byGo').onclick=()=>{delete byEdit[cur];const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('byDay').value);d.setHours(h,m,0,0);const T=+d;if(T<=Date.now())return;
   const cs=byPlans(p,T),win=cs.find(c=>c.ok),c=win||cs.filter(c=>!c.bad&&c.out).sort((a,b)=>a.out-b.out)[0];
@@ -1790,7 +1803,7 @@ $('byGo').onclick=()=>{delete byEdit[cur];const p=byId(cur),tv=$('byTime').value
   L.push(`Oven on ${at('heat')}, bake ${at('bake')}`);
   const how='<ul>'+L.map(x=>`<li>${x}</li>`).join('')+'</ul>';
   const head=win?`<b>Bread out ${fmt(c.out)}</b>${c.out>T?' (the oven can\'t go on before 7am)':''}`:`<b>${fmt(T)} won't work.</b> Earliest is <b>${fmt(c.out)}</b>, so it's set for that.`;
-  upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.tl=c.q.tl;q.target=c.out;q.byNote=head+how})};
+  upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.tl=c.q.tl;q.target=c.out;q.byT=T;q.byMiss=!win;q.byNote=null})};
 function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
 $('bakeWith').onclick=()=>{const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('useFeed').onclick=()=>{const S=starterP();if(!S)return;upd(q=>useFeed(q,S))};
