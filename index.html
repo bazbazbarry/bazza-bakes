@@ -291,7 +291,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .left .bar i{display:block;height:100%;background:var(--red);border-radius:2px;transition:width .6s ease-out}
 .left.due b{color:var(--ink)}
 .left.flash{box-shadow:0 0 0 3px var(--red)}
-.prep{margin:10px 0 2px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--ink);background:#fff}
+.prep{margin:12px 0 2px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--ink);background:#fff}
 .prep .flh{color:var(--ink);margin:0 0 6px}
 .prep ul{margin:0;padding-left:18px}.prep li{font-size:14px;line-height:1.5;margin:4px 0;color:var(--ink)}
 .help{margin:10px 0 0;max-width:58ch}
@@ -505,11 +505,11 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
           <div class="wchips" id="wChips"></div>
           <div class="row wrow"><label for="wSel" class="small" style="margin:0">Or exact:</label><select id="wSel"></select></div>
           <p class="small" id="wNote"></p>
-        </details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+        </details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
             <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
-            <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
+            <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
           <div class="lesson" id="lesson" hidden><p class="flh" id="lessonH">From your last loaf</p><div id="lessonT"></div></div>
@@ -1434,6 +1434,7 @@ function renderProj(p){
    $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Fed ${Sname()} at ${fmt(S.at)}? Use that feed`}
   $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
   $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} lands at ${fmt(nb.time)}. Set a time and it'll replan.`;const ed=!!byEdit[p.id];$('byOut').hidden=true;$('byForm').hidden=false;$('byChg').hidden=true;$('byT').hidden=!ed}
+  if(nx&&!fs&&$('done').textContent==='Done')$('done').textContent='Done: '+nx.t;
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
@@ -1460,7 +1461,7 @@ function renderProj(p){
   {const cl=isL&&rows.find(r=>r.id==='cool'),sh=rows.find(r=>r.id==='shape'),bk=rows.find(r=>r.id==='bake');let w='';
    if(fr&&sh&&sh.time&&bk&&bk.time&&!bk.done){const h=(bk.time-sh.time)/36e5-.5;if(h<8)w=' · under 8 h in the fridge';else if(h>16)w=' · over 16 h in the fridge'}
    $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&nx&&nx.id!=='cool'&&!fs){const by=isL&&!$('byT').hidden,can=isL&&!['shape','chill','heat','bake','lid','off'].includes(p.last),late=p.byT&&cl.time>p.byT+10*M;
-     $('nAt').insertAdjacentHTML('beforeend',`<br>Bread out ${late?'<span style="color:var(--red)">':''}${fmt(cl.time)}${late?'</span>':''}${w}${!p.byT&&can&&nightOf(p).bad?` · <span style="color:var(--red)">needs you at ${fmt(nightOf(p).bad.time)}</span>`:''}${can&&!by?` · <button type="button" class="linkb" data-bychg>${p.byT?'change':'set a time'}</button>`:''}`)}}
+     $('nAt').insertAdjacentHTML('beforeend',`<br>Bread out ${late?'<span style="color:var(--red)">':''}${fmt(cl.time)}${late?'</span>':''}${w}${!p.byT&&can&&nightOf(p).bad&&nightOf(p).bad.time-Date.now()>60*M?` · <span style="color:var(--red)">needs you at ${fmt(nightOf(p).bad.time)}</span>`:''}${can&&!by?` · <button type="button" class="linkb" data-bychg>${p.byT?'change':'set a time'}</button>`:''}`)}}
   const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id],unf=nd>1&&stepsOpen[p.id];
   $('steps').innerHTML=(nd>1?`<li class="stfold${unf?' open':''}"><button type="button" data-showdone>${CHK} ${nd} steps done <span>${unf?'Hide':'Show'}</span></button></li>`:'')+rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
