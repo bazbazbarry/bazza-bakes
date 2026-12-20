@@ -410,8 +410,9 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .rate .rqh b,.rate .rsum p,.rate .rsum b{color:var(--ink)}.rate .rsum .small{color:var(--soft)}.rate .rsum .flh{color:var(--red)}
 .rvx{margin:10px 0 0;font-size:14px;line-height:1.5}.rvx.good{color:#2f7a45}.rvx.fix{color:var(--red)}
 .rsum{margin-top:12px;padding:16px;border-radius:16px;background:var(--wash)}.rsum p{margin:6px 0;font-size:14px;line-height:1.5}.rsum .flh{margin-top:0}
-.byt{margin:0 0 16px 30px;padding:14px;border-radius:16px;background:var(--wash)}.byl{margin:0;font-size:15px;font-weight:500}.bywarn{margin:0 0 8px;font-size:14px;color:var(--red)}.bynote{margin:10px 0 0;font-size:14px;line-height:1.5}.bynote b{font-weight:600}
+.byt{margin:0 0 16px 30px;padding:14px;border-radius:16px;background:var(--wash)}.byl{margin:0;font-size:15px;font-weight:500}.bywarn{margin:0 0 8px;font-size:14px;color:var(--red)}.bynote{margin:0;font-size:14px;line-height:1.5}.bynote b{font-weight:600}
 .byrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.byrow select,.byrow input{width:100%;min-width:0;min-height:48px;font-size:16px}.byrow button{grid-column:1/-1}.byrow select{padding:0 10px}
+.byrow input,.byrow select{box-sizing:border-box;-webkit-appearance:none;appearance:none}.bychg{margin-top:8px;padding:0;min-height:40px;border:0;background:none;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 .bynote ul{margin:6px 0 0;padding-left:18px}.bynote li{margin:3px 0}.byrow button{min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px}
 .night{margin:0 0 16px 30px;padding:16px;border-radius:16px;background:#1f3a5f;color:#f8e6d2}
 .night .flh{color:#f8e6d2;margin:0 0 4px}.night p{margin:0 0 10px;font-size:14px;line-height:1.45;opacity:.9}
@@ -499,7 +500,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
             <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
-            <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><p class="byl">When do you want bread out?</p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div><p class="bynote" id="byOut" hidden></p></div>
+            <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -1428,7 +1429,7 @@ function renderProj(p){
    const S=starterP(),fresh=isL&&i<0&&nx&&nx.id==='feed'&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!linked(S);
    $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Fed ${Sname()} at ${fmt(S.at)}? Use that feed`}
   $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
-  $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} lands at ${fmt(nb.time)}. Set a time and it'll replan.`;$('byOut').hidden=!p.byNote;$('byOut').innerHTML=p.byNote||''}
+  $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} lands at ${fmt(nb.time)}. Set a time and it'll replan.`;$('byOut').hidden=!p.byNote;$('byOut').innerHTML=p.byNote||'';const ed=!p.byNote||byEdit[p.id];$('byForm').hidden=!ed;$('byChg').hidden=ed;$('byWarn').hidden=$('byWarn').hidden||!ed}
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
@@ -1777,7 +1778,8 @@ function byPlans(p,T){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),h
   if(['f3','cbulk','wake','pre'].includes(p.last))C.pop();
   return C.map(c=>{const {rows}=plan(c.q),bad=rows.find(r=>!r.done&&r.time&&!['cut'].includes(r.id)&&QH(r.time)),out=(rows.find(r=>r.id==='cool')||{}).time,sh=(rows.find(r=>r.id==='shape')||{}).time;
     const shortProof=c.q.route==='fridge'&&sh&&bk-sh<6*36e5;return Object.assign(c,{bad,out,ok:!bad&&!shortProof&&out&&out<=T+5*M})})}
-$('byGo').onclick=()=>{const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('byDay').value);d.setHours(h,m,0,0);const T=+d;if(T<=Date.now())return;
+const byEdit={};$('byChg').onclick=()=>{byEdit[cur]=1;render()};
+$('byGo').onclick=()=>{delete byEdit[cur];const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('byDay').value);d.setHours(h,m,0,0);const T=+d;if(T<=Date.now())return;
   const cs=byPlans(p,T),win=cs.find(c=>c.ok),c=win||cs.filter(c=>!c.bad&&c.out).sort((a,b)=>a.out-b.out)[0];
   if(!c){upd(q=>{q.byNote='<b>Can\'t do that without steps between 10pm and 7am.</b> Try a later time.'});return}
   const {rows}=plan(c.q),at=id=>{const x=rows.find(r=>r.id===id);return x&&x.time?fmt(x.time):''};
