@@ -410,6 +410,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .rate .rqh b,.rate .rsum p,.rate .rsum b{color:var(--ink)}.rate .rsum .small{color:var(--soft)}.rate .rsum .flh{color:var(--red)}
 .rvx{margin:10px 0 0;font-size:14px;line-height:1.5}.rvx.good{color:#2f7a45}.rvx.fix{color:var(--red)}
 .rsum{margin-top:12px;padding:16px;border-radius:16px;background:var(--wash)}.rsum p{margin:6px 0;font-size:14px;line-height:1.5}.rsum .flh{margin-top:0}
+.usefeed{display:block;width:100%;min-height:52px;margin:12px 0 0;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:500}
 .fcam{display:flex;align-items:center;gap:14px;margin-top:10px}
 .fcb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
 .fcb svg{width:18px;height:18px}
@@ -488,7 +489,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
@@ -498,6 +499,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
           <div class="gcheck" id="gCheck" hidden><p class="flh">Since the last feed, it...</p><div class="sg wrapg" id="gChk"><button type="button" data-g="double">Doubled</button><button type="button" data-g="some">Rose a bit</button><button type="button" data-g="none">Barely moved</button></div></div>
           <div class="gcheck" id="jarQ" hidden><p class="flh">How much is in the jar?</p><div class="sg" id="jarB"><button type="button" data-j="0">25g or more</button><button type="button" data-j="1">Scrapings</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
+          <button class="usefeed" id="bakeWith" type="button" hidden>Bake a loaf with this feed</button>
           <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>Show everything</button><button id="fxOn" type="button" hidden>Back to just the steps</button><button id="undoBtn" type="button" hidden></button></div>
         </div>
       </div>
@@ -1377,7 +1379,7 @@ function renderProj(p){
     else if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start at <b>${fmt(nx.time)}</b> · in ${dur((nx.time-now)/6e4)}${p.target?` · bread out ${fmt(p.target)}`:''}`:'Whenever you are ready';
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b>`+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
-    $('done').textContent=nx.id==='ready'?'Make it my starter':i<0?'Start: done it':'Done';
+    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='starter'?(nx.id==='feed'?'I\'ve fed it':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
     $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':nx.id==='cut'?'Not yet, +30 min':'Not ready, +30 min';$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('when').hidden=true;$('kitTip').hidden=true;
@@ -1402,6 +1404,10 @@ function renderProj(p){
   {const cs=isL&&nx&&nx.id==='cut'&&!fs&&i>=0;$('coolScale').hidden=!cs;
    if(cs){const out=p.log.cool||p.at,row=(t,hh,txt,best)=>`<div class="${best?'best':''}"><b>${hh<4?hh+' h':'4 h +'}<small>${t}</small></b><span>${txt}</span></div>`;
      $('csRows').innerHTML=row(fmt(out+36e5),1,'Warm inside. Tears, a bit gummy. Fine torn, with butter.')+row(fmt(out+2*36e5),2,'Mostly set, soft in the middle. Cut thick. The best compromise.')+row(fmt(out+3*36e5),3,'Fully set. Clean slices, best texture and flavour.',1)+row('',4,'Flavour keeps deepening. Crust softens a little.')}}
+  {const st=p.type==='starter'&&p.last==='feed',linked=x=>D.projects.some(l=>l.type==='loaf'&&!l.outcome&&l.log&&l.log.feed===x.at);
+   $('bakeWith').hidden=!(st&&!linked(p));
+   const S=starterP(),fresh=isL&&i<0&&nx&&nx.id==='feed'&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!linked(S);
+   $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Fed ${Sname()} at ${fmt(S.at)}? Use that feed`}
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
@@ -1538,7 +1544,7 @@ function markDone(t){
   act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;
     if(q.type==='starter'&&id==='feed'){q.log={feed:t};q.by={feed:who}}else{q.log=Object.assign({},q.log,{[id]:t});q.by=Object.assign({},q.by,{[id]:who})}
     q.last=id;q.at=t;q.extra=0;if(q.type==='starter'&&id==='fridge')q.low=false;if(nx.time)q.planned=Object.assign({},q.planned,{[id]:Math.round(nx.time)});
-    if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st)st.feeds=(st.feeds||[]).concat(t).slice(-500)}
+    if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st){st.feeds=(st.feeds||[]).concat(t).slice(-500);if(q.type==='loaf'){st.last='feed';st.at=t;st.log={feed:t};st.by={feed:who};st.extra=0}}}
     if(q.type==='grow')q.feeds=(q.feeds||[]).concat(t).slice(-500)});
 }
 function undo(){if(!U)return;UD=null;const prev=JSON.parse(U);U=null;act(d=>{d.projects=prev.projects;d.people=prev.people});U=null;render()}
@@ -1725,6 +1731,9 @@ $('planBtn').onclick=()=>open('set');
 $('again').onclick=()=>{const p=byId(cur);if(!p)return;const l=blankLoaf(me||Object.keys(D.people)[0]);Object.assign(l,{route:p.route,bakeAt:p.bakeAt,loaves:p.loaves,temp:p.temp,from:p.id});
   if(p.flavour)l.flavour=p.flavour.id==='plain'?{id:'plain'}:{id:p.flavour.id,at:flavourPlan(l,p.flavour.id)};
   const same=D.projects.filter(x=>x.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
+function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
+$('bakeWith').onclick=()=>{const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
+$('useFeed').onclick=()=>{const S=starterP();if(!S)return;upd(q=>useFeed(q,S))};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
