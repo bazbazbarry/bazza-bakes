@@ -410,6 +410,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .rate .rqh b,.rate .rsum p,.rate .rsum b{color:var(--ink)}.rate .rsum .small{color:var(--soft)}.rate .rsum .flh{color:var(--red)}
 .rvx{margin:10px 0 0;font-size:14px;line-height:1.5}.rvx.good{color:#2f7a45}.rvx.fix{color:var(--red)}
 .rsum{margin-top:12px;padding:16px;border-radius:16px;background:var(--wash)}.rsum p{margin:6px 0;font-size:14px;line-height:1.5}.rsum .flh{margin-top:0}
+.linkb{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .byt{margin:0 0 16px 30px;padding:14px;border-radius:16px;background:var(--wash)}.byl{margin:0;font-size:15px;font-weight:500}.bywarn{margin:0 0 8px;font-size:14px;color:var(--red)}.bynote{margin:0;font-size:14px;line-height:1.5}.bynote b{font-weight:600}
 .byrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.byrow select,.byrow input{width:100%;min-width:0;min-height:48px;font-size:16px}.byrow button{grid-column:1/-1}.byrow select{padding:0 10px}
 .byrow input,.byrow select{box-sizing:border-box;-webkit-appearance:none;appearance:none}.bychg{margin-top:8px;padding:0;min-height:40px;border:0;background:none;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
@@ -998,10 +999,10 @@ const NB={
 const PREP={
  mix:{h:'Get ready to mix',l:p=>[`Weigh out the flour (${500*p.loaves}g) and salt (${10*p.loaves}g) so they're ready`,'Water at about 28°C: just warm on your wrist','Your big bowl, and a shower cap or cover']},
  pre:{h:'Get ready for shaping',l:p=>[
-   has('banneton')?`Dust the banneton liner generously with ${has('rice')?'rice flour':'flour (rice flour sticks less, if you have it)'}${has('duster')?', using your flour duster':''}`:`Line a bowl with a clean tea towel and dust it generously with ${has('rice')?'rice flour':'flour'}`,
-   'Clear a big patch of worktop. Leave it clean and unfloured: the dough needs to grip it to tighten up',
-   has('scraper')?'Your flexible dough scraper, and a little bowl of water to wet it and your hands':'A little bowl of water, to wet your hands so the dough doesn\'t stick',
-   p.route==='fridge'?'Make space in the fridge for the banneton, and something to cover it':'Something to cover the banneton: a shower cap or tea towel']},
+   has('banneton')?`Banneton dusted with ${has('rice')?'rice flour':'flour'}`:`A bowl lined with a tea towel, dusted with ${has('rice')?'rice flour':'flour'}`,
+   'A clear patch of worktop, unfloured',
+   has('scraper')?'Scraper, and a bowl of water for your hands':'A bowl of water for your hands',
+   p.route==='fridge'?'Space in the fridge, and a cover':'A cover: shower cap or tea towel']},
  shape:{h:'Get ready for the final shape',l:p=>[has('banneton')?`Banneton floured${has('duster')?' (a last pass with the duster helps)':''}, sitting right next to you`:'Floured, tea-towel-lined bowl next to you',`${has('duster')?'Your flour duster':'A little flour'} to hand. Leave the dough bare while it rests: it only gets dusted when the timer's up, just before you flip it`,has('scraper')?'Your scraper, to slide under and flip it':'Wet hands, to slide under and flip it',p.route==='fridge'?'Space in the fridge, and something to cover the banneton':'A shower cap or tea towel to cover it while it proofs']},
  heat:{h:'Get ready to bake',l:p=>['Oven goes to 230°C fan (250°C without fan), for an hour',has('pot')?'Clear the middle shelf for the Dutch oven':'Clear the middle shelf for a baking tray, and the shelf below for a roasting tin',has('pot')?'The Dutch oven and its lid go in when you turn the oven on':'Tray and tin go in when you turn the oven on']},
  bake:{h:'Have these ready',l:p=>[has('sling')?'Your bread sling':'A sheet of baking paper, a bit bigger than the loaf',has('lame')?'Your lame, with a fresh blade':'A new razor blade or your sharpest knife',`A little ${has('rice')?'rice ':''}flour${has('duster')?' in the duster':''} to dust the top before scoring`,'Thick oven gloves']}};
@@ -1032,7 +1033,7 @@ function whenOpts(p){const now=Date.now(),from=p.last==='shape'?p.at:null;
 // how to tell a step is really ready, beyond the clock
 const READY={
  mix:{h:'Is the starter ready? Check in this order',l:['<b>Float test:</b> a teaspoon dropped in water floats.','<b>Size:</b> at least doubled since the feed.','<b>Top:</b> domed, or only just starting to dip.'],x:'<b>Not yet?</b> Tap "Not ready, +30 min", somewhere warm.'},
- pre:{h:'Is the bulk rise done? Check in this order',l:['<b>Size:</b> about 75% bigger than your mark.','<b>Wobble:</b> jiggles like jelly when you shake the bowl.','<b>Bubbles:</b> on top and up the sides, domed edges.'],x:'<b>Not there?</b> Tap "Not ready, +30 min". Go by the dough, not the clock. <b>Gone too far</b> (slack, collapsing, boozy)? Shape it now, gently, and keep the proof short.'},
+ pre:{h:'Is the bulk rise done? Check in this order',l:['<b>Size:</b> about 75% bigger than your mark.','<b>Wobble:</b> jiggles like jelly when you shake the bowl.','<b>Bubbles:</b> on top and up the sides, domed edges.'],x:'<b>Not there?</b> Tap "Not ready, +30 min". <b>Gone too far</b> (slack, boozy)? Shape it now, gently.'},
  bake:{h:'Is it ready to bake?',l:['<b>Poke test:</b> floured finger, 1cm in. The dent springs back slowly and leaves a small mark.','<b>Wobble:</b> puffy, and jiggles when you nudge the basket.'],x:'<b>Springs straight back?</b> 20 to 30 minutes more. <b>Dent stays put?</b> Bake it now.'}};
 const lvl=()=>me&&D&&D.people&&D.people[me]&&D.people[me].level;
 
@@ -1421,7 +1422,7 @@ function renderProj(p){
   if(fs){$('nowBox').hidden=false;$('nowH').textContent=fc&&fc.t||$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>typeof x==='string'?`<li><span>${esc(x)}</span></li>`:`<li><span>${esc(x.t)}${x.fig||''}${x.cam?camRow(p,x):''}</span></li>`).join('')}
   if(nx){const W=!fs;
     $('nAct').hidden=true;$('nCue').hidden=true;$('rdy').hidden=true;   // the focus card carries these when it's time
-    $('tiles').hidden=W;if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
+    $('tiles').hidden=W||!['feed','mix','salt'].includes(nx.id);if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
     $('kitTip').hidden=$('kitTip').hidden||!(W&&nx.kneed)}                    // only "you'll need", and only ahead of time
   else{$('nAct').hidden=true;$('tiles').hidden=false}
   {const cs=isL&&nx&&nx.id==='cut'&&!fs&&i>=0;$('coolScale').hidden=!cs;
@@ -1432,7 +1433,7 @@ function renderProj(p){
    const S=starterP(),fresh=isL&&i<0&&nx&&nx.id==='feed'&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!linked(S);
    $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Fed ${Sname()} at ${fmt(S.at)}? Use that feed`}
   $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
-  $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} lands at ${fmt(nb.time)}. Set a time and it'll replan.`;const bn=byNoteOf(p);$('byOut').hidden=!bn;$('byOut').innerHTML=bn;const ed=!bn||byEdit[p.id];$('byForm').hidden=!ed;$('byChg').hidden=ed;$('byWarn').hidden=$('byWarn').hidden||!ed}
+  $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} lands at ${fmt(nb.time)}. Set a time and it'll replan.`;const ed=!!byEdit[p.id];$('byOut').hidden=true;$('byForm').hidden=false;$('byChg').hidden=true;$('byT').hidden=!ed}
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
   $('rate').hidden=!(isL&&(!nx||ab));
@@ -1458,7 +1459,8 @@ function renderProj(p){
   $('sum').innerHTML=o;$('track').hidden=!isL;$('sumSec').hidden=true;
   {const cl=isL&&rows.find(r=>r.id==='cool'),sh=rows.find(r=>r.id==='shape'),bk=rows.find(r=>r.id==='bake');let w='';
    if(fr&&sh&&sh.time&&bk&&bk.time&&!bk.done){const h=(bk.time-sh.time)/36e5-.5;if(h<8)w=' · under 8 h in the fridge';else if(h>16)w=' · over 16 h in the fridge'}
-   $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&i>=0&&nx&&nx.id!=='cool'&&!fs)$('nAt').insertAdjacentHTML('beforeend',` · bread out ${fmt(cl.time)}${w}`)}
+   $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&nx&&nx.id!=='cool'&&!fs){const by=isL&&!$('byT').hidden,can=isL&&!['shape','chill','heat','bake','lid','off'].includes(p.last),late=p.byT&&cl.time>p.byT+10*M;
+     $('nAt').insertAdjacentHTML('beforeend',`<br>Bread out ${late?'<span style="color:var(--red)">':''}${fmt(cl.time)}${late?'</span>':''}${w}${!p.byT&&can&&nightOf(p).bad?` · <span style="color:var(--red)">needs you at ${fmt(nightOf(p).bad.time)}</span>`:''}${can&&!by?` · <button type="button" class="linkb" data-bychg>${p.byT?'change':'set a time'}</button>`:''}`)}}
   const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id],unf=nd>1&&stepsOpen[p.id];
   $('steps').innerHTML=(nd>1?`<li class="stfold${unf?' open':''}"><button type="button" data-showdone>${CHK} ${nd} steps done <span>${unf?'Hide':'Show'}</span></button></li>`:'')+rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
@@ -1517,6 +1519,7 @@ let moved=null;
 function renderWhere(p,i,nx,fr){
   const on=nx&&i>=0&&(p.type==='starter'?p.last==='feed':['feed','mix','salt','f1','f2','f3','wake'].includes(p.last)||(p.last==='shape'&&!fr));
   $('where').hidden=!on;if(!on)return;
+  {const w=whereNow(p),t=$('nowT').textContent;$('nowT').textContent=t.replace(', '+w,'').replace(' '+w,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/\s+([,.])/g,'$1')}
   const now=Date.now(),T=Tat(p,now),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],sel=e?String(e.v):'std';
   $('wSum').textContent=whereNow(p).replace(/^at room temperature$/,'room temperature, '+p.temp+'°C').replace(/^(in|at) (the |a )?/,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/ \((\d+)°C\)$/,', $1°C');
   $('wChips').innerHTML=WH.map(([v,l,d])=>`<button type="button" data-w="${v}" aria-pressed="${sel===String(v)}">${l}${d?'<b>'+d+'</b>':''}</button>`).join('');
@@ -1795,6 +1798,7 @@ function byNoteOf(p){if(!p.byT&&p.byNote&&p.target)p=Object.assign({},p,{byT:p.t
   const late=out&&out>p.byT+10*M,bad=nightOf(p).bad;
   return `<b>Bread out ${fmt(out)}</b>${p.byMiss?` (earliest that works for ${fmt(p.byT)})`:late?` <span style="color:var(--red)">· later than your ${fmt(p.byT)}</span>`:''}${bad?`<br><span style="color:var(--red)">${esc(bad.t)} now lands at ${fmt(bad.time)}. Change the time to replan.</span>`:''}<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 const byEdit={};$('byChg').onclick=()=>{byEdit[cur]=1;render()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-bychg]')){byEdit[cur]=!byEdit[cur];render()}});
 $('byGo').onclick=()=>{delete byEdit[cur];const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('byDay').value);d.setHours(h,m,0,0);const T=+d;if(T<=Date.now())return;
   const cs=byPlans(p,T),win=cs.find(c=>c.ok),c=win||cs.filter(c=>!c.bad&&c.out).sort((a,b)=>a.out-b.out)[0];
   if(!c){upd(q=>{q.byNote='<b>Can\'t do that without steps between 10pm and 7am.</b> Try a later time.'});return}
