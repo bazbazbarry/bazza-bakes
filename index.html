@@ -410,6 +410,8 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .rate .rqh b,.rate .rsum p,.rate .rsum b{color:var(--ink)}.rate .rsum .small{color:var(--soft)}.rate .rsum .flh{color:var(--red)}
 .rvx{margin:10px 0 0;font-size:14px;line-height:1.5}.rvx.good{color:#2f7a45}.rvx.fix{color:var(--red)}
 .rsum{margin-top:12px;padding:16px;border-radius:16px;background:var(--wash)}.rsum p{margin:6px 0;font-size:14px;line-height:1.5}.rsum .flh{margin-top:0}
+.byt{margin:0 0 12px 30px}.byrow{display:flex;gap:8px;margin-top:6px}.byrow input{flex:1;min-width:0}.byrow button{min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500}
+#byOut p{margin:10px 0 0;font-size:14px;line-height:1.5}#byOut .ok{color:#2f7a45}#byOut .no{color:var(--red)}#byOut button{margin-top:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:none;font-weight:500}
 .night{margin:0 0 16px 30px;padding:16px;border-radius:16px;background:#1f3a5f;color:#f8e6d2}
 .night .flh{color:#f8e6d2;margin:0 0 4px}.night p{margin:0 0 10px;font-size:14px;line-height:1.45;opacity:.9}
 .night button{display:block;width:100%;margin:8px 0 0;padding:12px 14px;border:0;border-radius:14px;background:#f8e6d2;color:#1f3a5f;text-align:left;font-size:14px;line-height:1.4}
@@ -496,6 +498,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
             <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
+            <details class="help byt" id="byT" hidden><summary>Want it by a set time?</summary><div class="byrow"><input type="datetime-local" id="byIn"><button type="button" id="byGo">Check</button></div><div id="byOut"></div></details>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -1423,6 +1426,7 @@ function renderProj(p){
    $('bakeWith').hidden=!(st&&!linked(p));
    const S=starterP(),fresh=isL&&i<0&&nx&&nx.id==='feed'&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!linked(S);
    $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Fed ${Sname()} at ${fmt(S.at)}? Use that feed`}
+  $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
   {const nc=isL&&nx&&!p.outcome?nightCheck(p):null;$('night').hidden=!nc||!!fs;if(nc&&!fs)$('night').innerHTML=nc}
   $('nLast').hidden=true;{const u=UD&&U&&UD.pid===p.id&&now-UD.at<5*M;$('undoBtn').hidden=!u;if(u)$('undoBtn').textContent=`Undo "${UD.t}"`}                                                    // only when there's something to undo
   const ab=p.outcome&&p.outcome.r==='abandoned';
@@ -1761,6 +1765,24 @@ function nightCheck(p){const {bad}=nightOf(p);if(!bad)return null;
     os.map(x=>`<button type="button" data-night="${x.k}"><b>${x.t}</b><span>${x.bad?`Still needs you at ${fmt(x.bad.time)}. `:''}Bread out ${fmt(x.out)}. ${x.d}</span></button>`).join('')+(os.length?'':'<p>It\'s past shaping, so the times are fixed now. Tap "Not ready" or set the bake time to move them.</p>')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-night]');if(!b)return;const k=b.dataset.night,now=Date.now();
   upd(q=>{if(k==='warm'){q.tl=(q.tl||[]).concat({t:now,v:25});q.route='fridge';q.bakeAt='08:00';q.coldBulk=false}else{q.coldBulk=true;q.route='same'}})});
+// "bread by": try the plan as it is, then warmer, then an overnight fridge rise; nothing between 10pm and 7am
+function byPlans(p,T){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+  const bake=T-65*M;
+  const heatOK=b=>!QH(b-60*M),bk=heatOK(bake)?bake:(()=>{const d=new Date(bake);d.setHours(8,0,0,0);return +d})();
+  const fridge=q=>{q.route='fridge';q.bakeAt=hm(bk);q.coldBulk=false;return q};
+  const C=[{k:'as',t:'As it is, baked from the fridge at '+hm(bk),q:fridge(cl(p))},
+    {k:'warm',t:'Somewhere warm (25°C) from now, baked from the fridge at '+hm(bk),q:(()=>{const q=fridge(cl(p));q.tl=(q.tl||[]).concat({t:now,v:25});return q})()},
+    {k:'cold',t:'Rise overnight in the fridge, shaped in the morning',q:(()=>{const q=cl(p);q.coldBulk=true;q.route='same';return q})()}];
+  if(['f3','cbulk','wake','pre'].includes(p.last))C.pop();
+  return C.map(c=>{const {rows}=plan(c.q),bad=rows.find(r=>!r.done&&r.time&&!['cut'].includes(r.id)&&QH(r.time)),out=(rows.find(r=>r.id==='cool')||{}).time,sh=(rows.find(r=>r.id==='shape')||{}).time;
+    const shortProof=c.q.route==='fridge'&&sh&&bk-sh<6*36e5;return Object.assign(c,{bad,out,ok:!bad&&!shortProof&&out&&out<=T+5*M})})}
+$('byGo').onclick=()=>{const p=byId(cur),v=$('byIn').value;if(!p||!v)return;const T=+new Date(v);if(!(T>Date.now()))return;
+  const cs=byPlans(p,T),win=cs.find(c=>c.ok),clean=cs.filter(c=>!c.bad&&c.out).sort((a,b)=>a.out-b.out)[0];
+  $('byOut').innerHTML=win?`<p class="ok"><b>${win.out>T?'Just about.':'Yes.'}</b> ${esc(win.t)}. Bread out ${fmt(win.out)}${win.out>T?' (the oven can\'t go on before 7am)':''}, nothing between 10pm and 7am.</p>${win.k==='warm'?'<p>Warm spot: the microwave (off) with a mug of just-boiled water, swapped hourly. Starter and dough both go in.</p>':''}<button type="button" data-byuse="${win.k}">Use this plan</button>`
+   :`<p class="no"><b>Not by then.</b> ${clean?`The earliest without anything between 10pm and 7am is ${fmt(clean.out)}: ${esc(clean.t.charAt(0).toLowerCase()+clean.t.slice(1))}.`:'Every way round it needs you between 10pm and 7am.'}</p>${clean?`<button type="button" data-byuse="${clean.k}">Use that plan</button>`:''}`;
+  $('byOut').dataset.t=T};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-byuse]');if(!b)return;const p=byId(cur),T=+$('byOut').dataset.t;if(!p)return;const c=byPlans(p,T).find(x=>x.k===b.dataset.byuse);if(!c)return;
+  upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.tl=c.q.tl;q.target=c.out});$('byOut').innerHTML='';$('byT').open=false});
 function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
 $('bakeWith').onclick=()=>{const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('useFeed').onclick=()=>{const S=starterP();if(!S)return;upd(q=>useFeed(q,S))};
