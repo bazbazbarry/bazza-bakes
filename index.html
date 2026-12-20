@@ -920,7 +920,7 @@ function loafItems(p){
   {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',e:fold},
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',e:fold},
   {id:'f2',ph:'dough',t:'Stretch and fold',sub:'Set 2 of 3',k:[['2 of 3','set'],['4','turns']],a:'Same again, a little gentler.',c:'',e:fold},
-  {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',e:(t,c)=>p.coldBulk?t+30*M:Math.max(t+15*M,solve(p,c.salt??t,450*bulkF(p),rate))},
+  {id:'f3',ph:'dough',t:'Stretch and fold',sub:'Set 3 of 3',k:[['3 of 3','set'],['4','turns']],a:'Last set. Then mark the level on the bowl or take a photo so you can judge the rise.',c:'',e:(t,c)=>p.coldBulk?t+30*M:Math.max(t+15*M,solve(p,c.salt??t,450*bulkF(p)*(p.bulkCut||1),rate))},
   ...(p.coldBulk?[{id:'cbulk',ph:'dough',t:'Into the fridge overnight',k:[['Cap','on'],['Till','morning']],a:'Shower cap on, bowl into the fridge. The rise slows right down overnight and finishes on the side in the morning.',c:'Cold dough is easier to shape, too.',e:t=>Math.max(t+8*60*M,nextHour(t,7))},
     {id:'wake',ph:'dough',t:'Out of the fridge',k:[['Covered','on the side'],['75%','bigger']],a:'Bowl onto the side, still covered, somewhere warm. It finishes rising there.',c:'Pre-shape once it is about 75% bigger than your mark, domed and wobbly.',e:(t,c)=>solve(p,t,Math.max(60,450*bulkF(p)-workBetween(p,c.salt??t,c.cbulk??t)-(t-(c.cbulk??t))/M*rate(4)),rate)}]:[]),
   {id:'pre',ph:'proof',t:'Pre-shape',k:[['75%','risen'],['20 min','bench rest']],a:'Ease the dough out onto a clean, unfloured worktop with a wet hand or scraper. Fold the edges into the middle, flip it smooth side up and drag it towards you into a loose round. Leave it uncovered to rest.',c:'Do this once the bulk rise is done: about 75% bigger, domed, jiggly, bubbles on top and sides.',e:t=>t+20*M},
@@ -1413,7 +1413,7 @@ function renderProj(p){
   const due=nx&&!p.outcome&&(i>=0?nx.time<=now:!(p.startAt&&p.startAt>now));
   const fs=due&&!fxOff[p.id+nx.id]?focusSteps(p,nx):null;if(nx&&['off','cut'].includes(nx.id)&&!due)$('later').hidden=true;$('fxOn').hidden=!(due&&fxOff[p.id+nx.id]);
   const rd=fs&&isL&&!FCHK[nx.id]&&READY[nx.id]&&!(nx.id==='bake'&&(fr||p.route==='chill'))?READY[nx.id]:null;
-  const fc=fs&&(FCHK[nx.id]?FCHK[nx.id]():rd?{t:$('nTitle').textContent,h:rd.h,l:rd.l,x:rd.x}:null);
+  const fc=fs&&(FCHK[nx.id]?FCHK[nx.id]():rd?{t:$('nTitle').textContent,h:rd.h,l:p.bulkCut?rd.l.map(x=>x.replace('75%','50%')):rd.l,x:p.bulkCut?rd.x.replace('Go by the dough, not the clock.','The long fridge proof finishes the rise, so 50% is enough.'):rd.x}:null);
   $('proj').classList.toggle('fx',!!fs);$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
   if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
@@ -1503,7 +1503,7 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
     salt:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
     f1:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
     f2:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
-    f3:p.coldBulk?['Resting before the fridge',`Folds all done. Covered, ${w}, then into the fridge for the night.`]:['Bulk rise',`Folds all done. Covered and left alone ${w} until it's about 75% bigger.`],
+    f3:p.bulkCut?['Bulk rise',`Folds all done. Covered, ${w}, until it's about 50% bigger, domed and bubbly. The long fridge proof finishes the rise.`]:p.coldBulk?['Resting before the fridge',`Folds all done. Covered, ${w}, then into the fridge for the night.`]:['Bulk rise',`Folds all done. Covered and left alone ${w} until it's about 75% bigger.`],
     cbulk:['In the fridge overnight','Covered. It barely moves until morning, so sleep well.'],
     wake:['Finishing its rise',`Covered, ${w}. Pre-shape once it's about 75% bigger and wobbly.`],
     pre:['Bench rest','Pre-shaped and resting on the worktop, uncovered and unfloured, for about 20 minutes. Leave it alone.'],
@@ -1776,16 +1776,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-night]');i
 function byPlans(p,T){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
   const bake=T-65*M;
   const heatOK=b=>!QH(b-60*M),bk=heatOK(bake)?bake:(()=>{const d=new Date(bake);d.setHours(8,0,0,0);return +d})();
-  const fridge=q=>{q.route='fridge';q.bakeAt=hm(bk);q.coldBulk=false;return q};
+  const fridge=q=>{q.route='fridge';q.bakeAt=hm(bk);q.coldBulk=false;q.bulkCut=0;return q};
   const C=[{k:'as',t:'As it is, baked from the fridge at '+hm(bk),q:fridge(cl(p))},
     {k:'warm',t:'Somewhere warm (25°C) from now, baked from the fridge at '+hm(bk),q:(()=>{const q=fridge(cl(p));q.tl=(q.tl||[]).concat({t:now,v:25});return q})()},
+    ...(['mix','salt','f1','f2','f3'].includes(p.last)?[{k:'early',t:'Warm it up and shape a little early; the fridge finishes the rise',q:(()=>{const q=fridge(cl(p));q.tl=(q.tl||[]).concat({t:now,v:26});q.bulkCut=.65;return q})()}]:[]),
     {k:'cold',t:'Rise overnight in the fridge, shaped in the morning',q:(()=>{const q=cl(p);q.coldBulk=true;q.route='same';return q})()}];
   if(['f3','cbulk','wake','pre'].includes(p.last))C.pop();
   return C.map(c=>{const {rows}=plan(c.q),bad=rows.find(r=>!r.done&&r.time&&!['cut'].includes(r.id)&&QH(r.time)),out=(rows.find(r=>r.id==='cool')||{}).time,sh=(rows.find(r=>r.id==='shape')||{}).time;
     const shortProof=c.q.route==='fridge'&&sh&&bk-sh<6*36e5;return Object.assign(c,{bad,out,ok:!bad&&!shortProof&&out&&out<=T+5*M})})}
-function byNoteOf(p){if(!p.byT&&!p.byNote)return '';if(!p.byT)return p.byNote;
+function byNoteOf(p){if(!p.byT&&p.byNote&&p.target)p=Object.assign({},p,{byT:p.target});if(!p.byT&&!p.byNote)return '';if(!p.byT)return p.byNote;
   const {rows}=plan(p),now=Date.now(),at=id=>{const x=rows.find(r=>r.id===id&&!r.done);return x&&x.time?fmt(x.time):''},out=(rows.find(r=>r.id==='cool')||{}).time,T=Tat(p,now),L=[];
   if(T>=24&&p.last==='feed')L.push(T>=29?`Keep it by the warmth (${T}°C). The starter will be quick.`:'Somewhere warm: the microwave, switched off, with a mug of just-boiled water swapped every hour.');
+  else if(T>=24&&['mix','salt','f1','f2','f3'].includes(p.last))L.push(`Keep the dough warm, about ${T}°C: the microwave, switched off, with a mug of just-boiled water swapped every hour.`);
+  if(p.bulkCut&&at('pre'))L.push(`Pre-shape about ${at('pre')}, once it's about 50% bigger, domed and bubbly. Don't wait for 75%: the long fridge proof finishes the rise.`);
   if(at('mix'))L.push(`Mix about ${at('mix')}, when the starter floats`);
   if(p.coldBulk){if(at('cbulk'))L.push(`Into the fridge by ${at('cbulk')}`);if(at('wake'))L.push(`Out at ${at('wake')}, shape about ${at('shape')}`)}else if(at('shape'))L.push(`Shape by ${at('shape')}, then the fridge overnight`);
   if(at('heat'))L.push(`Oven on ${at('heat')}, bake ${at('bake')}`);
@@ -1803,7 +1806,7 @@ $('byGo').onclick=()=>{delete byEdit[cur];const p=byId(cur),tv=$('byTime').value
   L.push(`Oven on ${at('heat')}, bake ${at('bake')}`);
   const how='<ul>'+L.map(x=>`<li>${x}</li>`).join('')+'</ul>';
   const head=win?`<b>Bread out ${fmt(c.out)}</b>${c.out>T?' (the oven can\'t go on before 7am)':''}`:`<b>${fmt(T)} won't work.</b> Earliest is <b>${fmt(c.out)}</b>, so it's set for that.`;
-  upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.tl=c.q.tl;q.target=c.out;q.byT=T;q.byMiss=!win;q.byNote=null})};
+  upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.bulkCut=c.q.bulkCut||0;q.tl=c.q.tl;q.target=c.out;q.byT=T;q.byMiss=!win;q.byNote=null})};
 function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
 $('bakeWith').onclick=()=>{const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('useFeed').onclick=()=>{const S=starterP();if(!S)return;upd(q=>useFeed(q,S))};
