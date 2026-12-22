@@ -1004,7 +1004,7 @@ const NB={
  d5:'You are looking for it to double within about 8 hours of a feed. The rubber band shows you where it started.'};
 // what to get ready while you wait for the next step, worked out from the kit
 const PREP={
- mix:{h:'Get ready to mix',l:p=>[`Weigh out the flour (${500*p.loaves}g) and salt (${10*p.loaves}g) so they're ready`,'Water at about 28°C: just warm on your wrist','Your big bowl, and a shower cap or cover']},
+ mix:{h:'Get ready to mix',l:p=>[`Weigh out ${350*p.loaves}g water at 28°C (just warm on your wrist), ${100*p.loaves}g starter and ${500*p.loaves}g flour`,`Set ${10*p.loaves}g salt aside: it goes in 30 minutes after mixing`,'Your big bowl, and a shower cap or cover']},
  pre:{h:'Get ready for shaping',l:p=>[
    has('banneton')?`Banneton dusted with ${has('rice')?'rice flour':'flour'}`:`A bowl lined with a tea towel, dusted with ${has('rice')?'rice flour':'flour'}`,
    'A clear patch of worktop, unfloured',
@@ -1398,7 +1398,7 @@ function renderProj(p){
     if(compact){const w=whenOpts(p).find(x=>x.r===p.route)||{};$('whenLine').innerHTML=`<span>${w.at?fmt(w.at):''}, ${({same:'same day',chill:'after a chill',fridge:'from the fridge'})[p.route]||''}</span><button type="button" id="whenChg">Change</button>`}
     if(wo)$('whenL').innerHTML=whenOpts(p).map(w=>`<button type="button" class="wo" data-r="${w.r}" aria-pressed="${p.route===w.r}"><b>${esc(w.t)}<i>${w.at?'Bake '+fmt(w.at):''}</i></b><span class="rt"><span>Ear <em>${dots(w.ear)}</em></span><span>Flavour <em>${dots(w.fl)}</em></span></span><span class="d">${esc(w.d)}</span></button>`).join('');
     const rd=p.type==='loaf'&&READY[nx.id]&&(i<0||(nx.time-now)/6e4<=30)&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
-    if(rd)$('rdy').innerHTML=`<p class="flh">${rd.h}</p><ul>${rd.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="rx">${rd.x}</p>`;
+    if(rd)$('rdy').innerHTML=`<p class="flh">${rd.h}</p><ul>${rd.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${rd.x}</p>`;
     const nb=lvl()==='new'&&NB[nx.id];$('nNew').hidden=!nb;if(nb)$('nNew').innerHTML='<b>First time?</b> '+esc(nb);
     const kk=nx.kneed||nx.kt,K=kk&&kitOf(kk),url=K&&SHOP[K.id];$('kitTip').hidden=!K;$('kitTip').className='kt'+(nx.kneed?' need':'');
     if(K)$('kitTip').innerHTML=(nx.kneed?`<b>You'll need ${esc(K.n.toLowerCase())}.</b> `:`<b>Would make this easier: ${esc(K.n.toLowerCase())}.</b> `)+esc(K.w)+(url?` <a href="${esc(url)}" target="_blank" rel="sponsored noopener">Get one</a>`:'');
@@ -1430,8 +1430,9 @@ function renderProj(p){
   const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;$('fCue').textContent=cue||'';
   if(fs){$('nowBox').hidden=false;$('nowH').textContent=fc&&fc.t||$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>typeof x==='string'?`<li><span>${esc(x)}</span></li>`:`<li><span>${esc(x.t)}${x.fig||''}${x.cam?camRow(p,x):''}</span></li>`).join('')}
   if(nx){const W=!fs;
-    $('nAct').hidden=true;$('nCue').hidden=true;$('rdy').hidden=true;   // the focus card carries these when it's time
-    $('tiles').hidden=W||!['feed','mix','salt'].includes(nx.id);if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
+    const S=due&&!fs;   // due, and they asked to see everything: show the instruction, amounts and checks
+    $('nAct').hidden=!S;$('nCue').hidden=!(S&&nx.c);if(!S)$('rdy').hidden=true;if(S)$('prep').hidden=true;
+    $('tiles').hidden=(W&&!S)||!['feed','mix','salt'].includes(nx.id);if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
     $('kitTip').hidden=$('kitTip').hidden||!(W&&nx.kneed)}                    // only "you'll need", and only ahead of time
   else{$('nAct').hidden=true;$('tiles').hidden=false}
   {const cs=isL&&nx&&nx.id==='cut'&&!fs&&i>=0;$('coolScale').hidden=!cs;
