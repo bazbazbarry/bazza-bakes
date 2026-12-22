@@ -920,7 +920,7 @@ function workBetween(p,a,b){let w=0;for(let t=a;t<b;t+=10*M)w+=Math.min(10,(b-t)
 function loafItems(p){
   const n=p.loaves,fr=p.route==='fridge',ch=p.route==='chill',sf=sfOf(n),fold=t=>Math.max(t+20*M,solve(p,t,30,foldRate));
   return kitFit([
-  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Feed it even if it was fed recently: from the fridge, this feed is what brings it to its peak. Ready when it has doubled, is domed and a spoonful floats.',e:t=>solve(p,t,peakW(p),rate)},
+  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar, lid resting loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',e:t=>solve(p,t,peakW(p),rate)},
   {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',e:t=>t+35*M},
   {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',e:fold},
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',e:fold},
@@ -1168,7 +1168,7 @@ ADVICE['Burst somewhere else']={step:'bake',text:'Last time it burst somewhere o
 const rvKeys=o=>{const v=(o&&o.review)||{};return RV.flatMap(g=>{const x=g.o.find(z=>z[0]===v[g.k]);return x&&x[3]!=='good'?['rv:'+g.k+':'+x[0]]:[]})};
 const rated=p=>p.type==='loaf'&&p.outcome&&['great','good','failed'].includes(p.outcome.r);
 function lessons(p){
-  const before=p.created||Date.now(),prev=D.projects.filter(x=>x!==p&&rated(x)&&x.outcome.at<before).sort((a,b)=>b.outcome.at-a.outcome.at)[0];
+  const before=p.created||Date.now(),last=D.projects.filter(x=>x!==p&&x.type==='loaf'&&x.outcome&&x.outcome.r!=='abandoned'&&x.outcome.at<before).sort((a,b)=>b.outcome.at-a.outcome.at)[0],prev=last&&rated(last)?last:null;
   if(!prev)return[];
   const keys=(prev.outcome.tags||[]).filter(t=>ADVICE[t]).concat(prev.outcome.review?rvKeys(prev.outcome):prev.outcome.ear&&prev.outcome.ear!=='big'?['ear:'+prev.outcome.ear]:[]);
   return keys.map(k=>Object.assign({key:k,from:prev},ADVICE[k]));
@@ -1400,7 +1400,7 @@ function renderProj(p){
     const kk=nx.kneed||nx.kt,K=kk&&kitOf(kk),url=K&&SHOP[K.id];$('kitTip').hidden=!K;$('kitTip').className='kt'+(nx.kneed?' need':'');
     if(K)$('kitTip').innerHTML=(nx.kneed?`<b>You'll need ${esc(K.n.toLowerCase())}.</b> `:`<b>Would make this easier: ${esc(K.n.toLowerCase())}.</b> `)+esc(K.w)+(url?` <a href="${esc(url)}" target="_blank" rel="sponsored noopener">Get one</a>`:'');
     $('tiles').innerHTML=nx.k.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
-    const ls=isL?lessons(p):[],now_=ls.filter(l=>l.step===nx.id),up=i<0||p.last==='feed'?ls:[];
+    const ls=isL?lessons(p):[],now_=ls.filter(l=>l.step===nx.id),up=[];
     const show=now_.length?now_:up;$('lesson').hidden=!show.length;
     if(show.length){$('lessonH').textContent=now_.length?'From your last loaf':`${show.length} thing${show.length>1?'s':''} to watch, from your last loaf`;
       $('lessonT').innerHTML=show.map(l=>`<p class="li">${now_.length?'':`<b>At ${esc(STEPNAME[l.step]||l.step)}:</b> `}${esc(l.text)}</p>`).join('')}
@@ -1664,7 +1664,7 @@ function focusSteps(p,nx){
   if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
     {t:'Cut it in half across the score, making a cross. Serrated knife, long gentle strokes, no pressing.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to camera, ear at the top.',cam:'crumb'},'Tap Done and say how it turned out.'];
   if(p.type==='loaf'&&nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
-  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push('Then somewhere warm, about 25°C: the microwave, switched off, with a mug of just-boiled water swapped every hour.');return L;
+  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push('Somewhere warm (25°C): the microwave, switched off, with a mug of just-boiled water, swapped hourly.');return L;
 }
 
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
