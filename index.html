@@ -334,6 +334,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .howto{padding:24px 4px 0}
 .float .pri{display:block;width:100%;min-height:54px;margin-top:18px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:500;font-size:16px;box-shadow:0 8px 20px rgba(207,42,39,.25)}
 .float .pri:active{transform:scale(.98)}
+.float .pri.wait{background:none;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 /* focus mode: when a hands-on step is due, the card becomes just the steps */
 #proj.fx .plate,#proj.fx #nxBox,#proj.fx #nowT,#proj.fx #nowLeft,#proj.fx #prep,#proj.fx .howto>:not(#when):not(#help):not(#nNew),#proj.fx .side{display:none!important}
 #proj.fx .float{margin-top:0}
@@ -475,13 +476,13 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .flchip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--wash);font-size:13px}
 .where{margin-top:16px;padding:0 16px;border-radius:18px;background:var(--wash)}
 .where[open]{padding-bottom:16px}
-.wsum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:52px;font-size:15px;cursor:pointer;list-style:none}
-.wsum .wl{font-size:13px;color:var(--soft)}#wSum{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wsum{display:flex;align-items:center;gap:10px;min-height:52px;font-size:15px;cursor:pointer;list-style:none}
+.wsum .wl{font-size:13px;color:var(--soft)}#wSum{font-weight:500;white-space:nowrap;flex:none}
 .wset{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 0 10px}
 .wns{flex:1 1 0;min-width:0;min-height:44px;padding:0 8px;text-align:center;white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--ink)}.wns[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .wstep{order:-1;flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;border-radius:999px;background:var(--card);border:1.5px solid var(--line)}.wstep button{width:48px;height:48px;border:0;background:none;font-size:22px;color:var(--ink)}.wstep span{min-width:64px;text-align:center;font-size:17px;font-weight:500}
 .wsum::-webkit-details-marker{display:none}
-.wsum b{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
+.wsum b{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
 .wsum b::before{content:"Change"}.where[open] .wsum b::before{content:"Close"}
 .wh{margin:0 0 10px;font-size:13px;font-weight:500}
 .wchips{display:flex;flex-wrap:wrap;gap:8px}
@@ -1460,7 +1461,9 @@ function renderProj(p){
     $('again').hidden=false;
     $('rateT').innerHTML=r&&!ab?rvHTML(p):T.length?`<p>What happened?</p>`+T.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):''}
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
-  if(p.type==='loaf'&&nx&&i>=0&&Tat(p,now)<=5&&!$('where').hidden){$('nAt').innerHTML='<b>Paused</b> while it\'s in the fridge';$('nowLeft').hidden=true}
+  {const frz=p.type==='loaf'&&nx&&i>=0&&Tat(p,now)<=5&&!$('where').hidden;$('done').dataset.out=frz?1:'';
+   if(frz){$('nowH').textContent='Resting in the fridge';$('nowT').textContent='Covered, on the middle shelf. The rise is all but paused.';$('nAt').innerHTML='Once it\'s out of the fridge';$('nowLeft').hidden=true;$('done').textContent='It\'s out of the fridge'}
+   $('done').classList.toggle('wait',!!(nx&&i>=0&&!due&&!p.outcome))}   // red only when it's time; ahead of time it's a quiet outline
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
   const last=$('nLast');const lt=(rows.filter(r=>r.done).pop()||{t:''}).t;last.textContent=i<0?'':lt+', '+fmt(p.at)+(p.by&&p.by[p.last]&&p.by[p.last]!==me?' by '+nm(p.by[p.last]):'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
@@ -1475,7 +1478,7 @@ function renderProj(p){
   $('sum').innerHTML=o;$('track').hidden=!isL;$('sumSec').hidden=true;
   {const cl=isL&&rows.find(r=>r.id==='cool'),sh=rows.find(r=>r.id==='shape'),bk=rows.find(r=>r.id==='bake');let w='';
    if(fr&&sh&&sh.time&&bk&&bk.time&&!bk.done){const h=(bk.time-sh.time)/36e5-.5;if(h<8)w=' · under 8 h in the fridge';else if(h>16)w=' · over 16 h in the fridge'}
-   $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&nx&&nx.id!=='cool'&&!fs){const by=isL&&!$('byT').hidden,can=isL&&!['shape','chill','heat','bake','lid','off'].includes(p.last),late=p.byT&&cl.time>p.byT+10*M;
+   $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&nx&&nx.id!=='cool'&&!fs&&!$('done').dataset.out){const by=isL&&!$('byT').hidden,can=isL&&!['shape','chill','heat','bake','lid','off'].includes(p.last),late=p.byT&&cl.time>p.byT+10*M;
      $('nAt').insertAdjacentHTML('beforeend',`<br>Bread out ${fmt(cl.time)}${w}${!p.byT&&can&&nightOf(p).bad&&nightOf(p).bad.time-Date.now()>60*M?` · <span style="color:var(--red)">needs you at ${fmt(nightOf(p).bad.time)}</span>`:''}${can&&!by?` · <button type="button" class="linkb" data-bychg>${p.byT?'change':'set a time'}</button>`:''}`)}}
   const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id],unf=nd>1&&stepsOpen[p.id];
   $('steps').innerHTML=(nd>1?`<li class="stfold${unf?' open':''}"><button type="button" data-showdone>${CHK} ${nd} steps done <span>${unf?'Hide':'Show'}</span></button></li>`:'')+rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
@@ -1537,7 +1540,7 @@ function renderWhere(p,i,nx,fr){
   $('where').hidden=!on;if(!on)return;
   {const w=whereNow(p),t=$('nowT').textContent;$('nowT').textContent=t.replace(', '+w,'').replace(' '+w,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/\s+([,.])/g,'$1')}
   const now=Date.now(),T=Tat(p,now),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],sel=e?String(e.v):'std';
-  const fz=T<=5;$('wSum').textContent=sel==='std'?`Not sure, so ${p.temp}°C`:fz?'Fridge':`${T}°C`;$('wFr').setAttribute('aria-pressed',fz);
+  const fz=T<=5;$('wSum').textContent=sel==='std'?`About ${p.temp}°C`:fz?'Fridge':`${T}°C`;$('wFr').setAttribute('aria-pressed',fz);
   $('wNS').setAttribute('aria-pressed',sel==='std');$('wVal').textContent=fz?p.temp+'°C':T+'°C';$('wVal').style.opacity=fz?.35:'';
   const prev=tl.length>1?tl[tl.length-2]:null;
   const ph=p.type==='starter'||p.last==='feed'?'s':'d',warn=T>=29?(ph==='s'?`Fine for the starter, but it'll peak fast. Start checking it from ${fmt(nx.time-45*M)}.`:`Too warm for the dough: it rises fast and goes slack and sour. Aim for 24 to 27°C, a little further away.`):T>=28&&ph==='d'?'Warm. Check the dough early: it can rise faster than the timer.':T<=16&&T>6?'Cool, so everything will take much longer.':'';
@@ -1646,7 +1649,7 @@ function fillKit(){
 }
 const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
 
-$('done').onclick=()=>markDone(Date.now());
+$('done').onclick=()=>{if($('done').dataset.out){const p=byId(cur),prev=(p.tl||[]).filter(e=>e.t<=Date.now()&&!(+e.v<=5)).pop();setTemp(prev?prev.v:'std');return}markDone(Date.now())};
 $('fab').onclick=()=>markDone(Date.now());
 let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
