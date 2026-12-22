@@ -511,7 +511,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">In the fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
             <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><p class="byearly" id="byEarly"></p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div><p class="bymsg" id="byMsg" hidden></p></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
@@ -856,7 +856,7 @@ const $=id=>document.getElementById(id);
   try{sessionStorage.setItem('bb-splash','1')}catch(e){}
   const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),320)},quick?500:1700)})();
-const P=T=>2**((20-T)/6);
+const P=T=>T<=5?20:2**((20-T)/6);
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -885,7 +885,7 @@ const TIPS={loaf:['Use the fabric liner in the banneton. Bare cane sticks and te
    Every loaf keeps a temperature history p.tl = [{t, v}] (v is °C, or 'std' for the standard temperature).
    Waits are measured in "minutes of work at 20°C"; each minute at another temperature counts for more or less,
    so a change half way through only changes the time left from that moment on. */
-const M=6e4,rate=T=>1/P(T),foldRate=T=>1/Math.sqrt(P(T));
+const M=6e4,rate=T=>1/P(T),foldRate=T=>T<=5?1/40:1/Math.sqrt(P(T));
 const Tval=(p,v)=>v==null||v==='std'?p.temp:+v;
 function Tat(p,t){let v=null;for(const e of p.tl||[])if(e.t<=t)v=e.v;return Tval(p,v)}
 const BOOST=new WeakMap(); // additions (honey, wholegrain, olives...) that change the fermentation speed from when they go in
@@ -1460,6 +1460,7 @@ function renderProj(p){
     $('again').hidden=false;
     $('rateT').innerHTML=r&&!ab?rvHTML(p):T.length?`<p>What happened?</p>`+T.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):''}
   renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
+  if(p.type==='loaf'&&nx&&i>=0&&Tat(p,now)<=5&&!$('where').hidden){$('nAt').innerHTML='<b>Paused</b> while it\'s in the fridge';$('nowLeft').hidden=true}
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
   const last=$('nLast');const lt=(rows.filter(r=>r.done).pop()||{t:''}).t;last.textContent=i<0?'':lt+', '+fmt(p.at)+(p.by&&p.by[p.last]&&p.by[p.last]!==me?' by '+nm(p.by[p.last]):'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
@@ -1536,10 +1537,11 @@ function renderWhere(p,i,nx,fr){
   $('where').hidden=!on;if(!on)return;
   {const w=whereNow(p),t=$('nowT').textContent;$('nowT').textContent=t.replace(', '+w,'').replace(' '+w,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/\s+([,.])/g,'$1')}
   const now=Date.now(),T=Tat(p,now),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],sel=e?String(e.v):'std';
-  $('wSum').textContent=sel==='std'?`Not sure, so ${p.temp}°C`:`${T}°C`;
-  $('wNS').setAttribute('aria-pressed',sel==='std');$('wVal').textContent=T+'°C';
+  const fz=T<=5;$('wSum').textContent=sel==='std'?`Not sure, so ${p.temp}°C`:fz?'In the fridge':`${T}°C`;$('wFr').setAttribute('aria-pressed',fz);
+  $('wNS').setAttribute('aria-pressed',sel==='std');$('wVal').textContent=fz?'–':T+'°C';
   const prev=tl.length>1?tl[tl.length-2]:null;
   const ph=p.type==='starter'||p.last==='feed'?'s':'d',warn=T>=29?(ph==='s'?`Fine for the starter, but it'll peak fast. Start checking it from ${fmt(nx.time-45*M)}.`:`Too warm for the dough: it rises fast and goes slack and sour. Aim for 24 to 27°C, a little further away.`):T>=28&&ph==='d'?'Warm. Check the dough early: it can rise faster than the timer.':T<=16&&T>6?'Cool, so everything will take much longer.':'';
+  if(fz){$('wNote').classList.remove('wwarn');$('wNote').textContent='In the fridge, the clock is all but paused. When it comes out, set the temperature it will sit at and the times pick up from there.';return}
   const mv=moved&&moved.pid===p.id&&now-moved.at<5*M?moved.text:'';
   $('wNote').classList.toggle('wwarn',!!warn);if(warn||mv){$('wNote').textContent=[mv,warn].filter(Boolean).join(' ');return}
   $('wNote').textContent=!e?`Not sure? It uses ${p.temp}°C. A kitchen thermometer near the dough makes the times better.`:`${T}°C since ${fmt(e.t)}${prev?`, ${Tval(p,prev.v)}°C before that`:''}. Times count how long it spent at each temperature.`;
@@ -1674,8 +1676,8 @@ function focusSteps(p,nx){
 }
 
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
-$('wNS').onclick=()=>setTemp('std');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const p=byId(cur);if(!p)return;setTemp(Math.max(10,Math.min(32,Math.round(Tat(p,Date.now()))+ +b.dataset.wd)))});
+$('wNS').onclick=()=>setTemp('std');$('wFr').onclick=()=>setTemp(4);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const p=byId(cur);if(!p)return;{const c=Tat(p,Date.now());setTemp(Math.max(10,Math.min(32,Math.round(c<=5?p.temp:c)+ +b.dataset.wd)))}});
 $('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
 $('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=flavourPlan(byId(cur),id);upd(q=>{q.flavour={id,at}})};
 $('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
