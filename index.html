@@ -114,6 +114,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .srow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px 10px 10px;border-radius:18px;background:var(--wash);color:inherit;text-decoration:none}
 .srow .th{width:40px;height:40px;border-radius:12px;background:#fff}.srow .th svg{width:36px;height:36px}
 .srow .pct{font-size:14px}.srow .pcs{font-size:12px;margin:0}.srow .pcr{text-align:right;white-space:nowrap}.srow .pcr b{display:block;font-weight:500;font-size:14px}.srow .pcr span{font-size:11px;color:var(--soft)}
+.bakenow{display:grid;gap:6px;width:100%;margin:0 0 16px;padding:20px;border:0;border-radius:26px;background:var(--card);box-shadow:var(--sh);text-align:left;color:var(--ink)}
+.bakenow .lv{font-size:12px;font-weight:600;color:var(--red)}.bakenow b{font-size:22px;font-weight:500;line-height:1.2}.bakenow span:not(.lv){font-size:14px;line-height:1.5;color:var(--soft)}
+.bakenow i{justify-self:start;margin-top:8px;padding:12px 26px;border-radius:999px;background:var(--red);color:#fff;font-style:normal;font-weight:500}
 .addrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .addb{min-height:52px;padding:0 22px;border-radius:999px;border:1.5px dashed #d9d5ce;background:transparent;font-weight:500;font-size:14px}
 .recent{margin-top:40px}
@@ -220,6 +223,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <div class="hh"><h1 id="hello">Hello</h1><p id="hSub"></p></div>
   <p class="banner" id="banner" hidden>Shared sync isn't connected yet, so bakes are saved on this phone only.</p>
   <div class="invite" id="invite" hidden><b id="invH">Bake with someone at home?</b><span id="invT">Send them your kitchen link so you share one kitchen, rather than each starting your own.</span><div class="row"><button type="button" class="ib" id="invGo">Send the link</button><button type="button" class="link" id="invX">Not now</button></div></div>
+  <button type="button" class="bakenow" id="bakeNow" hidden><span class="lv">Bake a loaf</span><b id="bnH"></b><span id="bnT"></span><i>Start</i></button>
   <div class="cards" id="cards"></div>
   <div class="addrow"><button class="addb" id="newLoaf" type="button">+ Start a new loaf</button><button class="addb" id="newGrow" type="button" hidden>+ Make a starter from scratch</button></div>
   <button class="kitrow" id="kitBtn" type="button"><span class="kic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-2 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#1f3a5f" stroke-width="1.8"/><path d="M11 15c1 1 2 1 3 0s2-1 3 0" fill="none" stroke="#cf2a27" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Your kit</b><i id="kitN">What helps at each stage</i></span><span class="chev">›</span></button>
@@ -916,7 +920,7 @@ function workBetween(p,a,b){let w=0;for(let t=a;t<b;t+=10*M)w+=Math.min(10,(b-t)
 function loafItems(p){
   const n=p.loaves,fr=p.route==='fridge',ch=p.route==='chill',sf=sfOf(n),fold=t=>Math.max(t+20*M,solve(p,t,30,foldRate));
   return kitFit([
-  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Ready when it has doubled, is domed and a spoonful floats.',e:t=>solve(p,t,peakW(p),rate)},
+  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Mix in the jar and rest the lid loosely on top.',c:'Feed it even if it was fed recently: from the fridge, this feed is what brings it to its peak. Ready when it has doubled, is domed and a spoonful floats.',e:t=>solve(p,t,peakW(p),rate)},
   {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',e:t=>t+35*M},
   {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',e:fold},
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet hands. Lift one side up and over, turn the bowl, four times round. Cover again.',c:'',e:fold},
@@ -1349,7 +1353,9 @@ function renderHome(){
   const live=D.projects.filter(p=>p.type!=='loaf'||(plan(p).nx&&!gone(p))),done=D.projects.filter(p=>p.type==='loaf'&&(!plan(p).nx||gone(p))&&!p.hidden);
   live.sort((a,b)=>(a.type!=='loaf')-(b.type!=='loaf')||(plan(a).nx.time-plan(b).nx.time));
   const nl=live.filter(p=>p.type==='loaf').length,gr=D.projects.find(p=>p.type==='grow');
-  $('hSub').textContent=nl?'':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
+  {const st=starterP(),show=!nl&&st&&st.type==='starter'&&!gr;$('bakeNow').hidden=!show;$('newLoaf').hidden=!!show;
+   if(show){const c=soonest();$('bnH').textContent=`Bread out ${fmt(c.out)}`;$('bnT').textContent=`Feed ${Sname()} now (from the fridge it needs a fresh feed, even if it had one recently).${c.w?' Keep it warm, about 25°C.':''} ${c.r==='same'?'Baked today.':'Shape by 10pm, fridge overnight, bake at '+c.b+'.'}`}}
+  $('hSub').hidden=!$('bakeNow').hidden;$('hSub').textContent=nl?'':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
   $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');
   renderInvite();$('kitBtn').hidden=kitKnown();$('kitLink').hidden=!kitKnown();const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
   $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
@@ -1403,7 +1409,7 @@ function renderProj(p){
     else if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start at <b>${fmt(nx.time)}</b> · in ${dur((nx.time-now)/6e4)}${p.target?` · bread out ${fmt(p.target)}`:''}`:'Whenever you are ready';
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b>`+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
-    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='starter'?(nx.id==='feed'?'I\'ve fed it':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
+    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'I\'ve fed it':p.type==='starter'?(nx.id==='feed'?'I\'ve fed it':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
     $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':nx.id==='cut'?'Not yet, +30 min':'Not ready, +30 min';$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('when').hidden=true;$('kitTip').hidden=true;
@@ -1429,7 +1435,8 @@ function renderProj(p){
    if(cs){const out=p.log.cool||p.at,row=(t,hh,txt,best)=>`<div class="${best?'best':''}"><b>${hh<4?hh+' h':'4 h +'}<small>${t}</small></b><span>${txt}</span></div>`;
      $('csRows').innerHTML=row(fmt(out+36e5),1,'Warm inside. Tears, a bit gummy. Fine torn, with butter.')+row(fmt(out+2*36e5),2,'Mostly set, soft in the middle. Cut thick. The best compromise.')+row(fmt(out+3*36e5),3,'Fully set. Clean slices, best texture and flavour.',1)+row('',4,'Flavour keeps deepening. Crust softens a little.')}}
   {const st=p.type==='starter'&&p.last==='feed',linked=x=>D.projects.some(l=>l.type==='loaf'&&!l.outcome&&l.log&&l.log.feed===x.at);
-   $('bakeWith').hidden=!(st&&!linked(p));
+   const rest=p.type==='starter'&&p.last==='fridge'&&!D.projects.some(l=>l.type==='loaf'&&!l.outcome);
+   $('bakeWith').hidden=!((st&&!linked(p))||rest);$('bakeWith').textContent=rest?'Bake a loaf: feed it for one now':'Bake a loaf with this feed';$('bakeWith').dataset.rest=rest?1:'';
    const S=starterP(),fresh=isL&&i<0&&nx&&nx.id==='feed'&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!linked(S);
    $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Fed ${Sname()} at ${fmt(S.at)}? Use that feed`}
   $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
@@ -1657,7 +1664,7 @@ function focusSteps(p,nx){
   if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
     {t:'Cut it in half across the score, making a cross. Serrated knife, long gentle strokes, no pressing.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to camera, ear at the top.',cam:'crumb'},'Tap Done and say how it turned out.'];
   if(p.type==='loaf'&&nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
-  return (nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);
+  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push('Then somewhere warm, about 25°C: the microwave, switched off, with a mug of just-boiled water swapped every hour.');return L;
 }
 
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
@@ -1813,8 +1820,15 @@ $('byGo').onclick=()=>{delete byEdit[cur];const p=byId(cur),tv=$('byTime').value
   const head=win?`<b>Bread out ${fmt(c.out)}</b>${c.out>T?' (the oven can\'t go on before 7am)':''}`:`<b>${fmt(T)} won't work.</b> Earliest is <b>${fmt(c.out)}</b>, so it's set for that.`;
   upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.bulkCut=c.q.bulkCut||0;q.tl=c.q.tl;q.target=c.out;q.byT=T;q.byMiss=!win;q.byNote=null})};
 function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
-$('bakeWith').onclick=()=>{const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
+$('bakeWith').onclick=()=>{if($('bakeWith').dataset.rest){$('bakeNow').onclick();return}const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('useFeed').onclick=()=>{const S=starterP();if(!S)return;upd(q=>useFeed(q,S))};
+// the soonest loaf from a starter in the fridge: feed now, then the first plan that keeps 10pm to 7am free
+function soonest(){const l=blankLoaf(me||Object.keys(D.people)[0]),now=Date.now();l.log={feed:now};l.last='feed';l.at=now;const C=[];
+  for(const [r,b] of [['same','08:00'],['fridge','08:00'],['fridge','09:00'],['fridge','10:00']])for(const w of [0,25])for(const cut of [0,.65]){if(r==='same'&&cut)continue;
+    const q=Object.assign(JSON.parse(JSON.stringify(l)),{route:r,bakeAt:b,bulkCut:cut});if(w)q.tl=[{t:now,v:w}];const n=nightOf(q),{rows}=plan(q),sh=(rows.find(x=>x.id==='shape')||{}).time,bk=(rows.find(x=>x.id==='bake')||{}).time;
+    if(r==='fridge'&&sh&&bk&&bk-sh<6*36e5)continue;C.push(Object.assign(n,{r,b,w,cut,cost:(w?1:0)+(cut?1:0)}))}
+  const ok=C.filter(c=>!c.bad&&c.out).sort((a,b)=>a.out-b.out||a.cost-b.cost);return ok[0]||C.sort((a,b)=>a.out-b.out)[0]}
+$('bakeNow').onclick=()=>{const c=soonest(),l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);l.route=c.r;l.bakeAt=c.b;l.bulkCut=c.cut||0;if(c.w)l.tl=[{t:Date.now(),v:25}];act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
