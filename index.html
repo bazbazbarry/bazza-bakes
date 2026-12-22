@@ -476,10 +476,10 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .where{margin-top:16px;padding:0 16px;border-radius:18px;background:var(--wash)}
 .where[open]{padding-bottom:16px}
 .wsum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:52px;font-size:15px;cursor:pointer;list-style:none}
-.wsum .wl{font-size:13px;color:var(--soft)}#wSum{font-weight:500}
-.wset{display:flex;align-items:center;gap:10px;padding:4px 0 10px}
-.wns{min-height:48px;padding:0 16px;white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--ink)}.wns[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.wstep{display:flex;align-items:center;margin-left:auto;border-radius:999px;background:var(--card);border:1.5px solid var(--line)}.wstep button{width:48px;height:48px;border:0;background:none;font-size:22px;color:var(--ink)}.wstep span{min-width:64px;text-align:center;font-size:17px;font-weight:500}
+.wsum .wl{font-size:13px;color:var(--soft)}#wSum{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wset{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 0 10px}
+.wns{flex:1 1 0;min-width:0;min-height:44px;padding:0 8px;text-align:center;white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--ink)}.wns[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.wstep{order:-1;flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;border-radius:999px;background:var(--card);border:1.5px solid var(--line)}.wstep button{width:48px;height:48px;border:0;background:none;font-size:22px;color:var(--ink)}.wstep span{min-width:64px;text-align:center;font-size:17px;font-weight:500}
 .wsum::-webkit-details-marker{display:none}
 .wsum b{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
 .wsum b::before{content:"Change"}.where[open] .wsum b::before{content:"Close"}
@@ -511,7 +511,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">In the fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
             <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><p class="byearly" id="byEarly"></p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div><p class="bymsg" id="byMsg" hidden></p></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
@@ -1537,8 +1537,8 @@ function renderWhere(p,i,nx,fr){
   $('where').hidden=!on;if(!on)return;
   {const w=whereNow(p),t=$('nowT').textContent;$('nowT').textContent=t.replace(', '+w,'').replace(' '+w,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/\s+([,.])/g,'$1')}
   const now=Date.now(),T=Tat(p,now),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],sel=e?String(e.v):'std';
-  const fz=T<=5;$('wSum').textContent=sel==='std'?`Not sure, so ${p.temp}°C`:fz?'In the fridge':`${T}°C`;$('wFr').setAttribute('aria-pressed',fz);
-  $('wNS').setAttribute('aria-pressed',sel==='std');$('wVal').textContent=fz?'–':T+'°C';
+  const fz=T<=5;$('wSum').textContent=sel==='std'?`Not sure, so ${p.temp}°C`:fz?'Fridge':`${T}°C`;$('wFr').setAttribute('aria-pressed',fz);
+  $('wNS').setAttribute('aria-pressed',sel==='std');$('wVal').textContent=fz?p.temp+'°C':T+'°C';$('wVal').style.opacity=fz?.35:'';
   const prev=tl.length>1?tl[tl.length-2]:null;
   const ph=p.type==='starter'||p.last==='feed'?'s':'d',warn=T>=29?(ph==='s'?`Fine for the starter, but it'll peak fast. Start checking it from ${fmt(nx.time-45*M)}.`:`Too warm for the dough: it rises fast and goes slack and sour. Aim for 24 to 27°C, a little further away.`):T>=28&&ph==='d'?'Warm. Check the dough early: it can rise faster than the timer.':T<=16&&T>6?'Cool, so everything will take much longer.':'';
   if(fz){$('wNote').classList.remove('wwarn');$('wNote').textContent='In the fridge, the clock is all but paused. When it comes out, set the temperature it will sit at and the times pick up from there.';return}
