@@ -473,7 +473,11 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .flchip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--wash);font-size:13px}
 .where{margin-top:16px;padding:0 16px;border-radius:18px;background:var(--wash)}
 .where[open]{padding-bottom:16px}
-.wsum{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;font-size:14px;cursor:pointer;list-style:none}
+.wsum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:52px;font-size:15px;cursor:pointer;list-style:none}
+.wsum .wl{font-size:13px;color:var(--soft)}#wSum{font-weight:500}
+.wset{display:flex;align-items:center;gap:10px;padding:4px 0 10px}
+.wns{min-height:48px;padding:0 16px;white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--ink)}.wns[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.wstep{display:flex;align-items:center;margin-left:auto;border-radius:999px;background:var(--card);border:1.5px solid var(--line)}.wstep button{width:48px;height:48px;border:0;background:none;font-size:22px;color:var(--ink)}.wstep span{min-width:64px;text-align:center;font-size:17px;font-weight:500}
 .wsum::-webkit-details-marker{display:none}
 .wsum b{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
 .wsum b::before{content:"Change"}.where[open] .wsum b::before{content:"Close"}
@@ -505,11 +509,7 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
         <div class="float">
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum mr" data-l="Sitting"><span id="wSum"></span><b></b></summary>
-          <div class="wchips" id="wChips"></div>
-          <div class="row wrow"><label for="wSel" class="small" style="margin:0">Or exact:</label><select id="wSel"></select></div>
-          <p class="small" id="wNote"></p>
-        </details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
             <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
@@ -858,7 +858,7 @@ const P=T=>2**((20-T)/6);
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fmt(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return hm(d);const diff=(d-n)/864e5;return(diff>-6&&diff<6?d.toLocaleDateString('en-GB',{weekday:'short'}):d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+' '+hm(d)}
+function fmt(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return hm(d);const tm=new Date(n);tm.setDate(n.getDate()+1);if(d.toDateString()===tm.toDateString())return 'tomorrow '+hm(d);const diff=(d-n)/864e5;return(diff>-6&&diff<6?d.toLocaleDateString('en-GB',{weekday:'short'}):d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+' '+hm(d)}
 function dur(m){m=Math.round(Math.abs(m));if(m>=2880)return Math.round(m/1440)+' days';const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):r+' min'}
 function nextAt(v,after){const[h,m]=v.split(':').map(Number);const d=new Date(after);d.setHours(h,m,0,0);while(+d<after)d.setDate(d.getDate()+1);return +d}
 const sfOf=n=>Math.ceil((n*100+25)/25)*5;
@@ -1407,7 +1407,7 @@ function renderProj(p){
     $('flCall').hidden=!nx.fl;if(nx.fl){$('flH').textContent='+ '+nx.fl+' this step';$('flTiles').innerHTML=nx.flk.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');$('flT').textContent=nx.fla}
     if(nx.id==='ready')$('nAt').textContent='Whenever you are ready';
     else if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start at <b>${fmt(nx.time)}</b> · in ${dur((nx.time-now)/6e4)}${p.target?` · bread out ${fmt(p.target)}`:''}`:'Whenever you are ready';
-    else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?`At <b>${fmt(nx.time)}</b>`+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
+    else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?(f=>/^\d/.test(f)?`At <b>${f}</b>`:`<b>${f[0].toUpperCase()+f.slice(1)}</b>`)(fmt(nx.time))+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
     $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'I\'ve fed it':p.type==='starter'?(nx.id==='feed'?'I\'ve fed it':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
     $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':nx.id==='cut'?'Not yet, +30 min':'Not ready, +30 min';$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
@@ -1468,7 +1468,7 @@ function renderProj(p){
   {const cl=isL&&rows.find(r=>r.id==='cool'),sh=rows.find(r=>r.id==='shape'),bk=rows.find(r=>r.id==='bake');let w='';
    if(fr&&sh&&sh.time&&bk&&bk.time&&!bk.done){const h=(bk.time-sh.time)/36e5-.5;if(h<8)w=' · under 8 h in the fridge';else if(h>16)w=' · over 16 h in the fridge'}
    $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&nx&&nx.id!=='cool'&&!fs){const by=isL&&!$('byT').hidden,can=isL&&!['shape','chill','heat','bake','lid','off'].includes(p.last),late=p.byT&&cl.time>p.byT+10*M;
-     $('nAt').insertAdjacentHTML('beforeend',`<br>Bread out ${late?'<span style="color:var(--red)">':''}${fmt(cl.time)}${late?'</span>':''}${w}${!p.byT&&can&&nightOf(p).bad&&nightOf(p).bad.time-Date.now()>60*M?` · <span style="color:var(--red)">needs you at ${fmt(nightOf(p).bad.time)}</span>`:''}${can&&!by?` · <button type="button" class="linkb" data-bychg>${p.byT?'change':'set a time'}</button>`:''}`)}}
+     $('nAt').insertAdjacentHTML('beforeend',`<br>Bread out ${fmt(cl.time)}${w}${!p.byT&&can&&nightOf(p).bad&&nightOf(p).bad.time-Date.now()>60*M?` · <span style="color:var(--red)">needs you at ${fmt(nightOf(p).bad.time)}</span>`:''}${can&&!by?` · <button type="button" class="linkb" data-bychg>${p.byT?'change':'set a time'}</button>`:''}${late?`<br><span style="color:var(--red)">${fmt(p.byT).replace(/^./,c=>c.toUpperCase())} would need steps after 10pm, so this is the earliest.</span>`:''}`)}}
   const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id],unf=nd>1&&stepsOpen[p.id];
   $('steps').innerHTML=(nd>1?`<li class="stfold${unf?' open':''}"><button type="button" data-showdone>${CHK} ${nd} steps done <span>${unf?'Hide':'Show'}</span></button></li>`:'')+rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return `<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?fmt(r.time):'–'}</span>`}</li>`}).join('');
@@ -1493,7 +1493,7 @@ function renderFlav(p,i,nx){
   $('flList').innerHTML=!m||m==='plain'?'':Object.entries(FLAV).filter(([,F])=>F.mode===m).map(([id,F])=>{const at=flavourPlan(p,id),first=at[0];
     return `<button type="button" class="fo" data-f="${id}"${first?'':' disabled'}><b>${F.name}</b><span>${F.blurb}</span><i>${first?'Goes in at '+STEPNAME[first]+(at[1]?', then '+STEPNAME[at[1]]:''):'Too late for this loaf: it goes in at '+STEPNAME[F.adds[0].steps[0]]}</i></button>`}).join('');
 }
-const WHERE={std:'at room temperature',4:'in the fridge (4°C)',17:'in a cool room (17°C)',20:'in the living room (20°C)',23:'in a warm spot (23°C)',25:'in the microwave with a just-boiled mug (25°C)'};
+const WHERE={std:'at room temperature',4:'in the fridge (4°C)'};
 function whereNow(p){const now=Date.now(),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],v=e?e.v:'std';return WHERE[v]||(v==='std'?WHERE.std:`at about ${v}°C`)}
 function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right now
   const w=whereNow(p),L=p.last,bask=has('banneton')?'banneton':'lined bowl';
@@ -1529,14 +1529,13 @@ function renderWhere(p,i,nx,fr){
   $('where').hidden=!on;if(!on)return;
   {const w=whereNow(p),t=$('nowT').textContent;$('nowT').textContent=t.replace(', '+w,'').replace(' '+w,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/\s+([,.])/g,'$1')}
   const now=Date.now(),T=Tat(p,now),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],sel=e?String(e.v):'std';
-  $('wSum').textContent=whereNow(p).replace(/^at room temperature$/,'room temperature, '+p.temp+'°C').replace(/^(in|at) (the |a )?/,'').replace(/^(.)/,c=>c.toUpperCase()).replace(/ \((\d+)°C\)$/,', $1°C');
-  $('wChips').innerHTML=WH.map(([v,l,d])=>`<button type="button" data-w="${v}" aria-pressed="${sel===String(v)}">${l}${d?'<b>'+d+'</b>':''}</button>`).join('');
-  let o='';for(let t=4;t<=30;t++)o+=`<option value="${t}"${T===t?' selected':''}>${t}°C</option>`;$('wSel').innerHTML=o;
+  $('wSum').textContent=sel==='std'?`Not sure, so ${p.temp}°C`:`${T}°C`;
+  $('wNS').setAttribute('aria-pressed',sel==='std');$('wVal').textContent=T+'°C';
   const prev=tl.length>1?tl[tl.length-2]:null;
   const ph=p.type==='starter'||p.last==='feed'?'s':'d',warn=T>=29?(ph==='s'?`Fine for the starter, but it'll peak fast. Start checking it from ${fmt(nx.time-45*M)}.`:`Too warm for the dough: it rises fast and goes slack and sour. Aim for 24 to 27°C, a little further away.`):T>=28&&ph==='d'?'Warm. Check the dough early: it can rise faster than the timer.':T<=16&&T>6?'Cool, so everything will take much longer.':'';
   const mv=moved&&moved.pid===p.id&&now-moved.at<5*M?moved.text:'';
   $('wNote').classList.toggle('wwarn',!!warn);if(warn||mv){$('wNote').textContent=[mv,warn].filter(Boolean).join(' ');return}
-  $('wNote').textContent=!e?`Using your standard ${p.temp}°C. Tap where it is and the times update from now.`:`${T}°C since ${fmt(e.t)}${prev?`, ${Tval(p,prev.v)}°C before that`:''}. Times count how long it spent at each temperature.`;
+  $('wNote').textContent=!e?`Not sure? It uses ${p.temp}°C. A kitchen thermometer near the dough makes the times better.`:`${T}°C since ${fmt(e.t)}${prev?`, ${Tval(p,prev.v)}°C before that`:''}. Times count how long it spent at each temperature.`;
 }
 function setTemp(v){
   const p=byId(cur);if(!p)return;const before=plan(p),now=Date.now();
@@ -1668,8 +1667,8 @@ function focusSteps(p,nx){
 }
 
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
-$('wChips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setTemp(b.dataset.w==='std'?'std':+b.dataset.w)};
-$('wSel').onchange=e=>setTemp(+e.target.value);
+$('wNS').onclick=()=>setTemp('std');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const p=byId(cur);if(!p)return;setTemp(Math.max(10,Math.min(32,Math.round(Tat(p,Date.now()))+ +b.dataset.wd)))});
 $('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
 $('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=flavourPlan(byId(cur),id);upd(q=>{q.flavour={id,at}})};
 $('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
