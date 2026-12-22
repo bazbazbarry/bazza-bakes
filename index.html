@@ -418,7 +418,8 @@ body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .byt{margin:0 0 16px 30px;padding:14px;border-radius:16px;background:var(--wash)}.byl{margin:0;font-size:15px;font-weight:500}.bywarn{margin:0 0 8px;font-size:14px;color:var(--red)}.bynote{margin:0;font-size:14px;line-height:1.5}.bynote b{font-weight:600}
 .byrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.byrow select,.byrow input{width:100%;min-width:0;min-height:48px;font-size:16px}.byrow button{grid-column:1/-1}.byrow select{padding:0 10px}
 .byrow input,.byrow select{box-sizing:border-box;-webkit-appearance:none;appearance:none}.bychg{margin-top:8px;padding:0;min-height:40px;border:0;background:none;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
-.byearly{margin:4px 0 0;font-size:13px;color:var(--soft)}.bymsg{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}.bymsg b{font-weight:600}.bymsg button{display:block;width:100%;margin-top:10px;min-height:48px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:500;font-size:15px;color:var(--ink)}
+.byearly{margin:4px 0 0;font-size:13px;color:var(--soft)}.bymsg{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}.bymsg b{font-weight:600}.bymsg button.sec{border-color:var(--line)}
+.bymsg button{display:block;width:100%;margin-top:10px;min-height:48px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:500;font-size:15px;color:var(--ink)}
 .bynote ul{margin:6px 0 0;padding-left:18px}.bynote li{margin:3px 0}.byrow button{min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px}
 #nowBox .where{margin:10px 0 0;border-radius:14px}
 #proj.fx #where{display:none!important}
@@ -1798,7 +1799,7 @@ function byPlans(p,T){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),h
   if(!p.last||p.last==='feed'){const S=nextHour(now+30*M,7),re=(r,w)=>{const q=cl(p);Object.assign(q,{last:null,log:{},by:{},at:null,startAt:S,route:r,bakeAt:hm(bk),coldBulk:false,bulkCut:0,paused:1});if(w)q.tl=(q.tl||[]).concat({t:S,v:25});return q};
     C.push({k:'re',t:'Starter back in the fridge tonight, start fresh at 07:00',q:re('same')},{k:'rew',t:'Start fresh at 07:00, somewhere warm',q:re('same',1)},{k:'ref',t:'Start fresh at 07:00, bake from the fridge',q:re('fridge')})}
   return C.map(c=>{const {rows}=plan(c.q),bad=rows.find(r=>!r.done&&r.time&&!['cut'].includes(r.id)&&QH(r.time)),out=(rows.find(r=>r.id==='cool')||{}).time,sh=(rows.find(r=>r.id==='shape')||{}).time;
-    const shortProof=c.q.route==='fridge'&&sh&&bk-sh<6*36e5;return Object.assign(c,{bad,out,ok:!bad&&!shortProof&&out&&out<=T+5*M})})}
+    const shortProof=c.q.route==='fridge'&&sh&&bk-sh<6*36e5,night=rows.filter(r=>!r.done&&r.time&&r.id!=='cut'&&QH(r.time));return Object.assign(c,{bad,night,out,ok:!bad&&!shortProof&&out&&out<=T+5*M,okLate:!shortProof&&out&&out<=T+5*M})})}
 function earliest(p){const now=Date.now();for(let T=Math.ceil((now+3*36e5)/(30*M))*30*M;T<now+60*36e5;T+=30*M){const ok=byPlans(p,T).filter(c=>c.ok).sort((a,b)=>a.out-b.out)[0];if(ok)return ok}return null}
 function byNoteOf(p){if(!p.byT&&p.byNote&&p.target)p=Object.assign({},p,{byT:p.target});if(!p.byT&&!p.byNote)return '';if(!p.byT)return p.byNote;
   const {rows}=plan(p),now=Date.now(),at=id=>{const x=rows.find(r=>r.id===id&&!r.done);return x&&x.time?fmt(x.time):''},out=(rows.find(r=>r.id==='cool')||{}).time,T=Tat(p,now),L=[];
@@ -1822,6 +1823,11 @@ $('byGo').onclick=()=>{const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;
   const win=byPlans(p,T).filter(c=>c.ok).sort((a,b)=>(b.out-a.out))[0];
   if(win){byApply(win);return}
   const E=byE||earliest(p);$('byMsg').hidden=false;
+  const late=byPlans(p,T).filter(c=>c.okLate).sort((a,b)=>a.night.length-b.night.length||b.out-a.out)[0];
+  if(late){const n=late.night,hr=x=>new Date(x.time).getHours(),eve=n.filter(x=>hr(x)>=22||hr(x)<5).pop(),morn=n.find(x=>hr(x)>=5&&hr(x)<7);
+    const parts=[eve&&`be up until <b>${hm(new Date(eve.time))}</b> (last step: ${eve.t.toLowerCase()})`,morn&&`be up at <b>${hm(new Date(morn.time))}</b> (${morn.t.toLowerCase()})`].filter(Boolean);
+    $('byMsg').innerHTML=`For bread out <b>${fmt(T)}</b> you'd need to ${parts.join(', and ')}. OK with that?<button type="button" id="byLate">Yes, ${fmt(late.out)}</button>${E?`<button type="button" id="byUseE" class="sec">No, nothing after 10pm: ${fmt(E.out)}</button>`:''}`;
+    $('byLate').onclick=()=>byApply(late);if(E)$('byUseE').onclick=()=>byApply(E);return}
   $('byMsg').innerHTML=E?`<b>${fmt(T).replace(/^./,c=>c.toUpperCase())} won't work</b> without a step after 10pm. The earliest is <b>${fmt(E.out)}</b>${E.q.paused?`: ${sname()} back in the fridge tonight, and a fresh feed at 07:00`:''}.<button type="button" id="byUseE">Use ${fmt(E.out)}</button>`:`<b>Nothing works</b> without a step after 10pm. Try a later day.`;
   if(E)$('byUseE').onclick=()=>byApply(E)};
 function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
