@@ -67,9 +67,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bzfig .s1{left:5.466%;top:44.928%;width:3.109%}
 .bzfig .s2{left:8.375%;top:50.121%;width:2.257%;animation-delay:1.4s}
 @keyframes bzSteam{0%{opacity:0;transform:translateY(5px) scaleY(.92)}30%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-7px) scaleY(1.06)}}
-#proj:not(.fx) .bzwait{display:block}
+#proj:not(.fx) .bzwait,#proj.fx:not(.chk):not(.dough) .bzwait{display:block}
 #proj.fx.chk .bzc{display:block}
-#proj.fx:not(.chk) .bzd{display:block}
+#proj.fx.dough:not(.chk) .bzd{display:block}
 #proj:not(.fx) #plate{display:none}
 #proj .float{border:2px solid #1B2145!important;box-shadow:none!important;margin-top:calc(52.93% + 14px)!important;border-radius:24px!important}
 @media (prefers-reduced-motion:reduce){.bzfig .stm{animation:none;opacity:1}}
@@ -1696,7 +1696,7 @@ function renderProj(p){
   const fs=due&&!fxOff[p.id+nx.id]?focusSteps(p,nx):null;if(nx&&['off','cut'].includes(nx.id)&&!due)$('later').hidden=true;$('fxOn').hidden=!(due&&fxOff[p.id+nx.id]);
   const rd=fs&&isL&&!FCHK[nx.id]&&READY[nx.id]&&!(nx.id==='bake'&&(fr||p.route==='chill'))?READY[nx.id]:null;
   const fc=fs&&(FCHK[nx.id]?FCHK[nx.id]():rd?{t:$('nTitle').textContent,h:rd.h,l:p.bulkCut?rd.l.map(x=>x.replace('75%','50%')):rd.l,x:p.bulkCut?rd.x.replace('Go by the dough, not the clock.','The long fridge proof finishes the rise, so 50% is enough.'):rd.x}:null);
-  $('proj').classList.toggle('fx',!!fs);$('proj').classList.toggle('chk',!!fc);$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
+  $('proj').classList.toggle('fx',!!fs);$('proj').classList.toggle('chk',!!fc);$('proj').classList.toggle('dough',!!(nx&&['mix','salt','f1','f2','f3','wake','pre','shape'].includes(nx.id)));$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
   if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
   const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;$('fCue').textContent=cue||'';
