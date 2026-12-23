@@ -291,7 +291,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
   <button class="bbcard" type="button" data-about="bb"><span class="bbtag">Coming soon</span><b>Breaking Bread</b><i>One free loaf a month, baked for a friend who deserves it.</i><span class="bbgo">Find out more ›</span><svg class="bbic" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14c0-5 4.5-8 10-8s10 3 10 8-4.5 8-10 8S4 19 4 14z" fill="none" stroke="#f8e6d2" stroke-width="1.4"/><path d="M10 11l3 3M15 10l3 3M11 16l3 3" stroke="#f8e6d2" stroke-width="1.4" stroke-linecap="round"/><path d="M19 4l1.5 2.5M23 6l-2 1.8" stroke="#cf2a27" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   <div class="foot"><button class="alink" type="button" id="kitLink" hidden>Your kit</button><button class="alink" type="button" data-about>Who the hell is Bazza?</button></div>
   <button class="bakedcard" id="bakedCard" type="button" hidden><img src="/baz.png?v=10" alt=""><span><small>Bazza Bakes</small><b id="bakedT">Baked 2026</b><i>Your year in sourdough. Tap to see it.</i></span></button>
-  <section class="recent" id="recent" hidden><div class="rhead"><h2 class="fold2" data-fold="recent" role="button" tabindex="0">Recent bakes <span id="rcN"></span></h2><button type="button" class="redit" id="rcEdit">Edit</button></div><div id="recentList"></div></section>
+  <div class="duo" id="duo"><button type="button" class="duob" data-duo="recent" id="duoR">Recent bakes <span id="rcN2"></span></button><button type="button" class="duob" data-duo="comm">Community</button></div><section class="recent" id="recent" hidden><div class="rhead"><h2 class="fold2" data-fold="recent" role="button" tabindex="0">Recent bakes <span id="rcN"></span></h2><button type="button" class="redit" id="rcEdit">Edit</button></div><div id="recentList"></div></section>
   <section class="comm" id="comm" hidden>
     <div class="ctop"><h2 class="fold2" data-fold="comm" role="button" tabindex="0">Community</h2><div class="ctabs" id="cTabs"><button type="button" data-c="now" aria-pressed="true">Baking now</button><button type="button" data-c="all" aria-pressed="false">All kitchens</button></div></div>
     <p class="cline" id="cStats"></p>
@@ -1147,6 +1147,27 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 .hcard .cd{display:flex!important;align-items:flex-end;gap:10px}
 .hcard .cdu{display:block}
 .hback b{white-space:nowrap}
+
+/* starter strip: tappable cue */
+.sstrip{grid-template-columns:40px minmax(0,1fr) auto 10px}
+.sstrip .hchev{font-size:20px}
+/* recent bakes + community share one row */
+.duo{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border-top:1px solid var(--field3);border-bottom:1px solid var(--field3)}
+.duob{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;border:0;background:none;font:600 15px var(--fb);color:#1B2145;text-align:left;cursor:pointer}
+.duob+.duob{border-left:1px solid var(--field3);padding-left:16px}
+.duob:first-child{padding-right:14px}
+.duob[hidden]{display:none}.duob[hidden]+.duob{border-left:0;padding-left:2px;grid-column:1/-1}
+.duob span{flex:1;margin-left:6px;font-weight:500;color:var(--soft)}
+.duob::after{content:"›";font-size:22px;line-height:1;transition:transform .2s}
+.duob.on::after{transform:rotate(90deg)}
+#home .recent .fold2,#home .comm .fold2{display:none!important}
+#home .recent,#home .comm{border:0!important;margin:0!important}
+#home .recent.open,#home .comm.open{padding-top:14px!important}
+#home .recent .rhead{justify-content:flex-end}
+#home .recent.open .redit{display:block}
+#home .comm:not(.open){display:none}
+#home .recent:not(.open){display:none!important}
+#home .comm.open #cList,#home .recent.open #recentList{margin-bottom:6px}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1786,7 +1807,7 @@ function renderHome(){
   const ord=[firstL,...live.filter(p=>p!==firstL&&p.type!=='starter')].filter(Boolean);
   const strip=stP?(()=>{const {nx}=plan(stP),now=Date.now(),act=nx&&nx.id==='fridge',m=nx?(nx.time-now)/6e4:0,due=!!nx&&m<=0,f=nx?fmt(nx.time):'',sp=f.lastIndexOf(' '),day=sp>0?f.slice(0,sp):'',tm=sp>0?f.slice(sp+1):f;
      const k=act?(due?'Into the fridge':'Fridge at'):(due?'Feed due':'Next feed'),v=due?(m<-1?dur(-m)+' late':'Now'):(act?tm:(day?day.replace(/^\w/,c=>c.toUpperCase()):tm));
-     return `<a class="sstrip" href="#p-${esc(stP.id)}"><img src="/img/jar-${act?'active':'rest'}.png?v=1" alt=""><div><b>${esc(Sname())}</b><span>${act?'Rising on the counter':'Resting in the fridge'}</span></div><div class="sr"><span>${k}</span><b class="${due?'late':''}">${esc(v)}</b></div></a>`})():'';
+     return `<a class="sstrip" href="#p-${esc(stP.id)}"><img src="/img/jar-${act?'active':'rest'}.png?v=1" alt=""><div><b>${esc(Sname())}</b><span>${act?'Rising on the counter':'Resting in the fridge'}</span></div><div class="sr"><span>${k}</span><b class="${due?'late':''}">${esc(v)}</b></div><i class="hchev">›</i></a>`})():'';
   const DEF=/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) loaf( \d+)?$/;
   const bn=!$('bakeNow').hidden;$('bakeNow').hidden=true;$('bakeNow').dataset.show=bn?'1':'';
   const bnHtml=bn?(()=>{const c=soonest();return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><svg class="wch" viewBox="0 0 1000 415"><line class="mh" x1="781" y1="334" x2="781" y2="320"/><line class="hh" x1="781" y1="334" x2="790" y2="330"/><circle cx="781" cy="334" r="3.2"/></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="hmain"><span class="hlab nodot">Nothing in the oven</span><h2 class="htitle">Bake a loaf</h2><p class="hback">Start now and the bread's out <b>${esc(fmt(c.out))}</b>. It starts with a feed for ${esc(Sname())}.</p><button type="button" class="hbtn red" id="bnGo">Start</button></div>${strip}</div>`})():'';
@@ -1808,7 +1829,7 @@ function renderHome(){
     const cool=go?null:plan(p).rows.find(r=>r.id==='cool');const named=!DEF.test(p.name);
     if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab nodot">Ready to start</span><h2 class="htitle">${named?esc(p.name):'Your next loaf'}</h2><p class="hback">${cool&&cool.time?'Start now and the bread\'s out <b>'+esc(fmt(cool.time))+'</b>. ':''}It starts with a feed for ${esc(Sname())}.</p><span class="hbtn red">Start</span></a>${strip}</div>`}
     return `<div class="hcard ${pose}c${dueN?' due':''}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab">${dueN?'Do this now':'Right now'}</span>${named?`<span class="hname">${esc(p.name)}${own}</span>`:own?`<span class="hname">${own}</span>`:''}<h2 class="htitle">${esc(dueN?step:((nowText(p,i,nx,p.route==='fridge')||[step])[0]||step))}</h2>${lock}<span class="hbtn ${dueN?'red':'line'}">Open the bake</span></a>${strip}</div>`}).join('');}
-  $('recent').hidden=!done.length;$('rcN').textContent=done.length?'· '+done.length:'';
+  $('recent').hidden=!done.length;$('rcN').textContent=done.length?'· '+done.length:'';$('rcN2').textContent=done.length?'· '+done.length:'';$('duoR').hidden=!done.length;
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
   const OUT={great:'Great',good:'Good',failed:"Didn't work out"};
   $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>{const r=p.outcome&&p.outcome.r;const ph=p.photos||{},pk=ph.top?'top':ph.crumb?'crumb':null;const d=new Date(p.log.cool||p.at);const when=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -2357,6 +2378,9 @@ $('bakeNow').onclick=()=>{const c=soonest(),l=blankLoaf(me||Object.keys(D.people
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 document.addEventListener('click',e=>{const f=e.target.closest('.fold2');if(!f)return;const sec=$(f.dataset.fold);const on=sec.classList.toggle('open');if(!on){sec.classList.remove('editing');$('rcEdit').textContent='Edit'}});
 document.addEventListener('click',e=>{if(e.target.closest('#bnGo'))$('bakeNow').onclick()});
+document.addEventListener('click',e=>{const b=e.target.closest('.duob');if(!b)return;const id=b.dataset.duo,other=id==='recent'?'comm':'recent';
+  const on=!$(id).classList.contains('open');$(id).classList.toggle('open',on);$(other).classList.remove('open');$('recent').classList.remove('editing');$('rcEdit').textContent='Edit';
+  for(const x of document.querySelectorAll('.duob'))x.classList.toggle('on',x.dataset.duo===id&&on)});
 $('rcEdit').onclick=()=>{const on=$('recent').classList.toggle('editing');$('rcEdit').textContent=on?'Done':'Edit'};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
