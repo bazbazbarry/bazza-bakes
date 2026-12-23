@@ -284,7 +284,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
   <div class="hh"><h1 id="hello">Hello</h1><p id="hSub"></p></div>
   <p class="banner" id="banner" hidden>Shared sync isn't connected yet, so bakes are saved on this phone only.</p>
   <div class="invite" id="invite" hidden><b id="invH">Bake with someone at home?</b><span id="invT">Send them your kitchen link so you share one kitchen, rather than each starting your own.</span><div class="row"><button type="button" class="ib" id="invGo">Send the link</button><button type="button" class="link" id="invX">Not now</button></div></div>
-  <button type="button" class="bakenow" id="bakeNow" hidden><span class="lv">Bake a loaf</span><b id="bnH"></b><span id="bnT"></span><i>Start</i></button>
+  <button type="button" class="bakenow hcard bzwaitc" id="bakeNow" hidden><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><svg class="wch" viewBox="0 0 1000 415"><line class="mh" x1="781" y1="334" x2="781" y2="320"/><line class="hh" x1="781" y1="334" x2="790" y2="330"/><circle cx="781" cy="334" r="3.2"/></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><span class="hlab nodot">Nothing in the oven</span><h2 class="htitle" id="bnH"></h2><p class="hback" id="bnT"></p><i class="hgo">Start</i></button>
   <div class="cards" id="cards"></div>
   <div class="addrow"><button class="addb" id="newLoaf" type="button">Start a new loaf</button><button class="addb" id="newGrow" type="button" hidden>+ Make a starter from scratch</button></div>
   <button class="kitrow" id="kitBtn" type="button"><span class="kic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-2 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#1f3a5f" stroke-width="1.8"/><path d="M11 15c1 1 2 1 3 0s2-1 3 0" fill="none" stroke="#cf2a27" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Your kit</b><i id="kitN">What helps at each stage</i></span><span class="chev">›</span></button>
@@ -1052,6 +1052,32 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 #home .foot .alink:not([hidden])~.alink{border-top:1px solid var(--field3)}
 #home .foot .alink[hidden]{display:none!important}
 #home .bbcard{margin-top:14px}
+
+/* home, pared back: one card, everything else is plain text */
+.bar .mark,.ptw .pmark{display:none!important}
+#home ~ * .pmark{display:none}
+.bar .bt small{display:none}
+.bar .bt #kTitle,.bar .bt span{font:500 14.5px var(--fb)!important;color:var(--soft)!important;letter-spacing:0!important}
+.bakenow.hcard{display:block;width:100%;margin-bottom:0;padding:calc(7.2% + 16px) 24px 22px;background:#fff!important;border:2px solid #1B2145!important;border-radius:24px!important;box-shadow:none!important;text-align:left}
+.bakenow.hcard .bzpose{display:block}
+.bakenow .hgo{display:flex;justify-content:center;align-items:center;margin-top:20px;min-height:54px;border-radius:999px;background:var(--act);color:var(--actink);font:600 16px var(--fb);font-style:normal}
+.hlab.nodot::before{display:none}
+#home .hrow{border:0;background:none;border-radius:0;padding:14px 2px;margin:0!important;border-top:1px solid var(--field3)}
+#home .hcard+.hrow,#home .bakenow:not([hidden])~#cards .hrow:first-child{margin-top:18px!important;border-top:0}
+#home #cards>.hrow:first-child{border-top:0}
+#home .addrow{margin-top:6px}
+#home .addb{border:0!important;justify-content:flex-start;padding:14px 2px;min-height:0;border-top:1px solid var(--field3)!important;border-radius:0;font-weight:600}
+#home .bbcard{display:none!important}
+#home .foot{border:0;border-radius:0;margin-top:26px;display:flex;justify-content:center;gap:22px}
+#home .foot .alink{width:auto;padding:0;font:500 13.5px var(--fb);color:var(--soft);text-decoration:underline;text-underline-offset:3px;border:0!important}
+#home .foot .alink::after{content:none}
+#home .recent,#home .comm{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;margin-top:34px}
+#home .recent h2,#home .comm h2{font:600 12.5px var(--fb)!important;color:var(--soft);letter-spacing:0;text-transform:none}
+
+#bnT b{font:600 14.5px var(--fb)!important;color:var(--ink)!important;line-height:inherit!important}
+.bakenow .hgo{width:100%;box-sizing:border-box;padding:0!important;justify-self:stretch}
+#home:not([hidden]){display:flex;flex-direction:column}
+#home .foot{order:99;margin-top:34px}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1682,8 +1708,8 @@ function renderHome(){
   live.sort((a,b)=>(a.type!=='loaf')-(b.type!=='loaf')||(plan(a).nx.time-plan(b).nx.time));
   const nl=live.filter(p=>p.type==='loaf').length,gr=D.projects.find(p=>p.type==='grow');
   {const st=starterP(),show=!nl&&st&&st.type==='starter'&&!gr;$('bakeNow').hidden=!show;$('newLoaf').hidden=!!show;
-   if(show){const c=soonest();$('bnH').textContent=`Bread out ${fmt(c.out)}`;$('bnT').textContent=`Feed ${Sname()} now (from the fridge it needs a fresh feed, even if it had one recently).${c.w?' Keep it warm, about 25°C.':''} ${c.r==='same'?'Baked today.':'Shape by 10pm, fridge overnight, bake at '+c.b+'.'}`}}
-  $('hSub').hidden=!$('bakeNow').hidden;$('hSub').textContent=nl?'':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
+   if(show){const c=soonest();$('bnH').textContent='Bake a loaf';$('bnT').innerHTML=`Bread out <b>${esc(fmt(c.out))}</b>. It starts with a feed for ${esc(Sname())}.`}}
+  $('hSub').hidden=true;$('hSub').textContent=nl?'':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
   $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');
   renderInvite();$('kitBtn').hidden=kitKnown();$('kitLink').hidden=!kitKnown();const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
   {const firstL=live.find(p=>p.type==='loaf');
