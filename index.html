@@ -1043,6 +1043,15 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 #home .comm{background:#fff;border:1.5px solid #1B2145;box-shadow:none}
 .mark{height:48px}
 @media (prefers-reduced-motion:reduce){.hlab::before{animation:none}}
+
+#home .hrow div:nth-child(2) b{display:flex;align-items:center;gap:8px}
+.htag{font:600 11.5px var(--fb);font-style:normal;color:var(--onf);background:#E8EEE2;padding:3px 8px;border-radius:999px;letter-spacing:0}
+#home .foot{display:block;margin-top:14px;padding:0;border:1.5px solid var(--field3);border-radius:18px;overflow:hidden;text-align:left}
+#home .foot .alink{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0;padding:15px 18px;border:0;background:none;text-decoration:none;font:600 15px var(--fb);color:#1B2145;text-align:left}
+#home .foot .alink::after{content:"›";font-size:20px;line-height:1}
+#home .foot .alink:not([hidden])~.alink{border-top:1px solid var(--field3)}
+#home .foot .alink[hidden]{display:none!important}
+#home .bbcard{margin-top:14px}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1680,8 +1689,8 @@ function renderHome(){
   {const firstL=live.find(p=>p.type==='loaf');
   $('cards').innerHTML=live.map(p=>{const s=status(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
     if(p!==firstL){const loaf=p.type==='loaf';let st=s.line,b=s.b,sm=s.s,late=s.late;
-      if(loaf){const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;st=(dueN?'Now: ':'Next: ')+nx.t;b=dueN?(m<-1?dur(-m)+' late':'Now'):fmt(nx.time);sm=dueN?'':go?'in '+dur(m):'';late=dueN}
-      return `<a class="hrow" href="#p-${esc(p.id)}" data-st="${stageOf(p,plan(p).nx)}"><i class="hdot"></i><div><b>${esc(loaf?p.name:Sname())}</b><span>${esc(st)}</span></div><div class="hr"><b class="${late?'late':''}">${esc(b)}</b><span>${esc(sm)}</span></div><i class="hchev">›</i></a>`}
+      if(loaf){const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;st=(dueN?'Now: ':'Next: ')+nx.t;const f=fmt(nx.time),sp=f.lastIndexOf(' ');b=dueN?(m<-1?dur(-m)+' late':'Now'):(sp>0?f.slice(sp+1):f);sm=dueN?'':(sp>0?f.slice(0,sp)+', ':'')+(go?'in '+dur(m):'');late=dueN}
+      return `<a class="hrow" href="#p-${esc(p.id)}" data-st="${stageOf(p,plan(p).nx)}"><i class="hdot"></i><div><b>${esc(loaf?p.name:Sname())}${loaf?'':'<em class="htag">Your starter</em>'}</b><span>${esc(loaf?st:st.split(Sname()+' ').join(''))}</span></div><div class="hr"><b class="${late?'late':''}">${esc(b)}</b><span>${esc(sm)}</span></div><i class="hchev">›</i></a>`}
     const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;
     const step=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');
     const PREPID=['mix','salt','f1','f2','f3','wake','pre','shape'];
