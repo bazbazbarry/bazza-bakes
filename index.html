@@ -68,6 +68,15 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #proj:not(.fx) #plate{display:none}
 #proj:not(.fx) .float{border:2px solid #1B2145;box-shadow:none;margin-top:calc(31.069% + 14px);border-radius:24px}
 @media (prefers-reduced-motion:reduce){.bzfig .stm{animation:none;opacity:1}}
+
+/* sheets: never sit under the thumb dock; one set of tones with the rest of the app */
+body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(20px);transition:opacity .2s,transform .2s}
+.sheet select,.sheet input[type=time],.sheet input[type=datetime-local],.sheet input[type=text]{background:#fff;border:1.5px solid var(--field3);color:var(--ink)}
+.sheet input[type=datetime-local]{display:block;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left}
+.sheet input[type=datetime-local]::-webkit-date-and-time-value{text-align:left}
+.sheet .save{background:var(--act);color:#fff;font:600 16px var(--fb);min-height:56px;box-shadow:0 6px 18px color-mix(in srgb,var(--act) 30%,transparent)}
+.sheet .save[data-close]{background:none;color:var(--ink);border:1.5px solid var(--field3);box-shadow:none}
+.sheet label{color:var(--soft)}
 </style>
 <script>try{if(sessionStorage.getItem('bb-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
 </head>
