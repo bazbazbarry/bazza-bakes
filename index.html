@@ -953,7 +953,10 @@ function solve(p,start,target,f){
 }
 function norm(p){
   if(p.temps){p.tl=p.tl||[];for(const [id,v] of Object.entries(p.temps)){const t=p.log&&p.log[id];if(t!=null)p.tl.push({t,v})}delete p.temps}
-  if(p.tl)p.tl.sort((a,b)=>a.t-b.t);return p;
+  if(p.tl)p.tl.sort((a,b)=>a.t-b.t);
+  // the dough already had its fridge rest mid-bulk (Temperature: Fridge, then out): don't ask for another overnight fridge
+  if(p.type==='loaf'&&p.coldBulk&&p.log&&p.log.mix&&!p.log.cbulk&&p.tl){const i=p.tl.findIndex(e=>e.t>p.log.mix&&+e.v<=5);if(i>=0&&p.tl.slice(i+1).some(e=>+e.v>5))p.coldBulk=false}
+  return p;
 }
 
 /* ---------- the starter: a named pet with a birthday and a feed count ---------- */
@@ -1706,7 +1709,7 @@ const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p
 
 $('done').onclick=()=>{if($('done').dataset.out){const p=byId(cur),prev=(p.tl||[]).filter(e=>e.t<=Date.now()&&!(+e.v<=5)).pop();setTemp(prev?prev.v:'std');
     // cold dough: give it ~45 min to warm up before the next step, and point them at a warm spot
-    {const q0=byId(cur),pl=plan(q0),m=pl.nx&&pl.nx.time?(pl.nx.time-Date.now())/M:99;if(m<45)upd(q=>{q.extra=(q.extra||0)+Math.ceil(45-m)})}
+    upd(q=>{norm(q)});{const q0=byId(cur),pl=plan(q0),m=pl.nx&&pl.nx.time?(pl.nx.time-Date.now())/M:99;if(m<45)upd(q=>{q.extra=(q.extra||0)+Math.ceil(45-m)})}
     moved={pid:cur,at:Date.now(),text:'Out of the fridge. Somewhere warm gets it going again: the oven with just the light on, about 26°C. Set that temperature here. The next fold is once it has softened, in about 45 minutes.'};$('where').open=true;render();return}markDone(Date.now())};
 $('fab').onclick=()=>markDone(Date.now());
 let doneSeen=true;
