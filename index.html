@@ -1649,7 +1649,10 @@ function fillKit(){
 }
 const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
 
-$('done').onclick=()=>{if($('done').dataset.out){const p=byId(cur),prev=(p.tl||[]).filter(e=>e.t<=Date.now()&&!(+e.v<=5)).pop();setTemp(prev?prev.v:'std');return}markDone(Date.now())};
+$('done').onclick=()=>{if($('done').dataset.out){const p=byId(cur),prev=(p.tl||[]).filter(e=>e.t<=Date.now()&&!(+e.v<=5)).pop();setTemp(prev?prev.v:'std');
+    // cold dough: give it ~45 min to warm up before the next step, and point them at a warm spot
+    {const q0=byId(cur),pl=plan(q0),m=pl.nx&&pl.nx.time?(pl.nx.time-Date.now())/M:99;if(m<45)upd(q=>{q.extra=(q.extra||0)+Math.ceil(45-m)})}
+    moved={pid:cur,at:Date.now(),text:'Out of the fridge. Somewhere warm gets it going again: the oven with just the light on, about 26°C. Set that temperature here. The next fold is once it has softened, in about 45 minutes.'};$('where').open=true;render();return}markDone(Date.now())};
 $('fab').onclick=()=>markDone(Date.now());
 let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
