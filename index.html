@@ -605,11 +605,11 @@ body.psheet-open{overflow:hidden}
         <div class="float"><div class="bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div>
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><div class="cd" id="cd"><span class="cdn" id="cdN"></span><span class="cdu" id="cdU"></span></div><p class="cdp"><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span><p class="backat" id="backAt"></p></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
             <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><p class="byearly" id="byEarly"></p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div><p class="bymsg" id="byMsg" hidden></p></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
-            <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab">Next up</span><h2 class="hl" id="nTitle">Loading</h2><p class="sub when" id="nAt"></p><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
+            <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab" id="nxLab">Then</span><h2 class="hl" id="nTitle">Loading</h2><button type="button" class="nprep" id="nPrep" hidden><span id="nPrepT"></span><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5 7 7.5 1.5 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="sub when" id="nAt"></p><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
           <div class="lesson" id="lesson" hidden><p class="flh" id="lessonH">From your last loaf</p><div id="lessonT"></div></div>
@@ -921,6 +921,55 @@ body:not(.inproj){background:var(--field)}
 .thsw button{border:0;border-radius:999px;min-height:34px;padding:0 14px;font:600 12.5px var(--fb);background:var(--field2);color:var(--onf2)}
 .thsw button[aria-pressed=true]{background:var(--onf);color:var(--field)}
 
+
+/* ===== calm bake page: one job per state ===== */
+/* waiting: no rail, one left edge, the countdown leads */
+#proj:not(.fx) .tlr{grid-template-columns:minmax(0,1fr);gap:0}
+#proj:not(.fx) .tlr>i,#proj:not(.fx) .tlr::after,#proj:not(.fx) .tlr::before{display:none!important}
+#proj:not(.fx) .float{padding:calc(5.5% + 16px) 24px 22px}
+#nowBox>div{display:flex;flex-direction:column}
+#nowBox .lab{order:1}#nowH{order:2}#nowLeft{order:3}#nowT{order:4}#where{order:5}#nowBox>div>*:not(.lab):not(#nowH):not(#nowLeft):not(#nowT):not(#where){order:6}
+#proj:not(.fx) #nowLeft{background:none!important;box-shadow:none!important;padding:0!important;margin:12px 0 0!important}
+#nowLeft .cd{display:flex;align-items:flex-end;gap:10px}
+#nowLeft .cd[hidden]{display:none}
+.cdn{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-weight:900;font-size:96px;line-height:.8;letter-spacing:-.02em;color:#1B2145;margin-left:-.03em}
+.cdn span.k11{margin-right:.03em}
+.cdu{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48;font-weight:700;font-size:27px;line-height:.92;color:#1B2145;padding-bottom:2px}
+#nowLeft:not(.due) .cdp{display:none}
+#nowLeft .bar{display:block;height:6px;margin-top:14px;border-radius:3px;background:var(--field2)}
+#nowLeft .bar i{display:block;width:0;height:100%;margin:0;border-radius:3px;background:var(--act);box-shadow:none}
+#nowLeft .backat{display:block!important;margin:10px 0 0!important;padding:0!important;font-size:14.5px;color:var(--soft)}
+#proj:not(.fx) #nowT{margin-top:2px!important}#nowLeft .backat b{font:600 14.5px var(--fb);color:var(--ink);letter-spacing:0}
+#nowLeft .backat:empty{display:none}
+#proj:not(.fx) #nowT{margin-top:4px;font-size:14.5px}
+#proj:not(.fx) #nowBox{padding-bottom:0}
+/* Then: one tappable row */
+#proj:not(.fx) #nxBox{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#proj:not(.fx) #nxBox .lab{color:var(--soft);font-weight:500}
+#proj:not(.fx) #nxBox #nTitle{font-size:22px}
+#proj:not(.fx) #nAt{display:none}
+.nprep{display:flex;align-items:center;justify-content:space-between;width:calc(100% + 24px);margin:2px -12px 0;padding:6px 12px;min-height:40px;border:0;border-radius:12px;background:none;font-size:14.5px;color:var(--soft);text-align:left}
+.nprep svg{width:9px;height:15px;color:var(--ink);transition:transform .2s}
+.nprep[hidden]{display:none}
+#nxBox.open .nprep svg{transform:rotate(90deg)}
+#proj:not(.fx) #prep{margin:6px -12px 0;padding:12px 12px 6px;border:0;border-radius:14px;background:var(--field);box-shadow:none}
+#proj:not(.fx) #prep .flh{display:none}
+/* panels hang from the same line as the text */
+#proj:not(.fx) #where{margin:12px -12px 0!important;padding:0 12px!important;background:var(--field)!important;box-shadow:none!important;border-radius:14px!important}
+/* waiting: details live in the full plan */
+body.inproj #fab{display:none!important}
+#proj:not(.fx) #when,#proj:not(.fx) #tiles,#proj:not(.fx) #help,#proj:not(.fx) #rdy,#proj:not(.fx) #kitTip,#proj:not(.fx) #lesson,#proj:not(.fx) .side,#proj:not(.fx) .meta{display:none!important}
+#proj.fx .side{display:none!important}
+.fplan{display:block;margin:16px auto 0;padding:10px 16px;min-height:44px;border:0;background:none;font:600 14.5px var(--fb);color:var(--ink)}
+.fplan span{color:var(--soft);font-weight:500}
+.fplan[hidden]{display:none}
+.psedit{margin:18px 0 6px}.pn section{margin-top:18px}
+/* the thumb bar: only when there is something to do, and only that one thing */
+body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
+#dock{background:none!important;box-shadow:none!important;grid-template-columns:minmax(0,1fr)!important;padding:0!important;width:min(520px,calc(100% - 40px))!important}
+#dkPlan,#dkSet{display:none!important}
+#dock .pri{min-height:58px;font-size:17px}
+.crumb #setBtn{visibility:visible!important}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1578,12 +1627,16 @@ function renderProj(p){
   const jq=p.type==='starter'&&nx&&nx.id==='feed'&&!nx.left&&!p.kept;$('jarQ').hidden=!jq;if(jq)for(const b of $('jarB').children)b.setAttribute('aria-pressed',String(!!p.low===(b.dataset.j==='1')));
   const gc=isG&&nx&&/^d\d+$/.test(nx.id)&&gDays(p)>=4;$('gCheck').hidden=!gc;
   if(gc){const v=(p.rise||{})['d'+gDays(p)];for(const b of $('gChk').children)b.setAttribute('aria-pressed',b.dataset.g===v)}
-  const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
-  const showLeft=!!(nt&&nx&&i>=0&&nx.id!=='ready');$('nowLeft').hidden=!showLeft;$('prep').hidden=true;
+  {const fp=fullPlanText(p);$('fullPlan').hidden=fp===null;if(fp!==null)$('fpOut').textContent=fp}const nt=nowText(p,i,nx,fr);$('nowBox').hidden=!nt;$('nowH').textContent=nt?nt[0]:'';$('nowT').textContent=nt?nt[1]:'';$('nxBox').hidden=!nx;
+  const showLeft=!!(nt&&nx&&i>=0&&nx.id!=='ready');$('nowLeft').hidden=!showLeft;$('prep').hidden=true;$('nPrep').hidden=true;$('nxBox').classList.remove('hasprep','open');
   if(showLeft){const m=(nx.time-now)/6e4,due=m<=0;$('nowLeft').classList.toggle('due',due);
     $('nowLeftT').textContent=due?'Time to check':m<1?'Under a minute left':(m>=60?'About ':'')+dur(Math.ceil(m))+' left';
+    {let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=Math.floor(h)+(h%1?'½':'');u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
+     $('cdN').innerHTML=kernNum(String(n));$('cdU').innerHTML=u+'<br>left';$('cd').hidden=due;
+     $('backAt').innerHTML=due?'':((f=>/^\d/.test(f)?'Back at <b>'+f+'</b>':'Back <b>'+f+'</b>')(fmt(nx.time)))}
     $('nowLeftS').textContent=due?(isL&&['pre','bake','mix'].includes(nx.id)?'Use the checklist below.':'It should be ready.'):'';
-    const pr=isL&&m<=45&&PREP[nx.id];$('prep').hidden=!pr;if(pr){$('prepH').textContent=pr.h;$('prepL').innerHTML=pr.l(p).map(x=>`<li>${esc(x)}</li>`).join('')}
+    const pr=isL&&m<=45&&PREP[nx.id];const pk=p.id+nx.id,op=pr&&(prepOpen[pk]??(m<=10));$('prep').hidden=!op;$('nPrep').hidden=!pr;$('nxBox').classList.toggle('hasprep',!!pr);$('nxBox').classList.toggle('open',!!op);
+    if(pr){const L=pr.l(p);$('prepH').textContent=pr.h;$('prepL').innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join('');$('nPrepT').textContent=L.length+' thing'+(L.length>1?'s':'')+' to get ready';$('nPrep').dataset.k=pk}
     $('nowBar').style.width=Math.round(Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at)))*100)+'%'}
   if(nx){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
@@ -1717,15 +1770,15 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
     salt:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
     f1:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
     f2:['Bulk rise, between folds',`Covered with the shower cap, ${w}.`],
-    f3:p.bulkCut?['Bulk rise',`Folds all done. Covered, ${w}, until it's about 50% bigger, domed and bubbly. The long fridge proof finishes the rise.`]:p.coldBulk?['Resting before the fridge',`Folds all done. Covered, ${w}, then into the fridge for the night.`]:['Bulk rise',`Folds all done. Covered and left alone ${w} until it's about 75% bigger.`],
+    f3:p.bulkCut?['Bulk rise',`Folds all done. Covered, ${w}, until it's about 50% bigger, domed and bubbly. The long fridge proof finishes the rise.`]:p.coldBulk?['Resting before the fridge',`Folds all done. Covered, ${w}, then into the fridge for the night.`]:['Bulk rise',`Folds done. Leave it covered ${w} until it's about 75% bigger.`],
     cbulk:['In the fridge overnight','Covered. It barely moves until morning, so sleep well.'],
     wake:['Finishing its rise',`Covered, ${w}. Pre-shape once it's about 75% bigger and wobbly.`],
-    pre:['Bench rest','Pre-shaped and resting on the worktop, uncovered and unfloured, for about 20 minutes. Leave it alone.'],
-    shape:fr?['Cold proof',`In the ${bask}, covered, in the fridge. It keeps happily until morning, up to about 24 hours, so there's no rush.`]:['Final proof',`In the ${bask}, covered, ${w}.`],
+    pre:['Bench rest','Uncovered on the worktop. Leave it alone.'],
+    shape:fr?['Cold proof',`In the ${bask} in the fridge. It keeps up to a day, so no rush.`]:['Final proof',`In the ${bask}, covered, ${w}.`],
     chill:['Chilling in the fridge',`In the ${bask}, shower cap on. Firming up so it holds a clean score.`],
     heat:fr||p.route==='chill'?['Oven heating to 230°C fan','250°C without fan. The dough stays in the fridge until then: straight from cold scores cleanest.']:['Oven heating to 230°C fan',`250°C without fan. The dough stays in the ${bask}, ${w}.`],
     bake:has('pot')?['Baking, lid on','In the Dutch oven at 230°C fan.']:['Baking, with steam','On the hot tray at 230°C fan.'],lid:has('pot')?['Baking, lid off','Crust browning at 220°C fan.']:['Baking, steam out','Crust browning at 220°C fan.'],off:['Crisping in the oven','Oven off, door open a crack. Onto a rack when the timer is up.'],
-    cool:['Cooling','On a rack, uncovered. Hands off: it is still setting inside.']}[String(L)]||null;
+    cool:['Cooling','On a rack, uncovered. Still setting inside, so hands off.']}[String(L)]||null;
 }
 let moved=null;
 function renderWhere(p,i,nx,fr){
@@ -1779,6 +1832,13 @@ function draw(rows,p){
 const ro=new ResizeObserver(()=>{const p=cur&&byId(cur);if(p&&p.type==='loaf')draw(plan(p).rows,p)});ro.observe(track);
 
 /* ---------- actions ---------- */
+const prepOpen={};
+function kernNum(t){return [...t].map((d,i)=>`<span${d==='1'&&t[i+1]==='1'?' class="k11"':''}>${d}</span>`).join('')}
+$('nPrep').onclick=e=>{e.stopPropagation();const k=$('nPrep').dataset.k;prepOpen[k]=!$('nxBox').classList.contains('open');render()};
+function fullPlanText(p){try{if(!p||p.type!=='loaf')return null;const r=plan(p).rows.find(x=>x.id==='cool');return r&&r.time?' · bread out '+fmt(r.time):''}catch(e){return ''}}
+{const st=document.querySelector('.app .stage');if(st)st.insertAdjacentHTML('afterend','<button type="button" class="fplan" id="fullPlan" hidden>Full plan<span id="fpOut"></span> <span aria-hidden="true">›</span></button>');
+ const sec=$('recFold')&&$('recFold').closest('section'),pn=$('planS')&&$('planS').querySelector('.pn');if(sec&&pn){const eb=$('editBtn');if(eb){const w=document.createElement('p');w.className='psedit';w.appendChild(eb);pn.appendChild(w)}pn.appendChild(sec)}}
+$('fullPlan').onclick=()=>openPlan();
 function yay(){let p={};try{p=(cur&&byId(cur))||{}}catch(e){}const n=p.loaves||1,t=(p.log&&p.log.off)||Date.now(),f=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const r=[['Loaf',esc(p.name||'Your loaf')],['Out of the oven',f(t)],['Cut it from',f(t+180*M)]];if(n>1)r.push(['Next','Loaf 2, tomorrow']);
   $('yRows').innerHTML=r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');$('yay').hidden=false}
