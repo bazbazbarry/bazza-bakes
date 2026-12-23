@@ -55,6 +55,19 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes yFade{from{opacity:0}to{opacity:1}}
 @keyframes yUp{from{transform:translateY(100%)}to{transform:none}}
 @keyframes yHd{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+
+/* waiting: Bazza flopped on the card, steam rising */
+.bzwait{display:none;position:absolute;z-index:3;left:6%;width:88%;bottom:calc(100% + 2px);pointer-events:none}
+.bzfig{position:relative;margin-bottom:-6.222%}
+.bzfig>img{display:block;width:100%}
+.bzfig .stm{position:absolute;opacity:0;animation:bzSteam 2.8s ease-in-out infinite}
+.bzfig .s1{left:5.469%;top:44.928%;width:3.111%}
+.bzfig .s2{left:8.379%;top:50.121%;width:2.258%;animation-delay:1.4s}
+@keyframes bzSteam{0%{opacity:0;transform:translateY(5px) scaleY(.92)}30%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-7px) scaleY(1.06)}}
+#proj:not(.fx) .bzwait{display:block}
+#proj:not(.fx) #plate{display:none}
+#proj:not(.fx) .float{border:2px solid #1B2145;box-shadow:none;margin-top:calc(31.085% + 14px);border-radius:24px}
+@media (prefers-reduced-motion:reduce){.bzfig .stm{animation:none;opacity:1}}
 </style>
 <script>try{if(sessionStorage.getItem('bb-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
 </head>
@@ -580,7 +593,7 @@ body.psheet-open{overflow:hidden}
     <section aria-live="polite">
       <div class="stage">
         <div class="plate" id="plate"></div>
-        <div class="float">
+        <div class="float"><div class="bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div>
           <p class="pname" id="pName"></p>
           <div class="tlx">
             <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
