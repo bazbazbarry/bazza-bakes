@@ -13,7 +13,7 @@
 <link rel="icon" href="/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE a fresh neighbourhood bakery app: white, quiet, black type, the bread is the only colour
    IDEA the dough in its bowl seen from above, like a plate on the counter; each bake is a card on the home screen
@@ -33,7 +33,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>try{if(sessionStorage.getItem('bb-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('bb-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script><script>try{const t=new URLSearchParams(location.search).get('th')||localStorage.getItem('bb-th');if(t&&t!=='crust')document.documentElement.dataset.th=t}catch(e){}</script>
 </head>
 <body>
 <style>
@@ -228,7 +228,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <div class="addrow"><button class="addb" id="newLoaf" type="button">+ Start a new loaf</button><button class="addb" id="newGrow" type="button" hidden>+ Make a starter from scratch</button></div>
   <button class="kitrow" id="kitBtn" type="button"><span class="kic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-2 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#1f3a5f" stroke-width="1.8"/><path d="M11 15c1 1 2 1 3 0s2-1 3 0" fill="none" stroke="#cf2a27" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Your kit</b><i id="kitN">What helps at each stage</i></span><span class="chev">›</span></button>
   <button class="bbcard" type="button" data-about="bb"><span class="bbtag">Coming soon</span><b>Breaking Bread</b><i>One free loaf a month, baked for a friend who deserves it.</i><span class="bbgo">Be a bread breaker ›</span><svg class="bbic" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14c0-5 4.5-8 10-8s10 3 10 8-4.5 8-10 8S4 19 4 14z" fill="none" stroke="#f8e6d2" stroke-width="1.4"/><path d="M10 11l3 3M15 10l3 3M11 16l3 3" stroke="#f8e6d2" stroke-width="1.4" stroke-linecap="round"/><path d="M19 4l1.5 2.5M23 6l-2 1.8" stroke="#cf2a27" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-  <div class="foot"><button class="alink" type="button" id="kitLink" hidden>Your kit</button><button class="alink" type="button" data-about>Who the hell is Bazza?</button></div>
+  <div class="thsw" id="thSw"><button type="button" data-th="crust">Crust</button><button type="button" data-th="rye">Rye</button><button type="button" data-th="dough">Dough</button></div><div class="foot"><button class="alink" type="button" id="kitLink" hidden>Your kit</button><button class="alink" type="button" data-about>Who the hell is Bazza?</button></div>
   <button class="bakedcard" id="bakedCard" type="button" hidden><img src="/baz.png" alt=""><span><small>Bazza Bakes</small><b id="bakedT">Baked 2026</b><i>Your year in sourdough. Tap to see it.</i></span></button>
   <section class="recent" id="recent" hidden><h2>Recent bakes</h2><div id="recentList"></div></section>
   <section class="comm" id="comm" hidden>
@@ -789,6 +789,79 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 .bbx .w2 .sw,.bbx .w2 .sw i{transition-delay:.25s}
 @media (prefers-reduced-motion:reduce){.bbx .sw,.bbx .sw i{transition:none}}
 .alink{display:block;margin:26px auto 0;border:0;background:none;color:var(--soft);font-size:13px;text-decoration:underline;min-height:40px}
+
+/* ================= Preview: native-feel theme layer ================= */
+:root{--fh:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,"Nunito",sans-serif;--fb:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Nunito",sans-serif;
+  --field:#3A2A20;--field2:#4A372A;--field3:#56412F;--onf:#F7EBDD;--onf2:#C5AC94;--act:#D8442C;--actink:#fff;
+  --bg:#FBF7F1;--card:#FFFFFF;--wash:#F3ECE2;--ink:#2B1E15;--soft:#8F8275;--line:#EEE6DB;--red:var(--act);--sh:0 8px 30px rgba(40,25,15,.10)}
+:root[data-th=rye]{--field:#2F3A2B;--field2:#3B4836;--field3:#465440;--onf:#EEF0E2;--onf2:#A9B597;--act:#D8442C}
+:root[data-th=dough]{--field:#EAD8BF;--field2:#E0CAAC;--field3:#D5BC9B;--onf:#35241A;--onf2:#87694F;--act:#D8442C}
+body{font-family:var(--fb);font-size:15px;letter-spacing:-.005em}
+h1,h2,h3,.hl,.ptitle,.pl b,.phd h3,#hello,.hero h3,.hero b{font-family:var(--fh)}
+.mono,.stm,.pl time,.pbo input,.left b,.big{font-family:var(--fh);font-variant-numeric:tabular-nums;letter-spacing:0}
+/* bake page: the whole page sits on the field; content lives on cream panels */
+body.inproj{background:var(--field)}
+body.inproj .crumb .ptitle{color:var(--onf);font:700 19px/1.1 var(--fh);letter-spacing:-.01em}
+body.inproj .crumb .back,body.inproj .crumb .pill{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;background:var(--field2);color:var(--onf)}
+body.inproj .crumb .back svg{width:18px;height:18px}
+body.inproj .crumb img,body.inproj .crumb svg.mark{filter:none}
+.stage{background:none;padding:6px 0 0}
+.plate{width:min(250px,62vw);background:var(--field2);border-radius:50%;padding:14px;box-shadow:inset 0 2px 10px rgba(0,0,0,.18)}
+.float{background:var(--bg);border-radius:30px;box-shadow:0 -4px 30px rgba(0,0,0,.12);margin-top:22px;padding:22px 20px}
+.pname{display:none}
+.lab{font:600 12.5px var(--fb);color:var(--act);letter-spacing:0}
+.tlr.nxt .lab{color:var(--soft)}
+.hl{font-size:22px;font-weight:700;letter-spacing:-.015em}
+#proj.fx .hl{font-size:26px}
+.sub{font-size:14.5px}
+.tlr.rn i{background:var(--act);box-shadow:0 0 0 4px color-mix(in srgb,var(--act) 18%,transparent)}
+.left{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px rgba(40,25,15,.06)}
+.left b{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.015em}
+.left p{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.left .bar{background:var(--wash);height:6px;border-radius:3px}.left .bar i{background:var(--act);border-radius:3px}
+.where{background:var(--card)!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(40,25,15,.06)}
+.prep{border:0;background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(40,25,15,.06)}
+.howto,.side>section,.meta{background:var(--bg);border-radius:28px;padding:20px}
+.howto{margin-top:14px}.howto:empty{display:none}
+.side{gap:14px;padding-top:14px}
+.ch h2,.fold>summary{font:700 19px var(--fh);letter-spacing:-.01em}
+.sday{color:var(--soft);font-weight:600;font-size:12.5px;text-transform:none}
+.ic{border-radius:16px}
+.stm{color:var(--soft);font-size:14px}
+.float .pri,.dock .pri{background:var(--act);color:var(--actink);font:600 16px var(--fb);box-shadow:0 6px 18px color-mix(in srgb,var(--act) 35%,transparent)}
+.dock{background:color-mix(in srgb,var(--bg) 82%,transparent);box-shadow:0 12px 40px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.5)}
+.dock .dk{background:var(--card);box-shadow:0 1px 3px rgba(40,25,15,.08)}
+.dock .pri.wait{background:var(--card);color:var(--ink);border:0;box-shadow:0 1px 3px rgba(40,25,15,.08)}
+.secs button,.linkb,.link{color:var(--soft)}
+/* plan sheet */
+.psheet .pn{background:var(--bg)}.phd{background:var(--bg)}
+.pl .tag.out{background:var(--wash);color:var(--ink)}
+.pl li.nx .o{border-color:var(--act);background:var(--act);box-shadow:0 0 0 3px color-mix(in srgb,var(--act) 18%,transparent)}
+.pbtn.ok{background:var(--act)}
+.pl time{font-weight:600}
+/* home: field on top, panels below */
+body:not(.inproj){background:var(--field)}
+.bar{background:none}
+.bar .brand,.bar .brand *{color:var(--onf)}
+.bar .brand{font:700 18px/1.1 var(--fh);letter-spacing:-.015em}.bar .brand .bt b,.bar .brand span{white-space:normal}
+.bt small{color:var(--onf2)!important}
+.home .hh h1,#hello{color:var(--onf);font:700 30px/1.1 var(--fh);letter-spacing:-.02em}
+.home .hh p,#hSub{color:var(--onf2)}
+.hero{background:var(--bg);border:0;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.srow{background:var(--field2);color:var(--onf)}.srow *{color:inherit}
+.srow small,.srow span{color:var(--onf2)}
+.addb{border-color:var(--field3)!important;color:var(--onf)!important;background:none}
+.bakenow{background:var(--bg)!important;color:var(--ink)!important;border-radius:28px!important}
+.bbcard{background:var(--field2);color:var(--onf)}
+.bbcard .bbtag{background:var(--act);color:#fff}
+.foot .alink{color:var(--onf2)}
+.recent,.comm,.kitrow,.invite{background:var(--bg)!important;border-radius:28px!important}
+.recent{padding:20px}
+.recent h2{margin-top:0}
+.thsw{display:flex;gap:8px;justify-content:center;margin:26px 0 10px}
+.thsw button{border:0;border-radius:999px;min-height:34px;padding:0 14px;font:600 12.5px var(--fb);background:var(--field2);color:var(--onf2)}
+.thsw button[aria-pressed=true]{background:var(--onf);color:var(--field)}
+
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1308,7 +1381,7 @@ function setSync(t){$('sync').textContent=t}
 
 /* ---------- pictures ---------- */
 /* ---------- pictures: drawn in the same navy brush line as the app icon ---------- */
-const INK='#1f3a5f';
+const INK='#3A2A20';
 function rng(seed){let x=seed%2147483647||7;return()=>(x=x*16807%2147483647)/2147483647}
 // a hand-drawn closed curve: a circle with a little wobble, smoothed through its points
 function blob(cx,cy,r,seed,amp=.035,ry){const R=rng(seed),n=14,pts=[];ry=ry||r;
@@ -1943,6 +2016,8 @@ $('planS').addEventListener('click',e=>{if(e.target.closest('[data-psclose]'))cl
 $('psOk').onclick=()=>{if(PS&&PS.c){const c=PS.c;closePlan();byApply(c)}};
 $('dkPlan').onclick=openPlan;$('dkSet').onclick=()=>$('setBtn').click();
 $('dkMid').appendChild($('done'));
+{const th=()=>document.documentElement.dataset.th||'crust',mark=()=>{for(const b of $('thSw').children)b.setAttribute('aria-pressed',b.dataset.th===th())};mark();
+ $('thSw').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;if(b.dataset.th==='crust')delete document.documentElement.dataset.th;else document.documentElement.dataset.th=b.dataset.th;try{localStorage.setItem('bb-th',b.dataset.th)}catch(_){}mark()}}
 function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
 $('bakeWith').onclick=()=>{if($('bakeWith').dataset.rest){$('bakeNow').onclick();return}const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('useFeed').onclick=()=>{const S=starterP();if(!S)return;upd(q=>useFeed(q,S))};
