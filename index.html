@@ -291,7 +291,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
   <button class="bbcard" type="button" data-about="bb"><span class="bbtag">Coming soon</span><b>Breaking Bread</b><i>One free loaf a month, baked for a friend who deserves it.</i><span class="bbgo">Find out more ›</span><svg class="bbic" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14c0-5 4.5-8 10-8s10 3 10 8-4.5 8-10 8S4 19 4 14z" fill="none" stroke="#f8e6d2" stroke-width="1.4"/><path d="M10 11l3 3M15 10l3 3M11 16l3 3" stroke="#f8e6d2" stroke-width="1.4" stroke-linecap="round"/><path d="M19 4l1.5 2.5M23 6l-2 1.8" stroke="#cf2a27" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   <div class="foot"><button class="alink" type="button" id="kitLink" hidden>Your kit</button><button class="alink" type="button" data-about>Who the hell is Bazza?</button></div>
   <button class="bakedcard" id="bakedCard" type="button" hidden><img src="/baz.png?v=10" alt=""><span><small>Bazza Bakes</small><b id="bakedT">Baked 2026</b><i>Your year in sourdough. Tap to see it.</i></span></button>
-  <section class="recent" id="recent" hidden><h2>Recent bakes</h2><div id="recentList"></div></section>
+  <section class="recent" id="recent" hidden><div class="rhead"><h2>Recent bakes</h2><button type="button" class="redit" id="rcEdit">Edit</button></div><div id="recentList"></div></section>
   <section class="comm" id="comm" hidden>
     <div class="ctop"><h2>Community</h2><div class="ctabs" id="cTabs"><button type="button" data-c="now" aria-pressed="true">Baking now</button><button type="button" data-c="all" aria-pressed="false">All kitchens</button></div></div>
     <p class="cline" id="cStats"></p>
@@ -1078,6 +1078,21 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 .bakenow .hgo{width:100%;box-sizing:border-box;padding:0!important;justify-self:stretch}
 #home:not([hidden]){display:flex;flex-direction:column}
 #home .foot{order:99;margin-top:34px}
+
+/* recent bakes: a shelf, not a list */
+#home .rhead{display:flex;justify-content:space-between;align-items:baseline}
+.redit{border:0;background:none;padding:0;font:500 13px var(--fb);color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+#recentList{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:6px -20px 0;padding:2px 20px 6px;scrollbar-width:none}
+#recentList::-webkit-scrollbar{display:none}
+.rt2{position:relative;flex:none;width:42%;max-width:170px;scroll-snap-align:start}
+.rpic{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:16px;background:var(--field2) center/cover no-repeat;cursor:pointer;text-decoration:none}
+.rpic.none{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--field3);background:none;box-sizing:border-box}
+.rpic.none span{font:500 12.5px var(--fb);color:var(--soft)}
+.rcap{display:block;margin-top:8px;text-decoration:none;color:var(--ink)}
+.rcap b{display:block;font:700 15px/1.2 var(--fh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcap span{display:block;margin-top:2px;font-size:12.5px;color:var(--soft)}
+.rx{display:none;position:absolute;top:8px;right:8px;width:30px;height:30px;min-height:0;padding:0;border:0;border-radius:50%;background:#1B2145;color:#fff;font:500 18px/30px var(--fb);text-decoration:none}
+#recent.editing .rx{display:block}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1733,7 +1748,9 @@ function renderHome(){
   $('recent').hidden=!done.length;
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
   const OUT={great:'Great',good:'Good',failed:"Didn't work out"};
-  $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>{const r=p.outcome&&p.outcome.r;const ph=p.photos||{},pk=ph.top?'top':ph.crumb?'crumb':null;return `<div class="rc"><div>${pk?`<button type="button" class="tn" data-view="${pk}" data-pid="${esc(p.id)}" aria-label="View photo" style="background-image:url('${photoUrl(p.id,pk,ph[pk])}')"></button>`:''}<div><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span>${gone(p)?'Abandoned '+fmt(p.outcome.at):'Out '+fmt(p.log.cool||p.at)+(r?' · '+OUT[r]:' · tap to rate it')}</span></div></div><button type="button" data-clear="${esc(p.id)}">Clear</button></div>`}).join('');
+  $('recentList').innerHTML=done.sort((a,b)=>b.at-a.at).map(p=>{const r=p.outcome&&p.outcome.r;const ph=p.photos||{},pk=ph.top?'top':ph.crumb?'crumb':null;const d=new Date(p.log.cool||p.at);const when=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const pic=pk?`<button type="button" class="rpic" data-view="${pk}" data-pid="${esc(p.id)}" aria-label="View photo" style="background-image:url('${photoUrl(p.id,pk,ph[pk])}')"></button>`:`<a class="rpic none" href="#p-${esc(p.id)}" aria-label="Open ${esc(p.name)}"><span>No photo</span></a>`;
+    return `<div class="rt2">${pic}<a class="rcap" href="#p-${esc(p.id)}"><b>${esc(p.name)}</b><span>${gone(p)?'Abandoned':when+(r?' · '+OUT[r]:' · Rate it')}</span></a><button type="button" class="rx" data-clear="${esc(p.id)}" aria-label="Clear ${esc(p.name)}">×</button></div>`}).join('');
 }
 function stageOf(p,nx){if(p.type!=='loaf')return 'sage';if(p.outcome)return 'peach';const id=nx&&nx.id;
   if(!id||id==='feed')return 'sage';if(['lid','off','cool','cut','bake'].includes(id)&&p.log&&(p.log.heat||p.log.bake||p.log.shape&&id!=='bake'))return 'peach';
@@ -2275,6 +2292,7 @@ function soonest(){const l=blankLoaf(me||Object.keys(D.people)[0]),now=Date.now(
   const ok=C.filter(c=>!c.bad&&c.out).sort((a,b)=>a.out-b.out||a.cost-b.cost);return ok[0]||C.sort((a,b)=>a.out-b.out)[0]}
 $('bakeNow').onclick=()=>{const c=soonest(),l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);l.route=c.r;l.bakeAt=c.b;l.bulkCut=c.cut||0;if(c.w)l.tl=[{t:Date.now(),v:25}];act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
+$('rcEdit').onclick=()=>{const on=$('recent').classList.toggle('editing');$('rcEdit').textContent=on?'Done':'Edit'};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
 $('kitBtn').onclick=$('kitLink').onclick=()=>open('kit');$('kitOpen').onclick=()=>open('kit');
