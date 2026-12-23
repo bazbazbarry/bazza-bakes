@@ -67,7 +67,17 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bzfig .s1{left:5.466%;top:44.928%;width:3.109%}
 .bzfig .s2{left:8.375%;top:50.121%;width:2.257%;animation-delay:1.4s}
 @keyframes bzSteam{0%{opacity:0;transform:translateY(5px) scaleY(.92)}30%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-7px) scaleY(1.06)}}
-#proj:not(.fx) .bzwait,#proj.fx:not(.chk):not(.dough) .bzwait{display:block}
+#proj:not(.fx):not(.eager) .bzwait,#proj.fx:not(.chk):not(.dough):not(.eager) .bzwait{display:block}
+#proj.eager .bze{display:block}
+.bze{left:9%;width:82%}.bze .bzfig{margin-bottom:-7.843%!important}
+.bze .him{position:absolute;left:0;top:0;width:100%;transform-origin:70% 82%;animation:bzLean 2.8s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes bzLean{0%,8%{transform:none}24%{transform:translateX(-4.2%) rotate(-1.6deg)}44%{transform:translateX(-4.8%) rotate(-2.2deg)}60%{transform:translateX(-4.2%) rotate(-1.6deg)}76%,100%{transform:none}}
+.wch{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible}
+.wch line{stroke:#1B2145;stroke-width:4.5;stroke-linecap:round;transform-box:view-box;transform-origin:781px 334px}
+.wch circle{fill:#1B2145}
+.wch .mh{animation:bzSpin 2.4s linear infinite}.wch .hh{animation:bzSpin 28.8s linear infinite}
+@keyframes bzSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bze .him,.wch line{animation:none}}
 #proj.fx.chk .bzc{display:block}
 #proj.fx.dough:not(.chk) .bzd{display:block}
 #proj:not(.fx) #plate{display:none}
@@ -607,7 +617,7 @@ body.psheet-open{overflow:hidden}
     <section aria-live="polite">
       <div class="stage">
         <div class="plate" id="plate"></div>
-        <div class="float"><div class="bzwait bzpose" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="bzpose bzc" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-check.png" alt=""></div></div><div class="bzpose bzd" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-do.png" alt=""></div></div>
+        <div class="float"><div class="bzwait bzpose" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><svg class="wch" viewBox="0 0 1000 415"><line class="mh" x1="781" y1="334" x2="781" y2="320"/><line class="hh" x1="781" y1="334" x2="790" y2="330"/><circle cx="781" cy="334" r="3.2"/></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="bzpose bzc" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-check.webp" data-still="/img/bazza-check.png" alt=""></div></div><div class="bzpose bze" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-eager-loaf.png" alt=""><img class="him" src="/img/bazza-eager-him.png" alt=""></div></div><div class="bzpose bzd" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-do.webp" data-still="/img/bazza-do.png" alt=""></div></div>
           <p class="pname" id="pName"></p>
           <div class="tlx">
             <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><div class="cd" id="cd"><span class="cdn" id="cdN"></span><span class="cdu" id="cdU"></span></div><p class="cdp"><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span><p class="backat" id="backAt"></p></div></div></div>
@@ -1653,7 +1663,7 @@ function renderProj(p){
   const showLeft=!!(nt&&nx&&i>=0&&nx.id!=='ready');$('nowLeft').hidden=!showLeft;$('prep').hidden=true;$('nPrep').hidden=true;$('nxBox').classList.remove('hasprep','open');
   if(showLeft){const m=(nx.time-now)/6e4,due=m<=0;$('nowLeft').classList.toggle('due',due);
     $('nowLeftT').textContent=due?'Time to check':m<1?'Under a minute left':(m>=60?'About ':'')+dur(Math.ceil(m))+' left';
-    {let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=Math.floor(h)+(h%1?'½':'');u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
+    {let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=String(h);u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
      $('cdN').innerHTML=kernNum(String(n));$('cdU').innerHTML=u+'<br>left';$('cd').hidden=due;
      $('backAt').innerHTML=due?'':((f=>/^\d/.test(f)?'Back at <b>'+f+'</b>':'Back <b>'+f+'</b>')(fmt(nx.time)))}
     $('nowLeftS').textContent=due?(isL&&['pre','bake','mix'].includes(nx.id)?'Use the checklist below.':'It should be ready.'):'';
@@ -1696,7 +1706,7 @@ function renderProj(p){
   const fs=due&&!fxOff[p.id+nx.id]?focusSteps(p,nx):null;if(nx&&['off','cut'].includes(nx.id)&&!due)$('later').hidden=true;$('fxOn').hidden=!(due&&fxOff[p.id+nx.id]);
   const rd=fs&&isL&&!FCHK[nx.id]&&READY[nx.id]&&!(nx.id==='bake'&&(fr||p.route==='chill'))?READY[nx.id]:null;
   const fc=fs&&(FCHK[nx.id]?FCHK[nx.id]():rd?{t:$('nTitle').textContent,h:rd.h,l:p.bulkCut?rd.l.map(x=>x.replace('75%','50%')):rd.l,x:p.bulkCut?rd.x.replace('Go by the dough, not the clock.','The long fridge proof finishes the rise, so 50% is enough.'):rd.x}:null);
-  $('proj').classList.toggle('fx',!!fs);$('proj').classList.toggle('chk',!!fc);$('proj').classList.toggle('dough',!!(nx&&['mix','salt','f1','f2','f3','wake','pre','shape'].includes(nx.id)));$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
+  $('proj').classList.toggle('fx',!!fs);$('proj').classList.toggle('chk',!!fc);$('proj').classList.toggle('eager',!!(nx&&(nx.id==='cut'||nx.id==='cool'&&fs)));$('proj').classList.toggle('dough',!!(nx&&['mix','salt','f1','f2','f3','wake','pre','shape'].includes(nx.id)));$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
   if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
   const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;$('fCue').textContent=cue||'';
@@ -2474,5 +2484,6 @@ setInterval(()=>{if(KID){pull();render()}},15000);
 setInterval(()=>{if(KID)community()},5*6e4);
 }
 </script>
+<script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("img[data-still]").forEach(i=>i.src=i.dataset.still)}catch(e){}</script>
 </body>
 </html>
