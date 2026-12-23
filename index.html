@@ -33,6 +33,21 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Bazza illustrations */
+.bzpeek{display:none;position:absolute;right:28px;bottom:100%;width:70px;height:56px;overflow:hidden;pointer-events:none}
+.bzpeek img{display:block;width:100%}
+#proj.fx .bzpeek{display:block}
+.left{position:relative;min-height:132px;padding-right:96px!important}
+.left .bzst{position:absolute;right:16px;bottom:0;height:120px;pointer-events:none}
+.yay{position:fixed;inset:0;z-index:80;background:var(--field,#F5F1EB);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px calc(32px + env(safe-area-inset-bottom));text-align:center}
+.yay[hidden]{display:none}
+.yay img{width:min(58vw,240px);animation:yayIn .34s cubic-bezier(.2,.9,.3,1.25) both}
+.yay h2{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48;font-size:42px;line-height:1.02;letter-spacing:-.02em;margin:22px 0 10px;color:var(--ink);animation:yayUp .3s .17s ease-out both}
+.yay p{margin:0 0 28px;color:var(--soft);font-size:16px;max-width:260px;animation:yayUp .3s .26s ease-out both}
+.yay button{border:0;border-radius:999px;background:var(--act,#E4553F);color:#fff;font:600 16px var(--fb);min-height:54px;width:100%;max-width:320px;animation:yayUp .3s .34s ease-out both}
+@keyframes yayIn{from{opacity:0;transform:scale(.86) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes yayUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 <script>try{if(sessionStorage.getItem('bb-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
 </head>
@@ -558,10 +573,10 @@ body.psheet-open{overflow:hidden}
     <section aria-live="polite">
       <div class="stage">
         <div class="plate" id="plate"></div>
-        <div class="float">
+        <div class="float"><div class="bzpeek" aria-hidden="true"><img src="/img/bazza-stand.png" alt=""></div>
           <p class="pname" id="pName"></p>
           <div class="tlx">
-            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
+            <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><img class="bzst" src="/img/bazza-stand.png" alt=""><p><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
             <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><p class="byearly" id="byEarly"></p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div><p class="bymsg" id="byMsg" hidden></p></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
@@ -730,6 +745,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 .toast div{flex:1;line-height:1.35}.toast b{display:block;font-weight:500}.toast span{font-size:13px;opacity:.7}
 .toast button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:var(--ink);font-weight:500;font-size:13px}
 </style>
+<div class="yay" id="yay" hidden><img src="/img/bazza-cheer.png" alt=""><h2>You baked that!</h2><p>Out to cool. Give it 3 hours before you cut it.</p><button type="button" id="yayGo">Nice</button></div>
 <div class="toast" id="toast" role="alert" hidden><img src="/apple-touch-icon.png" alt=""><div><b id="tT"></b><span id="tS"></span></div><button type="button" id="tGo">Open</button></div>
 <button class="fab" id="fab" type="button" hidden>Done</button>
 <style>
@@ -1734,9 +1750,12 @@ function draw(rows,p){
 const ro=new ResizeObserver(()=>{const p=cur&&byId(cur);if(p&&p.type==='loaf')draw(plan(p).rows,p)});ro.observe(track);
 
 /* ---------- actions ---------- */
+function yay(){$('yay').hidden=false}
+$('yayGo').onclick=()=>{$('yay').hidden=true};if(new URLSearchParams(location.search).get('demo')==='cheer')setTimeout(yay,600);
 function markDone(t){
   const p=byId(cur);if(!p)return;const {nx}=plan(p);
   if(!nx){location.hash='';return}
+  if(nx.id==='off')setTimeout(yay,250);
   const id=nx.id,who=me||Object.keys(D.people)[0];pUD={pid:cur,t:nx.t,at:Date.now()};
   if(id==='ready'){act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;const d1=q.log.d1||q.created;
     q.grew={days:gDays(q),from:d1,to:t,rise:q.rise||{}};q.type='starter';q.born=ymd(d1);q.last=null;q.at=t;q.log={};q.by={};q.extra=0;delete q.rise});return}
