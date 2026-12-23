@@ -1750,7 +1750,7 @@ function renderHome(){
   {const st=starterP(),show=!nl&&st&&st.type==='starter'&&!gr;$('bakeNow').hidden=!show;$('newLoaf').hidden=!!show;
    if(show){const c=soonest();$('bnH').textContent='Bake a loaf';$('bnT').innerHTML=`Bread out <b>${esc(fmt(c.out))}</b>. It starts with a feed for ${esc(Sname())}.`}}
   $('hSub').hidden=true;$('hSub').textContent=nl?'':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
-  $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');
+  $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');if(live.some(p=>p.type==='loaf'&&plan(p).i<0))$('newLoaf').hidden=true;
   renderInvite();$('kitBtn').hidden=kitKnown();$('kitLink').hidden=!kitKnown();const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
   {const firstL=live.find(p=>p.type==='loaf');
   $('cards').innerHTML=live.map(p=>{const s=status(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
