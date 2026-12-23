@@ -69,6 +69,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes bzSteam{0%{opacity:0;transform:translateY(5px) scaleY(.92)}30%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-7px) scaleY(1.06)}}
 #proj:not(.fx):not(.eager) .bzwait,#proj.fx:not(.chk):not(.dough):not(.eager) .bzwait{display:block}
 #proj.eager .bze{display:block}
+#proj.eager .bzc,#proj.eager .bzd{display:none!important}
 .bze{left:9%;width:82%}.bze .bzfig{margin-bottom:-7.843%!important}
 .bze .him{position:absolute;left:0;top:0;width:100%;transform-origin:70% 82%;animation:bzLean 2.8s cubic-bezier(.45,0,.3,1) infinite}
 @keyframes bzLean{0%,8%{transform:none}24%{transform:translateX(-4.2%) rotate(-1.6deg)}44%{transform:translateX(-4.8%) rotate(-2.2deg)}60%{transform:translateX(-4.2%) rotate(-1.6deg)}76%,100%{transform:none}}
@@ -127,7 +128,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 </style>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#"><img class="mark" src="/baz.png?v=10" alt="" draggable="false"><span class="bt"><small>Bazza Bakes</small><span id="kTitle">Your kitchen</span></span></a>
+    <a class="brand" href="#"><img class="mark" src="/img/bazza-head.png?v=1" alt="" draggable="false"><span class="bt"><small>Bazza Bakes</small><span id="kTitle">Your kitchen</span></span></a>
     <div class="rt">
       <p class="sync" id="sync"></p>
       <button class="pill" id="meBtn" type="button" aria-label="Who's baking"><span class="av" id="meAv">B</span><span id="meName">Baz</span></button>
@@ -285,9 +286,9 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
   <div class="invite" id="invite" hidden><b id="invH">Bake with someone at home?</b><span id="invT">Send them your kitchen link so you share one kitchen, rather than each starting your own.</span><div class="row"><button type="button" class="ib" id="invGo">Send the link</button><button type="button" class="link" id="invX">Not now</button></div></div>
   <button type="button" class="bakenow" id="bakeNow" hidden><span class="lv">Bake a loaf</span><b id="bnH"></b><span id="bnT"></span><i>Start</i></button>
   <div class="cards" id="cards"></div>
-  <div class="addrow"><button class="addb" id="newLoaf" type="button">+ Start a new loaf</button><button class="addb" id="newGrow" type="button" hidden>+ Make a starter from scratch</button></div>
+  <div class="addrow"><button class="addb" id="newLoaf" type="button">Start a new loaf</button><button class="addb" id="newGrow" type="button" hidden>+ Make a starter from scratch</button></div>
   <button class="kitrow" id="kitBtn" type="button"><span class="kic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-2 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#1f3a5f" stroke-width="1.8"/><path d="M11 15c1 1 2 1 3 0s2-1 3 0" fill="none" stroke="#cf2a27" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Your kit</b><i id="kitN">What helps at each stage</i></span><span class="chev">›</span></button>
-  <button class="bbcard" type="button" data-about="bb"><span class="bbtag">Coming soon</span><b>Breaking Bread</b><i>One free loaf a month, baked for a friend who deserves it.</i><span class="bbgo">Be a bread breaker ›</span><svg class="bbic" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14c0-5 4.5-8 10-8s10 3 10 8-4.5 8-10 8S4 19 4 14z" fill="none" stroke="#f8e6d2" stroke-width="1.4"/><path d="M10 11l3 3M15 10l3 3M11 16l3 3" stroke="#f8e6d2" stroke-width="1.4" stroke-linecap="round"/><path d="M19 4l1.5 2.5M23 6l-2 1.8" stroke="#cf2a27" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  <button class="bbcard" type="button" data-about="bb"><span class="bbtag">Coming soon</span><b>Breaking Bread</b><i>One free loaf a month, baked for a friend who deserves it.</i><span class="bbgo">Find out more ›</span><svg class="bbic" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14c0-5 4.5-8 10-8s10 3 10 8-4.5 8-10 8S4 19 4 14z" fill="none" stroke="#f8e6d2" stroke-width="1.4"/><path d="M10 11l3 3M15 10l3 3M11 16l3 3" stroke="#f8e6d2" stroke-width="1.4" stroke-linecap="round"/><path d="M19 4l1.5 2.5M23 6l-2 1.8" stroke="#cf2a27" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   <div class="foot"><button class="alink" type="button" id="kitLink" hidden>Your kit</button><button class="alink" type="button" data-about>Who the hell is Bazza?</button></div>
   <button class="bakedcard" id="bakedCard" type="button" hidden><img src="/baz.png?v=10" alt=""><span><small>Bazza Bakes</small><b id="bakedT">Baked 2026</b><i>Your year in sourdough. Tap to see it.</i></span></button>
   <section class="recent" id="recent" hidden><h2>Recent bakes</h2><div id="recentList"></div></section>
@@ -329,7 +330,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 body.inproj .bar{display:none}
 body.inproj .crumb{padding-top:calc(30px + env(safe-area-inset-top))}
 .ptw{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
-.pmark{height:34px;width:auto;flex:none;transform-origin:50% 96%}
+.pmark{height:40px;width:auto;flex:none;transform-origin:50% 96%}
 .ptitle{font:400 26px/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crumb .back,.crumb #setBtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;background:var(--wash)}
 .crumb #setBtn svg{width:18px;height:18px}
@@ -610,7 +611,7 @@ body.psheet-open{overflow:hidden}
 </style>
 <div id="proj" hidden>
   <div class="wrap crumb">
-    <button class="back" id="back" type="button" aria-label="All bakes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptw"><img class="pmark" src="/baz.png?v=10" alt="" draggable="false"><h1 class="ptitle" id="pTitle"></h1></div>
+    <button class="back" id="back" type="button" aria-label="All bakes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptw"><img class="pmark" src="/img/bazza-head.png?v=1" alt="" draggable="false"><h1 class="ptitle" id="pTitle"></h1></div>
     <button class="pill" id="setBtn" type="button" aria-label="Bake settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M12 4h2M2 12h2M7 12h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.5" cy="4" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="12" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="setSum" hidden></span></button>
   </div>
   <main class="wrap app">
@@ -1002,6 +1003,46 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 .ythen{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.ythen p{margin:0;font-size:13px;color:var(--soft)}.ythen b{font:600 22px var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48;color:var(--ink)}
 .ythen[hidden]{display:none}
 .yay button{background:var(--act)!important;font:600 17px var(--fb)!important;min-height:58px!important}
+
+/* home: one system with the bake page */
+#home{padding-bottom:40px}
+#home .hh{margin-bottom:4px}
+#home #hello{font-size:30px!important}
+.hcard{position:relative;display:block;margin-top:calc(52.93% + 30px);padding:calc(7.2% + 16px) 24px 20px;background:#fff;border:2px solid #1B2145;border-radius:24px;color:var(--ink);text-decoration:none}
+.hcard .bzpose{display:block}
+.hcard.bzwaitc{margin-top:calc(31% + 22px)}.hcard.bzcc{margin-top:calc(36% + 22px)}.hcard.bzdc{margin-top:calc(55.5% + 22px)}.hcard.bzec{margin-top:calc(29.6% + 22px)}
+.hlab{display:block;font:600 12.5px var(--fb);color:var(--soft);letter-spacing:0}
+.hcard.due .hlab{color:var(--act)}
+.hlab::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--act);vertical-align:1px;animation:bzPulse 2s ease-out infinite}
+.hname{display:flex;align-items:center;gap:8px;margin-top:10px;font:500 14px var(--fb);color:var(--soft)}
+.htitle{margin:2px 0 0;font-family:var(--fh);font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.015em;color:var(--ink)}
+.hcard .cd{margin-top:16px}
+.hcard .cdn{font-size:80px}
+.hcard .cdu{font-size:23px}
+.hback{margin:10px 0 0;font-size:14.5px;color:var(--soft)}.hback b{font-weight:600;color:var(--ink)}
+.hlate{margin:8px 0 0;font:600 15px var(--fb);color:var(--act)}
+.hopen{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid #EEE8E1;font:600 14.5px var(--fb);color:#1B2145}
+.hopen b{font-size:20px;line-height:1}
+.hrow{display:grid;grid-template-columns:10px minmax(0,1fr) auto 12px;gap:12px;align-items:center;margin-top:10px;padding:14px 16px;background:#fff;border:1.5px solid #1B2145;border-radius:18px;color:var(--ink);text-decoration:none}
+.hrow:first-child{margin-top:0}
+.hcard+.hrow{margin-top:14px}
+.hdot{width:10px;height:10px;border-radius:50%;background:#E7E1D6}
+.hrow[data-st=sage] .hdot{background:#B9C9A8}.hrow[data-st=sky] .hdot{background:#A9C2D4}.hrow[data-st=peach] .hdot{background:#EDB89A}.hrow[data-st=oat] .hdot{background:#D9CDB8}
+.hrow div:nth-child(2) b{display:block;font:700 16px/1.2 var(--fh);color:var(--ink)}
+.hrow div:nth-child(2) span{display:block;font-size:13.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .hr{text-align:right}.hrow .hr b{display:block;font:700 16px/1.2 var(--fh);color:var(--ink)}.hrow .hr b.late{color:var(--act)}.hrow .hr span{font-size:12.5px;color:var(--soft)}
+.hchev{font-style:normal;font-size:20px;color:#1B2145}
+#home .addrow{margin-top:14px}
+#home #cards{display:block!important}#home #cards>*+*{margin-top:10px}#home #cards>.hrow:first-child{margin-top:0}
+#home .addb{width:100%;border:1.5px solid #1B2145!important;border-style:solid!important;color:#1B2145!important;font-weight:600;font-size:15px}
+#home .bbcard{margin-top:26px;padding:18px 20px;border-radius:18px;background:transparent;border:1.5px solid var(--field3);box-shadow:none}
+#home .bbcard b{font-size:20px;margin:10px 0 4px}
+#home .bbcard i{font-size:14px}
+#home .bbcard .bbgo{margin-top:10px;min-height:0;padding:0;background:none;color:#1B2145;font-size:14px}
+#home .bbcard .bbtag{background:var(--field2)}
+#home .comm{background:#fff;border:1.5px solid #1B2145;box-shadow:none}
+.mark{height:48px}
+@media (prefers-reduced-motion:reduce){.hlab::before{animation:none}}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1636,12 +1677,24 @@ function renderHome(){
   $('hSub').hidden=!$('bakeNow').hidden;$('hSub').textContent=nl?'':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
   $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');
   renderInvite();$('kitBtn').hidden=kitKnown();$('kitLink').hidden=!kitKnown();const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
-  $('cards').innerHTML=live.map(p=>{const s=status(p),l=look(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
-    if(p.type!=='loaf')return `<a class="srow" href="#p-${esc(p.id)}"><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div><div><span class="pct">${esc(p.name)}</span><span class="pcs">${esc(s.line)}</span></div><div class="pcr"><b>${s.b}</b><span class="${s.late?'late':''}">${s.s}</span></div></a>`;
-    const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,pr=go?Math.min(1,Math.max(0,(now-p.at)/Math.max(1,nx.time-p.at))):0;
-    const step=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():''),m=(nx.time-now)/6e4;
-    return `<a class="hero" href="#p-${esc(p.id)}"><div class="hx"><div><span class="lv${go?'':' idle'}">${dueN?'Time to do this':go?'Baking now':p.startAt&&p.startAt>now?'Planned':'Ready to start'}</span><span class="pct">${esc(p.name)}</span>${own}</div><div class="th">${plate(l.ph,l.rise,0,false,0,l.covered)}</div></div>
-      <div class="hn"><div><span>${dueN?'Now':'Next'}</span><b>${esc(step)}</b></div>${go?`<em><b class="${dueN?'':'ok'}">${dueN?(m<-1?dur(m)+' late':'Now'):dur(m)}</b><span>${dueN?'':'at '+fmt(nx.time)}</span></em>`:p.startAt&&p.startAt>now?`<em><b class="ok">${fmt(nx.time)}</b></em>`:''}</div>${go&&!dueN?`<span class="bar"><i style="width:${Math.round(pr*100)}%"></i></span>`:''}</a>`}).join('');
+  {const firstL=live.find(p=>p.type==='loaf');
+  $('cards').innerHTML=live.map(p=>{const s=status(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
+    if(p!==firstL){const loaf=p.type==='loaf';let st=s.line,b=s.b,sm=s.s,late=s.late;
+      if(loaf){const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;st=(dueN?'Now: ':'Next: ')+nx.t;b=dueN?(m<-1?dur(-m)+' late':'Now'):fmt(nx.time);sm=dueN?'':go?'in '+dur(m):'';late=dueN}
+      return `<a class="hrow" href="#p-${esc(p.id)}" data-st="${stageOf(p,plan(p).nx)}"><i class="hdot"></i><div><b>${esc(loaf?p.name:Sname())}</b><span>${esc(st)}</span></div><div class="hr"><b class="${late?'late':''}">${esc(b)}</b><span>${esc(sm)}</span></div><i class="hchev">›</i></a>`}
+    const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;
+    const step=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');
+    const PREPID=['mix','salt','f1','f2','f3','wake','pre','shape'];
+    const hasChk=dueN&&['pre','bake','mix','cut'].includes(nx.id);
+    const pose=(nx.id==='cut'||nx.id==='cool'&&dueN)?'bze':hasChk?'bzc':dueN&&PREPID.includes(nx.id)?'bzd':'bzwait';
+    const fig=pose==='bze'?`<div class="bzfig"><img src="/img/bazza-eager-loaf.png" alt=""><img class="him" src="/img/bazza-eager-him.png" alt=""></div>`:pose==='bzc'?`<div class="bzfig"><img src="/img/bazza-check.webp" alt=""></div>`:pose==='bzd'?`<div class="bzfig"><img src="/img/bazza-do.webp" alt=""></div>`:`<div class="bzfig"><img src="/img/bazza-wait.png" alt=""><svg class="wch" viewBox="0 0 1000 415"><line class="mh" x1="781" y1="334" x2="781" y2="320"/><line class="hh" x1="781" y1="334" x2="790" y2="330"/><circle cx="781" cy="334" r="3.2"/></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div>`;
+    let lock='';
+    if(go&&!dueN){let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=String(h);u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
+      lock=`<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}<br>left</span></div><p class="hback">Back at <b>${fmt(nx.time)}</b></p>`}
+    else if(dueN&&m<-1)lock=`<p class="hlate">${dur(-m)} late</p>`;
+    else if(!go)lock=`<p class="hback">${p.startAt&&p.startAt>now?'Starts at <b>'+fmt(nx.time)+'</b>':'Ready when you are'}</p>`;
+    return `<a class="hcard ${pose}c${dueN?' due':''}" href="#p-${esc(p.id)}" data-st="${stageOf(p,nx)}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div>
+      <span class="hlab">${dueN?'Do this now':go?'Right now':'Up next'}</span><span class="hname">${esc(p.name)}${own}</span><h2 class="htitle">${esc(step)}</h2>${lock}<span class="hopen">Open the bake <b>›</b></span></a>`}).join('');}
   $('recent').hidden=!done.length;
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
   const OUT={great:'Great',good:'Good',failed:"Didn't work out"};
