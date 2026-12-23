@@ -57,7 +57,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes yHd{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 
 /* waiting: Bazza flopped on the card, steam rising */
-.bzwait{display:none;position:absolute;z-index:3;left:6%;width:88%;bottom:calc(100% + 2px);pointer-events:none}
+.bzpose{display:none;position:absolute;z-index:3;bottom:calc(100% + 2px);pointer-events:none;animation:bzRise .55s cubic-bezier(.3,1.25,.6,1) both}
+.bzwait{left:6%;width:88%}.bzc{left:20%;width:59.95%}.bzd{left:15.8%;width:68.36%}
+.bzc .bzfig{margin-bottom:-9.56%!important}.bzd .bzfig{margin-bottom:-10.48%!important}
+@keyframes bzRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .bzfig{position:relative;margin-bottom:-6.219%}
 .bzfig>img{display:block;width:100%}
 .bzfig .stm{position:absolute;opacity:0;animation:bzSteam 2.8s ease-in-out infinite}
@@ -65,8 +68,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bzfig .s2{left:8.375%;top:50.121%;width:2.257%;animation-delay:1.4s}
 @keyframes bzSteam{0%{opacity:0;transform:translateY(5px) scaleY(.92)}30%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-7px) scaleY(1.06)}}
 #proj:not(.fx) .bzwait{display:block}
+#proj.fx.chk .bzc{display:block}
+#proj.fx:not(.chk) .bzd{display:block}
 #proj:not(.fx) #plate{display:none}
-#proj:not(.fx) .float{border:2px solid #1B2145;box-shadow:none;margin-top:calc(31.069% + 14px);border-radius:24px}
+#proj .float{border:2px solid #1B2145!important;box-shadow:none!important;margin-top:calc(52.93% + 14px)!important;border-radius:24px!important}
 @media (prefers-reduced-motion:reduce){.bzfig .stm{animation:none;opacity:1}}
 
 /* sheets: never sit under the thumb dock; one set of tones with the rest of the app */
@@ -602,7 +607,7 @@ body.psheet-open{overflow:hidden}
     <section aria-live="polite">
       <div class="stage">
         <div class="plate" id="plate"></div>
-        <div class="float"><div class="bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div>
+        <div class="float"><div class="bzwait bzpose" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="bzpose bzc" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-check.png" alt=""></div></div><div class="bzpose bzd" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-do.png" alt=""></div></div>
           <p class="pname" id="pName"></p>
           <div class="tlx">
             <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><div class="cd" id="cd"><span class="cdn" id="cdN"></span><span class="cdu" id="cdU"></span></div><p class="cdp"><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span><p class="backat" id="backAt"></p></div></div></div>
@@ -774,7 +779,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 .toast div{flex:1;line-height:1.35}.toast b{display:block;font-weight:500}.toast span{font-size:13px;opacity:.7}
 .toast button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:var(--ink);font-weight:500;font-size:13px}
 </style>
-<div class="yay" id="yay" hidden><p class="yb">Bazza Bakes</p><div class="ystage"><div class="yhero"><svg class="yhd" viewBox="10 140 370 332" role="img" aria-label="You baked that!"><defs><path id="yA1" d="M5,252.5 A320,320 0 0 1 385,252.5"/><path id="yA2" d="M5,318.2 A270,270 0 0 1 385,318.2"/></defs><text text-anchor="middle"><textPath href="#yA1" startOffset="50%"><tspan>Y</tspan><tspan dx="-1.5">O</tspan><tspan dx="-0.5">U</tspan><tspan dx="1"> </tspan><tspan>B</tspan><tspan>A</tspan><tspan dx="1.5">K</tspan><tspan dx="2">E</tspan><tspan dx="-1">D</tspan></textPath></text><text text-anchor="middle"><textPath href="#yA2" startOffset="50%"><tspan>T</tspan><tspan dx="-1">H</tspan><tspan dx="1">A</tspan><tspan dx="-2.5">T</tspan><tspan dx="-1">!</tspan></textPath></text></svg><img src="/img/bazza-cheer-torso-oat.png" alt=""></div><div class="ycard"><h3>Bread’s out</h3><div class="yrows" id="yRows"></div></div></div><button type="button" id="yayGo">Nice</button></div>
+<div class="yay" id="yay" hidden><p class="yb" id="yName">Bazza Bakes</p><div class="ystage"><div class="yhero"><svg class="yhd" viewBox="10 140 370 332" role="img" aria-label="You baked that!"><defs><path id="yA1" d="M5,252.5 A320,320 0 0 1 385,252.5"/><path id="yA2" d="M5,318.2 A270,270 0 0 1 385,318.2"/></defs><text text-anchor="middle"><textPath href="#yA1" startOffset="50%"><tspan>Y</tspan><tspan dx="-1.5">O</tspan><tspan dx="-0.5">U</tspan><tspan dx="1"> </tspan><tspan>B</tspan><tspan>A</tspan><tspan dx="1.5">K</tspan><tspan dx="2">E</tspan><tspan dx="-1">D</tspan></textPath></text><text text-anchor="middle"><textPath href="#yA2" startOffset="50%"><tspan>T</tspan><tspan dx="-1">H</tspan><tspan dx="1">A</tspan><tspan dx="-2.5">T</tspan><tspan dx="-1">!</tspan></textPath></text></svg><img id="yImg" src="/img/bazza-cheer-oat.png" alt=""></div><div class="ycard"><span class="lab">Bread's out</span><h3>Cooling</h3><div class="ycd"><span class="cdn">3</span><span class="cdu">hrs to<br>cool</span></div><p class="ysub" id="ySub"></p><div class="ythen" id="yThen" hidden><p>Then</p><b id="yThenT"></b></div></div></div><button type="button" id="yayGo">Back to the bake</button></div>
 <div class="toast" id="toast" role="alert" hidden><img src="/apple-touch-icon.png" alt=""><div><b id="tT"></b><span id="tS"></span></div><button type="button" id="tGo">Open</button></div>
 <button class="fab" id="fab" type="button" hidden>Done</button>
 <style>
@@ -926,7 +931,7 @@ body:not(.inproj){background:var(--field)}
 /* waiting: no rail, one left edge, the countdown leads */
 #proj:not(.fx) .tlr{grid-template-columns:minmax(0,1fr);gap:0}
 #proj:not(.fx) .tlr>i,#proj:not(.fx) .tlr::after,#proj:not(.fx) .tlr::before{display:none!important}
-#proj:not(.fx) .float{padding:calc(5.5% + 16px) 24px 22px}
+#proj .float{padding:calc(7.2% + 16px) 24px 22px!important}
 #nowBox>div{display:flex;flex-direction:column}
 #nowBox .lab{order:1}#nowH{order:2}#nowLeft{order:3}#nowT{order:4}#where{order:5}#nowBox>div>*:not(.lab):not(#nowH):not(#nowLeft):not(#nowT):not(#where){order:6}
 #proj:not(.fx) #nowLeft{background:none!important;box-shadow:none!important;padding:0!important;margin:12px 0 0!important}
@@ -970,6 +975,23 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 #dkPlan,#dkSet{display:none!important}
 #dock .pri{min-height:58px;font-size:17px}
 .crumb #setBtn{visibility:visible!important}
+
+#nowBox .lab::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--act);vertical-align:1px;animation:bzPulse 2s ease-out infinite}
+@keyframes bzPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--act) 50%,transparent)}70%{box-shadow:0 0 0 7px color-mix(in srgb,var(--act) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){#nowBox .lab::before{animation:none}.bzpose{animation:none}}
+/* celebration, rebuilt from the system parts */
+.yay{background:var(--field,#F5F1EB)!important}
+.yay .yb{text-align:center;font:600 22px var(--fh)!important;font-variation-settings:'SOFT' 100,'opsz' 48;color:var(--ink);margin:6px 0 0!important}
+.yay .yhero{width:min(86%,316px,40vh)!important}
+.ycard{padding:22px 24px!important;border-radius:24px!important}
+.ycard .lab{display:block;font-size:13px;font-weight:600;color:var(--act)}
+.ycard .lab::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--act);vertical-align:1px;animation:bzPulse 2s ease-out infinite}
+.ycard h3{all:unset;display:block;font:600 26px var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48;color:var(--ink);margin-top:2px}
+.ycd{display:flex;align-items:flex-end;gap:10px;margin-top:12px}
+.ysub{margin:12px 0 0;font-size:14.5px;color:var(--soft)}.ysub b{color:var(--ink);font-weight:600}
+.ythen{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.ythen p{margin:0;font-size:13px;color:var(--soft)}.ythen b{font:600 22px var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48;color:var(--ink)}
+.ythen[hidden]{display:none}
+.yay button{background:var(--act)!important;font:600 17px var(--fb)!important;min-height:58px!important}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1674,7 +1696,7 @@ function renderProj(p){
   const fs=due&&!fxOff[p.id+nx.id]?focusSteps(p,nx):null;if(nx&&['off','cut'].includes(nx.id)&&!due)$('later').hidden=true;$('fxOn').hidden=!(due&&fxOff[p.id+nx.id]);
   const rd=fs&&isL&&!FCHK[nx.id]&&READY[nx.id]&&!(nx.id==='bake'&&(fr||p.route==='chill'))?READY[nx.id]:null;
   const fc=fs&&(FCHK[nx.id]?FCHK[nx.id]():rd?{t:$('nTitle').textContent,h:rd.h,l:p.bulkCut?rd.l.map(x=>x.replace('75%','50%')):rd.l,x:p.bulkCut?rd.x.replace('Go by the dough, not the clock.','The long fridge proof finishes the rise, so 50% is enough.'):rd.x}:null);
-  $('proj').classList.toggle('fx',!!fs);$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
+  $('proj').classList.toggle('fx',!!fs);$('proj').classList.toggle('chk',!!fc);$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
   if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
   const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;$('fCue').textContent=cue||'';
@@ -1840,8 +1862,9 @@ function fullPlanText(p){try{if(!p||p.type!=='loaf')return null;const r=plan(p).
  const sec=$('recFold')&&$('recFold').closest('section'),pn=$('planS')&&$('planS').querySelector('.pn');if(sec&&pn){const eb=$('editBtn');if(eb){const w=document.createElement('p');w.className='psedit';w.appendChild(eb);pn.appendChild(w)}pn.appendChild(sec)}}
 $('fullPlan').onclick=()=>openPlan();
 function yay(){let p={};try{p=(cur&&byId(cur))||{}}catch(e){}const n=p.loaves||1,t=(p.log&&p.log.off)||Date.now(),f=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  const r=[['Loaf',esc(p.name||'Your loaf')],['Out of the oven',f(t)],['Cut it from',f(t+180*M)]];if(n>1)r.push(['Next','Loaf 2, tomorrow']);
-  $('yRows').innerHTML=r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');$('yay').hidden=false}
+  const st=document.body.dataset.stage||'oat';$('yImg').src='/img/bazza-cheer-'+(['oat','sage','sky','peach'].includes(st)?st:'oat')+'.png';
+  $('yName').textContent=p.name||'Bazza Bakes';$('ySub').innerHTML='On a rack, uncovered. <b>Cut it at '+f(t+180*M)+'.</b>';
+  $('yThen').hidden=!(n>1);$('yThenT').textContent='Loaf 2 into the oven';$('yay').hidden=false}
 $('yayGo').onclick=()=>{$('yay').hidden=true};if(new URLSearchParams(location.search).get('demo')==='cheer')setTimeout(yay,600);
 function markDone(t){
   const p=byId(cur);if(!p)return;const {nx}=plan(p);
