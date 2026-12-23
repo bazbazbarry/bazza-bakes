@@ -1757,7 +1757,7 @@ function draw(rows,p){
 const ro=new ResizeObserver(()=>{const p=cur&&byId(cur);if(p&&p.type==='loaf')draw(plan(p).rows,p)});ro.observe(track);
 
 /* ---------- actions ---------- */
-function yay(){const p=byId(cur)||{},n=p.loaves||1,t=(p.log&&p.log.off)||Date.now(),f=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+function yay(){let p={};try{p=(cur&&byId(cur))||{}}catch(e){}const n=p.loaves||1,t=(p.log&&p.log.off)||Date.now(),f=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const r=[['Loaf',esc(p.name||'Your loaf')],['Out of the oven',f(t)],['Cut it from',f(t+180*M)]];if(n>1)r.push(['Next','Loaf 2, tomorrow']);
   $('yRows').innerHTML=r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');$('yay').hidden=false}
 $('yayGo').onclick=()=>{$('yay').hidden=true};if(new URLSearchParams(location.search).get('demo')==='cheer')setTimeout(yay,600);
