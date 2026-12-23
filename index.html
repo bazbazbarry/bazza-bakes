@@ -105,7 +105,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 .nosplash .splash{display:none}
 @keyframes juggle{0%{transform:rotate(-7deg) translateY(4px)}22%{transform:rotate(6deg) translateY(-8px)}44%{transform:rotate(-5deg) translateY(0)}64%{transform:rotate(3.5deg) translateY(-4px)}82%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}
 </style>
-<div class="splash" id="splash" aria-hidden="true"><img src="/baz.png?v=9" alt=""><p class="word">Bazza Bakes</p></div>
+<div class="splash" id="splash" aria-hidden="true"><img src="/baz.png?v=10" alt=""><p class="word">Bazza Bakes</p></div>
 
 <style>
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:12px}
@@ -127,7 +127,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 </style>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#"><img class="mark" src="/baz.png?v=9" alt="" draggable="false"><span class="bt"><small>Bazza Bakes</small><span id="kTitle">Your kitchen</span></span></a>
+    <a class="brand" href="#"><img class="mark" src="/baz.png?v=10" alt="" draggable="false"><span class="bt"><small>Bazza Bakes</small><span id="kTitle">Your kitchen</span></span></a>
     <div class="rt">
       <p class="sync" id="sync"></p>
       <button class="pill" id="meBtn" type="button" aria-label="Who's baking"><span class="av" id="meAv">B</span><span id="meName">Baz</span></button>
@@ -239,7 +239,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 #kTitle.long{font-size:clamp(20px,5.6vw,26px)}
 </style>
 <main id="start" class="wrap start" hidden>
-  <img src="/baz.png?v=9" alt="">
+  <img src="/baz.png?v=10" alt="">
   <p class="ey">Bazza Bakes</p>
   <h1>Welcome in</h1>
   <p class="lede">Plan every loaf from feeding the starter to the first slice, with timings that follow your kitchen and alerts when each step is due.</p>
@@ -289,7 +289,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
   <button class="kitrow" id="kitBtn" type="button"><span class="kic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-2 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#1f3a5f" stroke-width="1.8"/><path d="M11 15c1 1 2 1 3 0s2-1 3 0" fill="none" stroke="#cf2a27" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Your kit</b><i id="kitN">What helps at each stage</i></span><span class="chev">›</span></button>
   <button class="bbcard" type="button" data-about="bb"><span class="bbtag">Coming soon</span><b>Breaking Bread</b><i>One free loaf a month, baked for a friend who deserves it.</i><span class="bbgo">Be a bread breaker ›</span><svg class="bbic" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14c0-5 4.5-8 10-8s10 3 10 8-4.5 8-10 8S4 19 4 14z" fill="none" stroke="#f8e6d2" stroke-width="1.4"/><path d="M10 11l3 3M15 10l3 3M11 16l3 3" stroke="#f8e6d2" stroke-width="1.4" stroke-linecap="round"/><path d="M19 4l1.5 2.5M23 6l-2 1.8" stroke="#cf2a27" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   <div class="foot"><button class="alink" type="button" id="kitLink" hidden>Your kit</button><button class="alink" type="button" data-about>Who the hell is Bazza?</button></div>
-  <button class="bakedcard" id="bakedCard" type="button" hidden><img src="/baz.png?v=9" alt=""><span><small>Bazza Bakes</small><b id="bakedT">Baked 2026</b><i>Your year in sourdough. Tap to see it.</i></span></button>
+  <button class="bakedcard" id="bakedCard" type="button" hidden><img src="/baz.png?v=10" alt=""><span><small>Bazza Bakes</small><b id="bakedT">Baked 2026</b><i>Your year in sourdough. Tap to see it.</i></span></button>
   <section class="recent" id="recent" hidden><h2>Recent bakes</h2><div id="recentList"></div></section>
   <section class="comm" id="comm" hidden>
     <div class="ctop"><h2>Community</h2><div class="ctabs" id="cTabs"><button type="button" data-c="now" aria-pressed="true">Baking now</button><button type="button" data-c="all" aria-pressed="false">All kitchens</button></div></div>
@@ -610,7 +610,7 @@ body.psheet-open{overflow:hidden}
 </style>
 <div id="proj" hidden>
   <div class="wrap crumb">
-    <button class="back" id="back" type="button" aria-label="All bakes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptw"><img class="pmark" src="/baz.png?v=9" alt="" draggable="false"><h1 class="ptitle" id="pTitle"></h1></div>
+    <button class="back" id="back" type="button" aria-label="All bakes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptw"><img class="pmark" src="/baz.png?v=10" alt="" draggable="false"><h1 class="ptitle" id="pTitle"></h1></div>
     <button class="pill" id="setBtn" type="button" aria-label="Bake settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M12 4h2M2 12h2M7 12h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.5" cy="4" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="12" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="setSum" hidden></span></button>
   </div>
   <main class="wrap app">
@@ -1006,7 +1006,7 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
   <div class="ax"><button class="x" id="aboutX" type="button" aria-label="Close">×</button></div>
-  <img src="/baz.png?v=9" alt="Bazza, drawn juggling loaves">
+  <img src="/baz.png?v=10" alt="Bazza, drawn juggling loaves">
   <p class="ey">About Bazza Bakes</p>
   <h1>Who the hell is Bazza?</h1>
   <p>Fair question. Is he even a real baker?</p>
@@ -2376,7 +2376,7 @@ function tick(el,n){const reduce=matchMedia('(prefers-reduced-motion: reduce)').
 function wrShow(i){
   wrI=Math.max(0,Math.min(wrS.length-1,i));const x=wrS[wrI],el=$('wrSlide');
   $('wrBars').innerHTML=wrS.map((_,k)=>`<i class="${k<wrI?'on':k===wrI?'now':''}"><b></b></i>`).join('');
-  el.innerHTML=x.intro?`<img class="baz" src="/baz.png?v=9" alt=""><p class="h">${esc(x.h)}</p><p class="t">${esc(x.t)}</p>`
+  el.innerHTML=x.intro?`<img class="baz" src="/baz.png?v=10" alt=""><p class="h">${esc(x.h)}</p><p class="t">${esc(x.t)}</p>`
     :`<p class="k">${esc(x.k)}</p>`+(x.n!=null?`<p class="n" id="wrN">0</p>`:`<p class="h">${esc(x.h)}</p>`)+(x.t?`<p class="t">${esc(x.t)}</p>`:'')+
      (x.chips?`<div class="chips">${x.chips.map((c,k)=>`<span class="${c[2]?'bad':''}" style="animation-delay:${.35+k*.08}s"><b>${c[0]}</b>${esc(c[1])}</span>`).join('')}</div>`:'');
   if(x.n!=null)setTimeout(()=>{const n=$('wrN');if(n)tick(n,x.n)},200);
