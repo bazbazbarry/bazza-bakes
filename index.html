@@ -1118,6 +1118,35 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 #home .recent h2.fold2,#home .comm h2.fold2{font:600 15px var(--fb)!important;color:#1B2145!important}
 #home .addrow{margin-top:0}
 #home .addb{padding:15px 2px!important}
+
+/* starter tile: the jar stands on the tile edge, like Bazza on the main card */
+.stile{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:12px;align-items:center;margin-top:112px;padding:16px 18px;background:#fff;border:2px solid #1B2145;border-radius:20px;color:var(--ink);text-decoration:none}
+.stile.act{margin-top:140px}
+.sjar{position:absolute;left:18px;bottom:calc(100% - 3px);height:96px;width:auto;pointer-events:none}
+.stile.act .sjar{height:124px}
+.stx b{display:block;margin-top:4px;font:700 20px/1.15 var(--fh);color:var(--ink)}
+.stx span:last-child{display:block;margin-top:2px;font-size:13.5px;color:var(--soft)}
+.stile .hr{text-align:right}.stile .hr b{display:block;font:700 17px/1.2 var(--fh)}.stile .hr b.late{color:var(--act)}.stile .hr span{font-size:12.5px;color:var(--soft)}
+#home #cards>.stile{margin-top:112px!important}#home #cards>.stile.act{margin-top:140px!important}
+#home #cards>.stile+.hrow{border-top:0;margin-top:14px!important}
+
+/* B: one card = your kitchen now. Main action, then the starter strip */
+.hcard{display:block;padding:0;overflow:visible}
+.hcard .hmain{display:block;padding:calc(7.2% + 16px) 24px 22px;color:inherit;text-decoration:none}
+.hcard .hopen{display:none}
+.hbtn{display:flex;justify-content:center;align-items:center;width:100%;box-sizing:border-box;margin-top:20px;min-height:52px;border-radius:999px;font:600 16px var(--fb);border:0}
+.hbtn.red{background:var(--act);color:var(--actink)}
+.hbtn.line{background:none;border:1.5px solid #1B2145;color:#1B2145}
+.sstrip{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 24px;padding:14px 0 16px;border-top:1px solid #EEE8E1;color:var(--ink);text-decoration:none}
+.sstrip img{height:46px;justify-self:center}
+.sstrip b{display:block;font:700 16px/1.2 var(--fh);color:var(--ink)}
+.sstrip div span{display:block;font-size:13px;color:var(--soft)}
+.sstrip .sr{text-align:right}.sstrip .sr span{font-size:12.5px}.sstrip .sr b{font:700 15px/1.2 var(--fh)}.sstrip .sr b.late{color:var(--act)}
+#bakeNow{display:none!important}
+
+.hcard .cd{display:flex!important;align-items:flex-end;gap:10px}
+.hcard .cdu{display:block}
+.hback b{white-space:nowrap}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1753,8 +1782,16 @@ function renderHome(){
   $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');if(live.some(p=>p.type==='loaf'&&plan(p).i<0))$('newLoaf').hidden=true;
   renderInvite();$('kitBtn').hidden=kitKnown();$('kitLink').hidden=!kitKnown();const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
   {const firstL=live.find(p=>p.type==='loaf');
-  $('cards').innerHTML=live.map(p=>{const s=status(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
-    if(p!==firstL){const loaf=p.type==='loaf';let st=s.line,b=s.b,sm=s.s,late=s.late;
+  const stP=live.find(p=>p.type==='starter');
+  const ord=[firstL,...live.filter(p=>p!==firstL&&p.type!=='starter')].filter(Boolean);
+  const strip=stP?(()=>{const {nx}=plan(stP),now=Date.now(),act=nx&&nx.id==='fridge',m=nx?(nx.time-now)/6e4:0,due=!!nx&&m<=0,f=nx?fmt(nx.time):'',sp=f.lastIndexOf(' '),day=sp>0?f.slice(0,sp):'',tm=sp>0?f.slice(sp+1):f;
+     const k=act?(due?'Into the fridge':'Fridge at'):(due?'Feed due':'Next feed'),v=due?(m<-1?dur(-m)+' late':'Now'):(act?tm:(day?day.replace(/^\w/,c=>c.toUpperCase()):tm));
+     return `<a class="sstrip" href="#p-${esc(stP.id)}"><img src="/img/jar-${act?'active':'rest'}.png?v=1" alt=""><div><b>${esc(Sname())}</b><span>${act?'Rising on the counter':'Resting in the fridge'}</span></div><div class="sr"><span>${k}</span><b class="${due?'late':''}">${esc(v)}</b></div></a>`})():'';
+  const DEF=/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) loaf( \d+)?$/;
+  const bn=!$('bakeNow').hidden;$('bakeNow').hidden=true;$('bakeNow').dataset.show=bn?'1':'';
+  const bnHtml=bn?(()=>{const c=soonest();return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.png" alt=""><svg class="wch" viewBox="0 0 1000 415"><line class="mh" x1="781" y1="334" x2="781" y2="320"/><line class="hh" x1="781" y1="334" x2="790" y2="330"/><circle cx="781" cy="334" r="3.2"/></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="hmain"><span class="hlab nodot">Nothing in the oven</span><h2 class="htitle">Bake a loaf</h2><p class="hback">Start now and the bread's out <b>${esc(fmt(c.out))}</b>. It starts with a feed for ${esc(Sname())}.</p><button type="button" class="hbtn red" id="bnGo">Start</button></div>${strip}</div>`})():'';
+  $('cards').innerHTML=bnHtml+ord.map(p=>{const s=status(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
+    if(p!==firstL&&!(p===stP&&(firstL||bn))){const loaf=p.type==='loaf';let st=s.line,b=s.b,sm=s.s,late=s.late;
       if(loaf){const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;st=(dueN?'Now: ':'Next: ')+nx.t;const f=fmt(nx.time),sp=f.lastIndexOf(' ');b=dueN?(m<-1?dur(-m)+' late':'Now'):(sp>0?f.slice(sp+1):f);sm=dueN?'':(sp>0?f.slice(0,sp)+', ':'')+(go?'in '+dur(m):'');late=dueN}
       return `<a class="hrow" href="#p-${esc(p.id)}" data-st="${stageOf(p,plan(p).nx)}"><i class="hdot"></i><div><b>${esc(loaf?p.name:Sname())}${loaf?'':'<em class="htag">Your starter</em>'}</b><span>${esc(loaf?st:st.split(Sname()+' ').join(''))}</span></div><div class="hr"><b class="${late?'late':''}">${esc(b)}</b><span>${esc(sm)}</span></div><i class="hchev">›</i></a>`}
     const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;
@@ -1765,11 +1802,12 @@ function renderHome(){
     const fig=pose==='bze'?`<div class="bzfig"><img src="/img/bazza-eager-loaf.png" alt=""><img class="him" src="/img/bazza-eager-him.png" alt=""></div>`:pose==='bzc'?`<div class="bzfig"><img src="/img/bazza-check.webp" alt=""></div>`:pose==='bzd'?`<div class="bzfig"><img src="/img/bazza-do.webp" alt=""></div>`:`<div class="bzfig"><img src="/img/bazza-wait.png" alt=""><svg class="wch" viewBox="0 0 1000 415"><line class="mh" x1="781" y1="334" x2="781" y2="320"/><line class="hh" x1="781" y1="334" x2="790" y2="330"/><circle cx="781" cy="334" r="3.2"/></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div>`;
     let lock='';
     if(go&&!dueN){let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=String(h);u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
-      lock=`<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}<br>left</span></div><p class="hback">Back at <b>${fmt(nx.time)}</b></p>`}
+      lock=`<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}<br>left</span></div><p class="hback">${(f=>{const sp=f.lastIndexOf(' ');return sp>0?'Back '+esc(f.slice(0,sp))+' at <b>'+esc(f.slice(sp+1))+'</b>':'Back at <b>'+esc(f)+'</b>'})(fmt(nx.time))}</p>`}
     else if(dueN&&m<-1)lock=`<p class="hlate">${dur(-m)} late</p>`;
     else if(!go)lock=`<p class="hback">${p.startAt&&p.startAt>now?'Starts at <b>'+fmt(nx.time)+'</b>':'Ready when you are'}</p>`;
-    return `<a class="hcard ${pose}c${dueN?' due':''}" href="#p-${esc(p.id)}" data-st="${stageOf(p,nx)}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div>
-      <span class="hlab${go?'':' nodot'}">${dueN?'Do this now':go?'Right now':'Up next'}</span><span class="hname">${esc(p.name)}${own}</span><h2 class="htitle">${esc(step)}</h2>${lock}<span class="hopen">Open the bake <b>›</b></span></a>`}).join('');}
+    const cool=go?null:plan(p).rows.find(r=>r.id==='cool');const named=!DEF.test(p.name);
+    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab nodot">Ready to start</span><h2 class="htitle">${named?esc(p.name):'Your next loaf'}</h2><p class="hback">${cool&&cool.time?'Start now and the bread\'s out <b>'+esc(fmt(cool.time))+'</b>. ':''}It starts with a feed for ${esc(Sname())}.</p><span class="hbtn red">Start</span></a>${strip}</div>`}
+    return `<div class="hcard ${pose}c${dueN?' due':''}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab">${dueN?'Do this now':'Right now'}</span>${named?`<span class="hname">${esc(p.name)}${own}</span>`:own?`<span class="hname">${own}</span>`:''}<h2 class="htitle">${esc(dueN?step:((nowText(p,i,nx,p.route==='fridge')||[step])[0]||step))}</h2>${lock}<span class="hbtn ${dueN?'red':'line'}">Open the bake</span></a>${strip}</div>`}).join('');}
   $('recent').hidden=!done.length;$('rcN').textContent=done.length?'· '+done.length:'';
   const mo=new Date().getMonth();$('bakedCard').hidden=true; // design to come; preview from the You sheet$('bakedT').textContent='Baked '+(mo===0?new Date().getFullYear()-1:new Date().getFullYear());
   const OUT={great:'Great',good:'Good',failed:"Didn't work out"};
@@ -2318,6 +2356,7 @@ function soonest(){const l=blankLoaf(me||Object.keys(D.people)[0]),now=Date.now(
 $('bakeNow').onclick=()=>{const c=soonest(),l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);l.route=c.r;l.bakeAt=c.b;l.bulkCut=c.cut||0;if(c.w)l.tl=[{t:Date.now(),v:25}];act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 document.addEventListener('click',e=>{const f=e.target.closest('.fold2');if(!f)return;const sec=$(f.dataset.fold);const on=sec.classList.toggle('open');if(!on){sec.classList.remove('editing');$('rcEdit').textContent='Edit'}});
+document.addEventListener('click',e=>{if(e.target.closest('#bnGo'))$('bakeNow').onclick()});
 $('rcEdit').onclick=()=>{const on=$('recent').classList.toggle('editing');$('rcEdit').textContent=on?'Done':'Edit'};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
