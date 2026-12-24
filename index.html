@@ -1187,6 +1187,17 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 /* greeting: two lines, larger, fills the top-left */
 html body #home h1#hello{font-size:40px!important;line-height:1!important;letter-spacing:-.02em!important;font-weight:400!important;font-variation-settings:'SOFT' 100!important}
 html body #home .hh{margin:18px 0 0}
+
+.sstrip .sjw{position:relative;display:block;height:46px;justify-self:center}
+.sstrip .sjw img{display:block;height:46px}
+.sstrip .bub{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sstrip .bub circle{fill:#fff;stroke:var(--ink);stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+.sstrip .bub .b1{animation:bzBubA 9s ease-out infinite}
+.sstrip .bub .b2{animation:bzBubA 9s ease-out 3.4s infinite}
+.sstrip .bub .b3{animation:bzBubB 9s ease-out 6.1s infinite}
+@keyframes bzBubA{0%{opacity:0;transform:translateY(0) scale(.2)}6%{opacity:1}18%{opacity:1;transform:translateY(-14px) scale(1)}26%{opacity:1;transform:translateY(-18px) scale(1)}29%{opacity:0;transform:translateY(-19px) scale(1.35)}100%{opacity:0}}
+@keyframes bzBubB{0%{opacity:0;transform:scale(.2)}8%{opacity:1;transform:scale(1)}20%{opacity:1;transform:scale(1.1)}23%{opacity:0;transform:scale(1.5)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sstrip .bub{display:none}}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
@@ -1826,7 +1837,7 @@ function renderHome(){
   const ord=[firstL,...live.filter(p=>p!==firstL&&p.type!=='starter')].filter(Boolean);
   const strip=stP?(()=>{const {nx}=plan(stP),now=Date.now(),act=nx&&nx.id==='fridge',m=nx?(nx.time-now)/6e4:0,due=!!nx&&m<=0,f=nx?fmt(nx.time):'',sp=f.lastIndexOf(' '),day=sp>0?f.slice(0,sp):'',tm=sp>0?f.slice(sp+1):f;
      const k=act?(due?'Into the fridge':'Fridge at'):(due?'Feed due':'Next feed'),v=due?(m<-1?dur(-m)+' late':'Now'):(act?tm:(day?day.replace(/^\w/,c=>c.toUpperCase()):tm));
-     return `<a class="sstrip" href="#p-${esc(stP.id)}"><img src="/img/jar-${act?'active':'rest'}.png?v=1" alt=""><div><b>${esc(Sname())}</b><span>${act?'Rising on the counter':'Resting in the fridge'}</span></div><div class="sr"><span>${k}</span><b class="${due?'late':''}">${esc(v)}</b></div><i class="hchev">›</i></a>`})():'';
+     return `<a class="sstrip" href="#p-${esc(stP.id)}"><span class="sjw"><img src="/img/jar-${act?'active':'rest'}.png?v=1" alt="">${act?'<svg class="bub" viewBox="0 0 209 339" aria-hidden="true"><circle class="b1" cx="78" cy="250" r="8"/><circle class="b2" cx="150" cy="314" r="6.5"/><circle class="b3" cx="118" cy="197" r="9"/></svg>':''}</span><div><b>${esc(Sname())}</b><span>${act?'Rising on the counter':'Resting in the fridge'}</span></div><div class="sr"><span>${k}</span><b class="${due?'late':''}">${esc(v)}</b></div><i class="hchev">›</i></a>`})():'';
   const DEF=/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) loaf( \d+)?$/;
   const bn=!$('bakeNow').hidden;$('bakeNow').hidden=true;$('bakeNow').dataset.show=bn?'1':'';
   const bnHtml=bn?(()=>{const c=soonest();return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait.webp?v=5" data-still="/img/bazza-wait.png" alt=""><svg class="wch" viewBox="0 0 1000 415"><line class="mh" x1="781" y1="334" x2="781" y2="320"/><line class="hh" x1="781" y1="334" x2="790" y2="330"/><circle cx="781" cy="334" r="3.2"/></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="hmain"><span class="hlab nodot">Nothing in the oven</span><h2 class="htitle">Bake a loaf</h2><p class="hback">Start now and the bread's out <b>${esc(fmt(c.out))}</b>. It starts with a feed for ${esc(Sname())}.</p><button type="button" class="hbtn red" id="bnGo">Start</button></div>${strip}</div>`})():'';
