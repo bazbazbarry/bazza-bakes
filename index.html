@@ -39,14 +39,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .yay[hidden]{display:none}
 .yay:not([hidden]){animation:yFade .25s ease-out both}
 .yay button{animation:yFade .4s 1s ease-out both}
-.yay .yb{margin:0 4px;font:900 20px var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48}
+.yay .yb{margin:0 4px;font:900 20px var(--fh);font-variation-settings:'SOFT' 100}
 .ystage{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center}
 .yhero{position:relative;width:min(100%,370px,48vh);margin:0 auto;aspect-ratio:370/332;clip-path:inset(-60% -60% 0 -60%)}
 .yhd{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:yHd .5s .72s cubic-bezier(.34,1.35,.64,1) both;transform-origin:50% 40%}
 .yhd text{font-family:var(--fh);font-weight:900;font-variation-settings:'SOFT' 100,'opsz' 144;font-size:56px;letter-spacing:-.04em;fill:#1B2145;text-transform:uppercase}
 .yhero img{position:absolute;z-index:1;left:7.3%;top:22.3%;width:85.4%;animation:yUp .62s .42s cubic-bezier(.34,1.25,.64,1) both}
 .ycard{position:relative;z-index:2;background:#fff;border:2px solid #1B2145;border-radius:22px;overflow:hidden;animation:yCard .55s .14s cubic-bezier(.22,1,.36,1) both}
-.ycard h3{margin:0;padding:14px;text-align:center;background:#CFDEC3;border-bottom:2px solid #1B2145;font:900 22px var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48}
+.ycard h3{margin:0;padding:14px;text-align:center;background:#CFDEC3;border-bottom:2px solid #1B2145;font:900 22px var(--fh);font-variation-settings:'SOFT' 100}
 .yrows div{display:flex;padding:13px 18px;font-size:14px;color:#22201C}.yrows div+div{border-top:1px solid #ECE6DD}
 .yrows span{width:46%;color:#6B625A}.yrows b{font-weight:600}
 .yay button{margin-top:22px;border:0;border-radius:999px;background:#1B2145;color:#fff;font:600 16px var(--fb);min-height:56px;width:100%}
@@ -865,7 +865,7 @@ body[data-stage=sky]{--field:#E8F0F5;--field2:#DAE6EE;--field3:#CCDCE6;--onf:#16
 body[data-stage=peach]{--field:#FCEBE0;--field2:#F7DDCC;--field3:#F2D0BA;--onf:#231915;--onf2:#8E7062;--ink:#231915;--soft:#8E7062}
 body{--wash:color-mix(in srgb,var(--field) 55%,#fff)}
 body{font-family:var(--fb);font-size:15px;letter-spacing:-.005em}
-h1,h2,h3,.hl,.ptitle,.pl b,.phd h3,#hello,.hero h3,.hero b,.mono,.stm,.pl time,.pbo input,.left b,.big,.bbcard b,.bar .brand,.hero .pct,.srow b{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48}
+h1,h2,h3,.hl,.ptitle,.pl b,.phd h3,#hello,.hero h3,.hero b,.mono,.stm,.pl time,.pbo input,.left b,.big,.bbcard b,.bar .brand,.hero .pct,.srow b{font-family:var(--fh);font-variation-settings:'SOFT' 100}
 .hero .pct{font-weight:600}
 .hl,.ptitle,#hello,.ch h2,.fold>summary,.bbcard b,.phd h3{font-weight:600!important}
 .pl b,.stm,.pl time{font-family:var(--fb);font-variation-settings:normal}
@@ -950,7 +950,7 @@ body:not(.inproj){background:var(--field)}
 #nowLeft .cd[hidden]{display:none}
 .cdn{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-weight:900;font-size:96px;line-height:.8;letter-spacing:-.02em;color:#1B2145;margin-left:-.03em}
 .cdn span.k11{margin-right:.03em}
-.cdu{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48;font-weight:700;font-size:27px;line-height:.92;color:#1B2145;padding-bottom:2px}
+.cdu{font-family:var(--fh);font-variation-settings:'SOFT' 100;font-weight:700;font-size:27px;line-height:.92;color:#1B2145;padding-bottom:2px}
 #nowLeft:not(.due) .cdp{display:none}
 #nowLeft .bar{display:block;height:6px;margin-top:14px;border-radius:3px;background:var(--field2)}
 #nowLeft .bar i{display:block;width:0;height:100%;margin:0;border-radius:3px;background:var(--act);box-shadow:none}
@@ -992,15 +992,15 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 @media (prefers-reduced-motion:reduce){#nowBox .lab::before{animation:none}.bzpose{animation:none}}
 /* celebration, rebuilt from the system parts */
 .yay{background:var(--field,#F5F1EB)!important}
-.yay .yb{text-align:center;font:600 22px var(--fh)!important;font-variation-settings:'SOFT' 100,'opsz' 48;color:var(--ink);margin:6px 0 0!important}
+.yay .yb{text-align:center;font:600 22px var(--fh)!important;font-variation-settings:'SOFT' 100;color:var(--ink);margin:6px 0 0!important}
 .yay .yhero{width:min(86%,316px,40vh)!important}
 .ycard{padding:22px 24px!important;border-radius:24px!important}
 .ycard .lab{display:block;font-size:13px;font-weight:600;color:var(--act)}
 .ycard .lab::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--act);vertical-align:1px;animation:bzPulse 2s ease-out infinite}
-.ycard h3{all:unset;display:block;font:600 26px var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48;color:var(--ink);margin-top:2px}
+.ycard h3{all:unset;display:block;font:600 26px var(--fh);font-variation-settings:'SOFT' 100;color:var(--ink);margin-top:2px}
 .ycd{display:flex;align-items:flex-end;gap:10px;margin-top:12px}
 .ysub{margin:12px 0 0;font-size:14.5px;color:var(--soft)}.ysub b{color:var(--ink);font-weight:600}
-.ythen{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.ythen p{margin:0;font-size:13px;color:var(--soft)}.ythen b{font:600 22px var(--fh);font-variation-settings:'SOFT' 100,'opsz' 48;color:var(--ink)}
+.ythen{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.ythen p{margin:0;font-size:13px;color:var(--soft)}.ythen b{font:600 22px var(--fh);font-variation-settings:'SOFT' 100;color:var(--ink)}
 .ythen[hidden]{display:none}
 .yay button{background:var(--act)!important;font:600 17px var(--fb)!important;min-height:58px!important}
 
@@ -1185,7 +1185,7 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 .rx{width:24px!important;height:24px!important;top:6px!important;right:6px!important;font-size:15px!important;line-height:24px!important}
 
 /* greeting: two lines, larger, fills the top-left */
-html body #home h1#hello{font-size:50px!important;line-height:.98!important;letter-spacing:-.025em}
+html body #home h1#hello{font-size:40px!important;line-height:1!important;letter-spacing:-.02em!important;font-weight:400!important;font-variation-settings:'SOFT' 100!important}
 html body #home .hh{margin:18px 0 0}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
