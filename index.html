@@ -86,6 +86,29 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bzfig.tap{animation:bzTap .42s cubic-bezier(.3,1.4,.5,1)}
 @keyframes bzTap{0%{transform:none}35%{transform:translateY(-2.6%) scale(1.015)}70%{transform:translateY(.6%)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.bzfig.tap{animation:none}}
+
+/* settings sheet: one list, details one tap away */
+.shl{display:flex;align-items:center;gap:10px;min-width:0}
+#sheet .sh h2{font-size:26px!important;letter-spacing:-.02em;color:#1B1B1B}
+.x{color:#1B2145}
+.x.bk{display:flex;align-items:center;justify-content:center;flex:none}.x.bk[hidden]{display:none}
+#meBtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;background:var(--field2);color:#1B2145}
+#meBtn svg{width:20px;height:20px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0;border:0;border-bottom:1px solid var(--field3);background:none;font:500 16px var(--fb);color:#1B2145;text-align:left;cursor:pointer}
+.mrow[hidden]{display:none}
+.mrow span{flex:none}
+.mrow b{margin-left:auto;min-width:0;font-weight:400;font-size:15px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow b.off{color:var(--late);font-weight:600}
+.mrow svg{flex:none}
+.mfoot{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px}
+.mfoot .alink{margin:0}
+#mMe .msub .f>span{font-size:14px;font-weight:600;color:var(--soft)}
+.mtxt{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--soft)}
+.mbtn{width:100%;min-height:52px;border-radius:999px;border:2px solid #1B2145;background:#fff;font:600 16px var(--fb);color:#1B2145}
+.mc{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:10px}
+.mc .link{font-size:13px}
+#mMe .chip,#mMe .sg button[aria-pressed=true]{color:#1B2145}
+#sheet .save,#sheet .save:hover{box-shadow:none!important}
 /* new-stage poses (green/magenta stills and loops) */
 .bzfeed{left:11.0%;width:78%}.bzfeed .bzfig{margin-bottom:-10.463%!important}.hcard.bzfeedc{margin-top:calc(42.35% + 14px)}
 .bzrise{left:18.0%;width:64%}.bzrise .bzfig{margin-bottom:-5.567%!important}.hcard.bzrisec{margin-top:calc(35.7% + 14px)}
@@ -143,7 +166,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
     <a class="brand" href="#"><img class="mark" src="/img/bazza-head.png?v=1" alt="" draggable="false"><span class="bt"><small>Bazza Bakes</small><span id="kTitle">Your kitchen</span></span></a>
     <div class="rt">
       <p class="sync" id="sync"></p>
-      <button class="pill" id="meBtn" type="button" aria-label="Who's baking"><span class="av" id="meAv">B</span><span id="meName">Baz</span></button>
+      <button class="pill" id="meBtn" type="button" aria-label="Settings"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="av" id="meAv" hidden>B</span><span id="meName" hidden>Baz</span></button>
     </div>
   </div>
 </header>
@@ -1246,7 +1269,7 @@ html body #home .hh{margin:-10px 0 0}
   <div class="cbar" id="cAfter" hidden><button type="button" class="clink" id="cRe">Retake</button><button type="button" class="cuse" id="cUse">Use photo</button><button type="button" class="clink" id="cSave">Save copy</button></div>
 </div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
-  <div class="sh"><h2 id="shT">Settings</h2><button class="x" id="shX" type="button" aria-label="Close">×</button></div>
+  <div class="sh"><div class="shl"><button class="x bk" id="shB" type="button" aria-label="Back" hidden><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M6.5 1.5 1.5 7l5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="shT">Settings</h2></div><button class="x" id="shX" type="button" aria-label="Close">×</button></div>
   <div id="mSet">
     <div id="loafOnly">
       <div class="f" id="loavesF"><span>How many loaves?</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><p class="small">Sets the quantities. Can't change once the dough is mixed.</p></div>
@@ -1290,10 +1313,18 @@ html body #home .hh{margin:-10px 0 0}
     <button class="save" type="button" data-close style="margin-top:18px">Done</button>
   </div>
   <div id="mMe" hidden>
-    <div class="f"><span>Who's using this phone?</span><div class="sg wrapg" id="who"></div></div>
-    <div class="f" id="lvlF"><span>Your baking experience</span><div class="sg wrapg" id="lvl"><button type="button" data-v="new">First time</button><button type="button" data-v="some">A few loaves</button><button type="button" data-v="lots">All the time</button></div><p class="small">First time adds a plain-English explainer to each step.</p></div>
-    <div class="f" id="pushF">
-      <span>Alerts on this phone</span>
+    <div id="meMain">
+      <button class="mrow" type="button" data-sub="alerts"><span>Alerts</span><b id="rvAlerts"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mrow" type="button" data-sub="bake"><span>Bake together</span><b id="rvBake"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mrow" type="button" id="kitOpen"><span>Your kit</span><b id="rvKit"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mrow" type="button" data-sub="who" id="rowWho"><span>Who's using this phone</span><b id="rvWho"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mrow" type="button" data-sub="lvl" id="rowLvl"><span>Baking experience</span><b id="rvLvl"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mrow" type="button" data-sub="kname"><span>Kitchen name</span><b id="rvName"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mfoot"><button class="alink" type="button" data-about>Who the hell is Bazza?</button><button class="link" type="button" id="bakedPrev" hidden>Preview your Baked so far (draft)</button></div>
+    </div>
+    <div class="msub" data-sub="alerts" hidden>
+      <div class="f" id="pushF">
+      
       <p class="pstate" id="pState">Checking...</p>
       <div id="iosGuide" class="guide" hidden>
         <p><b>First, add Bazza Bakes to your home screen.</b> iPhones only allow alerts from sites on the home screen.</p>
@@ -1305,24 +1336,30 @@ html body #home .hh{margin:-10px 0 0}
       <div class="row" style="margin-top:12px"><button class="chip" type="button" id="chimeT">Hear the in-app chime</button></div>
       <p class="small">With the app open on screen, it rings when a step is due. Your phone's silent switch mutes it.</p>
     </div>
-    <div class="f kit">
-      <label for="kName">Kitchen name</label>
-      <div class="sfx"><input type="text" id="kName" maxlength="30" autocomplete="off" style="width:100%"><span style="height:50px">kitchen</span></div>
-      <div class="prev"><span id="kPrev"></span><button type="button" class="poss" id="kPoss" aria-pressed="false">Add ’s</button></div>
-      <span style="margin-top:16px">Bakers</span>
-      <div id="kPeople"></div>
-      <div class="row" style="margin-top:8px"><input type="text" id="kNew" placeholder="Add a baker" maxlength="20" autocomplete="off" style="flex:1;width:auto"><button class="chip" type="button" id="kAdd">Add</button></div>
-      <span style="margin-top:16px">Share this kitchen</span>
-      <p class="small" style="margin:0 0 8px">Anyone with this link can join and see your bakes.</p>
-      <div class="row"><input type="text" id="kLink" readonly style="flex:1;width:auto;font-size:13px"><button class="chip" type="button" id="kCopy">Copy</button><button class="chip" type="button" id="kShare">Share</button></div>
-      <p class="small" id="kCode"></p>
-      <button class="chip" type="button" id="kitOpen" style="margin-top:16px">Your kit</button>
-      <button class="chip" type="button" data-about style="margin-top:16px">Who the hell is Bazza?</button>
-      <button class="del" type="button" id="kDel" style="margin-top:18px">Delete this kitchen</button>
-      <p class="small" id="kDelT" hidden></p>
-      <button class="link" type="button" id="bakedPrev" hidden style="margin-top:14px">Preview your Baked so far (draft)</button>
     </div>
-    <button class="save" type="button" data-close>Done</button>
+    <div class="msub" data-sub="bake" hidden>
+      <div class="f"><span>Who bakes here</span><div id="kPeople"></div>
+      <div class="row" style="margin-top:8px"><input type="text" id="kNew" placeholder="Add a baker" maxlength="20" autocomplete="off" style="flex:1;width:auto"><button class="chip" type="button" id="kAdd">Add</button></div></div>
+      <div class="f"><span>Invite someone</span>
+      <p class="mtxt">Send your kitchen link to someone at home. You share one kitchen, one starter and every bake.</p>
+      <button class="mbtn" type="button" id="kShare">Share kitchen link</button>
+      <input type="text" id="kLink" readonly hidden>
+      <p class="small mc"><button class="link" type="button" id="kCopy">Copy link</button><span id="kCode"></span></p></div>
+    </div>
+    <div class="msub" data-sub="who" hidden>
+      <div class="f"><div class="sg wrapg" id="who"></div><p class="small">Alerts and your name on each step follow whoever is set here.</p></div>
+    </div>
+    <div class="msub" data-sub="lvl" hidden>
+      <div class="f" id="lvlF"><div class="sg wrapg" id="lvl"><button type="button" data-v="new">First time</button><button type="button" data-v="some">A few loaves</button><button type="button" data-v="lots">All the time</button></div><p class="small">First time adds a plain-English explainer to each step.</p></div>
+    </div>
+    <div class="msub" data-sub="kname" hidden>
+      <div class="f kit">
+      <div class="sfx"><input type="text" id="kName" maxlength="30" autocomplete="off" style="width:100%" aria-label="Kitchen name"><span style="height:50px">kitchen</span></div>
+      <div class="prev"><span id="kPrev"></span><button type="button" class="poss" id="kPoss" aria-pressed="false">Add ’s</button></div>
+      </div>
+      <button class="del" type="button" id="kDel" style="margin-top:40px">Delete this kitchen</button>
+      <p class="small" id="kDelT" hidden></p>
+    </div>
   </div>
 </section>
 
@@ -1351,7 +1388,8 @@ const sfOf=n=>Math.ceil((n*100+25)/25)*5;
 const AVC=['#1b1b1b','#cf2a27','#8a4b22','#1f3a5f','#5b6b3a'];
 const nm=id=>(D&&D.people&&D.people[id]&&D.people[id].name)||'Someone';
 const avc=id=>AVC[Math.max(0,Object.keys((D&&D.people)||{}).indexOf(id))%AVC.length];
-const av=(id,cls='av')=>`<span class="${cls}" style="background:${avc(id)}">${esc(nm(id).charAt(0).toUpperCase())}</span>`;
+const ini=id=>{const n_=nm(id)||'?',f=n_.charAt(0).toUpperCase(),clash=Object.keys((D&&D.people)||{}).some(o=>o!==id&&(nm(o)||'').charAt(0).toUpperCase()===f);return clash?f+n_.charAt(1).toLowerCase():f};
+const av=(id,cls='av')=>`<span class="${cls}" style="background:${avc(id)}">${esc(ini(id))}</span>`;
 const IC={
  starter:'<path d="M8 4h8M7 7h10v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 12c2 1 4 1 5 0s3-1 5 0" fill="none" stroke="currentColor" stroke-width="1.6"/>',
  dough:'<path d="M3 11h18a9 7 0 0 1-18 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 11c0-3 2-5 5-5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
@@ -2138,14 +2176,15 @@ function upd(f){const id=cur;act(d=>{const q=d.projects.find(x=>x.id===id);if(q)
 const sheet=$('sheet'),scrim=$('scrim');
 function open(mode){
   $('mSet').hidden=mode!=='set';$('mTime').hidden=!(mode==='earlier'||mode==='edit');$('mMe').hidden=mode!=='me';$('mPhoto').hidden=mode!=='photo';$('mKit').hidden=mode!=='kit';
-  $('shT').textContent={set:(byId(cur)||{}).type==='loaf'?'This bake':'Settings',earlier:'When was it done?',edit:"Where it's at",me:'You',photo:'How to shoot your loaf',kit:'Your kit'}[mode];
+  $('shT').textContent={set:(byId(cur)||{}).type==='loaf'?'This bake':'Settings',earlier:'When was it done?',edit:"Where it's at",me:'Settings',photo:'How to shoot your loaf',kit:'Your kit'}[mode];
   const p=cur&&byId(cur);
   if(mode==='set'&&p){$('pNameIn').value=p.name;$('loafOnly').hidden=p.type!=='loaf';$('stOnly').hidden=p.type!=='starter';$('stBorn').value=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);$('delP').hidden=p.type!=='loaf'||!!p.outcome;$('delP').textContent='Abandon this bake';fillSet(p)}
   if((mode==='earlier'||mode==='edit')&&p){const {it,nx}=plan(p);
     $('eStep').innerHTML='<option value="">Nothing yet</option>'+it.map(x=>`<option value="${x.id}">${x.t}${x.sub&&/^f\d$/.test(x.id)?', '+x.sub.toLowerCase():''}</option>`).join('');
     $('eStep').value=mode==='earlier'&&nx?nx.id:(p.last||'');
     const d=new Date();$('eAt').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${hm(d)}`}
-  if(mode==='me'){fillMe();$('kDel').dataset.armed='';$('kDel').textContent='Delete this kitchen';$('kDelT').hidden=true}
+  $('shB').hidden=!(mode==='kit'&&meFrom);if(mode!=='kit')meFrom=false;
+  if(mode==='me'){meSub(null);fillMe();$('kDel').dataset.armed='';$('kDel').textContent='Delete this kitchen';$('kDelT').hidden=true}
   if(mode==='kit')fillKit();
   sheet.hidden=scrim.hidden=false;$('shX').focus();
 }
@@ -2166,13 +2205,21 @@ function fillSet(p){
     for(const b of $('loaves').children)b.setAttribute('aria-pressed',+b.dataset.v===p.loaves);
     $('bakeF').hidden=started||p.route!=='fridge';$('bakeAt').value=p.bakeAt}
 }
+let meFrom=false;
+const SUBT={alerts:'Alerts',bake:'Bake together',who:'Whose phone?',lvl:'Baking experience',kname:'Kitchen name'};
+function meSub(k){$('meMain').hidden=!!k;document.querySelectorAll('#mMe .msub').forEach(x=>x.hidden=x.dataset.sub!==k);$('shB').hidden=!k;$('shT').textContent=k?SUBT[k]:'Settings';sheet.scrollTop=0}
+function meVals(){const P=Object.keys(D.people||{});$('rvBake').textContent=P.map(nm).join(', ');
+  const kn=KIT.filter(k=>has(k.id)).length;$('rvKit').textContent=kitKnown()?kn+' of '+KIT.length:'Not set';
+  $('rvWho').textContent=me?nm(me):'Choose';$('rowWho').hidden=P.length<2&&!!me;
+  $('rvLvl').textContent={new:'First time',some:'A few loaves',lots:'All the time'}[lvl()]||'Choose';$('rowLvl').hidden=!me;
+  $('rvName').textContent=((D.kitchen&&D.kitchen.name)||'Your kitchen').replace(/ kitchen$/,'')}
 function fillMe(){
   $('who').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===me}">${esc(nm(id))}</button>`).join('');
   if(document.activeElement!==$('kName')){const cur_=kPre(D.kitchen&&D.kitchen.name);$('kName').value=bare(cur_);$('kPoss').setAttribute('aria-pressed',String(/(['’]s|s['’])$/i.test(cur_)));$('kPrev').textContent='Shows as: '+((D.kitchen&&D.kitchen.name)||'Your kitchen')}
   $('kPeople').innerHTML=Object.keys(D.people).map(id=>`<div class="kp">${av(id)}<input type="text" data-p="${esc(id)}" value="${esc(nm(id))}" maxlength="20" aria-label="Baker name"></div>`).join('');
   const link=location.origin+'/?k='+KID;$('kLink').value=link;$('kCode').textContent='Kitchen code: '+KID;
   $('pushF').hidden=!me;if(me)pushState();
-  $('lvlF').hidden=!me;if(me)for(const b of $('lvl').children)b.setAttribute('aria-pressed',b.dataset.v===lvl());
+  $('lvlF').hidden=!me;if(me)for(const b of $('lvl').children)b.setAttribute('aria-pressed',b.dataset.v===lvl());;meVals()
 }
 let kitF='all';
 function fillKit(){
@@ -2438,7 +2485,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.duob');if(!b)re
 $('rcEdit').onclick=()=>{const on=$('recent').classList.toggle('editing');$('rcEdit').textContent=on?'Done':'Edit'};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
-$('kitBtn').onclick=$('kitLink').onclick=()=>open('kit');$('kitOpen').onclick=()=>open('kit');
+$('kitBtn').onclick=$('kitLink').onclick=()=>{meFrom=false;open('kit')};$('kitOpen').onclick=()=>{meFrom=true;open('kit')};
+$('shB').onclick=()=>{if(!$('mKit').hidden&&meFrom){meFrom=false;open('me')}else meSub(null)};
+document.querySelectorAll('#meMain .mrow[data-sub]').forEach(b=>b.onclick=()=>meSub(b.dataset.sub));
 $('kitFil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){kitF=b.dataset.f;fillKit()}};
 $('kitList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
   act(d=>{d.kitchen=Object.assign({},d.kitchen,{kit:Object.assign(base,{[id]:!base[id]})})});fillKit()};
@@ -2485,10 +2534,11 @@ async function getSub(){if(!swReg)swReg=await navigator.serviceWorker.ready;retu
 async function refreshSub(){try{if(!me||!canPush||Notification.permission!=='granted')return;const sub=await getSub();if(sub)await fetch('/api/subscribe'+kq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,sub,others:Object.keys(D.people)})})}catch(e){}}
 async function pushState(){
   const st=$('pState'),on=$('pushBtns'),more=$('pushMore');$('iosGuide').hidden=true;on.hidden=false;more.hidden=true;
-  if(!canPush){if(isIOS&&!standalone){st.textContent='Not on yet.';$('iosGuide').hidden=false;on.hidden=true}else{st.textContent='This browser can\'t show alerts. Try Safari or Chrome.';on.hidden=true}return}
-  if(Notification.permission==='denied'){st.textContent='Alerts are blocked. Turn them on in Settings, Notifications, Bazza Bakes.';on.hidden=true;return}
+  if(!canPush){$('rvAlerts').textContent='Off';$('rvAlerts').classList.add('off');if(isIOS&&!standalone){st.textContent='Not on yet.';$('iosGuide').hidden=false;on.hidden=true}else{st.textContent='This browser can\'t show alerts. Try Safari or Chrome.';on.hidden=true}return}
+  if(Notification.permission==='denied'){$('rvAlerts').textContent='Blocked';$('rvAlerts').classList.add('off');st.textContent='Alerts are blocked. Turn them on in Settings, Notifications, Bazza Bakes.';on.hidden=true;return}
   let sub=null;try{sub=Notification.permission==='granted'?await getSub():null}catch(e){}
   if(sub){st.textContent='On. This phone goes off for anything '+nm(me)+' looks after.';on.hidden=true;more.hidden=false}else st.textContent='Off on this phone.';
+  {const r=$('rvAlerts');r.textContent=sub?'On':'Off';r.classList.toggle('off',!sub)}
 }
 $('pushOn').onclick=async()=>{
   if(!me)return;$('aStat').textContent='';
