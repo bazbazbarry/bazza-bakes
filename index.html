@@ -680,7 +680,7 @@ body.psheet-open{overflow:hidden}
           <div class="gcheck jarl" id="jarQ" hidden><div id="jarB"><button type="button" data-j="1">Only scrapings in the jar?</button><button type="button" data-j="0">Got 25g or more after all?</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
           <button class="usefeed" id="bakeWith" type="button" hidden>Bake a loaf with this feed</button>
-          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>Show everything</button><button id="fxOn" type="button" hidden>Back to just the steps</button><button id="undoBtn" type="button" hidden></button></div>
+          <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>More detail</button><button id="fxOn" type="button" hidden>Less detail</button><button id="undoBtn" type="button" hidden></button></div>
         </div>
       </div>
       <div class="howto">
@@ -730,7 +730,7 @@ body.psheet-open{overflow:hidden}
     <div class="psheet" id="planS" hidden role="dialog" aria-modal="true" aria-labelledby="psT"><div class="bd" data-psclose></div><div class="pn">
       <div class="pgrab"></div>
       <div class="phd"><button class="pbtn" type="button" data-psclose aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h3 id="psT">The plan</h3><button class="pbtn ok" type="button" id="psOk" aria-label="Use this plan" disabled><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-      <div class="pcard"><p class="pbl">Bread out</p><div class="pbo"><select id="psDay" aria-label="Day"></select><input type="time" id="psTime" aria-label="Time" step="300"></div><div id="psNote"></div></div>
+      <div class="pcard" id="psCard"><p class="pbl psum"><span>Bread out <b id="psSum"></b></span><button type="button" id="psChg">Change</button></p><div class="pbo"><select id="psDay" aria-label="Day"></select><input type="time" id="psTime" aria-label="Time" step="300"></div><div id="psNote"></div></div>
       <div id="psList"></div>
     </div></div>
 
@@ -1983,8 +1983,8 @@ function renderProj(p){
     else if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start ${atT(nx.time).replace(/(\d\d:\d\d)/,'<b>$1</b>')} · in ${dur((nx.time-now)/6e4)}`:'Whenever you are ready';
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?(f=>/^\d/.test(f)?`At <b>${f}</b>`:`<b>${f[0].toUpperCase()+f.slice(1)}</b>`)(fmt(nx.time))+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
-    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'I\'ve fed it':p.type==='starter'?(nx.id==='feed'?'I\'ve fed it':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
-    $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':nx.id==='cut'?'Not yet, +30 min':'Not ready, +30 min';$('earlier').hidden=false;$('planBtn').hidden=!(isL&&i<0);
+    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'Done, start the timer':p.type==='starter'?(nx.id==='feed'?'Done, start the timer':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
+    $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':nx.id==='cut'?'Not yet, +30 min':'Not ready, +30 min';$('earlier').hidden=false;$('planBtn').hidden=true;
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('when').hidden=true;$('kitTip').hidden=true;
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
@@ -1998,7 +1998,7 @@ function renderProj(p){
   {const k=npose(p,nx,due);if(k)$('proj').dataset.np=k;else delete $('proj').dataset.np}$('proj').classList.toggle('fx',!!fs);$('proj').classList.toggle('chk',!!fc);$('proj').classList.toggle('eager',!!(nx&&(nx.id==='cut'||nx.id==='cool'&&fs)));$('proj').classList.toggle('dough',!!(nx&&['mix','salt','f1','f2','f3','wake','pre','shape'].includes(nx.id)));$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
   if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
-  const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;$('fCue').textContent=cue||'';
+  const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;$('fCue').textContent=(cue||'').replace(/^Then,?\s+(\w)/,(m,c)=>c.toUpperCase());
   if(fs){$('nowBox').hidden=false;$('nowH').textContent=fc&&fc.t||$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>typeof x==='string'?`<li><span>${esc(x)}</span></li>`:`<li><span>${esc(x.t)}${x.fig||''}${x.cam?camRow(p,x):''}</span></li>`).join('')}
   if(nx){const W=!fs;
     const S=due&&!fs;   // due, and they asked to see everything: show the instruction, amounts and checks
@@ -2158,10 +2158,10 @@ const ro=new ResizeObserver(()=>{const p=cur&&byId(cur);if(p&&p.type==='loaf')dr
 const prepOpen={};
 function kernNum(t){return [...t].map((d,i)=>`<span${d==='1'&&t[i+1]==='1'?' class="k11"':''}>${d}</span>`).join('')}
 $('nPrep').onclick=e=>{e.stopPropagation();const k=$('nPrep').dataset.k;prepOpen[k]=!$('nxBox').classList.contains('open');render()};
-function fullPlanText(p){try{if(!p||p.type!=='loaf')return null;const r=plan(p).rows.find(x=>x.id==='cool');return r&&r.time?' · bread out '+fmt(r.time):''}catch(e){return ''}}
-{const st=document.querySelector('.app .stage');if(st)st.insertAdjacentHTML('afterend','<button type="button" class="fplan" id="fullPlan" hidden>Full plan<span id="fpOut"></span> <span aria-hidden="true">›</span></button>');
+function fullPlanText(p){try{if(!p||p.type!=='loaf')return null;const r=plan(p).rows.find(x=>x.id==='cool');return r&&r.time?'Bread out '+fmt(r.time):''}catch(e){return ''}}
+{const st=document.querySelector('.app .stage');if(st)st.insertAdjacentHTML('afterend','<button type="button" class="fplan" id="fullPlan" hidden><span class="fpl">See the plan</span><span id="fpOut"></span><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
  const sec=$('recFold')&&$('recFold').closest('section'),pn=$('planS')&&$('planS').querySelector('.pn');if(sec&&pn){const eb=$('editBtn');if(eb){const w=document.createElement('p');w.className='psedit';w.appendChild(eb);pn.appendChild(w)}pn.appendChild(sec)}}
-$('fullPlan').onclick=()=>openPlan();
+$('fullPlan').onclick=()=>openPlan();$('psChg').onclick=()=>$('psCard').classList.toggle('ed');
 function yay(){let p={};try{p=(cur&&byId(cur))||{}}catch(e){}const n=p.loaves||1,t=(p.log&&p.log.off)||Date.now(),f=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const st=document.body.dataset.stage||'oat';$('yImg').src='/img/bazza-cheer-'+(['oat','sage','sky','peach'].includes(st)?st:'oat')+'.png';
   $('yName').textContent=p.name||'Bazza Bakes';$('ySub').innerHTML='On a rack, uncovered. <b>Cut it at '+f(t+180*M)+'.</b>';
@@ -2450,7 +2450,7 @@ function psPick(t){const d=new Date(t),n=new Date(),k=Math.round((new Date(d.toD
   $('psDay').value=String(Math.max(0,Math.min(2,k)));$('psTime').value=hm(d)}
 function psT(){const tv=$('psTime').value;if(!tv)return null;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('psDay').value);d.setHours(h,m,0,0);return +d}
 function openPlan(){const p=byId(cur);if(!p||p.type!=='loaf')return;const cl=plan(p).rows.find(r=>r.id==='cool');
-  PS={T:null,c:null,E:null};psPick(cl&&cl.time?cl.time:Date.now()+9*36e5);renderPlan();$('planS').hidden=false;document.body.classList.add('psheet-open')}
+  PS={T:null,c:null,E:null};psPick(cl&&cl.time?cl.time:Date.now()+9*36e5);$('psCard').classList.remove('ed');$('psSum').textContent=cl&&cl.time?fmt(cl.time):'';renderPlan();$('planS').hidden=false;document.body.classList.add('psheet-open')}
 function closePlan(){$('planS').hidden=true;document.body.classList.remove('psheet-open');PS=null}
 function renderPlan(){const p=byId(cur);if(!p||!PS)return;let rows=plan(p).rows,c=null,note='';
   if(PS.T){const C=byPlans(p,PS.T);
@@ -2904,6 +2904,34 @@ body[data-stage=sage],body[data-stage=sky],body[data-stage=peach]{--field:#E9E2D
 /* the two alternate paths sit with the other secondary links, under the button */
 #bakeWith,#useFeed{margin:14px auto 0!important;text-align:center!important;color:var(--soft)!important;font-size:13px!important;font-weight:400!important}
 #proj .float .secs{margin-top:6px!important}
+</style>
+<style>
+/* step card rhythm: label 6px to content, 26px between sections, no rules */
+.tiles.up{padding-bottom:0!important;border-bottom:0!important;margin:18px 0 0!important}
+.tiles.up::before{margin-bottom:4px!important}
+.tiles.up .ir{padding:3px 0!important}
+#nowBox .fsteps{margin-top:26px!important}
+#nowBox .fsteps::before{margin-bottom:0!important}
+.fsteps li{padding:9px 0!important}
+.fsteps li:first-child{padding-top:5px!important}
+/* helper sits tight under its step, navy so it reads as part of it */
+.stip{margin-top:2px!important}
+.stip summary,.jarl button{color:#1B2145!important;font-size:14.5px!important}
+/* 'Then' is its own small section, same system as the others */
+#fCue{margin:26px 0 0!important;color:var(--ink)!important;font-size:16px!important;line-height:1.45}
+#fCue::before{content:'Then';display:block;font:600 12.5px var(--fb);color:var(--soft);margin-bottom:4px}
+/* plan row: one tappable thing, one style */
+.fplan{display:flex!important;align-items:center;gap:10px;width:calc(100% - 0px);max-width:520px;margin:16px auto 0!important;padding:0 20px!important;min-height:58px;border-radius:999px!important;background:var(--card,#fff)!important;border:2px solid #1B2145!important;font:600 16px var(--fb)!important;color:#1B2145!important;text-align:left}
+.fplan .fpl{flex:none;color:#1B2145!important;font-weight:600!important}
+.fplan #fpOut{flex:1;min-width:0;color:var(--soft)!important;font-weight:400!important;font-size:14.5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fplan svg{flex:none}
+/* plan sheet: the time picker opens on request */
+.psum{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.psum b{color:var(--ink);font-weight:600}
+#psChg{border:0;background:none;padding:4px 0;font:500 14.5px var(--fb);color:#1B2145;text-decoration:underline;text-underline-offset:3px}
+#psCard:not(.ed) .pbo,#psCard:not(.ed) #psNote .pnote:first-child{display:none}
+/* page ground: wheat, from the crust in the icon */
+:root,body[data-stage]{--field:#F1D9AF!important;--field2:#E8CB9A!important;--field3:#DDBC86!important;--soft:#8A7458;--onf2:#8A7458}
 </style>
 </body>
 </html>
