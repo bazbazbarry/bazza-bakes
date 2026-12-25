@@ -270,8 +270,12 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 .kitem span{display:block;font-size:13px;line-height:1.45;color:var(--soft);margin-top:2px}
 .kitem em{display:block;font-style:normal;font-size:12px;color:var(--acc);margin-top:3px}
 .kitem a{font-size:13px;color:var(--ink)}
-.kitem button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;color:var(--ink)}
-.kitem button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.kitem{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kitem .tick{flex:none;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid #1B2145;background:var(--card);color:transparent;display:flex;align-items:center;justify-content:center;box-sizing:border-box;position:relative}
+.kitem .tick::after{content:'';position:absolute;inset:-7px}
+.kitem .tick svg{width:16px;height:16px}
+.kitem .tick[aria-pressed=true]{background:#1B2145;color:#fff}
+.kitem:has(.tick[aria-pressed=false]) b{color:var(--soft)}
 #kTitle.long{font-size:clamp(20px,5.6vw,26px)}
 </style>
 <main id="start" class="wrap start" hidden>
@@ -2225,7 +2229,7 @@ let kitF='all';
 function fillKit(){
   $('kitIntro').textContent=kitKnown()?'Tick what you have. The steps adapt to your kit and say where something would help.':"We've assumed you've got the lot. Untick anything you haven't, and the steps will work around it.";
   const fk=kitF==='got'?k=>has(k.id):kitF==='need'?k=>!has(k.id):()=>true;for(const b of $('kitFil').children)b.setAttribute('aria-pressed',b.dataset.f===kitF);
-  $('kitList').innerHTML=KG.map((g,gi)=>{const ks=KIT.filter(k=>k.g===gi&&fk(k));return ks.length?`<p class="kg">${g}</p>`+ks.map(k=>`<div class="kitem"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span>${SHOP[k.id]?`<em><a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a></em>`:''}</div><button type="button" data-k="${k.id}" aria-pressed="${has(k.id)}">${has(k.id)?'Got it':'Have it?'}</button></div>`).join(''):''}).join('')||'<p class="small" style="margin-top:16px">Nothing here.</p>';
+  $('kitList').innerHTML=KG.map((g,gi)=>{const ks=KIT.filter(k=>k.g===gi&&fk(k));return ks.length?`<p class="kg">${g}</p>`+ks.map(k=>`<div class="kitem"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span>${SHOP[k.id]?`<em><a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a></em>`:''}</div><button type="button" class="tick" data-k="${k.id}" aria-pressed="${has(k.id)}" aria-label="I have ${esc(k.n.toLowerCase())}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`).join(''):''}).join('')||'<p class="small" style="margin-top:16px">Nothing here.</p>';
   $('kitAff').hidden=!Object.keys(SHOP).length;
 }
 const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
@@ -2489,7 +2493,7 @@ $('kitBtn').onclick=$('kitLink').onclick=()=>{meFrom=false;open('kit')};$('kitOp
 $('shB').onclick=()=>{if(!$('mKit').hidden&&meFrom){meFrom=false;open('me')}else meSub(null)};
 document.querySelectorAll('#meMain .mrow[data-sub]').forEach(b=>b.onclick=()=>meSub(b.dataset.sub));
 $('kitFil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){kitF=b.dataset.f;fillKit()}};
-$('kitList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
+$('kitList').onclick=e=>{if(e.target.closest('a'))return;const row=e.target.closest('.kitem'),b=e.target.closest('[data-k]')||(row&&row.querySelector('[data-k]'));if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
   act(d=>{d.kitchen=Object.assign({},d.kitchen,{kit:Object.assign(base,{[id]:!base[id]})})});fillKit()};
 $('helpB').onclick=e=>{const b=e.target.closest('[data-b]');if(b)act(d=>{d.kitchen=Object.assign({},d.kitchen,{basket:b.dataset.b})})};
 const whenOpen={};$('whenX').onclick=()=>{delete whenOpen[cur];render()};$('whenLine').onclick=e=>{if(e.target.id==='whenChg'){whenOpen[cur]=1;render()}};
