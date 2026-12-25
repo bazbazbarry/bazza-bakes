@@ -137,7 +137,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 <script>document.documentElement.classList.add('nosplash')/* old loading screen off until the new dough-throw one is ready */</script>
 </head>
 <body>
-<div id="wall" aria-hidden="true"><i></i></div><div id="paper" aria-hidden="true"></div>
+<div id="wall" aria-hidden="true"><i></i><b></b><u></u></div><div id="paper" aria-hidden="true"></div>
 <style>
 .splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FCEBE0;transition:opacity .3s ease}
 .splash img{width:min(220px,56vw);transform-origin:50% 96%;animation:juggle 1.05s cubic-bezier(.45,.05,.4,1) both}
@@ -3051,6 +3051,22 @@ body,body.inproj,body:not(.inproj){background:transparent!important;position:rel
 /* tiles a touch bigger, grout finer */
 :root{--tile:24px}
 #wall i{background-image:linear-gradient(var(--grout) .75px,transparent .75px),linear-gradient(90deg,var(--grout) .75px,transparent .75px)!important;background-position:calc(50% + 12px) bottom!important}
+</style>
+<style>
+/* wider page margin */
+:root{--pm:32px}
+/* island in front, gap, then the back counter, cabinets below it and tiles above */
+:root{--cab:0px;--ctr:0px}
+#wall i{bottom:calc(var(--cab) + var(--ctr))!important}
+#wall b{position:absolute;left:0;right:0;bottom:var(--cab);height:var(--ctr);display:none}
+#wall u{position:absolute;left:0;right:0;bottom:0;height:var(--cab);display:none}
+</style>
+<style>
+/* back counter with tomato cabinets behind the island; three rows of tiles above it */
+:root{--cab:34px;--ctr:7px}
+#wall i{height:calc(var(--tile) * 3)!important}
+#wall b{display:block!important;background:#fff;border-top:1.5px solid #1B2145;border-bottom:1.5px solid #1B2145}
+#wall u{display:block!important;background-color:#E4553F;background-image:linear-gradient(90deg,rgba(27,33,69,.45) 1.2px,transparent 1.2px),linear-gradient(to right,transparent 38px,#1B2145 38px,#1B2145 58px,transparent 58px);background-size:96px 100%,96px 2px;background-repeat:repeat-x,repeat-x;background-position:calc(50% - 48px) 0,calc(50% - 48px) 9px}
 </style>
 </body>
 </html>
