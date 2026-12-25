@@ -3245,5 +3245,20 @@ html body .bzpeek{left:3.5%!important;width:93%!important}html body .bzpeek .bzf
 html body .hcard.bzpeekc{margin-top:calc(48.26% + 14px)!important}
 html body #proj[data-np=bzpeek] .float{margin-top:calc(48.26% + 14px)!important}
 </style>
+<style>
+/* bake-time chooser on the shared type scale: 16 option, 14.5 secondary, 12.5 labels */
+#proj .wo{padding:14px 16px!important;margin:0 0 10px!important;border-radius:16px}
+#proj .wo b{align-items:baseline;font:600 16px/1.3 var(--fb)!important;color:var(--ink)}
+#proj .wo b i{font:500 14.5px/1.3 var(--fb)!important;color:var(--red)}
+#proj .wo .rt{align-items:baseline;gap:18px;margin:8px 0 6px!important;font:600 12.5px/1.3 var(--fb)!important;color:var(--soft)}
+#proj .wo .rt em{font-size:12.5px!important;letter-spacing:1.5px}
+#proj .wo span.d{font:400 14.5px/1.45 var(--fb)!important;color:var(--soft)}
+#proj #when .small{font:400 14.5px/1.45 var(--fb)!important;color:var(--soft);margin:4px 0 0!important}
+</style>
+<style>
+/* no widows: prose wraps prettily, headings balance */
+#proj :is(p,li,.wo span.d,.small,#fCue){text-wrap:pretty}
+#proj :is(h2,.hl,.flh,.wh){text-wrap:balance}
+</style>
 </body>
 </html>
