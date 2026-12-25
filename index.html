@@ -3095,27 +3095,5 @@ html{background:#EFB3A1!important}
 /* bake page: the kitchen sits further back, so Bazza and the island read as nearer; a dark kickboard fills the floor gap */
 body.inproj #wall{background:url(/img/kitchen.webp?v=2) center calc(100% - 28px)/100% auto no-repeat,linear-gradient(#E55942,#E55942) left bottom/100% 28px no-repeat,#EFB3A1!important}
 </style>
-<style>
-/* dappled window light: a soft leaf-dapple layer drifting slowly inside the window light, and the light gently breathing */
-#wall{overflow:hidden}
-#wall::before,#wall::after{content:'';position:absolute;pointer-events:none}
-#wall::before{inset:-30%;
-  background:
-   radial-gradient(closest-side,rgba(255,247,232,.85),rgba(255,247,232,0)) 0 0/90px 70px,
-   radial-gradient(closest-side,rgba(255,247,232,.75),rgba(255,247,232,0)) 40px 30px/120px 90px,
-   radial-gradient(closest-side,rgba(255,247,232,.7),rgba(255,247,232,0)) 70px 10px/70px 110px;
-  filter:blur(7px);
-  -webkit-mask-image:linear-gradient(118deg,transparent 28%,#000 34%,#000 46%,transparent 52%,transparent 54%,#000 58%,#000 66%,transparent 72%);
-          mask-image:linear-gradient(118deg,transparent 28%,#000 34%,#000 46%,transparent 52%,transparent 54%,#000 58%,#000 66%,transparent 72%);
-  mix-blend-mode:screen;opacity:.55;
-  animation:dapple 11s ease-in-out infinite alternate}
-#wall::after{inset:0;
-  background:linear-gradient(118deg,transparent 30%,rgba(255,244,228,.34) 36%,rgba(255,244,228,.34) 46%,transparent 52%);
-  filter:blur(10px);mix-blend-mode:screen;animation:breathe 9s ease-in-out infinite alternate}
-@keyframes dapple{0%{transform:translate(0,0) rotate(0deg)}35%{transform:translate(26px,-10px) rotate(1.5deg)}70%{transform:translate(-14px,12px) rotate(-1.5deg)}100%{transform:translate(18px,6px) rotate(1deg)}}
-@keyframes breathe{0%{opacity:.15}100%{opacity:1}}
-
-@media (prefers-reduced-motion:reduce){#wall::before,#wall::after{animation:none}}
-</style>
 </body>
 </html>
