@@ -1975,7 +1975,7 @@ function renderProj(p){
     const nb=lvl()==='new'&&NB[nx.id];$('nNew').hidden=!nb;if(nb)$('nNew').innerHTML='<b>First time?</b> '+esc(nb);
     const kk=nx.kneed||nx.kt,K=kk&&kitOf(kk),url=K&&SHOP[K.id];$('kitTip').hidden=!K;$('kitTip').className='kt'+(nx.kneed?' need':'');
     if(K)$('kitTip').innerHTML=(nx.kneed?`<b>You'll need ${esc(K.n.toLowerCase())}.</b> `:`<b>Would make this easier: ${esc(K.n.toLowerCase())}.</b> `)+esc(K.w)+(url?` <a href="${esc(url)}" target="_blank" rel="sponsored noopener">Get one</a>`:'');
-    $('tiles').innerHTML=nx.k.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+    $('tiles').innerHTML=nx.k.map(([b,s])=>{const w=/^water (.+)$/.exec(s),all=b==='All',n=all?'Starter':w?'Water':s.charAt(0).toUpperCase()+s.slice(1),q=w?'at '+w[1]:'',a=all?'All that’s left':b;return `<div class="tile"><b>${b}</b><span>${s}</span><p class="ir"><span>${esc(n)}${q?` <small>${esc(q)}</small>`:''}</span><b>${esc(a)}</b></p></div>`}).join('');
     const ls=isL?lessons(p):[],now_=ls.filter(l=>l.step===nx.id),up=[];
     const show=now_.length?now_:up;$('lesson').hidden=!show.length;
     if(show.length){$('lessonH').textContent=now_.length?'From your last loaf':`${show.length} thing${show.length>1?'s':''} to watch, from your last loaf`;
@@ -2832,6 +2832,18 @@ body.inproj .crumb{padding-bottom:0!important}
 /* kit: tick sits level with the name */
 .kitem .tick{align-self:center;margin:0;top:0!important;transform:none!important}
 .kitem.have .tick{align-self:center}
+</style>
+<style>
+/* step card: amounts as an ingredient list, name first, amount right */
+.tiles .ir{display:none}
+.tiles.up{display:block!important;margin:14px 0 6px!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tiles.up .tile{display:block;width:auto;min-height:0;background:none!important;border-radius:0;padding:0}
+.tiles.up .tile+.tile{border-top:1px solid var(--line)}
+.tiles.up .tile>b,.tiles.up .tile>span{display:none}
+.tiles.up .ir{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:12px 0}
+.tiles.up .ir span{display:inline;font:500 16px var(--fb);color:var(--ink);margin:0;text-align:left}
+.tiles.up .ir small{font-size:14.5px;font-weight:400;color:var(--soft)}
+.tiles.up .ir b{font:700 20px/1 var(--fh);color:var(--ink);white-space:nowrap}
 </style>
 </body>
 </html>
