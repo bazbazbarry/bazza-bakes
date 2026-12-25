@@ -3047,5 +3047,10 @@ body,body.inproj,body:not(.inproj){background:transparent!important;position:rel
 :root{--tile:20.8px}
 #wall i{height:calc(var(--tile) * 5)!important;background-position:calc(50% + 10.4px) bottom!important}
 </style>
+<style>
+/* tiles a touch bigger, grout finer */
+:root{--tile:24px}
+#wall i{background-image:linear-gradient(var(--grout) .75px,transparent .75px),linear-gradient(90deg,var(--grout) .75px,transparent .75px)!important;background-position:calc(50% + 12px) bottom!important}
+</style>
 </body>
 </html>
