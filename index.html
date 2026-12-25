@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bazza Bakes</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F2B8A6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bazza Bakes">
 <meta name="description" content="Sourdough planner: what to do next, and when.">
@@ -137,6 +137,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 <script>document.documentElement.classList.add('nosplash')/* old loading screen off until the new dough-throw one is ready */</script>
 </head>
 <body>
+<div id="wall" aria-hidden="true"><i></i></div><div id="paper" aria-hidden="true"></div>
 <style>
 .splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FCEBE0;transition:opacity .3s ease}
 .splash img{width:min(220px,56vw);transform-origin:50% 96%;animation:juggle 1.05s cubic-bezier(.45,.05,.4,1) both}
@@ -1999,7 +2000,7 @@ function renderProj(p){
   {const k=npose(p,nx,due);if(k)$('proj').dataset.np=k;else delete $('proj').dataset.np}$('proj').classList.toggle('fx',!!fs);$('proj').classList.toggle('chk',!!fc);$('proj').classList.toggle('eager',!!(nx&&(nx.id==='cut'||nx.id==='cool'&&fs)));$('proj').classList.toggle('dough',!!(nx&&['mix','salt','f1','f2','f3','wake','pre','shape'].includes(nx.id)));$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
   if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
-  const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;{const t=(cue||'').replace(/^Then,?\s+(\w)/,(m,c)=>c.toUpperCase());$('fCue').textContent=t;$('fCue').dataset.h=/^(Then|Next)\b/i.test(cue||'')||/goes in the fridge|goes on in/i.test(t)?'What happens next':/ready|doubled|risen|bigger|floats|bubbly|domed|once /i.test(t)?'How you’ll know':'Good to know'}
+  const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;{const t=(cue||'').replace(/^Then,?\s+(\w)/,(m,c)=>c.toUpperCase());$('fCue').textContent=t;$('fCue').dataset.h=/^(Then|Next)\b/i.test(cue||'')||/goes in the fridge|goes on in/i.test(t)?'What happens next':'What to look for'}
   if(fs){$('nowBox').hidden=false;$('nowH').textContent=fc&&fc.t||$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>typeof x==='string'?`<li><span>${esc(x)}</span></li>`:`<li><span>${esc(x.t)}${x.fig||''}${x.cam?camRow(p,x):''}</span></li>`).join('')}
   if(nx){const W=!fs;
     const S=due&&!fs;   // due, and they asked to see everything: show the instruction, amounts and checks
@@ -2016,7 +2017,7 @@ function renderProj(p){
    const rest=p.type==='starter'&&p.last==='fridge'&&!D.projects.some(l=>l.type==='loaf'&&!l.outcome);
    $('bakeWith').hidden=!((st&&!linked(p)&&!p.kept)||rest);$('bakeWith').textContent=rest?'Bake a loaf: feed it for one now':'Bake a loaf with this feed';$('bakeWith').dataset.rest=rest?1:'';
    const S=starterP(),fresh=isL&&i<0&&nx&&nx.id==='feed'&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!linked(S);
-   $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Use ${Sname()}’s ${fmt(S.at)} feed instead`}
+   $('useFeed').hidden=!fresh;if(fresh)$('useFeed').textContent=`Use ${(n=>n+(/s$/i.test(n)?'’':'’s'))(Sname())} ${fmt(S.at)} feed instead`}
   $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
   $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} would be at ${fmt(nb.time)}, after 10pm.`;const ed=!!byEdit[p.id];$('byEarly').textContent=byE?`Earliest with nothing after 10pm: ${fmt(byE.out)}${byE.warm?` (somewhere warm, ${byE.warm}°C)`:''}`:'';$('byOut').hidden=true;$('byForm').hidden=false;$('byChg').hidden=true;$('byT').hidden=!ed}
   if(nx&&!fs&&$('done').textContent==='Done')$('done').textContent='Done: '+nx.t;
@@ -2162,7 +2163,9 @@ $('nPrep').onclick=e=>{e.stopPropagation();const k=$('nPrep').dataset.k;prepOpen
 function fullPlanText(p){try{if(!p||p.type!=='loaf')return null;const r=plan(p).rows.find(x=>x.id==='cool');return r&&r.time?'Bread out '+fmt(r.time):''}catch(e){return ''}}
 {const st=document.querySelector('.app .stage');if(st)st.insertAdjacentHTML('afterend','<button type="button" class="fplan" id="fullPlan" hidden><span class="fpl">See the plan</span><span id="fpOut"></span><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
  const sec=$('recFold')&&$('recFold').closest('section'),pn=$('planS')&&$('planS').querySelector('.pn');if(sec&&pn){const eb=$('editBtn');if(eb){const w=document.createElement('p');w.className='psedit';w.appendChild(eb);pn.appendChild(w)}pn.appendChild(sec)}}
-$('fullPlan').onclick=()=>openPlan();$('planHdr').onclick=()=>openPlan();$('psChg').onclick=()=>$('psCard').classList.toggle('ed');
+$('fullPlan').onclick=()=>openPlan();
+function setTable(){const el=document.querySelector(document.body.classList.contains('inproj')?'#proj .float':'#cards>.hcard:first-child');if(!el||!el.offsetParent){document.body.style.removeProperty('--tabley');return}const y=Math.round(el.getBoundingClientRect().top+scrollY);document.body.style.setProperty('--tabley',y+'px')}
+try{new ResizeObserver(()=>requestAnimationFrame(setTable)).observe(document.body)}catch(e){}addEventListener('hashchange',()=>setTimeout(setTable,60));addEventListener('load',setTable);$('planHdr').onclick=()=>openPlan();$('psChg').onclick=()=>$('psCard').classList.toggle('ed');
 function yay(){let p={};try{p=(cur&&byId(cur))||{}}catch(e){}const n=p.loaves||1,t=(p.log&&p.log.off)||Date.now(),f=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const st=document.body.dataset.stage||'oat';$('yImg').src='/img/bazza-cheer-'+(['oat','sage','sky','peach'].includes(st)?st:'oat')+'.png';
   $('yName').textContent=p.name||'Bazza Bakes';$('ySub').innerHTML='On a rack, uncovered. <b>Cut it at '+f(t+180*M)+'.</b>';
@@ -2272,7 +2275,7 @@ function focusSteps(p,nx){
   if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
     {t:'Cut it in half across the score, making a cross. Serrated knife, long gentle strokes, no pressing.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to camera, ear at the top.',cam:'crumb'},'Tap Done and say how it turned out.'];
   if(p.type==='loaf'&&nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
-  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push({t:'Keep it somewhere warm, about 25°C.',fig:'<span class="ssub">No warm spot? A switched-off microwave with a mug of just-boiled water, swapped hourly.</span>'});return L;
+  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push({t:'Keep it somewhere warm, about 25°C.',fig:'<span class="ssub">No warm spot? Put the jar in the microwave, not switched on, beside a mug of just-boiled water, and shut the door. Swap the water for fresh every hour.</span>'});return L;
 }
 
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
@@ -2977,5 +2980,62 @@ body.inproj .crumb .back,body.inproj .crumb .pill,body.inproj .crumb #planHdr,#h
 .fsteps li::before{font:700 17px/1.45 var(--fb)!important;min-width:.7em}
 .tiles.up .ir{padding:2px 0!important}
 </style>
+<style>
+/* ===== Kitchen: wall, three rows of tiles, table edge, white paper below ===== */
+:root{--wall:#F2B8A6;--tilecol:#FFF7F3;--grout:#E4553F;--tile:44px;--pm:22px}
+html{background:var(--wall)}
+body,body.inproj,body:not(.inproj){background:transparent!important;position:relative;min-height:100svh}
+#wall{position:absolute;left:0;right:0;top:0;height:var(--tabley,0);z-index:-1;pointer-events:none}
+#wall i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--tile) * 3);background-color:var(--tilecol);background-image:linear-gradient(var(--grout) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grout) 1.5px,transparent 1.5px);background-size:var(--tile) var(--tile);background-position:center bottom}
+#paper{position:absolute;left:0;right:0;top:var(--tabley,100%);bottom:0;background:#fff;z-index:-1;pointer-events:none}
+#proj .float::before,#cards>.hcard:first-child::before{display:none!important}
+/* one page margin for everything */
+.wrap{padding-left:max(var(--pm),env(safe-area-inset-left))!important;padding-right:max(var(--pm),env(safe-area-inset-right))!important}
+#proj .float{padding-left:0!important;padding-right:0!important}
+#cards>.hcard:first-child,#cards>.hcard:first-child>*{padding-left:0!important;padding-right:0!important}
+#cards>.hcard:first-child .hmain{padding-left:0!important;padding-right:0!important}
+</style>
+<style>
+/* home: everything on the one page margin */
+#home .duo,#home .addrow,#home #cards>.hrow,#home .recent,#home .comm{margin-left:0!important;margin-right:0!important}
+.sstrip{margin-left:0!important;margin-right:0!important}
+.sstrip .sjw{justify-self:start!important}
+/* ===== step card vertical rhythm (tuned by measuring ink, not boxes) ===== */
+#nowBox .lab{margin:0 0 var(--s-lab,6px)!important;line-height:1.2!important}
+#nowBox #nowH{margin:0!important;line-height:1.1!important}
+.tiles.up,#nowBox .fsteps,#fCue{margin:var(--s-sec,20px) 0 0!important;padding:var(--s-sec2,20px) 0 0!important;border-top:1px solid var(--line)!important}
+.tiles.up{padding-bottom:0!important;border-bottom:0!important}
+.tiles.up::before,#nowBox .fsteps::before,#fCue::before{line-height:1.1!important;margin:0 0 var(--s-head,10px)!important}
+.tiles.up .ir,.fsteps li{line-height:1.45!important;padding:var(--s-row,3px) 0!important}
+.tiles.up .tile:first-of-type .ir,.fsteps li:first-child{padding-top:0!important}
+.tiles.up .tile:last-of-type .ir,.fsteps li:last-child{padding-bottom:0!important}
+.ssub{margin-top:var(--s-sub,4px)!important}
+#fCue{line-height:1.45!important}
+#proj .float #dock{margin-top:var(--s-cta,28px)!important}
+#bakeWith,#useFeed{margin:var(--s-link1,14px) auto 0!important;line-height:1.3!important;min-height:0!important;padding:0!important}
+#proj .float .secs{margin-top:var(--s-link1,14px)!important;gap:var(--s-link2,12px) 18px!important}
+#proj .float .secs button{min-height:0!important;padding:0 4px!important;line-height:1.3!important}
+#proj .float .secs button[hidden]{display:none!important}
+.jarl{margin-top:var(--s-sub,4px)!important}
+</style>
+<style>
+/* optical tuning: every section gap reads as 20 / 20, rows 12, label to content 12, text to CTA 26, CTA to links 16 */
+:root{--s-lab:2.5px;--s-head:4px;--s-row:2.5px;--s-sub:-1.5px;--s-cta:23.5px;--s-link1:14px;--s-link2:12px;--s-sec2:18.5px}
+.tiles.up{margin-top:15.5px!important}
+#nowBox .fsteps{margin-top:17px!important}
+#fCue{margin-top:17px!important}
+#fSteps:has(li:last-child .ssub)+#fCue{margin-top:13.5px!important}
+.jarl+#fSteps,#jarQ+#fSteps{margin-top:17px!important}
+.ssub{line-height:1.35!important}
+#useFeed+#bakeWith,#useFeed+.secs,#bakeWith+.secs{margin-top:var(--s-link2)!important}
+</style>
+<style>
+.jarl+#fSteps,#jarQ+#fSteps{margin-top:13.5px!important}
+:root{--s-link1:13px}
+#useFeed+#bakeWith,#useFeed+.secs,#bakeWith+.secs{margin-top:var(--s-link1)!important}
+#useFeed:not([hidden])+#bakeWith,#useFeed:not([hidden])+.secs,#bakeWith:not([hidden])+.secs{margin-top:8.5px!important}
+#dock+#useFeed,#dock+#bakeWith{margin-top:10.5px!important}
+</style>
+<style>.tiles.up::before{content:'What you need'!important}</style>
 </body>
 </html>
