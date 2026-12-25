@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bazza Bakes</title>
-<meta name="theme-color" content="#F2B8A6">
+<meta name="theme-color" content="#EFB3A1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bazza Bakes">
 <meta name="description" content="Sourdough planner: what to do next, and when.">
@@ -3082,6 +3082,14 @@ body,body.inproj,body:not(.inproj){background:transparent!important;position:rel
 :root{--tile:20px;--cab:30px;--ctr:6px}
 html body #wall i{height:calc(var(--tile) * 4)!important;background-position:calc(50% + 10px) bottom!important}
 html body #wall u{background-position:calc(50% - 48px) 0,calc(50% - 48px) 7px!important}
+</style>
+<style>
+/* the illustrated kitchen (Gemini), anchored to the island line, wall colour carries on above; a touch of soft focus */
+:root{--wall:#EFB3A1}
+html{background:#EFB3A1!important}
+#wall i,#wall b,#wall u{display:none!important}
+#wall{background:#EFB3A1 url(/img/kitchen.webp?v=1) center bottom/100% auto no-repeat;filter:blur(.6px)}
+@media (min-width:600px){#wall{background-size:600px auto}}
 </style>
 </body>
 </html>
