@@ -3077,5 +3077,11 @@ body,body.inproj,body:not(.inproj){background:transparent!important;position:rel
 #bakeOut:not([hidden])~.tiles.up{margin-top:17.5px!important}
 </style>
 <style>:root{--s-head:7px}</style>
+<style>
+/* option 3: four rows of 20px tiles, counter 6px, cabinets 30px */
+:root{--tile:20px;--cab:30px;--ctr:6px}
+html body #wall i{height:calc(var(--tile) * 4)!important;background-position:calc(50% + 10px) bottom!important}
+html body #wall u{background-position:calc(50% - 48px) 0,calc(50% - 48px) 7px!important}
+</style>
 </body>
 </html>
