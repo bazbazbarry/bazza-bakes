@@ -132,7 +132,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 #mMe .msub .small,#mMe .mfoot{font-size:12.5px}
 .kadd{display:block;margin-top:12px;padding:8px 0;border:0;background:none;font:600 15px var(--fb);color:#1B2145;cursor:pointer}
 .kadd[hidden]{display:none}
-
+</style>
 <script>document.documentElement.classList.add('nosplash')/* old loading screen off until the new dough-throw one is ready */</script>
 </head>
 <body>
@@ -148,7 +148,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 .sheet.fixh{height:min(600px,88svh)}
 #mMe .mfoot,#mMe .mfoot *,#mMe .mc,#mMe .mc *,#kPrev,#kPoss{font-size:12.5px!important}
 #sheet .sg button,#sheet .chip,#sheet .del,#pushF p{font-size:14.5px!important}
-
+</style>
 <div class="splash" id="splash" aria-hidden="true"><img src="/baz.png?v=10" alt=""><p class="word">Bazza Bakes</p></div>
 
 <style>
@@ -678,7 +678,7 @@ body.psheet-open{overflow:hidden}
           <div class="lesson" id="lesson" hidden><p class="flh" id="lessonH">From your last loaf</p><div id="lessonT"></div></div>
           <div class="flcall" id="flCall" hidden><p class="flh" id="flH"></p><div class="tiles fltiles" id="flTiles"></div><p class="flt" id="flT"></p></div>
           <div class="gcheck" id="gCheck" hidden><p class="flh">Since the last feed, it...</p><div class="sg wrapg" id="gChk"><button type="button" data-g="double">Doubled</button><button type="button" data-g="some">Rose a bit</button><button type="button" data-g="none">Barely moved</button></div></div>
-          <div class="gcheck" id="jarQ" hidden><p class="flh">How much is in the jar?</p><div class="sg" id="jarB"><button type="button" data-j="0">25g or more</button><button type="button" data-j="1">Scrapings</button></div></div>
+          <div class="gcheck jarl" id="jarQ" hidden><div id="jarB"><button type="button" data-j="1">Only scrapings in the jar?</button><button type="button" data-j="0">Got 25g or more after all?</button></div></div>
           <button class="pri" id="done" type="button">Done</button>
           <button class="usefeed" id="bakeWith" type="button" hidden>Bake a loaf with this feed</button>
           <div class="secs"><button id="earlier" type="button">Did it earlier</button><button id="later" type="button">Not ready, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip, straight to a rack</button><button id="fxOff" type="button" hidden>Show everything</button><button id="fxOn" type="button" hidden>Back to just the steps</button><button id="undoBtn" type="button" hidden></button></div>
@@ -872,7 +872,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 </style>
 <div class="wr" id="wr" hidden role="dialog" aria-label="Baked, your year in sourdough">
   <div class="bars" id="wrBars"></div>
-  <div class="top"><span id="wrYear">Baked 2026</span><button class="x" id="wrX" type="button" aria-label="Close">×</button></div>
+  <div class="top"><span id="wrYear">Baked 2026</span><button class="x" id="wrX" type="button" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div class="slide" id="wrSlide"></div>
   <p class="tap">Tap to keep going</p>
 </div>
@@ -1248,7 +1248,7 @@ html body #home .hh{margin:-10px 0 0}
 </style>
 <div class="about" id="about" hidden role="dialog" aria-label="About Bazza Bakes">
  <div class="in">
-  <div class="ax"><button class="x" id="aboutX" type="button" aria-label="Close">×</button></div>
+  <div class="ax"><button class="x" id="aboutX" type="button" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <img src="/baz.png?v=10" alt="Bazza, drawn juggling loaves">
   <p class="ey">About Bazza Bakes</p>
   <h1>Who the hell is Bazza?</h1>
@@ -1281,7 +1281,7 @@ html body #home .hh{margin:-10px 0 0}
   <div class="cbar" id="cAfter" hidden><button type="button" class="clink" id="cRe">Retake</button><button type="button" class="cuse" id="cUse">Use photo</button><button type="button" class="clink" id="cSave">Save copy</button></div>
 </div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
-  <div class="sh"><div class="shl"><button class="x bk" id="shB" type="button" aria-label="Back" hidden><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M6.5 1.5 1.5 7l5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="shT">Settings</h2></div><button class="x" id="shX" type="button" aria-label="Close">×</button></div>
+  <div class="sh"><div class="shl"><button class="x bk" id="shB" type="button" aria-label="Back" hidden><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M6.5 1.5 1.5 7l5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="shT">Settings</h2></div><button class="x" id="shX" type="button" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div id="mSet">
     <div id="loafOnly">
       <div class="f" id="loavesF"><span>How many loaves?</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><p class="small">Sets the quantities. Can't change once the dough is mixed.</p></div>
@@ -1944,8 +1944,8 @@ function stageOf(p,nx){if(p.type!=='loaf')return 'sage';if(p.outcome)return 'pea
 function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';document.body.dataset.stage=stageOf(p,nx);requestAnimationFrame(()=>{for(const el of document.querySelectorAll('#proj .howto,#proj .meta')){el.classList.remove('blank');el.classList.toggle('blank',![...el.children].some(c=>!c.hidden&&c.offsetHeight>0&&c.textContent.trim()))}});
   const isG=p.type==='grow';
-  const who=p.owner!==me?' · '+nm(p.owner)+'\'s':'';
-  $('pName').textContent=isG?Sname()+who:p.type==='starter'?`${Sname()} · ${ageOf(p)} old${who}`:p.name+who;
+  const who=p.owner!==me?' · '+(n=>n+(/s$/i.test(n)?'’':'’s'))(nm(p.owner)):'';
+  $('pName').textContent=isG?Sname():p.type==='starter'?Sname():p.name+who;
   $('pTitle').textContent=$('pName').textContent;$('nameIt').hidden=!((p.type==='starter'||isG)&&!named());
   const jq=p.type==='starter'&&nx&&nx.id==='feed'&&!nx.left&&!p.kept;$('jarQ').hidden=!jq;if(jq)for(const b of $('jarB').children)b.setAttribute('aria-pressed',String(!!p.low===(b.dataset.j==='1')));
   const gc=isG&&nx&&/^d\d+$/.test(nx.id)&&gDays(p)>=4;$('gCheck').hidden=!gc;
@@ -2008,6 +2008,7 @@ function renderProj(p){
     $('tiles').hidden=(W&&!S)||!['feed','mix','salt'].includes(nx.id);if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
     $('kitTip').hidden=$('kitTip').hidden||!(W&&nx.kneed)}                    // only "you'll need", and only ahead of time
   else{$('nAct').hidden=true;$('tiles').hidden=false}
+  if(!$('fSteps').hidden){$('fSteps').before($('tiles'));$('tiles').after($('jarQ'));$('tiles').classList.add('up')}else if($('tiles').classList.contains('up')){$('lesson').before($('tiles'));$('tiles').after($('jarQ'));$('tiles').classList.remove('up')}
   {const cs=isL&&nx&&nx.id==='cut'&&!fs&&i>=0;$('coolScale').hidden=!cs;
    if(cs){const out=p.log.cool||p.at,row=(t,hh,txt,best)=>`<div class="${best?'best':''}"><b>${hh<4?hh+' h':'4 h +'}<small>${t}</small></b><span>${txt}</span></div>`;
      $('csRows').innerHTML=row(fmt(out+36e5),1,'Warm inside. Tears, a bit gummy. Fine torn, with butter.')+row(fmt(out+2*36e5),2,'Mostly set, soft in the middle. Cut thick. The best compromise.')+row(fmt(out+3*36e5),3,'Fully set. Clean slices, best texture and flavour.',1)+row('',4,'Flavour keeps deepening. Crust softens a little.')}}
@@ -2796,5 +2797,22 @@ setInterval(()=>{if(KID)community()},5*6e4);
 }
 </script>
 <script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("img[data-still]").forEach(i=>i.src=i.dataset.still)}catch(e){}</script>
+<style>
+/* step card: amounts first, big and full width */
+.tiles.up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 4px;padding:0!important}
+.tiles.up[hidden]{display:none}
+.tiles.up .tile{width:auto;min-height:76px;border-radius:16px;background:var(--field,#F5F1EB);padding:10px 6px}
+.tiles.up .tile b{font:700 24px/1.1 var(--fh);color:var(--ink)}
+.tiles.up .tile span{font-size:12.5px;margin-top:3px;text-align:center}
+.jarl{margin:6px 0 0!important;padding:0!important;background:none!important;border:0!important}
+.jarl button{border:0!important;background:none!important;padding:6px 0!important;min-height:0!important;font:500 14.5px var(--fb);color:#1B2145;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.jarl button[aria-pressed=true]{display:none}
+#fCue{font-size:14.5px!important;line-height:1.45}
+.x svg{display:block;margin:auto}
+body.inproj:not(:has(#dock[hidden]))::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom));background:inherit;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 62%);mask-image:linear-gradient(to bottom,transparent,#000 62%);pointer-events:none;z-index:39}
+body.inproj .crumb .ptitle{font:600 16px/1.2 var(--fb)!important;letter-spacing:0!important}
+body.inproj .crumb{padding-bottom:0!important}
+#jarQ,#jarB{margin-left:0!important;padding-left:0!important;text-align:left}
+</style>
 </body>
 </html>
