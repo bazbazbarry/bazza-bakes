@@ -1328,7 +1328,7 @@ html body #home .hh{margin:-10px 0 0}
       <button class="mrow" type="button" data-sub="bake"><span>Bake together</span><b id="rvBake"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="mrow" type="button" id="kitOpen"><span>Your kit</span><b id="rvKit"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="mrow" type="button" data-sub="who" id="rowWho"><span>Who's using this phone</span><b id="rvWho"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="mrow" type="button" data-sub="lvl" id="rowLvl"><span>Baking experience</span><b id="rvLvl"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mrow" type="button" id="rowLvl" role="switch" aria-checked="false"><span>First-time tips</span><i class="msw" aria-hidden="true"></i></button>
       <button class="mrow" type="button" data-sub="kname"><span>Kitchen name</span><b id="rvName"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="mfoot"><button class="alink" type="button" data-about>Who the hell is Bazza?</button><button class="link" type="button" id="bakedPrev" hidden>Preview your Baked so far (draft)</button></div>
     </div>
@@ -1529,7 +1529,6 @@ function kitFit(it){
 // plain-English explainers for first-timers, shown under each step
 const NB={
  feed:'Your starter is flour and water full of wild yeast. Feeding it fresh flour wakes it up, so it is lively enough to raise the dough.',
- mix:'The float test: drop a teaspoon of starter into a glass of water. If it floats, it is full of gas and ready to use.',
  salt:'Next comes bulk, the main rise. Over the next few hours the dough gets bigger, softer and bubblier. The folds build strength without any kneading.',
  f1:'Stretch and fold: with a wet hand, grab the edge of the dough, stretch it up until it resists, and fold it over the middle. Turn the bowl a quarter and repeat.',
  f3:'How to judge 75% bigger: compare it with the mark or photo from now. It should look domed, wobble when you shake the bowl and have bubbles on the top and sides.',
@@ -2008,6 +2007,7 @@ function renderProj(p){
     $('tiles').hidden=(W&&!S)||!['feed','mix','salt'].includes(nx.id);if(W){$('help').hidden=true;$('nNew').hidden=true;$('lesson').hidden=true;$('flCall').hidden=true}
     $('kitTip').hidden=$('kitTip').hidden||!(W&&nx.kneed)}                    // only "you'll need", and only ahead of time
   else{$('nAct').hidden=true;$('tiles').hidden=false}
+  if(!$('fSteps').hidden){($('fCue').hidden?$('fSteps'):$('fCue')).after($('nNew'))}else if($('nNew').closest('#nowBox'))$('kitTip').before($('nNew'));
   if(!$('fSteps').hidden){$('fSteps').before($('tiles'));$('tiles').after($('jarQ'));$('tiles').classList.add('up')}else if($('tiles').classList.contains('up')){$('lesson').before($('tiles'));$('tiles').after($('jarQ'));$('tiles').classList.remove('up')}
   {const cs=isL&&nx&&nx.id==='cut'&&!fs&&i>=0;$('coolScale').hidden=!cs;
    if(cs){const out=p.log.cool||p.at,row=(t,hh,txt,best)=>`<div class="${best?'best':''}"><b>${hh<4?hh+' h':'4 h +'}<small>${t}</small></b><span>${txt}</span></div>`;
@@ -2223,7 +2223,7 @@ function meSub(k){$('meMain').hidden=!!k;document.querySelectorAll('#mMe .msub')
 function meVals(){const P=Object.keys(D.people||{});$('rvBake').textContent=P.map(nm).join(', ');
   const kn=KIT.filter(k=>has(k.id)).length;$('rvKit').textContent=kitKnown()?kn+' of '+KIT.length:'Not set';
   $('rvWho').textContent=me?nm(me):'Choose';$('rowWho').hidden=P.length<2&&!!me;
-  $('rvLvl').textContent={new:'First time',some:'A few loaves',lots:'All the time'}[lvl()]||'Choose';$('rowLvl').hidden=!me;
+  $('rowLvl').setAttribute('aria-checked',String(lvl()==='new'));$('rowLvl').hidden=!me;
   $('rvName').textContent=((D.kitchen&&D.kitchen.name)||'Your kitchen').replace(/ kitchen$/,'')}
 function fillMe(){
   $('who').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===me}">${esc(nm(id))}</button>`).join('');
@@ -2497,6 +2497,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.duob');if(!b)re
   for(const x of document.querySelectorAll('.duob'))x.classList.toggle('on',x.dataset.duo===id&&on)});
 $('rcEdit').onclick=()=>{const on=$('recent').classList.toggle('editing');$('rcEdit').textContent=on?'Done':'Edit'};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
+$('rowLvl').onclick=()=>{if(!me)return;const m=me,v=lvl()==='new'?'some':'new';act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
 $('kitBtn').onclick=$('kitLink').onclick=()=>{meFrom=false;kitSnap=null;open('kit')};$('kitOpen').onclick=()=>{meFrom=true;kitSnap=null;open('kit')};
 {let sx=0,sy=0;sheet.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});sheet.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);if(dx>70&&dy<45&&!$('shB').hidden&&!e.target.closest('input,select,textarea'))$('shB').click()},{passive:true})}
@@ -2844,6 +2845,15 @@ body.inproj .crumb{padding-bottom:0!important}
 .tiles.up .ir span{display:inline;font:500 16px var(--fb);color:var(--ink);margin:0;text-align:left}
 .tiles.up .ir small{font-size:14.5px;font-weight:400;color:var(--soft)}
 .tiles.up .ir b{font:700 20px/1 var(--fh);color:var(--ink);white-space:nowrap}
+</style>
+<style>
+/* settings switch */
+.msw{flex:none;margin-left:auto;width:51px;height:31px;border-radius:999px;background:var(--field3,#E0D9CE);position:relative;transition:background .2s}
+.msw::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18);transition:transform .2s}
+.mrow[aria-checked=true] .msw{background:#1B2145}
+.mrow[aria-checked=true] .msw::after{transform:translateX(20px)}
+/* first-time tip inside the step card */
+#nowBox #nNew{margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:none;font-size:14.5px;line-height:1.45;color:var(--ink)}
 </style>
 </body>
 </html>
