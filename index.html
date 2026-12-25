@@ -1490,19 +1490,19 @@ const KIT=[
  {id:'scales',g:0,s:'Scales',n:'Digital scales',w:'Sourdough is all done by weight. Cups and spoons are not accurate enough.',at:'Every step'},
  {id:'jar',g:0,s:'Starter jar',n:'A clear jar for the starter',w:'A Kilner or any clear jar, so you can see it rise.',at:'The starter'},
  {id:'bowl',g:0,s:'Big bowl',n:'A big mixing bowl',w:'Room for the dough to nearly double.',at:'Mixing and bulk'},
- {id:'pot',g:0,s:'Dutch oven',n:'Dutch oven or lidded casserole',w:'Traps steam so the loaf rises tall and the crust goes glossy. The single biggest upgrade.',at:'Baking'},
+ {id:'pot',g:1,s:'Dutch oven',n:'Dutch oven or lidded casserole',w:'Traps steam so the loaf rises tall and the crust goes glossy. The single biggest upgrade.',at:'Baking'},
  {id:'banneton',g:1,s:'Banneton',n:'Banneton (proofing basket)',w:'Holds the shape while it proofs and gives the floury rings.',at:'Shaping and proofing'},
  {id:'lame',g:1,s:'Lame',n:'Lame or razor blade',w:'A clean, confident score, which is what gets you an ear.',at:'Scoring'},
  {id:'thermo',g:1,s:'Thermometer',n:'Probe thermometer',w:'Water at the right warmth, and proof the loaf is baked through.',at:'Mixing and baking'},
- {id:'scraper',g:1,s:'Dough scraper',n:'Flexible dough scraper',w:'A silicone or plastic one scoops sticky dough out of the bowl and shapes it without clinging. Much easier than a stiff metal one.',at:'Mixing and shaping'},
- {id:'sling',g:1,s:'Bread sling',n:'Bread sling or baking paper',w:'Lowers the dough into a very hot pot safely.',at:'Baking'},
- {id:'rice',g:1,s:'Rice flour',n:'Rice flour',w:'Dust the basket with it. Dough sticks to it far less than to wheat flour.',at:'Proofing'},
+ {id:'scraper',g:2,s:'Dough scraper',n:'Flexible dough scraper',w:'A silicone or plastic one scoops sticky dough out of the bowl and shapes it without clinging. Much easier than a stiff metal one.',at:'Mixing and shaping'},
+ {id:'sling',g:2,s:'Bread sling',n:'Bread sling or baking paper',w:'Lowers the dough into a very hot pot safely.',at:'Baking'},
+ {id:'rice',g:2,s:'Rice flour',n:'Rice flour',w:'Dust the basket with it. Dough sticks to it far less than to wheat flour.',at:'Proofing'},
  {id:'duster',g:2,s:'Flour duster',n:'Flour duster',w:'An even dusting on the basket and the loaf, no clumps. Cheap and surprisingly good.',at:'Shaping and scoring'},
  {id:'cap',g:2,s:'Shower caps',n:'Shower caps or a bowl cover',w:'Keeps the dough from drying out. Reusable and easy.',at:'Bulk'},
  {id:'band',g:2,s:'Rubber band',n:'Rubber band',w:'Round the jar to mark where the starter began.',at:'The starter'},
  {id:'rack',g:2,s:'Cooling rack',n:'Cooling rack',w:'Air all round so the base stays crisp.',at:'Cooling'},
  {id:'knife',g:2,s:'Bread knife',n:'Bread knife',w:'Clean slices without squashing the crumb.',at:'Cutting'}];
-const KG=['Essentials','Makes it easier','Nice extras'];
+const KG=['You’ll need','Better bread','Makes it easier'];
 const kitOf=id=>KIT.find(k=>k.id===id);
 // Where to buy each item. Empty for now: add a URL (affiliate tag included, if any) and a "Get one" link appears
 const SHOP={};
@@ -2234,10 +2234,11 @@ function fillMe(){
   $('lvlF').hidden=!me;if(me)for(const b of $('lvl').children)b.setAttribute('aria-pressed',b.dataset.v===lvl());;meVals()
 }
 
+let kitSnap=null;
 function fillKit(){
   $('kitIntro').textContent=kitKnown()?'Tick what you have. The steps adapt to your kit and say where something would help.':"We've assumed you've got the lot. Untick anything you haven't, and the steps will work around it.";
-  const fk=()=>true;
-  $('kitList').innerHTML=KG.map((g,gi)=>{const ks=KIT.filter(k=>k.g===gi&&fk(k));return ks.length?`<p class="kg">${g}</p>`+ks.map(k=>`<div class="kitem"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span>${SHOP[k.id]?`<em><a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a></em>`:''}</div><button type="button" class="tick" data-k="${k.id}" aria-pressed="${has(k.id)}" aria-label="I have ${esc(k.n.toLowerCase())}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`).join(''):''}).join('')||'<p class="small" style="margin-top:16px">Nothing here.</p>';
+  if(!kitSnap)kitSnap=new Set(KIT.filter(k=>has(k.id)).map(k=>k.id));const fk=()=>true;
+  $('kitList').innerHTML=KG.map((g,gi)=>{const ks=KIT.filter(k=>k.g===gi&&fk(k)).sort((a,b)=>kitSnap.has(a.id)-kitSnap.has(b.id));const got=ks.filter(k=>has(k.id)).length;return ks.length?`<p class="kg">${g}<span>${got} of ${ks.length}</span></p>`+ks.map(k=>`<div class="kitem${kitSnap.has(k.id)?' have':''}"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span>${SHOP[k.id]?`<em><a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a></em>`:''}</div><button type="button" class="tick" data-k="${k.id}" aria-pressed="${has(k.id)}" aria-label="I have ${esc(k.n.toLowerCase())}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`).join(''):''}).join('')||'<p class="small" style="margin-top:16px">Nothing here.</p>';
   $('kitAff').hidden=!Object.keys(SHOP).length;
 }
 const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
@@ -2466,11 +2467,11 @@ function renderPlan(){const p=byId(cur);if(!p||!PS)return;let rows=plan(p).rows,
       if(!c.ok&&PS.E)note+=`<button class="puse" type="button" id="psUseE">Nothing after 10pm: ${fmt(PS.E.out)}</button>`}}
   $('psNote').innerHTML=`<p class="pnote">The steps count back from here.</p>`+note;
   $('psOk').disabled=!(PS.T&&c);
-  const done=rows.filter(r=>r.done).length,todo=rows.filter(r=>!r.done&&r.time),nxr=todo[0];let html=done?`<p class="pdone">${done} step${done>1?'s':''} done</p>`:'',day='';
+  const done=rows.filter(r=>r.done).length,todo=rows.filter(r=>!r.done&&r.time),nxr=todo[0];let lateShown=false,html=done?`<p class="pdone">${done} step${done>1?'s':''} done</p>`:'',day='';
   todo.forEach(r=>{const dn=dayName(r.time);if(dn!==day){html+=(day?'</ol>':'')+`<p class="pdh">${dn}</p><ol class="pl">`;day=dn}
     const late=r.id!=='cut'&&r.id!=='cool'&&QH(r.time);
-    html+=`<li class="${r===nxr?'nx':''}${late?' late':''}"><i class="o"></i><time>${hm(new Date(r.time))}</time><div><b>${r.t}</b>${oneLine(r.a)?`<span>${esc(oneLine(r.a))}</span>`:''}${late?'<i class="tag">After 10pm</i>':''}${r.id==='cool'?'<i class="tag out">Bread out</i>':''}</div></li>`});
-  $('psList').innerHTML=html+(day?'</ol>':'');
+    html+=`<li class="${r===nxr?'nx':''}${late?' late':''}"><i class="o"></i><time>${hm(new Date(r.time))}</time><div><b>${r.t}</b>${oneLine(r.a)?`<span>${esc(oneLine(r.a))}</span>`:''}${late&&!lateShown&&(lateShown=true)?'<i class="tag">After 10pm from here</i>':''}${r.id==='cool'?'<i class="tag out">Bread out</i>':''}</div></li>`});
+  $('psList').innerHTML=html+(day?'</ol>':'');$('psList').onclick=e=>{const li=e.target.closest('li');if(li&&li.querySelector('span'))li.classList.toggle('open')};
   const u=$('psUseE');if(u)u.onclick=()=>{PS.T=PS.E.out;psPick(PS.E.out);renderPlan()}}
 $('psDay').onchange=$('psTime').onchange=()=>{const T=psT();if(!PS||!T)return;if(T<=Date.now()+30*M)return;PS.T=T;renderPlan()};
 $('psTime').oninput=()=>{const T=psT();if(PS&&T&&T>Date.now()+30*M){PS.T=T;clearTimeout(PS.tm);PS.tm=setTimeout(renderPlan,180)}};
@@ -2497,7 +2498,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.duob');if(!b)re
 $('rcEdit').onclick=()=>{const on=$('recent').classList.toggle('editing');$('rcEdit').textContent=on?'Done':'Edit'};
 $('recentList').onclick=e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){dropAlert(id);act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.hidden=true})}};
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
-$('kitBtn').onclick=$('kitLink').onclick=()=>{meFrom=false;open('kit')};$('kitOpen').onclick=()=>{meFrom=true;open('kit')};
+$('kitBtn').onclick=$('kitLink').onclick=()=>{meFrom=false;kitSnap=null;open('kit')};$('kitOpen').onclick=()=>{meFrom=true;kitSnap=null;open('kit')};
+{let sx=0,sy=0;sheet.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});sheet.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);if(dx>70&&dy<45&&!$('shB').hidden&&!e.target.closest('input,select,textarea'))$('shB').click()},{passive:true})}
 $('shB').onclick=()=>{if(!$('mKit').hidden&&meFrom){meFrom=false;open('me')}else meSub(null)};
 document.querySelectorAll('#meMain .mrow[data-sub]').forEach(b=>b.onclick=()=>meSub(b.dataset.sub));
 
@@ -2813,6 +2815,23 @@ body.inproj:not(:has(#dock[hidden]))::after{content:'';position:fixed;left:0;rig
 body.inproj .crumb .ptitle{font:600 16px/1.2 var(--fb)!important;letter-spacing:0!important}
 body.inproj .crumb{padding-bottom:0!important}
 #jarQ,#jarB{margin-left:0!important;padding-left:0!important;text-align:left}
+</style>
+<style>
+/* kit: what you have collapses to its name; group headers show progress */
+.kg{display:flex;justify-content:space-between;align-items:baseline}
+.kg span{font-weight:400}
+.kitem.have{padding:10px 0}
+.kitem.have span,.kitem.have em{display:none!important}
+</style>
+<style>
+/* plan: the next step shows its detail, the rest are a timetable; tap one to read it */
+.pl li:not(.nx):not(.open) span{display:none}
+.pl li:has(span){cursor:pointer}
+.pl li:not(.nx):has(span) b::after{content:'';display:inline-block;width:6px;height:6px;margin:0 0 2px 8px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.7}
+.pl li.open:not(.nx) b::after{transform:rotate(-135deg);margin-bottom:-1px}
+/* kit: tick sits level with the name */
+.kitem .tick{align-self:center;margin:0;top:0!important;transform:none!important}
+.kitem.have .tick{align-self:center}
 </style>
 </body>
 </html>
