@@ -904,7 +904,7 @@ select,input[type=time],input[type=datetime-local],input[type=text]{width:100%;m
 :root{--fh:"Fraunces",Georgia,serif;--fb:"Figtree",-apple-system,system-ui,sans-serif;
   --field:#F2F1EE;--field2:#E7E5E0;--field3:#DAD7D0;--onf:#161616;--onf2:#8A8784;--act:#F0432A;--actink:#fff;
   --bg:#FFFFFF;--card:#FFFFFF;--wash:#F4F3F0;--ink:#161616;--soft:#8A8784;--line:#EFEEEA;--red:var(--act);--sh:0 8px 30px rgba(0,0,0,.06)}
-:root{--field:#F5F1EB;--field2:#EAE4DB;--field3:#E0D9CE;--onf:#1C1A17;--onf2:#857D73;--act:#E4553F;--ink:#1C1A17;--soft:#857D73}
+:root{--field:#E9E2D5;--field2:#DFD6C7;--field3:#D3C9B8;--onf:#1C1A17;--onf2:#857D73;--act:#E4553F;--ink:#1C1A17;--soft:#857D73}
 body{transition:background-color .8s ease}
 body[data-stage=sage]{--field:#E8EEE2;--field2:#DCE4D3;--field3:#D0DAC6;--onf:#1E2419;--onf2:#6F7B66;--ink:#1E2419;--soft:#6F7B66}
 body[data-stage=sky]{--field:#E8F0F5;--field2:#DAE6EE;--field3:#CCDCE6;--onf:#16202A;--onf2:#6A7B88;--ink:#16202A;--soft:#6A7B88}
@@ -2477,7 +2477,7 @@ $('psTime').oninput=()=>{const T=psT();if(PS&&T&&T>Date.now()+30*M){PS.T=T;clear
 $('planS').addEventListener('click',e=>{if(e.target.closest('[data-psclose]'))closePlan()});
 $('psOk').onclick=()=>{if(PS&&PS.c){const c=PS.c;closePlan();byApply(c)}};
 $('dkPlan').onclick=openPlan;$('dkSet').onclick=()=>$('setBtn').click();
-$('dkMid').appendChild($('done'));{const f=document.querySelector('#proj .float'),sc=f&&f.querySelector('.secs');if(f)sc?sc.before($('dock')):f.appendChild($('dock'))}
+$('dkMid').appendChild($('done'));{const f=document.querySelector('#proj .float'),sc=f&&f.querySelector('.secs');if(f){sc?sc.before($('dock')):f.appendChild($('dock'));$('dock').after($('bakeWith'));$('dock').after($('useFeed'))}}
 function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
 $('bakeWith').onclick=()=>{if($('bakeWith').dataset.rest){$('bakeNow').onclick();return}const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('useFeed').onclick=()=>{const S=starterP();if(!S)return;upd(q=>useFeed(q,S))};
@@ -2888,7 +2888,22 @@ body:has(#sheet:not([hidden])) #proj .float #dock,body:has(#planS:not([hidden]))
 /* header: just the controls, Bazza comes up between them */
 body.inproj .crumb{position:relative;z-index:6;margin-bottom:-30px}
 /* one warm ground everywhere: the stage is told by Bazza, not a tint */
-body[data-stage=sage],body[data-stage=sky],body[data-stage=peach]{--field:#F5F1EB;--field2:#EAE4DB;--field3:#E0D9CE;--onf:#1C1A17;--onf2:#857D73;--ink:#1C1A17;--soft:#857D73}
+body[data-stage=sage],body[data-stage=sky],body[data-stage=peach]{--field:#E9E2D5;--field2:#DFD6C7;--field3:#D3C9B8;--onf:#1C1A17;--onf2:#857D73;--ink:#1C1A17;--soft:#857D73}
+</style>
+<style>
+/* step card: two labelled sections, light numerals, quiet helpers */
+#nowBox .fsteps{border-top:0!important;margin-top:20px!important}
+#nowBox .fsteps::before{content:'Method';display:block;font:600 12.5px var(--fb);color:var(--soft);margin-bottom:2px}
+.tiles.up{padding-bottom:18px!important;border-bottom:1px solid var(--line)!important}
+.fsteps li{grid-template-columns:22px minmax(0,1fr)!important;gap:8px!important;padding:10px 0!important}
+.fsteps li::before{width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:none!important;display:block!important;font:700 17px/1.45 var(--fb)!important;color:#1B2145!important;place-items:initial!important}
+.stip summary,.jarl button{font:500 14.5px var(--fb)!important;color:var(--soft)!important;text-decoration:none!important}
+.stip summary::after,.jarl button::after{content:'';display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.jarl button::after{transform:rotate(-45deg);margin-bottom:1px}
+.stip[open] summary::after{transform:rotate(-135deg);margin-bottom:-1px}
+/* the two alternate paths sit with the other secondary links, under the button */
+#bakeWith,#useFeed{margin:14px auto 0!important;text-align:center!important;color:var(--soft)!important;font-size:13px!important;font-weight:400!important}
+#proj .float .secs{margin-top:6px!important}
 </style>
 </body>
 </html>
