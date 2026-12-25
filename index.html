@@ -1999,7 +1999,7 @@ function renderProj(p){
   {const k=npose(p,nx,due);if(k)$('proj').dataset.np=k;else delete $('proj').dataset.np}$('proj').classList.toggle('fx',!!fs);$('proj').classList.toggle('chk',!!fc);$('proj').classList.toggle('eager',!!(nx&&(nx.id==='cut'||nx.id==='cool'&&fs)));$('proj').classList.toggle('dough',!!(nx&&['mix','salt','f1','f2','f3','wake','pre','shape'].includes(nx.id)));$('fSteps').hidden=!fs;$('fxOff').hidden=!fs;$('fChk').hidden=!fc;
   $('nowBox').querySelector('.lab').textContent=fs?'Do this now':'Right now';
   if(fc)$('fChk').innerHTML=`<p class="flh">${fc.h}</p><ul>${fc.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${fc.x}</p>`;
-  const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;$('fCue').textContent=(cue||'').replace(/^Then,?\s+(\w)/,(m,c)=>c.toUpperCase());
+  const cue=fs&&(fc&&fc.w||!fc&&!FCUSTOM.has(nx.id)&&nx.c);$('fThen').hidden=!(fc&&fc.then);if(fc&&fc.then)$('fThen').textContent=fc.then;$('skipOff').hidden=!(fs&&nx.id==='off');$('fCue').hidden=!cue;{const t=(cue||'').replace(/^Then,?\s+(\w)/,(m,c)=>c.toUpperCase());$('fCue').textContent=t;$('fCue').dataset.h=/^(Then|Next)\b/i.test(cue||'')||/goes in the fridge|goes on in/i.test(t)?'What happens next':/ready|doubled|risen|bigger|floats|bubbly|domed|once /i.test(t)?'How you’ll know':'Good to know'}
   if(fs){$('nowBox').hidden=false;$('nowH').textContent=fc&&fc.t||$('nTitle').textContent;$('fSteps').innerHTML=fs.map(x=>typeof x==='string'?`<li><span>${esc(x)}</span></li>`:`<li><span>${esc(x.t)}${x.fig||''}${x.cam?camRow(p,x):''}</span></li>`).join('')}
   if(nx){const W=!fs;
     const S=due&&!fs;   // due, and they asked to see everything: show the instruction, amounts and checks
@@ -2956,6 +2956,26 @@ body.inproj .crumb{grid-template-columns:44px minmax(0,1fr) auto auto!important}
 body.inproj .crumb #planHdr{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;background:var(--field2);color:var(--onf);display:flex;align-items:center}
 body.inproj .crumb #planHdr[hidden]{display:none}
 body.inproj .crumb #planHdr svg{width:20px;height:20px}
+</style>
+<style>
+/* ===== Layout A: a coloured wall behind Bazza, a table edge he leans on, white paper below ===== */
+:root{--wall:#F2B8A6;--wallink:#1B2145}
+body.inproj,body:not(.inproj){background:#fff!important}
+#proj .float,#cards>.hcard:first-child{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;position:relative}
+#proj .float::before,#cards>.hcard:first-child::before{content:'';position:absolute;left:calc(50% - 50vw);width:100vw;bottom:100%;height:200vh;background:var(--wall);z-index:-1;pointer-events:none}
+#proj .float::after,#cards>.hcard:first-child::after{content:'';position:absolute;left:calc(50% - 50vw);width:100vw;top:-2px;height:2px;background:var(--wallink);pointer-events:none}
+#proj .float{padding-left:4px!important;padding-right:4px!important}
+#cards>.hcard:first-child{padding-left:4px!important;padding-right:4px!important}
+/* header controls on the wall */
+body.inproj .crumb .back,body.inproj .crumb .pill,body.inproj .crumb #planHdr,#home .hh .pill,#meBtn{background:rgba(255,255,255,.6)!important;color:#1B2145!important}
+</style>
+<style>
+#fCue::before{content:attr(data-h)!important}
+#nowBox .fsteps::before{content:'What to do'!important}
+/* numerals match the amounts: same weight, tight gap */
+.fsteps li{grid-template-columns:auto minmax(0,1fr)!important;gap:.45em!important;padding:6px 0!important}
+.fsteps li::before{font:700 17px/1.45 var(--fb)!important;min-width:.7em}
+.tiles.up .ir{padding:2px 0!important}
 </style>
 </body>
 </html>
