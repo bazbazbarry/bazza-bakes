@@ -82,6 +82,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #proj.fx.chk .bzc{display:block}
 #proj.fx.dough:not(.chk) .bzd{display:block}
 #proj:not(.fx) #plate{display:none}
+.bzpose .bzfig>img:first-child{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bzfig.tap{animation:bzTap .42s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bzTap{0%{transform:none}35%{transform:translateY(-2.6%) scale(1.015)}70%{transform:translateY(.6%)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.bzfig.tap{animation:none}}
 /* new-stage poses (green/magenta stills and loops) */
 .bzfeed{left:11.0%;width:78%}.bzfeed .bzfig{margin-bottom:-10.463%!important}.hcard.bzfeedc{margin-top:calc(42.35% + 22px)}
 .bzrise{left:18.0%;width:64%}.bzrise .bzfig{margin-bottom:-5.567%!important}.hcard.bzrisec{margin-top:calc(35.7% + 22px)}
@@ -1145,7 +1149,7 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 .hbtn{display:flex;justify-content:center;align-items:center;width:100%;box-sizing:border-box;margin-top:20px;min-height:52px;border-radius:999px;font:600 16px var(--fb);border:0}
 .hbtn.red{background:var(--act);color:var(--actink)}
 .hbtn.line{background:none;border:1.5px solid #1B2145;color:#1B2145}
-.sstrip{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 24px;padding:14px 0 16px;border-top:1px solid #EEE8E1;color:var(--ink);text-decoration:none}
+.sstrip{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 24px;padding:14px 0 16px;border-top:1px solid #EEE8E1;color:var(--ink);text-decoration:none}
 .sstrip img{height:46px;justify-self:center}
 .sstrip b{display:block;font:700 16px/1.2 var(--fh);color:var(--ink)}
 .sstrip div span{display:block;font-size:13px;color:var(--soft)}
@@ -1157,7 +1161,7 @@ body.inproj:has(#proj:not(.fx)) #dock{display:none!important}
 .hback b{white-space:nowrap}
 
 /* starter strip: tappable cue */
-.sstrip{grid-template-columns:40px minmax(0,1fr) auto 10px}
+.sstrip{grid-template-columns:44px minmax(0,1fr) auto 10px}
 .sstrip .hchev{font-size:20px}
 /* recent bakes + community share one row */
 .duo{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border-top:1px solid var(--field3);border-bottom:1px solid var(--field3)}
@@ -1199,7 +1203,7 @@ html body #home .hh{margin:18px 0 0}
 .sstrip .sjw{position:relative;display:block;height:46px;justify-self:center}
 .sstrip .sjw img{display:block;height:46px}
 .sstrip .bub{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.sstrip .bub circle{fill:#fff;stroke:var(--ink);stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+.sstrip .bub circle{fill:#fff;stroke:var(--ink);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
 .sstrip .bub .b1{animation:bzBubA 9s ease-out infinite}
 .sstrip .bub .b2{animation:bzBubA 9s ease-out 3.4s infinite}
 .sstrip .bub .b3{animation:bzBubB 9s ease-out 6.1s infinite}
@@ -1329,6 +1333,12 @@ const $=id=>document.getElementById(id);
   try{sessionStorage.setItem('bb-splash','1')}catch(e){}
   const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),320)},quick?500:1700)})();
+// easter egg: tap Bazza and he starts his loop again from the top
+document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('.bzpose .bzfig>img:first-child');if(!im)return;e.preventDefault();e.stopPropagation();
+  const fig=im.parentNode;fig.classList.remove('tap');void fig.offsetWidth;fig.classList.add('tap');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const src=im.dataset.src0||im.getAttribute('src');if(!/\.webp/.test(src))return;im.dataset.src0=src;
+  fetch(src).then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b),old=im.dataset.blob;im.src=u;im.dataset.blob=u;if(old)setTimeout(()=>URL.revokeObjectURL(old),2000)}).catch(()=>{})},true);
 const P=T=>T<=5?20:2**((20-T)/6);
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
@@ -1847,7 +1857,7 @@ function renderHome(){
   const ord=[firstL,...live.filter(p=>p!==firstL&&p.type!=='starter')].filter(Boolean);
   const strip=stP?(()=>{const {nx}=plan(stP),now=Date.now(),act=nx&&nx.id==='fridge',m=nx?(nx.time-now)/6e4:0,due=!!nx&&m<=0,f=nx?fmt(nx.time):'',sp=f.lastIndexOf(' '),day=sp>0?f.slice(0,sp):'',tm=sp>0?f.slice(sp+1):f;
      const k=act?(due?'Into the fridge':'Fridge at'):(due?'Feed due':'Next feed'),v=due?(m<-1?dur(-m)+' late':'Now'):(act?tm:(day?day.replace(/^\w/,c=>c.toUpperCase()):tm));
-     return `<a class="sstrip" href="#p-${esc(stP.id)}"><span class="sjw"><img src="/img/jar-${act?'active':'rest'}.png?v=1" alt="">${act?'<svg class="bub" viewBox="0 0 209 339" aria-hidden="true"><circle class="b1" cx="78" cy="250" r="8"/><circle class="b2" cx="150" cy="314" r="6.5"/><circle class="b3" cx="118" cy="197" r="9"/></svg>':''}</span><div><b>${esc(Sname())}</b><span>${act?'Rising on the counter':'Resting in the fridge'}</span></div><div class="sr"><span>${k}</span><b class="${due?'late':''}">${esc(v)}</b></div><i class="hchev">›</i></a>`})():'';
+     return `<a class="sstrip" href="#p-${esc(stP.id)}"><span class="sjw"><img src="/img/jar-${act?'active':'rest'}.png?v=2" alt="">${act?'<svg class="bub" viewBox="0 0 247 264" aria-hidden="true"><circle class="b1" cx="80" cy="214" r="6.5"/><circle class="b2" cx="176" cy="232" r="5"/><circle class="b3" cx="132" cy="160" r="7"/></svg>':''}</span><div><b>${esc(Sname())}</b><span>${act?'Rising on the counter':'Resting in the fridge'}</span></div><div class="sr"><span>${k}</span><b class="${due?'late':''}">${esc(v)}</b></div><i class="hchev">›</i></a>`})():'';
   const DEF=/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) loaf( \d+)?$/;
   const bn=!$('bakeNow').hidden;$('bakeNow').hidden=true;$('bakeNow').dataset.show=bn?'1':'';
   const bnHtml=bn?(()=>{const c=soonest();return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait2.webp?v=2" data-still="/img/bazza-wait2.png?v=1" alt=""><svg class="wch" viewBox="0 0 1000 419"><g transform="matrix(18.940 -2.344 5.764 14.266 778.18 336.08)"><g transform="rotate(-55)"><g class="hh"><path d="M-0.0750 0L-0.0570 -0.57L0.0570 -0.57L0.0750 0Z"/><circle cx="0" cy="-0.57" r="0.0570"/><circle r="0.0750"/></g></g><g transform="rotate(60)"><g class="mh"><path d="M-0.0575 0L-0.0437 -0.82L0.0437 -0.82L0.0575 0Z"/><circle cx="0" cy="-0.82" r="0.0437"/><circle r="0.0575"/></g></g><circle r="0.09"/></g></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="hmain"><span class="hlab nodot">Nothing in the oven</span><h2 class="htitle">Bake a loaf</h2><p class="hback">Start now and the bread's out <b>${esc(fmt(c.out))}</b>. It starts with a feed for ${esc(Sname())}.</p><button type="button" class="hbtn red" id="bnGo">Start</button></div>${strip}</div>`})():'';
