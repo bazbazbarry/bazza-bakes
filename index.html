@@ -1943,7 +1943,7 @@ function renderProj(p){
   const {it,i,rows,nx}=plan(p),fr=p.route==='fridge',now=Date.now(),isL=p.type==='loaf';document.body.dataset.stage=stageOf(p,nx);requestAnimationFrame(()=>{for(const el of document.querySelectorAll('#proj .howto,#proj .meta')){el.classList.remove('blank');el.classList.toggle('blank',![...el.children].some(c=>!c.hidden&&c.offsetHeight>0&&c.textContent.trim()))}});
   const isG=p.type==='grow';
   const who=p.owner!==me?' · '+(n=>n+(/s$/i.test(n)?'’':'’s'))(nm(p.owner)):'';
-  $('pName').textContent=isG?Sname():p.type==='starter'?Sname():p.name+who;
+  $('pName').textContent=p.owner!==me&&p.type==='loaf'?(n=>n+(/s$/i.test(n)?'’':'’s')+' loaf')(nm(p.owner)):'';
   $('pTitle').textContent=$('pName').textContent;$('nameIt').hidden=!((p.type==='starter'||isG)&&!named());
   const jq=p.type==='starter'&&nx&&nx.id==='feed'&&!nx.left&&!p.kept;$('jarQ').hidden=!jq;if(jq)for(const b of $('jarB').children)b.setAttribute('aria-pressed',String(!!p.low===(b.dataset.j==='1')));
   const gc=isG&&nx&&/^d\d+$/.test(nx.id)&&gDays(p)>=4;$('gCheck').hidden=!gc;
@@ -1973,7 +1973,7 @@ function renderProj(p){
     const nb=lvl()==='new'&&NB[nx.id];$('nNew').hidden=!nb;if(nb)$('nNew').innerHTML='<b>First time?</b> '+esc(nb);
     const kk=nx.kneed||nx.kt,K=kk&&kitOf(kk),url=K&&SHOP[K.id];$('kitTip').hidden=!K;$('kitTip').className='kt'+(nx.kneed?' need':'');
     if(K)$('kitTip').innerHTML=(nx.kneed?`<b>You'll need ${esc(K.n.toLowerCase())}.</b> `:`<b>Would make this easier: ${esc(K.n.toLowerCase())}.</b> `)+esc(K.w)+(url?` <a href="${esc(url)}" target="_blank" rel="sponsored noopener">Get one</a>`:'');
-    $('tiles').innerHTML=nx.k.map(([b,s])=>{const w=/^water (.+)$/.exec(s),all=b==='All',n=all?'Starter left in the jar':w?'Water':s.charAt(0).toUpperCase()+s.slice(1),q=w?'at '+w[1]:'',a=b;return `<div class="tile"><b>${b}</b><span>${s}</span><p class="ir"><span>${esc(n)}${q?` <small>${esc(q)}</small>`:''}</span><b>${esc(a)}</b></p></div>`}).join('');
+    $('tiles').innerHTML=nx.k.map(([b,s])=>{const w=/^water (.+)$/.exec(s),all=b==='All',n=all?'the starter left in the jar':w?'water':s,q=w?'at '+w[1]:'',a=b;return `<div class="tile"><b>${b}</b><span>${s}</span><p class="ir"><span>${esc(n)}${q?` <small>${esc(q)}</small>`:''}</span><b>${esc(a)}</b></p></div>`}).join('');
     const ls=isL?lessons(p):[],now_=ls.filter(l=>l.step===nx.id),up=[];
     const show=now_.length?now_:up;$('lesson').hidden=!show.length;
     if(show.length){$('lessonH').textContent=now_.length?'From your last loaf':`${show.length} thing${show.length>1?'s':''} to watch, from your last loaf`;
@@ -2271,7 +2271,7 @@ function focusSteps(p,nx){
   if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
     {t:'Cut it in half across the score, making a cross. Serrated knife, long gentle strokes, no pressing.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to camera, ear at the top.',cam:'crumb'},'Tap Done and say how it turned out.'];
   if(p.type==='loaf'&&nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
-  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push('Keep it somewhere about 25°C. A switched-off microwave works, with a mug of just-boiled water inside. Swap the mug every hour.');return L;
+  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push({t:'Keep it somewhere warm, about 25°C.',fig:'<details class="stip"><summary>No warm spot?</summary>Microwave, switched off, with a mug of just-boiled water. Swap the mug every hour.</details>'});return L;
 }
 
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
@@ -2862,13 +2862,33 @@ body:has(#sheet:not([hidden])) #proj .float #dock,body:has(#planS:not([hidden]))
 /* red is for "act now": step numbers go navy */
 .fsteps li::before{background:none!important;color:#1B2145!important;border:2px solid #1B2145;box-sizing:border-box}
 /* secondary path as a link, not a second big button */
-#useFeed{display:block;margin:16px 0 0;padding:4px 0;min-height:0;border:0!important;background:none!important;box-shadow:none!important;font:500 14.5px var(--fb);color:#1B2145;text-decoration:underline;text-underline-offset:3px;text-align:left;width:auto}
-#useFeed[hidden]{display:none}
+#bakeWith,#useFeed{display:block;margin:16px 0 0;padding:4px 0;min-height:0;border:0!important;background:none!important;box-shadow:none!important;font:500 14.5px var(--fb);color:#1B2145;text-decoration:underline;text-underline-offset:3px;text-align:left;width:auto}
+#bakeWith[hidden],#useFeed[hidden]{display:none}
 /* the feed pose reads small on the bake page: a touch bigger */
 #proj .bzfeed{left:6%;width:88%}
 #proj[data-np=bzfeed] .float{margin-top:calc(47.78% + 14px)!important}
 /* sage page a step deeper so the white card sits forward */
-body[data-stage=sage]{--field:#DFE7D8}
+</style>
+<style>
+/* button back in the flow: you confirm after the steps */
+#proj .float #dock{position:static!important;padding:0!important;margin:22px 0 0!important;background:none!important}
+/* ingredients as a recipe list: 25g starter */
+.tiles.up{border:0!important;margin:16px 0 8px!important}
+.tiles.up::before{content:'You’ll need';display:block;font:600 12.5px var(--fb);color:var(--soft);margin-bottom:6px}
+.tiles.up .tile+.tile{border-top:0!important}
+.tiles.up .ir{flex-direction:row-reverse!important;justify-content:flex-end!important;gap:.32em!important;padding:4px 0!important}
+.tiles.up .ir b{min-width:0!important;font:700 17px/1.4 var(--fb)!important}
+.tiles.up .ir span,.tiles.up .ir small{font:400 17px/1.4 var(--fb)!important;color:var(--ink)!important}
+#nowBox .fsteps{margin-top:14px;border-top:1px solid var(--line)}
+/* warm-spot trick on request */
+.stip{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--soft)}
+.stip summary{list-style:none;cursor:pointer;color:#1B2145;font-weight:500;text-decoration:underline;text-underline-offset:3px;width:max-content}
+.stip summary::-webkit-details-marker{display:none}
+.stip[open] summary{margin-bottom:4px}
+/* header: just the controls, Bazza comes up between them */
+body.inproj .crumb{position:relative;z-index:6;margin-bottom:-30px}
+/* one warm ground everywhere: the stage is told by Bazza, not a tint */
+body[data-stage=sage],body[data-stage=sky],body[data-stage=peach]{--field:#F5F1EB;--field2:#EAE4DB;--field3:#E0D9CE;--onf:#1C1A17;--onf2:#857D73;--ink:#1C1A17;--soft:#857D73}
 </style>
 </body>
 </html>
