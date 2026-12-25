@@ -3037,5 +3037,10 @@ body,body.inproj,body:not(.inproj){background:transparent!important;position:rel
 #dock+#useFeed,#dock+#bakeWith{margin-top:10.5px!important}
 </style>
 <style>.tiles.up::before{content:'What you need'!important}</style>
+<style>
+/* tiles: smaller, four rows, top edge about halfway up his ear; pattern centred so tiles bleed off both sides */
+:root{--tile:26px}
+#wall i{height:calc(var(--tile) * 4)!important;background-image:linear-gradient(var(--grout) 1.2px,transparent 1.2px),linear-gradient(90deg,var(--grout) 1.2px,transparent 1.2px)!important;background-position:calc(50% + 13px) bottom!important}
+</style>
 </body>
 </html>
