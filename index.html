@@ -1437,8 +1437,29 @@ function ageOf(p){const b=p.born?new Date(p.born+'T12:00:00'):new Date(p.created
   if(m>=1)return m+' month'+(m>1?'s':'');const d=Math.max(0,Math.floor((n-b)/864e5));return d+' day'+(d===1?'':'s')}
 const feedsOf=p=>(p.feeds||[]).length;
 
+/* ---------- the starter's record ----------
+   One truth: st.own is what was done to the starter itself. A loaf's feed is never copied onto it, only read from the loaf,
+   so abandoning, undoing or correcting a loaf can't leave a feed behind that didn't happen. Runs after every change and every sync. */
+const mixedOn=l=>l.log&&l.log.mix!=null&&l.log.mix-l.log.feed>=2*36e5;   // hours apart, so somebody really was baking
+const loafFed=l=>l.type==='loaf'&&l.log&&l.log.feed!=null&&!l.unfed&&!(l.outcome&&l.outcome.r==='abandoned'&&!l.fed&&!mixedOn(l));
+const SNAP=st=>JSON.parse(JSON.stringify({last:st.last??null,at:st.at,log:st.log||{},by:st.by||{},kept:!!st.kept,low:!!st.low,extra:st.extra||0}));
+function reconcile(d){
+  const st=d&&d.projects&&d.projects.find(x=>x.type==='starter');if(!st)return;
+  const L=d.projects.filter(x=>x.type==='loaf'&&x.log&&x.log.feed!=null),real=L.filter(loafFed);
+  if(!st.own&&!st.src&&st.last==='feed'&&L.some(l=>l.log.feed===st.at)){   // older kitchens: the feed on record came from a loaf, so find the starter's own last one
+    const mine=(st.feeds||[]).filter(t=>!L.some(l=>l.log.feed===t)),t=mine[mine.length-1];st.src='loaf';st.srcAt=st.at;
+    st.own=t?{last:'fridge',at:t+90*M,log:{feed:t,fridge:t+90*M},by:{},kept:false,low:false,extra:0}:{last:null,at:st.created||0,log:{},by:{},kept:false,low:false,extra:0}}
+  if(st.src&&(st.last!=='feed'||st.at!==st.srcAt)){delete st.src;delete st.srcAt}   // something was done to the starter itself since
+  if(!st.src)st.own=SNAP(st);
+  const best=real.reduce((a,l)=>!a||l.log.feed>a.log.feed?l:a,null),t=best&&best.log.feed;
+  if(best&&(st.own.last==null||t>st.own.at)){if(!st.src||st.srcAt!==t){Object.assign(st,{last:'feed',at:t,log:{feed:t},by:{feed:(best.by&&best.by.feed)||best.owner},kept:false,low:false,extra:0,src:'loaf',srcAt:t})}}
+  else if(st.src){Object.assign(st,JSON.parse(JSON.stringify(st.own)));delete st.src;delete st.srcAt}
+  // the list: the starter's own feeds, plus the ones read from loaves (st.lf remembers which those are, so they can go again)
+  const lf=new Set(st.lf||L.map(l=>l.log.feed)),said=new Set(L.filter(l=>l.unfed).map(l=>l.log.feed)),mine=(st.feeds||[]).filter(x=>!lf.has(x)&&!said.has(x)),own=new Set(mine);
+  st.lf=[...new Set(real.map(l=>l.log.feed))].filter(x=>!own.has(x));st.feeds=[...new Set(mine.concat(st.lf))].sort((a,b)=>a-b).slice(-500)}
+
 /* ---------- your starter's own speed: feed-to-mix on earlier loaves, as minutes of work at 20°C ---------- */
-function peakW(p){const xs=((D&&D.projects)||[]).filter(x=>x!==p&&x.type==='loaf'&&x.log&&x.log.feed!=null&&x.log.mix!=null).map(x=>(x.log.mix-x.log.feed)/M*rate(Tat(x,x.log.feed))).filter(w=>w>=180&&w<=720).slice(-5).sort((a,b)=>a-b);
+function peakW(p){const xs=((D&&D.projects)||[]).filter(x=>x!==p&&loafFed(x)&&!(x.outcome&&x.outcome.r==='abandoned')&&x.log.mix!=null).map(x=>(x.log.mix-x.log.feed)/M*rate(Tat(x,x.log.feed))).filter(w=>w>=180&&w<=720).slice(-5).sort((a,b)=>a-b);
   return xs.length>=2?Math.round(xs[xs.length>>1]):420}
 /* ---------- quiet hours: no hands-on steps between 10pm and 7am ---------- */
 const QH=t=>{const h=new Date(t).getHours();return h>=22||h<7};
@@ -1736,7 +1757,7 @@ function setMe(v){me=v;try{localStorage.setItem('bazza-me-'+KID,v)}catch(e){}}
 async function api(method,body){const r=await fetch('/api/state'+kq(),{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});return{status:r.status,json:await r.json().catch(()=>({}))}}
 let busy=false,queue=[];
 function act(fn){
-  U=JSON.stringify(D);UD=pUD;pUD=null;fn(D);keepLocal();render();
+  U=JSON.stringify(D);UD=pUD;pUD=null;fn(D);reconcile(D);keepLocal();render();
   if(!online)return;
   queue.push(fn);flush();
 }
@@ -1745,7 +1766,7 @@ async function flush(){
   const fns=queue.splice(0);
   try{
     let r=await api('PUT',{ver,data:D});
-    for(let k=0;k<3&&r.status===409;k++){D=r.json.data||D;D.projects.forEach(norm);ver=r.json.ver;fns.forEach(f=>f(D));r=await api('PUT',{ver,data:D})}
+    for(let k=0;k<3&&r.status===409;k++){D=r.json.data||D;D.projects.forEach(norm);ver=r.json.ver;fns.forEach(f=>f(D));reconcile(D);r=await api('PUT',{ver,data:D})}
     if(r.status===200){ver=r.json.ver;setSync('Synced')}else setSync('Not synced')
   }catch(e){setSync('Offline')}
   keepLocal();busy=false;render();if(queue.length)flush();
@@ -1758,7 +1779,7 @@ async function pull(){
     if(r.status!==200)return;
     online=true;$('banner').hidden=true;
     if(!r.json.data){const s=await api('PUT',{ver:r.json.ver,data:D});if(s.status===200)ver=s.json.ver;setSync('Synced');return}
-    if(r.json.ver!==ver){ver=r.json.ver;D=r.json.data;D.projects.forEach(norm);D.people=D.people||{};keepLocal();loadMe();render()}
+    if(r.json.ver!==ver){ver=r.json.ver;D=r.json.data;D.projects.forEach(norm);reconcile(D);D.people=D.people||{};keepLocal();loadMe();render()}
     setSync('Synced');
   }catch(e){setSync('Offline')}
 }
@@ -2054,7 +2075,7 @@ const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
 const whenT=t=>fmt(t).replace(/ (\d\d:\d\d)$/,' at $1').replace(/^(\d)/,'at $1');
 const untilT=t=>fmt(t).replace(/^tomorrow (.*)$/,'$1 tomorrow');
 const putting=p=>p.last&&(p.put||p.put===undefined&&p.cool&&p.last==='feed'&&p.cool.until>Date.now());   // the jar or bowl still has to be moved
-const freshFeed=(p,i,nx)=>{const S=starterP(),now=Date.now();return p.type==='loaf'&&!p.outcome&&i<0&&nx&&nx.id==='feed'&&!(p.startAt>now)&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!D.projects.some(l=>l.type==='loaf'&&!l.outcome&&l.log&&l.log.feed===S.at)?S:null};
+const freshFeed=(p,i,nx)=>{const S=starterP(),now=Date.now();return p.type==='loaf'&&!p.outcome&&i<0&&nx&&nx.id==='feed'&&!(p.startAt>now)&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!D.projects.some(l=>l.type==='loaf'&&l.log&&l.log.feed===S.at&&(!l.outcome||l.outcome.r!=='abandoned'||mixedOn(l)))?S:null};
 function renderFed(p,S){const el=$('night'),d=fmt(S.at),H=`<p class="nh">Did you feed ${esc(sname())} ${/^\d/.test(d)?'at '+d:esc(whenT(S.at))}?</p><p>If so, there's no need to do it again.</p><div class="nb2"><button type="button" class="go" data-fresh="1">Yes, use that feed</button><button type="button" data-fresh="0">No, I didn't</button></div>`;
   $('proj').classList.add('asking');el.hidden=false;if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fresh]');if(!b||!cur)return;const S=starterP();if(!S)return;
@@ -2123,14 +2144,15 @@ function startFor(p,T){
   return C.sort((a,b)=>T?b.out-a.out||b.S-a.S:a.out-b.out)[0]||null}
 function startApply(c){const s=c.q;upd(q=>{q.startAt=s.startAt;q.route=s.route;q.bakeAt=s.bakeAt;q.coldBulk=s.coldBulk;q.bulkCut=0;q.target=q.byT=c.out;q.byNote=null;delete q.paused});close();window.scrollTo({top:0})}
 /* put the starter's record straight: last really fed at t, and anything logged after that never happened */
-function fedAt(st,t){const now=Date.now(),out=t+90*M;st.feeds=(st.feeds||[]).filter(x=>x<t-5*M).concat(t);st.kept=false;st.low=false;st.extra=0;
+function notFed(l){if(l.outcome)l.unfed=1;else if(l.last==='feed')Object.assign(l,{last:null,at:Date.now(),log:{},by:{},extra:0,put:0,cool:null})}   // a loaf still waiting on that feed goes back to the start
+function fedAt(st,t,d){const now=Date.now(),out=t+90*M;for(const l of (d||D).projects)if(l.type==='loaf'&&l.log&&l.log.feed>t+5*M)notFed(l);
+  delete st.src;delete st.srcAt;st.lf=(st.lf||[]).filter(x=>x<t-5*M);st.feeds=(st.feeds||[]).filter(x=>x<t-5*M).concat(t);st.kept=false;st.low=false;st.extra=0;
   if(out<now){st.last='fridge';st.at=out;st.log={feed:t,fridge:out}}else{st.last='feed';st.at=t;st.log={feed:t}}st.by={feed:(st.by&&st.by.feed)||me||Object.keys(D.people)[0]}}
-function unfeed(d,st,f){const no=new Set(d.projects.filter(x=>x.type==='loaf'&&x.outcome&&x.outcome.r==='abandoned'&&!x.fed&&x.log&&x.log.feed!=null).map(x=>x.log.feed));no.add(f);
-  const l=(st.feeds||[]).filter(x=>!no.has(x));st.feeds=l;if(l.length)fedAt(st,l[l.length-1]);else Object.assign(st,{last:null,log:{},by:{},extra:0,kept:false})}
-const fedFor=p=>{const st=D.projects.find(x=>x.type==='starter');return !!(st&&p.type==='loaf'&&p.log&&p.log.feed!=null&&st.last==='feed'&&st.at===p.log.feed)};
+function unfeed(d,st,f){let loaf=false;for(const l of d.projects)if(l.type==='loaf'&&l.log&&l.log.feed===f){notFed(l);loaf=true}   // that feed never happened
+  if(loaf&&st.src)return;const l=(st.feeds||[]).filter(x=>x!==f&&x<f);st.feeds=l;if(l.length)fedAt(st,l[l.length-1],d);else Object.assign(st,{last:null,at:Date.now(),log:{},by:{},extra:0,kept:false})}
+const fedFor=p=>{const st=D.projects.find(x=>x.type==='starter');return !!(st&&p.type==='loaf'&&p.log&&p.log.feed!=null&&!mixedOn(p)&&st.last==='feed'&&st.at===p.log.feed)};
 function abandon(id,fed){dropAlert(id);close();location.hash='';act(d=>{const q=d.projects.find(x=>x.id===id);if(!q)return;
-  if(fed)q.fed=1;
-  if(fed===false){const st=d.projects.find(x=>x.type==='starter'),f=q.log.feed;if(st&&st.at===f){const v=q.stPrev;if(v&&v.last==='fridge'){st.feeds=(st.feeds||[]).filter(x=>x!==f);Object.assign(st,JSON.parse(JSON.stringify(v)))}else unfeed(d,st,f)}}
+  if(fed)q.fed=1;if(fed===false)q.unfed=1;
   q.outcome={r:'abandoned',at:Date.now(),by:me||Object.keys(d.people)[0]}})}
 $('stFedGo').onclick=()=>{const t=+new Date($('stFed').value);if(!t||t>Date.now())return;upd(q=>fedAt(q,t));setSub(null)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fedq]');if(b&&cur)abandon(cur,b.dataset.fedq==='1')});
@@ -2306,8 +2328,8 @@ function markDone(t){
     q.grew={days:gDays(q),from:d1,to:t,rise:q.rise||{}};q.type='starter';q.born=ymd(d1);q.last=null;q.at=t;q.log={};q.by={};q.extra=0;delete q.rise});return}
   act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;
     if(q.type==='starter'&&id==='feed'){q.log={feed:t};q.by={feed:who}}else{q.log=Object.assign({},q.log,{[id]:t});q.by=Object.assign({},q.by,{[id]:who})}
-    q.last=id;q.at=t;q.extra=0;q.put=0;delete q.cool;if(q.type==='starter'&&id==='fridge'){q.low=false;q.kept=false}if(q.type==='starter'&&id==='feed')q.kept=!!nx.left;if(nx.time)q.planned=Object.assign({},q.planned,{[id]:Math.round(nx.time)});
-    if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st){st.feeds=(st.feeds||[]).concat(t).slice(-500);if(q.type==='loaf'){q.stPrev={last:st.last,at:st.at,log:st.log,by:st.by,kept:!!st.kept,low:!!st.low,extra:st.extra||0};st.last='feed';st.at=t;st.log={feed:t};st.by={feed:who};st.extra=0}}}
+    if(id==='feed')delete q.unfed;q.last=id;q.at=t;q.extra=0;q.put=0;delete q.cool;if(q.type==='starter'&&id==='fridge'){q.low=false;q.kept=false}if(q.type==='starter'&&id==='feed')q.kept=!!nx.left;if(nx.time)q.planned=Object.assign({},q.planned,{[id]:Math.round(nx.time)});
+    if(id==='feed'&&q.type==='starter')q.feeds=(q.feeds||[]).concat(t).slice(-500);   // a loaf's feed is read from the loaf: see reconcile
     if(q.type==='grow')q.feeds=(q.feeds||[]).concat(t).slice(-500);nightAuto(q)});
 }
 function undo(){if(!U)return;UD=null;const prev=JSON.parse(U);U=null;act(d=>{d.projects=prev.projects;d.people=prev.people});U=null;render()}
@@ -2840,7 +2862,7 @@ function showStart(){
 }
 function startApp(){
   $('start').hidden=true;document.querySelector('.bar').hidden=false;
-  D=local()||{v:3,kitchen:{name:''},people:{},projects:[]};D.people=D.people||{};D.projects.forEach(norm);loadMe();
+  D=local()||{v:3,kitchen:{name:''},people:{},projects:[]};D.people=D.people||{};D.projects.forEach(norm);reconcile(D);loadMe();
   route();pull().then(()=>{loadMe();if(location.hash.startsWith('#p-')&&!cur)route();if(!me&&D&&Object.keys(D.people).length)open('me');community()});
 }
 const SS={lvl:null,have:null,kit:{}};
