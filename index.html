@@ -2388,7 +2388,7 @@ function nightOf(q){const {rows}=plan(q),bad=rows.find(r=>!r.done&&r.time&&r.id!
 function nightOpts(p){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),o=[];
   const pre=['shape','chill','heat','bake','lid','off','cool','cut'].includes(p.last);if(pre)return o;
   const W=cl(p);W.tl=(W.tl||[]).concat({t:now,v:25});W.route='fridge';W.bakeAt='08:00';W.coldBulk=false;
-  o.push({k:'warm',t:'Speed it up somewhere warm',d:'25°C: in the microwave (off) with a mug of just-boiled water, swapped hourly. Shape by 10pm, fridge overnight, bake at 8.',q:W});
+  o.push({k:'warm',t:'Speed it up somewhere warm',d:'25°C: in the microwave (off, door shut) with a mug of just-boiled water, swapped hourly. Shape by 10pm, fridge overnight, bake at 8.',q:W});
   if(!['f3','cbulk','wake','pre'].includes(p.last)){const C=cl(p);C.coldBulk=true;C.route='same';o.push({k:'cold',t:'Rise overnight in the fridge',d:'Mix and fold this evening, fridge by 10pm, finish rising and shape in the morning.',q:C})}
   return o.map(x=>Object.assign(x,nightOf(x.q)))}
 function nightCheck(p){const {bad}=nightOf(p);if(!bad)return null;
@@ -2419,8 +2419,8 @@ function earliest(p){const now=Date.now();for(let T=Math.ceil((now+3*36e5)/(30*M
 const warmTxt=c=>c&&c.warm?` It needs somewhere warm, about ${c.warm}°C.`:'';
 function byNoteOf(p){if(!p.byT&&p.byNote&&p.target)p=Object.assign({},p,{byT:p.target});if(!p.byT&&!p.byNote)return '';if(!p.byT)return p.byNote;
   const {rows}=plan(p),now=Date.now(),at=id=>{const x=rows.find(r=>r.id===id&&!r.done);return x&&x.time?fmt(x.time):''},out=(rows.find(r=>r.id==='cool')||{}).time,T=Tat(p,now),L=[];
-  if(T>=24&&p.last==='feed')L.push(T>=29?`Keep it by the warmth (${T}°C). The starter will be quick.`:'Somewhere warm: the microwave, switched off, with a mug of just-boiled water swapped every hour.');
-  else if(T>=24&&['mix','salt','f1','f2','f3'].includes(p.last))L.push(`Keep the dough warm, about ${T}°C: the microwave, switched off, with a mug of just-boiled water swapped every hour.`);
+  if(T>=24&&p.last==='feed')L.push(T>=29?`Keep it by the warmth (${T}°C). The starter will be quick.`:'Somewhere warm: the microwave, switched off, door shut, with a mug of just-boiled water swapped every hour.');
+  else if(T>=24&&['mix','salt','f1','f2','f3'].includes(p.last))L.push(`Keep the dough warm, about ${T}°C: the microwave, switched off, door shut, with a mug of just-boiled water swapped every hour.`);
   if(p.bulkCut&&at('pre'))L.push(`Pre-shape about ${at('pre')}, once it's about 50% bigger, domed and bubbly. Don't wait for 75%: the long fridge proof finishes the rise.`);
   if(at('mix'))L.push(`Mix about ${at('mix')}, when the starter floats`);
   if(p.coldBulk){if(at('cbulk'))L.push(`Into the fridge by ${at('cbulk')}`);if(at('wake'))L.push(`Out at ${at('wake')}, shape about ${at('shape')}`)}else if(at('shape'))L.push(`Shape by ${at('shape')}, then the fridge overnight`);
