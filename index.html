@@ -715,7 +715,7 @@ body.psheet-open{overflow:hidden}
         </div>
         <div class="flav" id="flav" hidden>
           <p class="wh">Plain, or a little something?</p>
-          <div class="sg" id="flMode"><button type="button" data-m="plain">Plain</button><button type="button" data-m="subtle">Subtle twist</button><button type="button" data-m="bold">Something bold</button></div>
+          <div class="sg" id="flMode"><button type="button" data-m="plain">Plain</button><button type="button" data-m="subtle">Subtle</button><button type="button" data-m="bold">Bold</button></div>
           <div class="flist" id="flList"></div>
         </div>
         <div class="meta" id="meta">
@@ -2164,7 +2164,7 @@ function fullPlanText(p){try{if(!p||p.type!=='loaf')return null;const r=plan(p).
 {const st=document.querySelector('.app .stage');if(st)st.insertAdjacentHTML('afterend','<button type="button" class="fplan" id="fullPlan" hidden><span class="fpl">See the plan</span><span id="fpOut"></span><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
  const sec=$('recFold')&&$('recFold').closest('section'),pn=$('planS')&&$('planS').querySelector('.pn');if(sec&&pn){const eb=$('editBtn');if(eb){const w=document.createElement('p');w.className='psedit';w.appendChild(eb);pn.appendChild(w)}pn.appendChild(sec)}}
 $('fullPlan').onclick=()=>openPlan();
-function setTable(){const el=document.querySelector(document.body.classList.contains('inproj')?'#proj .float':'#cards>.hcard:first-child');if(!el||!el.offsetParent){document.body.style.removeProperty('--tabley');return}const y=Math.round(el.getBoundingClientRect().top+scrollY);document.body.style.setProperty('--tabley',y+'px');
+function setTable(){const el=document.querySelector(document.body.classList.contains('inproj')?'#proj .float':'#cards>.hcard:first-child');if(!el||!el.offsetParent){document.body.style.removeProperty('--tabley');if((setTable.n=(setTable.n||0)+1)<40){clearTimeout(setTable.t);setTable.t=setTimeout(setTable,150)}return}setTable.n=0;const y=Math.round(el.getBoundingClientRect().top+scrollY);document.body.style.setProperty('--tabley',y+'px');
   // home: centre the greeting between the top of the screen and the top of the tiles
   const h=$('hello');if(h&&!document.body.classList.contains('inproj')){h.style.transform='';const W=Math.min(innerWidth,600),imgH=W*789/1404,tiles=y-imgH*(1-.476),r=h.getBoundingClientRect(),top=r.top+scrollY,mid=(top+r.bottom+scrollY)/2,b=$('meBtn'),minTop=b?b.getBoundingClientRect().top+scrollY:0;let d=tiles/2-mid;if(top+d<minTop)d=minTop-top;if(d<0)h.style.transform='translateY('+Math.round(d)+'px)'}}
 try{new ResizeObserver(()=>requestAnimationFrame(setTable)).observe(document.body)}catch(e){}addEventListener('hashchange',()=>setTimeout(setTable,60));addEventListener('load',setTable);$('planHdr').onclick=()=>openPlan();$('bakeOut').onclick=()=>openPlan();$('psChg').onclick=()=>$('psCard').classList.toggle('ed');
@@ -3299,6 +3299,20 @@ html body #proj[data-np=bzscrape] .float{margin-top:calc(67.62% + 14px)!importan
 html body .bzrise{left:10.65%!important;width:78.7%!important}html body .bzrise .bzfig{margin-bottom:-7.035%!important}
 html body .hcard.bzrisec{margin-top:calc(38.95% + 14px)!important}
 html body #proj[data-np=bzrise] .float{margin-top:calc(38.95% + 14px)!important}
+</style>
+<style>
+/* UI audit 26 Dec: one rhythm for section dividers (17px above, as for the checks and kit blocks) */
+html body #nowBox>div>#fSteps{margin-top:17px!important}
+/* the bake-time chooser leaves an empty divider when its list is hidden */
+html body #proj #when:not(:has(>:not([hidden]))){display:none!important}
+/* waiting screens: Bread out sits straight under the status line, temperature pill after it */
+html body #nowBox>div>#bakeOut{order:5!important}
+html body #nowBox>div>#where{order:6!important}
+html body #nowBox>div>*:not(.lab):not(#nowH):not(#nowLeft):not(#nowT):not(#where):not(#bakeOut){order:7}
+/* cooling: the cut-sooner row and the Then block shared two rules 18px apart */
+html body #proj #coolScale{border-bottom:0!important}
+/* This bake sheet: the close button already closes it */
+html body #setEdit+.save[data-close]{display:none!important}
 </style>
 </body>
 </html>
