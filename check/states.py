@@ -159,3 +159,20 @@ S['x_code']=(state(),lambda pg,b:(fresh('/')(pg,b),pg.locator('#sFork [data-v=jo
 _g2=json.loads(json.dumps(_g));_g2['projects'][0].update(last=None,log={},feeds=[]);S['x_grow0']=(_g2,home)
 _g3=json.loads(json.dumps(_g));_g3['projects'][0].update(last='d2',at=ms(9,0),log={'d1':ms(9,0,25),'d2':ms(9,0)},feeds=[ms(9,0,25),ms(9,0)])
 S['x_growing']=(_g3,None);S['x_growinghome']=(_g3,home)
+
+def grow(d,mins=0,due=False,rise=None):   # a starter part-way through its week: day d done, next feed due or not
+    g=json.loads(json.dumps(_g));n=int(NOW.timestamp()*1000);t0=n-(24*H+5*60000 if due else 6*H)
+    fs=[t0-(d-i)*24*H for i in range(1,d+1)]
+    g['projects'][0].update(last='d%d'%d if d else None,at=fs[-1] if fs else ms(19,0),log={'d%d'%(i+1):f for i,f in enumerate(fs)},feeds=fs,created=fs[0] if fs else ms(19,0),rise=rise or {});return g
+for d in range(0,8):
+    if d:S['g_wait%d'%d]=(grow(d),None)
+    S['g_do%d'%(d+1)]=(grow(d,due=True),None)
+S['g_ready']=(grow(7,due=True,rise={'d6':'double','d7':'double'}),None)
+
+def used(**k):   # just mixed: the scrapings are still in the jar
+    s=at('mix',5,**k);l=[x for x in s['projects'] if x['id']=='l1'][0];st=s['projects'][0];st.update(last='feed',at=l['log']['feed'],log={'feed':l['log']['feed']},feeds=[l['log']['feed']]);return s
+S['l_page']=(used(),None);S['l_home']=(used(),home);S['l_done']=(used(),seq('[data-left]'))
+S['l_donehome']=(used(),lambda pg,b:(seq('[data-left]')(pg,b),home(pg,b))[-1])
+S['l_starter']=(used(),lambda pg,b:(seq('[data-left]')(pg,b),pg.evaluate("location.hash='p-starter'"))[-1])
+S['g_rise']=(grow(5,due=True),None);S['g_fed5']=(grow(4,due=True),seq('[data-rise=double]'))
+S['g_sank']=(grow(7,due=True,rise={'d6':'double','d7':'double'}),seq('[data-float="0"]'));S['g_floats']=(grow(7,due=True,rise={'d6':'double','d7':'double'}),lambda pg,b:(seq('[data-float="1"]')(pg,b),home(pg,b))[-1])

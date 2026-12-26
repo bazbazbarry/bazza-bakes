@@ -12,6 +12,8 @@ Baz is a creative director. Precision and system thinking are expected on every 
 - Any time shown for a loaf is when it is ready to eat: out of the oven plus 3 hours (`fmtE`, `EAT`). Never show the oven time as the finish.
 - Nothing is ever promised that needs someone up between 22:00 and 07:00.
 - The starter's record is worked out from what really happened (`reconcile`). Never write a feed to it directly.
+- After mixing, feeding what's left in the jar is its own page (`leftFor`). It gives way when the salt is due.
+- Making a starter: ask how much it grew when the next feed is due, never straight after feeding.
 - No pop-ups to confirm things. No em dashes.
 - Lines break where the sentence breaks. Check the longest real wording, and the smallest phone.
 
