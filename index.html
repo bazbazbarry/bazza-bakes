@@ -1934,8 +1934,8 @@ function renderHome(){
     if(calm&&!ask&&!mv&&!iced){let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=String(h);u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
       lock=`<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}<br>left</span></div>${look?'':`<p class="hback">Nothing to do until ${esc(untilT(nx.time))}.</p>`}`}
     const later_=!go&&p.startAt&&p.startAt>now,co=go?null:later_?(plan(p).rows.find(r=>r.id==='cool')||{}).time:(startFor(p,null)||{}).out;const named=!DEF.test(p.name);
-    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}">${named?`<span class="hlab nodot">${esc(p.name)}</span>`:''}${later_?`<span class="hlab">Right now</span><h2 class="htitle">Not started yet</h2>${cdOf(p.startAt)}<p class="hback">Nothing to do until ${esc(untilT(p.startAt))}.</p>`:`<h2 class="htitle hbig">${co?`Bread by\u00a0${esc(breadBy(co))}`:'Ready when you are'}</h2>`}<span class="hbtn${later_?' line':' red'}">${later_?'Open the bake':'Start a loaf'}</span></a>${strip}</div>`}
-    return `<div class="hcard ${pose}c${need?' due':''}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab">${ask?'Quick question':need?'Do this now':look?'Take a look':'Right now'}</span>${named?`<span class="hname">${esc(p.name)}${own}</span>`:own?`<span class="hname">${own}</span>`:''}<h2 class="htitle${need?' hbig':''}">${esc(dueN?step:ask?'Stay up, or sleep?':mv?`Put the ${p.last==='feed'?'jar':'bowl'} somewhere ${p.cool?'cool':'warm'}`:look?lk.h:iced?'Resting in the fridge':((nowText(p,i,nx,p.route==='fridge')||[step])[0]||step))}</h2>${lock}<span class="hbtn ${need?'red':'line'}">${ask?'Choose':need?"Let's go":'Open the bake'}</span></a>${strip}</div>`}).join('');
+    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}">${named?`<span class="hlab nodot">${esc(p.name)}</span>`:''}${later_?`<h2 class="htitle">Not started yet</h2>${cdOf(p.startAt)}<p class="hback">Nothing to do until ${esc(untilT(p.startAt))}.</p>`:`<h2 class="htitle hbig">${co?`Bread by\u00a0${esc(breadBy(co))}`:'Ready when you are'}</h2>`}<span class="hbtn${later_?' line':' red'}">${later_?'Open the bake':'Start a loaf'}</span></a>${strip}</div>`}
+    return `<div class="hcard ${pose}c${need||look?' due':''}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}">${need||look?`<span class="hlab">${ask?'Quick question':need?'Do this now':'Take a look'}</span>`:''}${named?`<span class="hname">${esc(p.name)}${own}</span>`:own?`<span class="hname">${own}</span>`:''}<h2 class="htitle${need?' hbig':''}">${esc(dueN?step:ask?'Stay up, or sleep?':mv?`Put the ${p.last==='feed'?'jar':'bowl'} somewhere ${p.cool?'cool':'warm'}`:look?lk.h:iced?'Resting in the fridge':((nowText(p,i,nx,p.route==='fridge')||[step])[0]||step))}</h2>${lock}<span class="hbtn ${need?'red':'line'}">${ask?'Choose':need?"Let's go":'Open the bake'}</span></a>${strip}</div>`}).join('');
   {const C=$('cards'),T=document.createElement('div');T.innerHTML=_H;
     const oc=C.firstElementChild,nc=T.firstElementChild,op=oc&&oc.querySelector(':scope>.bzpose'),np=nc&&nc.querySelector(':scope>.bzpose');
     if(op&&np&&op.className===np.className){oc.className=nc.className;[...oc.children].forEach(e=>{if(e!==op)e.remove()});[...nc.children].forEach(e=>{if(e!==np)oc.appendChild(e)});[...C.children].slice(1).forEach(e=>e.remove());[...T.children].slice(1).forEach(e=>C.appendChild(e))}
@@ -2082,7 +2082,7 @@ const whenT=t=>fmt(t).replace(/ (\d\d:\d\d)$/,' at $1').replace(/^(\d)/,'at $1')
 const untilT=t=>fmt(t).replace(/^tomorrow (.*)$/,'$1 tomorrow');
 const putting=p=>p.last&&(p.put||p.put===undefined&&p.cool&&p.last==='feed'&&p.cool.until>Date.now());   // the jar or bowl still has to be moved
 const freshFeed=(p,i,nx)=>{const S=starterP(),now=Date.now();return p.type==='loaf'&&!p.outcome&&i<0&&nx&&nx.id==='feed'&&!(p.startAt>now)&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!D.projects.some(l=>l.type==='loaf'&&l.log&&l.log.feed===S.at&&(!l.outcome||l.outcome.r!=='abandoned'||mixedOn(l)))?S:null};
-function renderFed(p,S){const el=$('night'),d=fmt(S.at),H=`<p class="nh">Did you feed ${esc(sname())} ${/^\d/.test(d)?'at '+d:esc(whenT(S.at))}?</p><p>If so, there's no need to do it again.</p><div class="nb2"><button type="button" class="go" data-fresh="1">Yes, use that feed</button><button type="button" data-fresh="0">No, I didn't</button></div>`;
+function renderFed(p,S){const el=$('night'),d=fmt(S.at),H=`<span class="lab">Quick question</span><p class="nh">Did you feed ${esc(sname())} ${/^\d/.test(d)?'at '+d:esc(whenT(S.at))}?</p><p>If so, there's no need to do it again.</p><div class="nb2"><button type="button" class="go" data-fresh="1">Yes, use that feed</button><button type="button" data-fresh="0">No, I didn't</button></div>`;
   $('proj').classList.add('asking');el.hidden=false;if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fresh]');if(!b||!cur)return;const S=starterP();if(!S)return;
   act(d=>{const q=d.projects.find(x=>x.id===cur),st=d.projects.find(x=>x.type==='starter');if(!q||!st)return;
@@ -2091,7 +2091,7 @@ function renderWait(p,i,nx,fs,showLeft,due){
   const now=Date.now(),wait=!!nx&&!fs&&!p.outcome,E=$('earlier'),P=$('proj');P.classList.toggle('waiting',wait);
   {const L=p.type==='loaf'&&!p.outcome;$('setLbl').textContent=L?'This bake':'';$('setBtn').classList.toggle('lbl',L)}
   renderRows(p,i,nx);
-  if(!wait){delete E.dataset.l;$('night').hidden=true;$('fThenAsk').hidden=true;P.classList.remove('asking');const S=freshFeed(p,i,nx);if(S)renderFed(p,S);return}
+  if(!wait){P.classList.remove('look');delete E.dataset.l;$('night').hidden=true;$('fThenAsk').hidden=true;P.classList.remove('asking');const S=freshFeed(p,i,nx);if(S)renderFed(p,S);return}
   const out=$('done').dataset.out,planned=i<0&&p.startAt>now,t=planned?p.startAt:nx.time,m=(t-now)/M,lk=LOOK[nx.id]&&!out&&i>=0?LOOK[nx.id](p):null;
   $('later').hidden=true;$('nowLeft').classList.toggle('nobar',planned);
   if(planned){const h=Math.round(m/30)/2,[n,u]=m<90?[Math.max(1,Math.ceil(m)),'min']:h<36?[h,'hr']:[Math.round(m/1440),'day'];
@@ -2103,6 +2103,7 @@ function renderWait(p,i,nx,fs,showLeft,due){
   if(!out&&!$('nowLeft').hidden){const pp=D.people[p.owner],on=pp&&pp.on&&online;
     $('backAt').innerHTML=prep||look?'':`Nothing to do until ${untilT(t)}.`;
     $('nowT').textContent=prep||look?'':on?`We'll nudge ${p.owner===me?'you':nm(p.owner)}.`:'Come back then.'}
+  P.classList.toggle('look',look);if(look)$('nowBox').querySelector('.lab').textContent='Take a look';
   const A=$('fThenAsk');A.hidden=!look;if(look)A.innerHTML=`<p class="nh">${lk.h}</p><p>${lk.t}</p>`;
   E.hidden=!(look||out);E.dataset.l=out?"It's out of the fridge":look?lk.b:'';
   renderNight(p,nx);
@@ -2219,7 +2220,7 @@ function renderNight(p,nx){
     if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}return}
   const f=nightFix(p),[ing,verb]=DOING[b.id]||[b.t,b.t],h=new Date(b.time).getHours(),part=h>=22?'tonight':h<5?'in the middle of the night':'in the morning';
   const nt=f&&(f.q.paused?null:(plan(f.q).rows.find(r=>r.id===b.id)||{}).time),nl=t=>`${verb} at ${hm(new Date(t))}`;
-  const H=`<p class="nh">${ing} would be at ${hm(new Date(b.time))} ${part}</p><p>${f?`To sleep instead: ${lcf(nightTxt(f,p))}`:'Pick a later time to keep your night free.'}</p><div class="nb2"><button type="button" class="go" data-nfix>${!f?'Pick another time':f.q.paused?'Start fresh at 07:00':nl(nt||f.until)}</button><button type="button" data-nok>${nl(b.time)}</button></div>`;
+  const H=`<span class="lab">Quick question</span><p class="nh">${ing} would be at ${hm(new Date(b.time))} ${part}</p><p>${f?`To sleep instead: ${lcf(nightTxt(f,p))}`:'Pick a later time to keep your night free.'}</p><div class="nb2"><button type="button" class="go" data-nfix>${!f?'Pick another time':f.q.paused?'Start fresh at 07:00':nl(nt||f.until)}</button><button type="button" data-nok>${nl(b.time)}</button></div>`;
   if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}}
 const lcf=t=>named()&&t.startsWith(Sname())?t:t.charAt(0).toLowerCase()+t.slice(1);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nfix]'),k=e.target.closest('[data-nok]'),u=e.target.closest('[data-put]');if(!cur||!a&&!k&&!u)return;
@@ -3629,6 +3630,13 @@ html body #home .sstrip div span{margin-top:3px;font-size:16px;line-height:1.3;c
 html body #home .sstrip.act div span{color:var(--ink)}
 html body .kitrow .chev{width:auto;height:auto;border:0;transform:none;color:var(--ink)}
 html body #home .sbtn{display:flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:600 16px/1 var(--fb);white-space:nowrap}
+</style>
+<style>
+/* ===== The red dot means one thing: the app needs you. No dot, walk away. ===== */
+html body #proj.waiting:not(.look) #nowBox .lab,html body #proj.waiting:not(.look) #nowBox>i{display:none!important}
+html body .ycard .lab{display:none}
+html body #proj #night .lab::before{animation:bzPulse 2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){html body #proj #night .lab::before{animation:none}}
 </style>
 <style>
 /* ===== Short copy: break where the sentence breaks =====
