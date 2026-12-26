@@ -1449,7 +1449,7 @@ function workBetween(p,a,b){let w=0;for(let t=a;t<b;t+=10*M)w+=Math.min(10,(b-t)
 function loafItems(p){
   const n=p.loaves,fr=p.route==='fridge',ch=p.route==='chill',sf=sfOf(n),fold=t=>Math.max(t+20*M,solve(p,t,30,foldRate));
   return kitFit([
-  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Stir it all together in the jar. Rest the lid on loosely.',c:'It’s ready when it has doubled, the top is domed and a spoonful floats in water.',e:t=>solve(p,t,peakW(p),rate)},
+  {id:'feed',ph:'starter',t:'Feed '+sname(),k:[[sf+'g','starter'],[sf*2+'g','flour'],[sf*2+'g','water 27°C']],a:'Leave '+sf+'g of '+sname()+' in the jar, bin the rest. Stir in the flour and water. Rest the lid on loosely.',c:'It’s ready when it has doubled, the top is domed and a spoonful floats in water.',e:t=>solve(p,t,peakW(p),rate)},
   {id:'mix',ph:'dough',t:'Mix the dough',k:[[350*n+'g','water 28°C'],[100*n+'g','starter'],[500*n+'g','flour']],a:'Stir the starter into the water, add the flour and mix until there are no dry bits. Shower cap on.',c:'Only once the starter floats.',e:t=>t+35*M},
   {id:'salt',ph:'dough',t:'Add the salt',k:[[10*n+'g','salt'],['~'+10*n+'g','water 28°C']],a:'Sprinkle over the salt and water at about 28 to 30°C (just warm on your wrist), then squeeze and fold it through until the dough comes back together.',c:'Bulk starts now. Somewhere warm helps.',e:fold},
   {id:'f1',ph:'dough',t:'Stretch and fold',sub:'Set 1 of 3',k:[['1 of 3','set'],['4','turns']],a:'Wet your hands. Lift one side up and over, then turn the bowl, four times round. Cover again.',c:'',e:fold},
@@ -1568,7 +1568,7 @@ function whenOpts(p){const now=Date.now(),from=p.last==='shape'?p.at:null;
   return WHEN.map(w=>{const q=Object.assign({},p,{route:w.r,bakeAt:w.r==='fridge'&&p.route!=='fridge'?'08:00':p.bakeAt});const rows=plan(q).rows,bk=(rows.find(r=>r.id==='bake')||{}).time;return Object.assign({},w,{at:bk})})}
 // how to tell a step is really ready, beyond the clock
 const READY={
- mix:{h:'First, is the starter ready?',l:['<b>Float test:</b> a teaspoon dropped in water floats.','<b>Size:</b> at least doubled since the feed.','<b>Top:</b> domed, or only just starting to dip.'],x:'<b>Not yet?</b> Tap "Not yet, +30 min", somewhere warm.'},
+ mix:{h:'First, is the starter ready?',l:['<b>Float test:</b> a spoonful floats in water.','<b>Size:</b> at least doubled since the feed.','<b>Top:</b> domed, or only just starting to dip.'],x:'<b>Not yet?</b> Tap "Not yet, +30 min", somewhere warm.'},
  pre:{h:'First, is the bulk rise done?',l:['<b>Size:</b> about 75% bigger than your mark.','<b>Wobble:</b> jiggles like jelly when you shake the bowl.','<b>Bubbles:</b> on top and up the sides, domed edges.'],x:'<b>Not there?</b> Tap "Not yet, +30 min". <b>Gone too far</b> (slack, boozy)? Shape it now, gently.'},
  bake:{h:'First, is it ready to bake?',l:['<b>Poke test:</b> floured finger, 1cm in. The dent springs back slowly and leaves a small mark.','<b>Wobble:</b> puffy, and jiggles when you nudge the basket.'],x:'<b>Springs straight back?</b> 20 to 30 minutes more. <b>Dent stays put?</b> Bake it now.'}};
 const lvl=()=>me&&D&&D.people&&D.people[me]&&D.people[me].level;
@@ -1906,8 +1906,8 @@ function renderHome(){
       lock=`<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}<br>left</span></div><p class="hback">${(f=>{const sp=f.lastIndexOf(' ');return sp>0?'Back '+esc(f.slice(0,sp))+' at <b>'+esc(f.slice(sp+1))+'</b>':'Back at <b>'+esc(f)+'</b>'})(fmt(nx.time))}</p>`}
     else if(dueN&&m<-1)lock=`<p class="hlate">${dur(-m)} late</p>`;
     else if(!go)lock=`<p class="hback">${p.startAt&&p.startAt>now?'Starts at <b>'+fmt(nx.time)+'</b>':'Ready when you are'}</p>`;
-    const cool=go?null:plan(p).rows.find(r=>r.id==='cool');const named=!DEF.test(p.name);
-    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab nodot">Ready to start</span><h2 class="htitle">${named?esc(p.name):'Your next loaf'}</h2><p class="hback">${cool&&cool.time?'Start now and the bread\'s out <b>'+esc(fmt(cool.time))+'</b>. ':''}It starts with a feed for ${esc(Sname())}.</p><span class="hbtn red">Start</span></a>${strip}</div>`}
+    const later_=!go&&p.startAt&&p.startAt>now,co=go?null:later_?(plan(p).rows.find(r=>r.id==='cool')||{}).time:(startFor(p,null)||{}).out;const named=!DEF.test(p.name);
+    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab nodot">${later_?'Planned':'Ready to start'}</span><h2 class="htitle">${named?esc(p.name):'Your next loaf'}</h2><p class="hback">${later_?`Feed ${esc(sname())} <b>${esc(whenT(p.startAt))}</b>. ${co?`Bread out <b>${esc(fmt(co))}</b>.`:''}`:`${co?`Start now and the bread's out <b>${esc(fmt(co))}</b>. `:''}It starts with a feed for ${esc(sname())}.`}</p><span class="hbtn${later_?'':' red'}">${later_?'Open the bake':'Start'}</span></a>${strip}</div>`}
     return `<div class="hcard ${pose}c${dueN?' due':''}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab">${dueN?'Do this now':'Right now'}</span>${named?`<span class="hname">${esc(p.name)}${own}</span>`:own?`<span class="hname">${own}</span>`:''}<h2 class="htitle">${esc(dueN?step:((nowText(p,i,nx,p.route==='fridge')||[step])[0]||step))}</h2>${lock}<span class="hbtn ${dueN?'red':'line'}">Open the bake</span></a>${strip}</div>`}).join('');
   {const C=$('cards'),T=document.createElement('div');T.innerHTML=_H;
     const oc=C.firstElementChild,nc=T.firstElementChild,op=oc&&oc.querySelector(':scope>.bzpose'),np=nc&&nc.querySelector(':scope>.bzpose');
@@ -1951,7 +1951,7 @@ function renderProj(p){
     const wo=isL&&(nx.id==='shape'||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;{const w=$('when'),dk=$('dock'),r=$('rdy');if(wo&&nx.id==='shape'&&dk){if(w.nextElementSibling!==dk)dk.parentNode.insertBefore(w,dk)}else if(r&&w.previousElementSibling!==r)r.after(w)}
     const compact=wo&&p.last==='shape'&&!whenOpen[p.id];$('whenLine').hidden=!compact;$('whenFull').hidden=compact;$('whenX').hidden=!(wo&&p.last==='shape'&&whenOpen[p.id]);
     if(compact){const w=whenOpts(p).find(x=>x.r===p.route)||{};$('whenLine').innerHTML=`<span>${w.at?fmt(w.at):''}, ${({same:'same day',chill:'after a chill',fridge:'from the fridge'})[p.route]||''}</span><button type="button" id="whenChg">Change</button>`}
-    if(wo)$('whenL').innerHTML=whenOpts(p).map(w=>`<button type="button" class="wo" data-r="${w.r}" aria-pressed="${p.route===w.r}"><b>${esc(w.t)}<i>${w.at?'Bake '+fmt(w.at):''}</i></b><span class="rt"><span>Ear <em>${dots(w.ear)}</em></span><span>Flavour <em>${dots(w.fl)}</em></span></span><span class="d">${esc(w.d)}</span></button>`).join('');
+    if(wo)$('whenL').innerHTML=whenOpts(p).map(w=>`<button type="button" class="wo" data-r="${w.r}" aria-pressed="${p.route===w.r}"><b>${esc(w.t)}<i>${w.at?hm(new Date(w.at)):''}</i></b><span class="rt"><span>Ear <em>${dots(w.ear)}</em></span><span>Flavour <em>${dots(w.fl)}</em></span></span><span class="d">${esc(w.d)}</span></button>`).join('');
     const rd=p.type==='loaf'&&READY[nx.id]&&(i<0||(nx.time-now)/6e4<=30)&&!(nx.id==='bake'&&fr)&&i>=0?READY[nx.id]:null;$('rdy').hidden=!rd;
     if(rd)$('rdy').innerHTML=`<p class="flh">${rd.h}</p><ul>${rd.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rx">${rd.x}</p>`;
     const nb=lvl()==='new'&&NB[nx.id];$('nNew').hidden=!nb;if(nb)$('nNew').innerHTML='<b>First time?</b> '+esc(nb);
@@ -1967,7 +1967,7 @@ function renderProj(p){
     else if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start ${atT(nx.time).replace(/(\d\d:\d\d)/,'<b>$1</b>')} · in ${dur((nx.time-now)/6e4)}`:'Whenever you are ready';
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?(f=>/^\d/.test(f)?`At <b>${f}</b>`:`<b>${f[0].toUpperCase()+f.slice(1)}</b>`)(fmt(nx.time))+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
-    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'Done, start the timer':p.type==='starter'?(nx.id==='feed'?'Done, start the timer':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
+    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'Done':p.type==='starter'?(nx.id==='feed'?'Done, start the timer':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
     $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done yet, +5 min':nx.id==='cut'?'Still warm, +30 min':'Not ready yet, +30 min';$('earlier').hidden=false;$('planBtn').hidden=true;
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('when').hidden=true;$('kitTip').hidden=true;
@@ -1998,8 +1998,7 @@ function renderProj(p){
   {const st=p.type==='starter'&&p.last==='feed',linked=x=>D.projects.some(l=>l.type==='loaf'&&!l.outcome&&l.log&&l.log.feed===x.at);
    const rest=p.type==='starter'&&p.last==='fridge'&&!D.projects.some(l=>l.type==='loaf'&&!l.outcome);
    $('bakeWith').hidden=!((st&&!linked(p)&&!p.kept)||rest);$('bakeWith').textContent=rest?'Bake a loaf: feed it for one now':'Bake a loaf with this feed';$('bakeWith').dataset.rest=rest?1:'';
-   const S=starterP(),fresh=isL&&i<0&&nx&&nx.id==='feed'&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!linked(S);
-   $('useFeed').hidden=!fresh;if(fresh)$('useFeed').innerHTML=`<b>${Sname()} was fed at ${fmt(S.at)}</b><span>Use that feed and skip this step</span>`}
+   $('useFeed').hidden=true}
   $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
   $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} would be at ${fmt(nb.time)}, after 10pm.`;const ed=!!byEdit[p.id];$('byEarly').textContent=byE?`Earliest with nothing after 10pm: ${fmt(byE.out)}${byE.warm?` (somewhere warm, ${byE.warm}°C)`:''}`:'';$('byOut').hidden=true;$('byForm').hidden=false;$('byChg').hidden=true;$('byT').hidden=!ed}
   if(nx&&!fs&&$('done').textContent==='Done')$('done').textContent='Done: '+nx.t;
@@ -2048,18 +2047,24 @@ const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'
    1. something to do right now (put the jar somewhere cool)   2. nothing to do, and until when
    3. a quick look, only near the time and only for steps that go by eye, saying what you're looking for */
 const LOOK={
-  mix:p=>({w:90,h:'Has it doubled?',t:"It's ready once it's twice the size it was, even if there's time left. If not, leave it be.",b:"Yes, it's doubled"}),
+  mix:p=>({w:90,h:'Has it doubled?',t:"It's ready at twice the size, even if there's time left. If not, leave it be.",b:"Yes, it's doubled"}),
   pre:p=>({w:90,h:p.bulkCut?'Has it grown by half?':'Has it grown by three quarters?',t:'Check it against your mark. It should be domed and wobble when you nudge the bowl. If not, leave it be.',b:"Yes, it's ready"}),
   off:p=>({w:8,h:'Is it dark enough?',t:has('thermo')?'A deep brown crust, and 98 to 99°C in the middle.':'A deep brown crust, and a hollow sound when you tap the base.',b:"Yes, it's done"})};
 const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
 const whenT=t=>fmt(t).replace(/ (\d\d:\d\d)$/,' at $1').replace(/^(\d)/,'at $1');
 const untilT=t=>fmt(t).replace(/^tomorrow (.*)$/,'$1 tomorrow');
 const putting=p=>p.last&&(p.put||p.put===undefined&&p.cool&&p.last==='feed'&&p.cool.until>Date.now());   // the jar or bowl still has to be moved
+const freshFeed=(p,i,nx)=>{const S=starterP(),now=Date.now();return p.type==='loaf'&&!p.outcome&&i<0&&nx&&nx.id==='feed'&&!(p.startAt>now)&&S&&S.type==='starter'&&S.last==='feed'&&now-S.at<12*36e5&&!D.projects.some(l=>l.type==='loaf'&&!l.outcome&&l.log&&l.log.feed===S.at)?S:null};
+function renderFed(p,S){const el=$('night'),d=fmt(S.at),H=`<p class="nh">Did you feed ${esc(sname())} ${/^\d/.test(d)?'at '+d:esc(whenT(S.at))}?</p><p>If so, there's no need to do it again.</p><div class="nb2"><button type="button" class="go" data-fresh="1">Yes, use that feed</button><button type="button" data-fresh="0">No, I didn't</button></div>`;
+  $('proj').classList.add('asking');el.hidden=false;if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fresh]');if(!b||!cur)return;const S=starterP();if(!S)return;
+  act(d=>{const q=d.projects.find(x=>x.id===cur),st=d.projects.find(x=>x.type==='starter');if(!q||!st)return;
+    if(b.dataset.fresh==='1'){useFeed(q,st);nightAuto(q)}else unfeed(d,st,st.at)});window.scrollTo({top:0,behavior:'smooth'})});
 function renderWait(p,i,nx,fs,showLeft,due){
   const now=Date.now(),wait=!!nx&&!fs&&!p.outcome,E=$('earlier'),P=$('proj');P.classList.toggle('waiting',wait);
   {const L=p.type==='loaf'&&!p.outcome;$('setLbl').textContent=L?'This bake':'';$('setBtn').classList.toggle('lbl',L)}
   renderRows(p,i,nx);
-  if(!wait){delete E.dataset.l;$('night').hidden=true;$('fThenAsk').hidden=true;P.classList.remove('asking');return}
+  if(!wait){delete E.dataset.l;$('night').hidden=true;$('fThenAsk').hidden=true;P.classList.remove('asking');const S=freshFeed(p,i,nx);if(S)renderFed(p,S);return}
   const out=$('done').dataset.out,planned=i<0&&p.startAt>now,t=planned?p.startAt:nx.time,m=(t-now)/M,lk=LOOK[nx.id]&&!out&&i>=0?LOOK[nx.id](p):null;
   $('later').hidden=true;$('nowLeft').classList.toggle('nobar',planned);
   if(planned){const h=Math.round(m/30)/2,[n,u]=m<90?[Math.max(1,Math.ceil(m)),'min']:h<36?[h,'hr']:[Math.round(m/1440),'day'];
@@ -2114,15 +2119,18 @@ function startFor(p,T){
       const q=Object.assign(JSON.parse(JSON.stringify(p)),{last:null,log:{},by:{},extra:0,bulkCut:0,coldBulk:k==='cold',route:k==='cold'?'same':k,startAt:S>now?S:null,bakeAt:T?hm(new Date(T-65*M)):'08:00'}),{rows}=plan(q),t=id=>(rows.find(r=>r.id===id)||{}).time,out=t('cool');
       if(!out||T&&out>T+5*M||nightOf(q).bad)continue;if(k==='fridge'){const h=(t('bake')-t('shape'))/36e5;if(h<8||h>20)continue}
       C.push({q,out,S})}}
+  {const n=fedNow(p);if(n&&(!T||n.out<=T+5*M))C.push({q:Object.assign(JSON.parse(JSON.stringify(p)),{startAt:null,route:'same',coldBulk:false}),out:n.out,S:now})}   // or start now and let the jar stand somewhere cool
   return C.sort((a,b)=>T?b.out-a.out||b.S-a.S:a.out-b.out)[0]||null}
 function startApply(c){const s=c.q;upd(q=>{q.startAt=s.startAt;q.route=s.route;q.bakeAt=s.bakeAt;q.coldBulk=s.coldBulk;q.bulkCut=0;q.target=q.byT=c.out;q.byNote=null;delete q.paused});close();window.scrollTo({top:0})}
 /* put the starter's record straight: last really fed at t, and anything logged after that never happened */
 function fedAt(st,t){const now=Date.now(),out=t+90*M;st.feeds=(st.feeds||[]).filter(x=>x<t-5*M).concat(t);st.kept=false;st.low=false;st.extra=0;
   if(out<now){st.last='fridge';st.at=out;st.log={feed:t,fridge:out}}else{st.last='feed';st.at=t;st.log={feed:t}}st.by={feed:(st.by&&st.by.feed)||me||Object.keys(D.people)[0]}}
+function unfeed(d,st,f){const no=new Set(d.projects.filter(x=>x.type==='loaf'&&x.outcome&&x.outcome.r==='abandoned'&&!x.fed&&x.log&&x.log.feed!=null).map(x=>x.log.feed));no.add(f);
+  const l=(st.feeds||[]).filter(x=>!no.has(x));st.feeds=l;if(l.length)fedAt(st,l[l.length-1]);else Object.assign(st,{last:null,log:{},by:{},extra:0,kept:false})}
 const fedFor=p=>{const st=D.projects.find(x=>x.type==='starter');return !!(st&&p.type==='loaf'&&p.log&&p.log.feed!=null&&st.last==='feed'&&st.at===p.log.feed)};
 function abandon(id,fed){dropAlert(id);close();location.hash='';act(d=>{const q=d.projects.find(x=>x.id===id);if(!q)return;
-  if(fed===false){const st=d.projects.find(x=>x.type==='starter'),f=q.log.feed;if(st&&st.at===f){st.feeds=(st.feeds||[]).filter(x=>x!==f);
-    if(q.stPrev)Object.assign(st,JSON.parse(JSON.stringify(q.stPrev)));else{const l=st.feeds[st.feeds.length-1];if(l)fedAt(st,l)}}}
+  if(fed)q.fed=1;
+  if(fed===false){const st=d.projects.find(x=>x.type==='starter'),f=q.log.feed;if(st&&st.at===f){const v=q.stPrev;if(v&&v.last==='fridge'){st.feeds=(st.feeds||[]).filter(x=>x!==f);Object.assign(st,JSON.parse(JSON.stringify(v)))}else unfeed(d,st,f)}}
   q.outcome={r:'abandoned',at:Date.now(),by:me||Object.keys(d.people)[0]}})}
 $('stFedGo').onclick=()=>{const t=+new Date($('stFed').value);if(!t||t>Date.now())return;upd(q=>fedAt(q,t));setSub(null)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fedq]');if(b&&cur)abandon(cur,b.dataset.fedq==='1')});
@@ -2156,6 +2164,9 @@ function coolPlan(p){ // the starter's already fed: a cooler spot holds it back 
     const raw=plan(q).nx.time,mx=Math.ceil(raw/(15*M))*15*M,h=new Date(mx).getHours();if(sameDay(mx,now)||h<7||h>=10)continue;
     q.extra=(mx-raw)/M+.5;q.tl.push({t:mx,v:T});q.cool={v,until:mx};const n=nightOf(q);if(!n.bad){r={k:'cool',cool:v,until:mx,q,add:q.tl.slice(-2),out:n.out};break}}
   coolC={key,r};return r}
+function fedNow(p){   // start this loaf now: when is the bread really out, once the night's been kept free?
+  const now=Date.now(),q=Object.assign(JSON.parse(JSON.stringify(p)),{last:'feed',at:now,log:{feed:now},by:{},extra:0,startAt:null,nightOK:0}),f=nightBad(q)&&nightFix(q);
+  return f&&!f.q.paused?{out:f.out,q}:nightOf(q).bad?null:{out:nightOf(q).out,q}}
 const coolNext=p=>{const now=Date.now(),q=Object.assign(JSON.parse(JSON.stringify(p)),{last:'feed',at:now,log:{feed:now},extra:0});return !!(nightBad(q)&&coolPlan(q))};   // fed now, would it need to stand somewhere cool?
 let nightC=null;
 function nightFix(p){const k=JSON.stringify([p.id,p.at,p.last,p.extra,p.tl,p.route,p.flavour,p.loaves,Math.floor(Date.now()/(5*M))]);
@@ -2367,7 +2378,7 @@ $('skipOff').onclick=()=>{const t=Date.now();markDone(t);markDone(t)};
 $('fxOn').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){delete fxOff[cur+nx.id];render()}};
 $('fxOff').onclick=()=>{const p=byId(cur),nx=p&&plan(p).nx;if(nx){fxOff[cur+nx.id]=1;render()}};
 // focus mode steps: the hands-on moments, one action per line
-const FCHK={cut:()=>({t:'Cool enough to cut?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 35°C or below.']:[]),'<b>Feel the base:</b> no warmth left at all.','<b>Press the sides:</b> crust firm, nothing soft or steamy.'],x:'<b>Still warm?</b> Tap "Not yet, +30 min". Cut warm and it turns gummy.',then:'Then, in this order',w:''}),off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap underneath. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.',then:'Done? Crisp the crust',w:'Optional. It dries the crust so it stays crisp as it cools. Skip it for a softer crust.'})};
+const FCHK={cut:()=>({t:'Cool enough to cut?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 35°C or below.']:[]),'<b>Feel the base:</b> no warmth left at all.','<b>Press the sides:</b> crust firm, nothing soft or steamy.'],x:'<b>Still warm?</b> Tap "Not yet, +30 min". Cut warm and it turns gummy.',then:'Then, in this order',w:''}),off:()=>({t:'Is it done?',h:'Check in this order',l:[...(has('thermo')?['<b>Probe the middle:</b> 98–99°C. If it reads that, it\'s done inside.']:[]),'<b>Knock the base:</b> lift it out and tap it. Hollow means done, a dull thud means not yet.','<b>Colour:</b> deep chestnut, darker than feels safe. Pale sides or base: not yet.'],x:'<b>Not there?</b> Tap "Not done, +5 min". <b>Top dark but the middle short?</b> Loose foil on top, then +5.',then:'Done? Crisp the crust',w:'Optional. It dries the crust so it stays crisp as it cools. Skip it for a softer crust.'})};
 const FCUSTOM=new Set(['bake','lid','cut']);
 function focusSteps(p,nx){
   const pot=has('pot'),sl=has('sling'),cold=p.route==='fridge'||p.route==='chill';
@@ -3530,7 +3541,7 @@ html body #proj.waiting .float .secs{margin-top:32px!important}
 html body #proj.waiting .float .secs button{min-height:60px!important;font-size:18px!important}
 html body #proj .float #done{min-height:64px!important;font-size:18px!important}
 /* a step in the night gets the page to itself: one fact, two answers */
-html body #proj.asking #nowBox,html body #proj.asking #nxBox,html body #proj.asking .secs,html body #proj.asking #coolScale{display:none!important}
+html body #proj.asking #nowBox,html body #proj.asking #nxBox,html body #proj.asking .secs,html body #proj.asking #coolScale,html body #proj.asking #dock,html body #proj.asking .howto{display:none!important}
 html body #proj #night{margin:0!important;padding:0!important;border-radius:0;background:none;color:var(--ink)}
 html body #proj #night[hidden]{display:none!important}
 html body #proj #night p{margin:0;opacity:1;font:400 18px/1.45 var(--fb);color:var(--ink);text-wrap:pretty}
@@ -3577,5 +3588,38 @@ html body #proj #nowLeft.nobar .bar{display:none}
 .ssb #byForm .bymsg button{display:block;width:100%;min-height:60px;margin-top:12px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 18px/1.2 var(--fb)}
 .ssb #byForm .bymsg p{margin:0 0 20px}
 </style>
+<style>
+/* ===== Short copy: break where the sentence breaks =====
+   Whole sentences share a line if they fit; if not, the next one starts a new line. A sentence too long for one line splits evenly. */
+#home .hbtn:not(.red){border:1.5px solid var(--ink);background:#fff}
+.sn{display:inline-block;max-width:100%;text-wrap:balance}
+.hback,#proj p,#proj li,#proj li>span,#sheet p,.psheet p{text-wrap:balance!important}
+.about p{text-wrap:pretty}
+</style>
+<script>
+(function(){
+const SEL='.hback,#proj p,#proj li,#proj li>span,#sheet p,.psheet p',OK=/^(B|I|EM|SMALL|STRONG)$/;
+// times, temperatures and amounts never part from the word that introduces them
+const glue=t=>t.replace(/\b(about|at|by|until|to|of|tomorrow|today|Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?=\d)/g,'$1\u00a0').replace(/(\d) (?=(?:hrs?|hours?|mins?|minutes?|days?|to)\b)/g,'$1\u00a0');
+// a sentence too long for a line breaks at a comma near its middle, if it has one, rather than mid-phrase
+function clause(sp){const n=sp.childNodes;if(n.length!==1||n[0].nodeType!==3)return;const t=n[0].data;if(t.length<44)return;
+  for(const m of t.matchAll(/[,:;] /g)){const a=t.slice(0,m.index+1),b=t.slice(m.index+2);if(a.length>=16&&a.length<=37&&b.length>=16&&b.length<=38){
+    const x=document.createElement('span'),y=document.createElement('span');x.className=y.className='sn';x.textContent=a;y.textContent=b;sp.replaceChildren(x,' ',y);return}}}
+function tidy(el){
+  if(el.querySelector('.sn'))return;const kids=[...el.childNodes];
+  if(!kids.length||kids.some(n=>n.nodeType===1&&!OK.test(n.tagName)))return;
+  const out=[[]];
+  for(const n of kids){if(n.nodeType!==3){if(n.nodeType===1)out[out.length-1].push(n);continue}
+    glue(n.data).split(/(?<=[.!?])\s+(?=[A-Z0-9])/).forEach((t,i)=>{if(i)out.push([]);if(t)out[out.length-1].push(t)});
+    if(/[.!?]\s+$/.test(n.data))out.push([])}
+  const S=out.filter(g=>g.some(x=>typeof x!=='string'||x.trim()));
+  if(S.length<2){for(const n of kids)if(n.nodeType===3){const g=glue(n.data);if(g!==n.data)n.data=g}clause(el);return}
+  const fr=document.createDocumentFragment();
+  S.forEach((g,i)=>{if(i)fr.append(' ');const sp=document.createElement('span');sp.className='sn';g.forEach((x,j)=>sp.append(typeof x==='string'?(j?x:x.replace(/^\s+/,'')):x));sp.normalize();clause(sp);fr.append(sp)});
+  el.replaceChildren(fr)}
+let mo;const go=()=>{mo.disconnect();try{document.querySelectorAll(SEL).forEach(tidy)}catch(e){}mo.observe(document.body,{subtree:true,childList:true,characterData:true})};
+mo=new MutationObserver(go);go();
+})();
+</script>
 </body>
 </html>
