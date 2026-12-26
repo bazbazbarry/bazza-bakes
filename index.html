@@ -660,7 +660,7 @@ body.psheet-open{overflow:hidden}
 <div id="proj" hidden>
   <div class="wrap crumb">
     <button class="back" id="back" type="button" aria-label="All bakes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptw"><img class="pmark" src="/img/bazza-head.png?v=1" alt="" draggable="false"><h1 class="ptitle" id="pTitle"></h1></div>
-    <button class="pill" id="planHdr" type="button" aria-label="The plan" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="pill" id="setBtn" type="button" aria-label="Bake settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M12 4h2M2 12h2M7 12h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.5" cy="4" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="12" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="setSum" hidden></span></button>
+    <button class="pill" id="planHdr" type="button" aria-label="The plan" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="pill" id="setBtn" type="button" aria-label="Bake settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M12 4h2M2 12h2M7 12h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.5" cy="4" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="12" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="setSum" hidden></span><span id="setLbl"></span></button>
   </div>
   <main class="wrap app">
     <section aria-live="polite">
@@ -672,7 +672,7 @@ body.psheet-open{overflow:hidden}
             <div class="tlr rn" id="nowBox"><i></i><div><span class="lab">Right now</span><h2 class="hl" id="nowH"></h2><button type="button" class="bout" id="bakeOut" hidden></button><p class="sub" id="nowT"></p><details class="where" id="where"><summary class="wsum"><span class="wl">Temperature</span><span id="wSum"></span><b></b></summary><div class="wset"><button type="button" class="wns" id="wNS">Not sure</button><button type="button" class="wns" id="wFr">Fridge</button><div class="wstep"><button type="button" data-wd="-1" aria-label="Cooler">−</button><span id="wVal"></span><button type="button" data-wd="1" aria-label="Warmer">+</button></div></div><p class="small" id="wNote"></p></details><div class="fchk" id="fChk" hidden></div><p class="flh fthen" id="fThen" hidden></p><ol class="fsteps" id="fSteps" hidden></ol><p class="sub" id="fCue" hidden></p><button type="button" class="usefeed" id="useFeed" hidden></button><div class="left" id="nowLeft" hidden><div class="cd" id="cd"><span class="cdn" id="cdN"></span><span class="cdu" id="cdU"></span></div><p class="cdp"><b id="nowLeftT"></b> <span id="nowLeftS"></span></p><span class="bar"><i id="nowBar"></i></span><p class="backat" id="backAt"></p></div></div></div>
             <details class="help cscale" id="coolScale" hidden><summary>Need to cut it sooner?</summary><div class="cs" id="csRows"></div><p class="small">Warm for guests? Cool fully, then 5 to 8 minutes at 180°C. Never the fridge: it goes stale faster.</p></details>
             <div class="night" id="night" hidden></div>
-            <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><div id="byForm"><p class="byl">When do you want bread out?</p><p class="byearly" id="byEarly"></p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div><p class="bymsg" id="byMsg" hidden></p></div><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
+            <div class="byt" id="byT" hidden><p class="bywarn" id="byWarn" hidden></p><p class="bynote" id="byOut" hidden></p><button type="button" class="bychg" id="byChg" hidden>Change the time</button></div>
             <div class="tlr nxt" id="nxBox"><i></i><div><span class="lab" id="nxLab">Then</span><h2 class="hl" id="nTitle">Loading</h2><button type="button" class="nprep" id="nPrep" hidden><span id="nPrepT"></span><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5 7 7.5 1.5 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="sub when" id="nAt"></p><div class="prep" id="prep" hidden><p class="flh" id="prepH"></p><ul id="prepL"></ul></div></div></div>
           </div>
           <div class="tiles" id="tiles"></div>
@@ -683,7 +683,6 @@ body.psheet-open{overflow:hidden}
           <button class="pri" id="done" type="button">Done</button>
           <button class="usefeed" id="bakeWith" type="button" hidden>Bake a loaf with this feed</button>
           <div class="secs"><button id="earlier" type="button">Done earlier</button><button id="later" type="button">Not yet, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip to the rack</button><button id="fxOff" type="button" hidden>More detail</button><button id="fxOn" type="button" hidden>Less detail</button><button id="undoBtn" type="button" hidden></button></div>
-          <div class="facts" id="facts" hidden><details class="flrow" id="flav" hidden><summary><span class="fk">Flavour</span><span class="fv" id="flVal"></span><b class="fc"></b></summary><div class="flist" id="flList" role="radiogroup" aria-label="Flavour"></div></details></div>
         </div>
       </div>
       <div class="howto">
@@ -1280,6 +1279,11 @@ html body #home .hh{margin:-10px 0 0}
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
   <div class="sh"><div class="shl"><button class="x bk" id="shB" type="button" aria-label="Back" hidden><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M6.5 1.5 1.5 7l5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="shT">Settings</h2></div><button class="x" id="shX" type="button" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div id="mSet">
+    <div class="ssb" data-ssb="out" hidden><div id="byForm"><p class="byl">When do you want bread out?</p><p class="byearly" id="byEarly"></p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div><p class="bymsg" id="byMsg" hidden></p></div></div>
+    <div class="ssb" data-ssb="temp" id="ssTemp" role="radiogroup" aria-label="Where it's sitting" hidden></div>
+    <div class="ssb" data-ssb="flav" id="ssFlav" role="radiogroup" aria-label="Flavour" hidden></div>
+    <div id="setMain">
+    <div id="bakeRows"><button class="mrow" type="button" id="rvOutR" data-ss="out"><span>Bread out</span><b id="rvOut"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvTempR" data-ss="temp"><span>Where it's sitting</span><b id="rvTemp"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvFlavR" data-ss="flav"><span>Flavour</span><b id="rvFlav"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvPlanR" data-ss="plan"><span>Full plan</span><b id="rvPlan"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div id="loafOnly">
       <div class="f" id="loavesF"><span>How many loaves?</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><p class="small">Sets the quantities. Can't change once the dough is mixed.</p></div>
       <div class="f" id="routeF"><span>When do you want to bake?</span><div class="sg" id="route"><button type="button" data-v="same">Same day</button><button type="button" data-v="chill">Same day, chilled</button><button type="button" data-v="fridge">Next morning</button></div><p class="small">You can change this when you shape it.</p></div>
@@ -1297,6 +1301,7 @@ html body #home .hh{margin:-10px 0 0}
     <button class="chip" type="button" id="setEdit" style="width:100%;min-height:48px;margin-top:4px">Change where I'm at</button>
     <button class="save" type="button" data-close>Done</button>
     <button class="del" type="button" id="delP">Abandon this bake</button>
+    </div>
   </div>
   <div id="mTime" hidden>
     <div class="f"><label for="eStep">Last thing done</label><select id="eStep"></select></div>
@@ -2027,7 +2032,7 @@ function renderProj(p){
     for(const [kind,el] of [['top','piTop'],['crumb','piCrumb']]){const v=ph[kind];$(el).classList.toggle('has',!!v);$(el).parentNode.dataset[v?'view':'cam']=kind;delete $(el).parentNode.dataset[v?'cam':'view'];$(el).style.backgroundImage=v?`url("${photoUrl(p.id,kind,v)}")`:'';$(el).textContent=v?'':'+'}
     $('again').hidden=false;
     $('rateT').innerHTML=r&&!ab?rvHTML(p):T.length?`<p>What happened?</p>`+T.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):''}
-  renderWhere(p,i,nx,fr);renderFlav(p,i,nx);
+  renderWhere(p,i,nx,fr);
   {const frz=p.type==='loaf'&&nx&&i>=0&&Tat(p,now)<=5&&!$('where').hidden;$('done').dataset.out=frz?1:'';
    if(frz){$('nowH').textContent='Resting in the fridge';$('nowT').textContent='Covered, on the middle shelf. The rise is all but paused.';$('nAt').innerHTML='Once it\'s out of the fridge';$('nowLeft').hidden=true;$('done').textContent='It\'s out of the fridge'}
    $('done').classList.toggle('wait',!!(nx&&i>=0&&!due&&!p.outcome))}   // red only when it's time; ahead of time it's a quiet outline
@@ -2058,67 +2063,91 @@ function renderProj(p){
   if(typeof fabState==='function')fabState();
 }
 const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'Living room','20°'],[23,'Warm spot','23°'],[25,'Microwave and mug','25°'],[30,'By the oven or Aga','30°']];
-/* ---------- the waiting screen: one answer (when), one button, one card of facts ---------- */
-const EARLY={mix:"It's doubled already",pre:"It's risen already"};   // steps that go by eye: bring the check forward
+/* ---------- the waiting screen: how long, what's next, one instruction, one button ---------- */
+const NOWL={mix:"It's doubled already",pre:"It's risen already",salt:'Add the salt now',f1:'Fold it now',f2:'Fold it now',f3:'Fold it now',shape:'Shape it now',heat:'Preheat now',bake:"The oven's hot already",
+  lid:'Take the lid off now',off:"It's baked already",cool:'Take it out now',cut:"It's cool already",chill:'Into the fridge now',cbulk:'Into the fridge now',wake:'Out of the fridge now',fridge:'Into the fridge now'};
 const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
+const whenT=t=>fmt(t).replace(/ (\d\d:\d\d)$/,' at $1').replace(/^(\d)/,'at $1');
 function renderWait(p,i,nx,fs,showLeft,due){
-  const now=Date.now(),wait=!!nx&&!fs&&!p.outcome,F=$('facts'),B=$('bakeOut'),W=$('where');
-  $('proj').classList.toggle('waiting',wait);
-  if(wait){F.prepend(B,W);const c=plan(p).rows.find(r=>r.id==='cool');
-    if(!B.hidden&&c&&c.time&&nx.id!=='cut')B.innerHTML=`<span class="fk">Bread out</span><span class="fv">${esc(fmt(c.time).replace(/^t/,'T'))}</span><b class="fc go"></b>`;else B.hidden=true}
-  else{$('nowH').after(B);$('nowT').after(W)}
-  F.hidden=!wait||![B,W,$('flav')].some(x=>!x.hidden);
-  if(!wait){delete $('earlier').dataset.l;$('night').hidden=true;return}
-  // a wait that ends on another day is a time to come back, not hours to count
-  const m=(nx.time-now)/M,merge=showLeft&&!due&&$('nPrep').hidden&&!$('nowLeft').hidden,clock=merge&&m>180&&m<36*60&&!sameDay(nx.time,now);
-  $('nowLeft').classList.toggle('clock',clock);
-  if(clock){$('cdN').textContent=hm(new Date(nx.time));$('cdU').textContent=''}
-  if(merge){$('nxBox').hidden=true;const t=esc($('nTitle').textContent),f=fmt(nx.time);$('backAt').innerHTML=`<b>${t}</b> ${clock?f.replace(/ \d.*$/,''):/^\d/.test(f)?'at '+f:f}${p.extra>0?` <span class="pb">(pushed back ${dur(p.extra)})</span>`:''}`}
-  $('later').hidden=true;                                   // "not yet" only makes sense once it's time
-  if(EARLY[nx.id]&&!due&&!$('done').dataset.out)$('earlier').dataset.l=EARLY[nx.id];else delete $('earlier').dataset.l;
-  if(p.cool&&p.last==='feed'&&p.cool.until>now)$('nowT').textContent=`Somewhere cool overnight, about ${p.cool.v}°C: a hallway or an unheated room. Lid resting loosely on top.`;
+  const now=Date.now(),wait=!!nx&&!fs&&!p.outcome;$('proj').classList.toggle('waiting',wait);
+  {const L=p.type==='loaf'&&!p.outcome;$('setLbl').textContent=L?'This bake':'';$('setBtn').classList.toggle('lbl',L)}
+  renderRows(p,i,nx);
+  if(!wait){delete $('earlier').dataset.l;$('night').hidden=true;$('proj').classList.remove('asking');return}
+  if(showLeft&&!due&&!$('nowLeft').hidden)$('backAt').innerHTML=`<b>${esc($('nTitle').textContent)}</b> ${whenT(nx.time)}`;
+  $('nxBox').hidden=$('prep').hidden;                       // only the get-ready list, and only just before it's needed
+  $('later').hidden=true;
+  $('earlier').dataset.l=$('done').dataset.out?"It's out of the fridge":NOWL[nx.id]||'Feed it now';
+  const T=Tat(p,now),nt=$('nowT');
+  if(p.type==='loaf'&&['feed','mix','salt','f1','f2','f3','wake'].includes(p.last)){
+    if(p.cool&&p.last==='feed'&&p.cool.until>now)nt.textContent=`Stand it somewhere cool overnight, about ${p.cool.v}°C, lid resting loosely on top.`;
+    else if(T>=24)nt.textContent=`Keep it warm, about ${T}°C. ${nt.textContent}`}
   renderNight(p,nx);
 }
-/* a step that lands in the night: say so, and offer the way round it that keeps tonight's work */
+/* ---------- This bake: the rows, each opening only the thing it names ---------- */
+const PLACES=[[4,'Fridge'],[18,'Cool room'],[20,'Living room'],[23,'Warm spot'],[25,'Microwave, hot mug'],[30,'By the oven']];
+const placeOf=T=>T<=5?0:T<19.5?1:T<22?2:T<24.5?3:T<28?4:5;
+const CANOUT=p=>p.last&&!['shape','chill','heat','bake','lid','off','cool','cut'].includes(p.last);
+function renderRows(p,i,nx){
+  const L=p.type==='loaf'&&!!nx&&!p.outcome&&i>=0,row=(id,show,v,fixed)=>{const R=$(id+'R');R.hidden=!show;R.classList.toggle('fixed',!!fixed);$(id).textContent=v||''};
+  const c=L&&plan(p).rows.find(r=>r.id==='cool'),T=Tat(p,Date.now()),pl=placeOf(T);
+  row('rvOut',c&&c.time&&nx.id!=='cut',c&&c.time?fmt(c.time):'',!CANOUT(p));
+  row('rvTemp',!$('where').hidden,pl?`${PLACES[pl][1]}, ${T}°C`:'Fridge');
+  row('rvPlan',L,'');
+  $('ssTemp').innerHTML=PLACES.map(([v,n],k)=>`<button type="button" class="ropt" role="radio" data-place="${v}" aria-checked="${k===pl}">${n}<em>${k===pl?T:v}°C</em></button>`).join('');
+  // flavour: names only, and only the ones that can still go in
+  const f=p.flavour,F=f&&FLAV[f.id],order=p.type==='loaf'?loafItems(p).map(x=>x.id):[],at=((f&&f.at)||[]).filter(Boolean),inNow=!!F&&at.some(s=>order.indexOf(s)<=i);
+  const can=p.type==='loaf'&&!!nx&&!p.outcome&&i<order.indexOf('pre')&&!inNow;$('flChip').hidden=true;
+  row('rvFlav',can||F&&nx,F?F.name:'Plain',!can);
+  if(can)$('ssFlav').innerHTML=[['plain','Plain'],...Object.entries(FLAV).filter(([id])=>flavourPlan(p,id)[0]).map(([id,x])=>[id,x.name])].map(([id,n])=>`<button type="button" class="ropt" role="radio" data-f="${id}" aria-checked="${(F?f.id:'plain')===id}">${n}</button>`).join('');
+}
+const SST={out:'Bread out',temp:"Where's it sitting?",flav:'Flavour'};
+function setSub(k){$('setMain').hidden=!!k;document.querySelectorAll('#mSet .ssb').forEach(x=>x.hidden=x.dataset.ssb!==k);$('shB').hidden=!k;$('shT').textContent=k?SST[k]:(byId(cur)||{}).type==='loaf'?'This bake':'Settings';sheet.scrollTop=0;
+  if(k==='out'){const p=byId(cur),c=plan(p).rows.find(r=>r.id==='cool'),d=new Date(c.time),n=new Date();byE=earliest(p);
+    $('byMsg').hidden=true;$('byDay').value=String(Math.min(2,Math.max(0,Math.round((new Date(d).setHours(0,0,0,0)-n.setHours(0,0,0,0))/864e5))));$('byTime').value=hm(d);
+    $('byEarly').textContent=byE?`Earliest without a night shift: ${fmt(byE.out)}.`:''}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ss]'),t=e.target.closest('[data-place]'),f=e.target.closest('#ssFlav [data-f]');
+  if(a){if(a.dataset.ss==='plan'){close();openPlan()}else setSub(a.dataset.ss)}
+  else if(t){setTemp(+t.dataset.place);close();const {nx}=plan(byId(cur));toastMsg(t.firstChild.textContent,+t.dataset.place<=5?'The clock is all but paused.':nx?`${nx.t} ${whenT(nx.time)}`:'')}
+  else if(f){const id=f.dataset.f,at=id==='plain'?null:flavourPlan(byId(cur),id);upd(q=>{q.flavour=at?{id,at}:{id}});close();toastMsg(id==='plain'?'Plain':FLAV[id].name,at?'Goes in at '+STEPNAME[at[0]]+'.':'Flour, water, salt.')}});
+/* ---------- nothing hands-on between 10pm and 7am ----------
+   Where the way round it needs nothing you can't do there and then, tapping Done just does it. Otherwise it's asked, on its own page. */
+let coolC=null;
 function coolPlan(p){ // the starter's already fed: a cooler spot holds it back until morning
   if(p.last!=='feed')return null;const now=Date.now(),T=Tat(p,now);if(T<=5)return null;
+  const key=JSON.stringify([p.id,p.at,p.extra,p.tl,p.route,p.bakeAt,p.coldBulk,p.flavour,p.loaves,Math.floor(now/M)]);if(coolC&&coolC.key===key)return coolC.r;
+  let r=null;
   for(const v of [21,20,19,18,17,16]){if(v>=T)continue;const q=JSON.parse(JSON.stringify(p));q.extra=0;q.tl=(q.tl||[]).filter(e=>e.t<=now).concat({t:now,v});
-    const mx=plan(q).nx.time,h=new Date(mx).getHours();if(sameDay(mx,now)||h<7||h>=10)continue;
-    q.tl.push({t:mx,v:T});const n=nightOf(q);if(!n.bad)return{cool:v,until:mx,tl:q.tl,out:n.out}}
-  return null}
+    const raw=plan(q).nx.time,mx=Math.ceil(raw/(15*M))*15*M,h=new Date(mx).getHours();if(sameDay(mx,now)||h<7||h>=10)continue;
+    q.extra=(mx-raw)/M+.5;q.tl.push({t:mx,v:T});q.cool={v,until:mx};const n=nightOf(q);if(!n.bad){r={k:'cool',cool:v,until:mx,q,add:q.tl.slice(-2),out:n.out};break}}
+  coolC={key,r};return r}
 let nightC=null;
-function nightTxt(f,p){const b=f.q.bakeAt,w=f.warm,S=Sname();return{   // what "Let me sleep" will do, in plain words
-  as:`Shape it, rest it in the fridge overnight and bake at ${b}.`,
-  warm:`Keep it warm, about ${w}°C, then rest it in the fridge overnight and bake at ${b}.`,
-  early:`Keep it warm, about ${w}°C, and shape a little early. The fridge finishes the rise overnight.`,
-  cold:'Let the dough rise in the fridge overnight and shape it in the morning.',
-  warmcold:`Keep it warm, about ${w}°C, then let the dough rise in the fridge overnight and shape it in the morning.`,
-  same:'Shape it, give it a short rise and bake the same day.',chill:'Shape it, chill it and bake the same day.',
-  re:`Put ${lc(S)} back in the fridge tonight and start with a fresh feed at 07:00.`,rew:`Put ${lc(S)} back in the fridge tonight and start with a fresh feed at 07:00, somewhere warm.`,
-  ref:`Put ${lc(S)} back in the fridge tonight, start with a fresh feed at 07:00 and bake the next day.`}[f.k]||f.t+'.'}
 function nightFix(p){const k=JSON.stringify([p.id,p.at,p.last,p.extra,p.tl,p.route,p.flavour,p.loaves,Math.floor(Date.now()/(5*M))]);
   if(!nightC||nightC.k!==k)nightC={k,f:coolPlan(p)||earliest(p)};return nightC.f}
+function nightBad(p){const b=p.type==='loaf'&&!p.outcome&&!p.byT&&!p.nightOK&&['feed','mix','salt','f1','f2','f3','cbulk','wake','pre'].includes(p.last)?nightOf(p).bad:null;return b&&b.time-Date.now()>60*M?b:null}
+const applyFix=(q,f)=>{const t=Date.now();q.route=f.q.route;q.bakeAt=f.q.bakeAt;q.coldBulk=!!f.q.coldBulk;q.bulkCut=f.q.bulkCut||0;q.tl=(q.tl||[]).filter(e=>e.t<=t).concat((f.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})));if(f.k==='cool'){q.extra=f.q.extra;q.cool=f.q.cool}};
+function nightAuto(q){try{nightC=coolC=null;if(!nightBad(q))return;const f=nightFix(q);if(f&&!f.warm&&!f.q.paused)applyFix(q,f)}catch(e){}}
+function nightTxt(f,p){const b=f.q.bakeAt,w=f.warm,S=Sname();return{   // the one thing to do differently, in plain words
+  cool:`Stand the jar somewhere cool, about ${f.q.cool&&f.q.cool.v}°C, and it'll be ready in the morning.`,
+  as:`It rests in the fridge overnight, then bakes at ${b}.`,
+  warm:`Keep it warm, about ${w}°C, so it's in the fridge by bedtime. Bake at ${b}.`,
+  early:`Keep it warm, about ${w}°C, and shape a little early. The fridge finishes the rise overnight.`,
+  cold:'The dough rises in the fridge overnight. Shape it in the morning.',
+  warmcold:`Keep it warm, about ${w}°C, then it rises in the fridge overnight. Shape it in the morning.`,
+  same:'Shape it, a short rise, then bake the same day.',chill:'Shape it, chill it, then bake the same day.',
+  re:`Put ${lc(S)} back in the fridge tonight and start with a fresh feed in the morning.`,rew:`Put ${lc(S)} back in the fridge tonight and start with a fresh feed in the morning.`,
+  ref:`Put ${lc(S)} back in the fridge tonight and start with a fresh feed in the morning.`}[f.k]||f.t+'.'}
+const DOING={mix:['Mixing','Mix'],salt:['Adding the salt','Add the salt'],f1:['The first fold','Fold'],f2:['The second fold','Fold'],f3:['The last fold','Fold'],pre:['Shaping','Shape'],shape:['Shaping','Shape'],heat:['Preheating the oven','Preheat'],bake:['Baking','Bake'],lid:['Taking the lid off','Lid off'],off:['Finishing the bake','Finish'],cool:['Taking the bread out','Bread out'],cbulk:['Putting it in the fridge','Fridge'],wake:['Taking it out of the fridge','Take it out'],chill:['Chilling it','Chill it']};
 function renderNight(p,nx){
-  const el=$('night'),b=p.type==='loaf'&&!p.byT&&!p.nightOK&&['feed','mix','salt','f1','f2','f3','cbulk','wake','pre'].includes(p.last)?nightOf(p).bad:null;
-  if(!b||b.time-Date.now()<=60*M){el.hidden=true;return}
-  const f=nightFix(p),T=t=>fmt(t);
-  el.innerHTML=`<p class="nh">${b.t} at ${hm(new Date(b.time))}?</p><p>${!f?'Pick a later time to keep your night free.':f.cool?`Move the jar somewhere cooler, about ${f.cool}°C, and it'll be ready at ${hm(new Date(f.until))} instead. Bread out ${T(f.out)}.`:`${esc(nightTxt(f,p))} Bread out ${T(f.out)}.`}</p><div class="nb2"><button type="button" class="go" data-nfix="${f?1:0}">${!f?'Pick a time':'Let me sleep'}</button><button type="button" data-nok>I'll be up</button></div>`;
-  el.hidden=false}
+  const el=$('night'),b=nightBad(p);$('proj').classList.toggle('asking',!!b);el.hidden=!b;if(!b)return;
+  const f=nightFix(p),[ing,verb]=DOING[b.id]||[b.t,b.t],h=new Date(b.time).getHours(),part=h>=22?'tonight':h<5?'in the middle of the night':'in the morning';
+  const nt=f&&(f.q.paused?null:(plan(f.q).rows.find(r=>r.id===b.id)||{}).time),nl=t=>`${verb} at ${hm(new Date(t))}`;
+  const H=`<p class="nh">${ing} would be at ${hm(new Date(b.time))} ${part}</p><p>${f?`To sleep instead: ${lcf(nightTxt(f,p))}`:'Pick a later time to keep your night free.'}</p><div class="nb2"><button type="button" class="go" data-nfix>${!f?'Pick another time':f.q.paused?'Start fresh at 07:00':nl(nt||f.until)}</button><button type="button" data-nok>${nl(b.time)}</button></div>`;
+  if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}}
+const lcf=t=>named()&&t.startsWith(Sname())?t:t.charAt(0).toLowerCase()+t.slice(1);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nfix]'),k=e.target.closest('[data-nok]');if(!cur||!a&&!k)return;
   if(k){upd(q=>{q.nightOK=1});return}
-  const p=byId(cur),f=nightFix(p);if(!f){openPlan();return}
-  if(f.cool)upd(q=>{q.tl=f.tl;q.extra=0;q.cool={v:f.cool,until:f.until}});else byApply(f);
-  window.scrollTo({top:0,behavior:'smooth'})});
-function renderFlav(p,i,nx){ // one row on the waiting screen: the flavour, and a named list to pick from until it goes in
-  const f=p.flavour,F=f&&FLAV[f.id],order=loafItems(p).map(x=>x.id),at=((f&&f.at)||[]).filter(Boolean),inNow=!!F&&at.some(s=>order.indexOf(s)<=i);
-  const can=p.type==='loaf'&&!!nx&&i<order.indexOf('pre')&&!inNow,row=$('flav');$('flChip').hidden=true;
-  row.hidden=!(can||F&&nx&&i<order.indexOf('cool'));row.classList.toggle('fixed',!can);if(!can)row.open=false;
-  $('flVal').textContent=F?F.name:'Plain';if(row.hidden||!can)return;
-  const opt=(id,n,d,w,off)=>`<button type="button" class="fo" role="radio" data-f="${id}" aria-checked="${(F?f.id:'plain')===id}"${off?' disabled':''}><b>${n}</b><span>${d}</span>${w?`<i>${w}</i>`:''}</button>`;
-  const h=opt('plain','Plain','Just flour, water and salt.')+Object.entries(FLAV).map(([id,x])=>{const w=flavourPlan(p,id);
-    return opt(id,x.name,x.blurb,w[0]?'Goes in at '+STEPNAME[w[0]]+(w[1]?', then '+STEPNAME[w[1]]:''):'Too late for this loaf',!w[0])}).join('');
-  if($('flList').dataset.h!==h){$('flList').innerHTML=h;$('flList').dataset.h=h}
-}
+  nightC=coolC=null;const p=byId(cur),f=nightFix(p);if(!f){openPlan();return}
+  if(f.q.paused)byApply(f);else upd(q=>applyFix(q,f));window.scrollTo({top:0,behavior:'smooth'})});
 const WHERE={std:'at room temperature',4:'in the fridge (4°C)'};
 function whereNow(p){const now=Date.now(),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],v=e?e.v:'std';return WHERE[v]||(v==='std'?WHERE.std:`at about ${v}°C`)}
 function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right now
@@ -2224,11 +2253,12 @@ function markDone(t){
   const id=nx.id,who=me||Object.keys(D.people)[0];pUD={pid:cur,t:nx.t,at:Date.now()};
   if(id==='ready'){act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;const d1=q.log.d1||q.created;
     q.grew={days:gDays(q),from:d1,to:t,rise:q.rise||{}};q.type='starter';q.born=ymd(d1);q.last=null;q.at=t;q.log={};q.by={};q.extra=0;delete q.rise});return}
+  if(id!=='off')toastMsg('Done',nx.t,1);
   act(d=>{const q=d.projects.find(x=>x.id===cur);if(!q)return;
     if(q.type==='starter'&&id==='feed'){q.log={feed:t};q.by={feed:who}}else{q.log=Object.assign({},q.log,{[id]:t});q.by=Object.assign({},q.by,{[id]:who})}
     q.last=id;q.at=t;q.extra=0;if(q.type==='starter'&&id==='fridge'){q.low=false;q.kept=false}if(q.type==='starter'&&id==='feed')q.kept=!!nx.left;if(nx.time)q.planned=Object.assign({},q.planned,{[id]:Math.round(nx.time)});
     if(id==='feed'){const st=d.projects.find(x=>x.type==='starter');if(st){st.feeds=(st.feeds||[]).concat(t).slice(-500);if(q.type==='loaf'){st.last='feed';st.at=t;st.log={feed:t};st.by={feed:who};st.extra=0}}}
-    if(q.type==='grow')q.feeds=(q.feeds||[]).concat(t).slice(-500)});
+    if(q.type==='grow')q.feeds=(q.feeds||[]).concat(t).slice(-500);nightAuto(q)});
 }
 function undo(){if(!U)return;UD=null;const prev=JSON.parse(U);U=null;act(d=>{d.projects=prev.projects;d.people=prev.people});U=null;render()}
 function upd(f){const id=cur;act(d=>{const q=d.projects.find(x=>x.id===id);if(q)f(q)})}
@@ -2247,6 +2277,7 @@ function open(mode){
   $('shB').hidden=!(mode==='kit'&&meFrom);if(mode!=='kit')meFrom=false;
   if(mode==='me'){meSub(null);fillMe();$('kDel').dataset.armed='';$('kDel').textContent='Delete this kitchen';$('kDelT').hidden=true}
   if(mode==='kit')fillKit();
+  if(mode==='set')setSub(null);
   sheet.hidden=scrim.hidden=false;$('shX').focus();
 }
 function close(){sheet.hidden=scrim.hidden=true;sheet.style.transform='';sheet.style.transition=''}
@@ -2295,7 +2326,7 @@ const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p
 $('done').onclick=()=>{if($('done').dataset.out){const p=byId(cur),prev=(p.tl||[]).filter(e=>e.t<=Date.now()&&!(+e.v<=5)).pop();setTemp(prev?prev.v:'std');
     // cold dough: give it ~45 min to warm up before the next step, and point them at a warm spot
     upd(q=>{norm(q)});{const q0=byId(cur),pl=plan(q0),m=pl.nx&&pl.nx.time?(pl.nx.time-Date.now())/M:99;if(m<45)upd(q=>{q.extra=(q.extra||0)+Math.ceil(45-m)})}
-    moved={pid:cur,at:Date.now(),text:'Out of the fridge. Somewhere warm gets it going again: the oven with just the light on, about 26°C. Set that temperature here. The next fold is once it has softened, in about 45 minutes.'};$('where').open=true;render();return}markDone(Date.now())};
+    moved={pid:cur,at:Date.now(),text:''};toastMsg('Out of the fridge','Somewhere warm gets it going again, about 26°C.');render();return}markDone(Date.now())};
 $('fab').onclick=()=>markDone(Date.now());
 let doneSeen=true;
 const io=new IntersectionObserver(es=>{doneSeen=es[0].isIntersecting;fabState()});io.observe($('done'));
@@ -2327,17 +2358,18 @@ function focusSteps(p,nx){
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
 $('wNS').onclick=()=>setTemp('std');$('wFr').onclick=()=>setTemp(4);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const p=byId(cur);if(!p)return;{const c=Tat(p,Date.now());setTemp(Math.max(10,Math.min(32,Math.round(c<=5?p.temp:c)+ +b.dataset.wd)))}});
-$('flav').querySelector('summary').onclick=e=>{if($('flav').classList.contains('fixed'))e.preventDefault()};
-$('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=id==='plain'?null:flavourPlan(byId(cur),id);$('flav').open=false;upd(q=>{q.flavour=at?{id,at}:{id}})};
 $('aLine').onclick=e=>{if(e.target.closest('[data-alerts]'))open('me')};
 $('nAt').onclick=e=>{if(e.target.id==='exReset')upd(q=>{q.extra=0})};
 $('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx)return;const ad=nx.id==='off'?5:30,ex=p.extra||0,base=nx.time-ex*M,want=Math.ceil((Date.now()+ad*M-base)/M);
   upd(q=>{q.extra=Math.max(ex+ad,want)});const pp=D.people[p.owner],nn=plan(byId(cur)).nx,at=fmt(nn?nn.time:Date.now()+30*M);
   toastMsg(`${nx.id==='off'?'Another':'Pushed back'} ${ad} min`,pp&&pp.on&&online?`We'll alert ${p.owner===me?'you':nm(p.owner)} at ${at}.`:`Check it again at ${at}.`);
   const l=$('nowLeft');l.classList.add('flash');setTimeout(()=>l.classList.remove('flash'),1400);window.scrollTo({top:0,behavior:'smooth'})};
-function toastMsg(t,sub){$('tT').textContent=t;$('tS').textContent=sub||'';tPid=null;$('tGo').textContent='OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},6000)}
-$('earlier').onclick=()=>{if(!$('earlier').dataset.l){open('earlier');return}   // ready early: bring its checklist forward to now
-  const p=byId(cur),{nx}=plan(p),base=nx.time-(p.extra||0)*M;upd(q=>{const now=Date.now();q.extra=Math.floor((now-base)/M);if(q.cool){const l=(q.tl||[]).slice(-1)[0];q.tl=(q.tl||[]).filter(e=>e.t<=now);if(l&&l.t>now)q.tl.push({t:now,v:l.v});delete q.cool}});window.scrollTo({top:0,behavior:'smooth'})};
+function toastMsg(t,sub,un){tUndo=!!un;$('tT').textContent=t;$('tS').textContent=sub||'';tPid=null;$('tGo').textContent=un?'Undo':'OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},6000)}
+$('earlier').onclick=()=>{   // ready before the clock says so: open the next step now
+  if($('done').dataset.out){$('done').click();return}
+  const p=byId(cur),{nx,i}=plan(p);if(!nx)return;
+  upd(q=>{const now=Date.now();if(i<0){q.startAt=null;return}
+    q.extra=Math.floor((now-(nx.time-(p.extra||0)*M))/M);if(q.cool){const l=(q.tl||[]).slice(-1)[0];q.tl=(q.tl||[]).filter(e=>e.t<=now);if(l&&l.t>now)q.tl.push({t:now,v:l.v});delete q.cool}});window.scrollTo({top:0,behavior:'smooth'})};
 $('editBtn').onclick=$('setEdit').onclick=()=>open('edit');
 $('setBtn').onclick=()=>open('set');
 $('meBtn').onclick=()=>open('me');
@@ -2456,8 +2488,9 @@ function byPlans(p,T){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),h
     {k:'chill',t:'Same day, chilled before baking',q:(()=>{const q=cl(p);q.route='chill';q.coldBulk=false;q.bulkCut=0;return q})()});
   if(!p.last||p.last==='feed'){const S=nextHour(now+30*M,7),re=(r,w)=>{const q=cl(p);Object.assign(q,{last:null,log:{},by:{},at:null,startAt:S,route:r,bakeAt:hm(bk),coldBulk:false,bulkCut:0,paused:1});if(w)q.tl=(q.tl||[]).concat({t:S,v:25});return q};
     C.push({k:'re',t:'Starter back in the fridge tonight, start fresh at 07:00',q:re('same')},{k:'rew',t:'Start fresh at 07:00, somewhere warm',q:re('same',1)},{k:'ref',t:'Start fresh at 07:00, bake from the fridge',q:re('fridge')})}
+  const cp=coolPlan(p);if(cp)C.push({k:'cool',t:'Somewhere cooler overnight, mixed in the morning',q:cp.q});
   const Tn=Tat(p,now),n0=(p.tl||[]).length;
-  return C.filter(c=>{c.add=(c.q.tl||[]).slice(n0);return !c.add.some(e=>Tn>=e.v)}).map(c=>{c.warm=c.add.length?c.add[c.add.length-1].v:0;const {rows}=plan(c.q),bad=rows.find(r=>!r.done&&r.time&&!['cut'].includes(r.id)&&QH(r.time)),out=(rows.find(r=>r.id==='cool')||{}).time,sh=(rows.find(r=>r.id==='shape')||{}).time;
+  return C.filter(c=>{c.add=(c.q.tl||[]).slice(n0);return c.k==='cool'||!c.add.some(e=>Tn>=e.v)}).map(c=>{c.warm=c.k!=='cool'&&c.add.length?c.add[c.add.length-1].v:0;const {rows}=plan(c.q),bad=rows.find(r=>!r.done&&r.time&&!['cut'].includes(r.id)&&QH(r.time)),out=(rows.find(r=>r.id==='cool')||{}).time,sh=(rows.find(r=>r.id==='shape')||{}).time;
     const shortProof=c.q.route==='fridge'&&sh&&bk-sh<6*36e5,night=rows.filter(r=>!r.done&&r.time&&r.id!=='cut'&&QH(r.time));return Object.assign(c,{bad,night,out,ok:!bad&&!shortProof&&out&&out<=T+5*M,okLate:!shortProof&&out&&out<=T+5*M})})}
 function earliest(p){const now=Date.now();for(let T=Math.ceil((now+3*36e5)/(30*M))*30*M;T<now+60*36e5;T+=30*M){const ok=byPlans(p,T).filter(c=>c.ok).sort((a,b)=>!!a.warm-!!b.warm||a.out-b.out)[0];if(ok)return ok}return null}
 const warmTxt=c=>c&&c.warm?` It needs somewhere warm, about ${c.warm}°C.`:'';
@@ -2477,7 +2510,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-bychg]'))retur
     const cur_=new Date();cur_.setDate(cur_.getDate()+ +$('byDay').value);const [h,m]=$('byTime').value.split(':').map(Number);cur_.setHours(h,m,0,0);
     if(+cur_<t&&days<=2){$('byDay').value=String(days);$('byTime').value=pad(d.getHours())+':'+pad(d.getMinutes())}}}
   render()});
-function byApply(c){delete byEdit[cur];$('byMsg').hidden=true;upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.bulkCut=c.q.bulkCut||0;{const t=Date.now();q.tl=(q.tl||[]).concat((c.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})))}q.target=c.out;q.byT=c.out;q.byMiss=false;q.byNote=null;if(c.q.paused){q.last=null;q.log={};q.by={};q.at=null;q.startAt=c.q.startAt;q.paused=1}})}
+function byApply(c){delete byEdit[cur];$('byMsg').hidden=true;close();toastMsg('Bread out '+fmt(c.out),nightTxt(c,byId(cur)));upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.bulkCut=c.q.bulkCut||0;{const t=Date.now();q.tl=(q.tl||[]).concat((c.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})))}q.extra=c.k==='cool'?c.q.extra:q.extra;if(c.k==='cool')q.cool=c.q.cool;else delete q.cool;q.target=c.out;q.byT=c.out;q.byMiss=false;q.byNote=null;if(c.q.paused){q.last=null;q.log={};q.by={};q.at=null;q.startAt=c.q.startAt;q.paused=1}})}
 let byE=null;
 $('byGo').onclick=()=>{const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('byDay').value);d.setHours(h,m,0,0);const T=+d;if(T<=Date.now())return;
   const win=byPlans(p,T).filter(c=>c.ok).sort((a,b)=>!!a.warm-!!b.warm||b.out-a.out)[0];
@@ -2487,7 +2520,7 @@ $('byGo').onclick=()=>{const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;
   const late=byPlans(p,T).filter(c=>c.okLate).sort((a,b)=>a.night.length-b.night.length||!!a.warm-!!b.warm||b.out-a.out)[0];
   if(late){const n=late.night,hr=x=>new Date(x.time).getHours(),eve=n.filter(x=>hr(x)>=22||hr(x)<5).pop(),morn=n.find(x=>hr(x)>=5&&hr(x)<7);
     const parts=[eve&&`be up until <b>${hm(new Date(eve.time))}</b> (last step: ${eve.t.toLowerCase()})`,morn&&`be up at <b>${hm(new Date(morn.time))}</b> (${morn.t.toLowerCase()})`].filter(Boolean);
-    $('byMsg').innerHTML=`For bread out <b>${fmt(T)}</b> you'd need to ${parts.join(', and ')}.${warmTxt(late)} OK with that?<button type="button" id="byLate">Yes, ${fmt(late.out)}</button>${E?`<button type="button" id="byUseE" class="sec">No, nothing after 10pm: ${fmt(E.out)}</button>`:''}`;
+    $('byMsg').innerHTML=`For bread out <b>${fmt(T)}</b> you'd need to ${parts.join(', and ')}.${warmTxt(late)} OK with that?<button type="button" id="byLate">Yes, ${fmt(late.out)}</button>${E?`<button type="button" id="byUseE" class="sec">No, make it ${fmt(E.out)}</button>`:''}`;
     $('byLate').onclick=()=>byApply(late);if(E)$('byUseE').onclick=()=>byApply(E);return}
   $('byMsg').innerHTML=E?`<b>${fmt(T).replace(/^./,c=>c.toUpperCase())} won't work</b> without a step after 10pm. The earliest is <b>${fmt(E.out)}</b>${E.q.paused?`: ${sname()} back in the fridge tonight, and a fresh feed at 07:00`:''}.${warmTxt(E)}<button type="button" id="byUseE">Use ${fmt(E.out)}</button>`:`<b>Nothing works</b> without a step after 10pm. Try a later day.`;
   if(E)$('byUseE').onclick=()=>byApply(E)};
@@ -2550,7 +2583,7 @@ $('rowLvl').onclick=()=>{if(!me)return;const m=me,v=lvl()==='new'?'some':'new';a
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
 $('kitBtn').onclick=$('kitLink').onclick=()=>{meFrom=false;kitSnap=null;open('kit')};$('kitOpen').onclick=()=>{meFrom=true;kitSnap=null;open('kit')};
 {let sx=0,sy=0;sheet.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});sheet.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);if(dx>70&&dy<45&&!$('shB').hidden&&!e.target.closest('input,select,textarea'))$('shB').click()},{passive:true})}
-$('shB').onclick=()=>{if(!$('mKit').hidden&&meFrom){meFrom=false;open('me')}else meSub(null)};
+$('shB').onclick=()=>{if(!$('mKit').hidden&&meFrom){meFrom=false;open('me')}else if(!$('mSet').hidden)setSub(null);else meSub(null)};
 document.querySelectorAll('#meMain .mrow[data-sub]').forEach(b=>b.onclick=()=>meSub(b.dataset.sub));
 
 $('kitList').onclick=e=>{if(e.target.closest('a'))return;const row=e.target.closest('.kitem'),b=e.target.closest('[data-k]')||(row&&row.querySelector('[data-k]'));if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
@@ -2668,16 +2701,16 @@ function chime(){
   hits.forEach(([d,a],k)=>strike(t0+d+(rnd()-.5)*.02,bells[(k+Math.floor(rnd()*2))%3]*(1+(rnd()-.5)*.006),a));
 }
 $('chimeT').onclick=()=>{unlock();chime()};
-const rung={};let tPid=null,tTimer=null;
+const rung={};let tPid=null,tTimer=null,tUndo=false;
 function dueWatch(){
   if(document.hidden||!D)return;const now=Date.now();
   for(const p of D.projects){if(p.outcome||p.hidden)continue;const {i,nx}=plan(p);if(!nx||i<0||nx.id==='ready')continue;const key=p.id+'|'+nx.id+'|'+p.at;
     if(nx.time<=now&&now-nx.time<10*6e4&&!rung[key]){rung[key]=1;chime();
-      $('tT').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('tGo').textContent='Open';$('toast').hidden=false;
+      $('tT').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tUndo=false;tPid=p.id;$('tGo').textContent='Open';$('toast').hidden=false;
       clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},20000);render();break}
     if(nx.time<=now&&!rung[key])rung[key]=1;}
 }
-$('tGo').onclick=()=>{$('toast').hidden=true;if(tPid)location.hash='p-'+tPid};
+$('tGo').onclick=()=>{$('toast').hidden=true;if(tUndo){tUndo=false;if(UD)undo();return}if(tPid)location.hash='p-'+tPid};
 setInterval(dueWatch,5000);
 
 window.addEventListener('hashchange',route);
@@ -3447,65 +3480,62 @@ html body #justDone .jdB button{min-height:40px!important;font-size:14px!importa
 html body #proj .float .secs{gap:10px!important;margin-top:12px!important}
 </style>
 <style>
-/* ===== Waiting screen (26 Dec, evening): one answer, one button, one card of facts =====
-   Ground: the cream of the kitchen tiles, everywhere, so white means "a thing you can use" and Bazza's white lifts off it.
-   Vertical steps: 8 / 16 / 24 / 32, measured to ink. */
-:root{--fcard:#fff;--frule:#F1E7DB}
+/* ===== Waiting screen (26 Dec, late): messy hands, two-second glance =====
+   How long, what's next, one instruction, one button. Everything else lives behind "This bake".
+   Ground: the cream of the kitchen tiles, so white means "you can press this" and Bazza's white lifts off it. */
 :root,body[data-stage]{--worktop:#FFF6EC;--line:#EFE3D5!important;--wash:#FBEBDC!important;--wash2:#FBEBDC;--field:#F6E9DB!important;--field2:#F0DECC!important;--field3:#E6CFB9!important;--soft:#6B6F80;--onf2:#6B6F80}
 body[data-stage]{--ink:#1B2145!important;--onf:#1B2145!important}
 #paper{background:var(--worktop)}
 html body .yay,html body .about{background:var(--worktop)!important}
 html body #proj.waiting #nowH{font-size:24px!important}
 html body #proj.waiting #nowLeft{margin-top:16px!important}
-html body #proj.waiting #nowLeft .cdn{font-size:112px}
-html body #proj.waiting #nowLeft .cdu{font-size:30px}
-html body #proj.waiting #nowLeft.clock .cdn{font-size:104px;letter-spacing:0}
-html body #proj.waiting #nowLeft .bar{height:8px;margin-top:20px;border-radius:4px}
+html body #proj.waiting #nowLeft .cdn{font-size:120px}
+html body #proj.waiting #nowLeft .cdu{font-size:32px}
+html body #proj.waiting #nowLeft .bar{height:8px;margin-top:24px;border-radius:4px}
 html body #proj.waiting #nowLeft .bar i{border-radius:4px}
-html body #proj.waiting #nowLeft .backat{margin-top:20px!important;font:400 18px/1.35 var(--fb);color:var(--ink)}
-html body #proj.waiting #nowLeft .backat b{font:700 18px/1.35 var(--fb)}
-html body #proj.waiting .pb{font-size:15px;color:var(--soft)}
-html body #proj.waiting #nowT{margin-top:4px!important;font-size:16px!important;line-height:1.45!important;color:#5D6275!important;text-wrap:pretty}
-html body #proj.waiting .float .secs{margin-top:24px!important}
-html body #proj.waiting .float .secs button{min-height:52px!important;font-size:16px!important}
-/* facts: rows of label, value, chevron */
-html body #proj #facts#facts{margin:24px 0 0;border-radius:20px;background:var(--fcard);padding:4px 0}
-html body #proj #facts#facts[hidden]{display:none!important}
-html body #proj #facts#facts>*{display:block;width:100%;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-sizing:border-box}
-html body #proj #facts#facts>[hidden]{display:none!important}
-html body #proj #facts#facts>#bakeOut,html body #proj #facts#facts summary{display:flex!important;align-items:center;gap:10px;min-height:56px;padding:0 20px!important;margin:0!important;box-sizing:border-box;width:100%!important;list-style:none;cursor:pointer;font:400 16px/1.2 var(--fb)!important;color:var(--ink)!important}
-html body #proj #facts#facts summary::-webkit-details-marker{display:none}
-html body #proj #facts#facts>:not([hidden])~:not([hidden]){box-shadow:0 1.5px 0 -.5px var(--frule) inset!important}
-html body #proj #facts#facts .fk,html body #proj #facts#facts .wl{font:400 16px/1.2 var(--fb)!important;color:var(--ink)!important}
-html body #proj #facts#facts .fv,html body #proj #facts#facts #wSum{margin-left:auto;font:600 16px/1.2 var(--fb)!important;color:var(--ink)!important}
-html body #proj #facts#facts b.fc,html body #proj #facts#facts .wsum b{margin:0;display:inline-flex;width:12px;justify-content:center}
-html body #proj #facts#facts .wsum b::before{content:none!important}
-html body #proj #facts#facts .fc::after{content:"";width:7px;height:7px;border-right:1.7px solid var(--ink);border-bottom:1.7px solid var(--ink);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-html body #proj #facts#facts .fc.go::after{transform:translateX(-2px) rotate(-45deg)}
-html body #proj #facts#facts .flrow[open] .fc::after{transform:translateY(2px) rotate(-135deg)}
-html body #proj #facts#facts .flrow.fixed summary{cursor:default}
-html body #proj #facts#facts .flrow.fixed .fc{display:none}
-html body #proj #facts#facts #where[open]>*:not(summary){padding-left:20px!important;padding-right:20px!important}
-html body #proj #facts#facts #wNote{color:#5D6275!important;padding-bottom:16px!important;margin:0!important}
-html body #proj.waiting #nxBox .nprep{width:100%;margin:2px 0 0;padding:6px 0}
-html body #proj.waiting #nxBox .prep{margin-left:0!important;margin-right:0!important;width:100%!important;box-sizing:border-box;border-radius:20px!important;background:var(--fcard)!important}
-/* named flavours, one tap each */
-html body #proj #facts#facts .flist{display:grid;gap:2px;margin:0!important;padding:4px 12px 12px!important}
-html body #proj #facts#facts .fo{position:relative;padding:11px 48px 11px 16px;border:2px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font:400 15px/1.4 var(--fb)}
-html body #proj #facts#facts .fo b{font:600 16px/1.3 var(--fb)}
-html body #proj #facts#facts .fo span{font-size:15px;line-height:1.4;color:var(--ink);text-wrap:pretty}
-html body #proj #facts#facts .fo i{font-size:14px;margin-top:2px;color:#6B6F80}
-html body #proj #facts#facts .fo::after{content:"";position:absolute;right:16px;top:13px;width:18px;height:18px;border-radius:50%;border:1.7px solid #A9ADBA;box-sizing:border-box}
-html body #proj #facts#facts .fo[aria-checked=true]{border-color:var(--ink)}
-html body #proj #facts#facts .fo[aria-checked=true]::after{border:5.5px solid var(--act)}
-/* a night step: navy, the one thing to answer */
-html body #proj #night{margin:24px 0 0!important;padding:20px!important;border-radius:20px;background:#1B2145;color:#fff}
+html body #proj.waiting #nowLeft .backat{margin-top:24px!important;font:400 20px/1.3 var(--fb);color:var(--ink);text-wrap:balance}
+html body #proj.waiting #nowLeft .backat b{font:700 20px/1.3 var(--fb)}
+html body #proj.waiting #nowT{margin-top:6px!important;font-size:17px!important;line-height:1.45!important;color:#5D6275!important;text-wrap:pretty}
+html body #proj #nowBox>div>#where,html body #proj #bakeOut,html body #proj #undoBtn,html body #proj #nowBox>div>#justDone{display:none!important}
+html body #proj.waiting #nxBox{margin-top:24px!important;padding-top:20px!important}
+html body #proj.waiting #nxBox .lab,html body #proj.waiting #nTitle,html body #proj.waiting #nPrep,html body #proj.waiting #nAt{display:none!important}
+html body #proj.waiting #nxBox .prep{margin:0!important;padding:0!important;width:100%!important;background:none!important;border-radius:0!important}
+html body #proj.waiting #nxBox .prep #prepH{display:block!important;font:700 18px/1.2 var(--fh)!important;color:var(--ink)!important;margin:0 0 8px!important}
+html body #proj.waiting #nxBox .prep li{font:400 17px/1.4 var(--fb)!important;color:var(--ink)!important;margin:6px 0!important}
+html body #proj.waiting .float .secs{margin-top:32px!important}
+html body #proj.waiting .float .secs button{min-height:60px!important;font-size:18px!important}
+html body #proj .float #done{min-height:64px!important;font-size:18px!important}
+/* a step in the night gets the page to itself: one fact, two answers */
+html body #proj.asking #nowBox,html body #proj.asking #nxBox,html body #proj.asking .secs,html body #proj.asking #coolScale{display:none!important}
+html body #proj #night{margin:0!important;padding:0!important;border-radius:0;background:none;color:var(--ink)}
 html body #proj #night[hidden]{display:none!important}
-html body #proj #night p{margin:0;opacity:1;font:400 16px/1.45 var(--fb);color:#fff;text-wrap:pretty}
-html body #proj #night .nh{font:700 20px/1.2 var(--fh);margin-bottom:8px}
-html body #proj #night .nb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-html body #proj #night button{margin:0;min-height:48px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:none;color:#fff;font:600 16px/1.2 var(--fb);text-align:center}
-html body #proj #night button.go{border-color:var(--act);background:var(--act)}
+html body #proj #night p{margin:0;opacity:1;font:400 18px/1.45 var(--fb);color:var(--ink);text-wrap:pretty}
+html body #proj #night .nh{font:700 32px/1.1 var(--fh);font-variation-settings:'SOFT' 100;margin-bottom:12px;text-wrap:balance}
+html body #proj #night .nb2{display:grid;gap:12px;margin-top:32px}
+html body #proj #night button{margin:0;min-height:64px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 18px/1.2 var(--fb);text-align:center}
+html body #proj #night button.go{border-color:var(--act);background:var(--act);color:#fff}
+/* header: the way into everything else says what it is */
+html body.inproj #proj .crumb #setBtn.lbl{width:auto;padding:0 18px;border-radius:999px;font:600 15px/1 var(--fb);background:rgba(255,255,255,.88)!important}
+html body.inproj #proj .crumb #setBtn.lbl svg{display:none}
+/* This bake: a row opens only the thing it names */
+.ssb[hidden],#setMain[hidden]{display:none!important}
+#bakeRows{margin:0 0 24px}
+#bakeRows .mrow[hidden]{display:none!important}
+#bakeRows .mrow.fixed{pointer-events:none}#bakeRows .mrow.fixed svg{visibility:hidden}
+.ropt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:500 17px/1.25 var(--fb);text-align:left}
+.ropt:first-child{border-top:0}
+.ropt em{margin-left:auto;font:400 16px/1 var(--fb);color:#5D6275}
+.ropt::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1.7px solid #A9ADBA;box-sizing:border-box}
+.ropt[aria-checked=true]::before{border:7px solid var(--act)}
+.ssb #byForm .byl{display:none}
+.ssb #byForm .byearly:empty{display:none}
+.ssb #byForm .byearly{margin:0 0 16px;font:400 16px/1.45 var(--fb);color:#5D6275}
+.ssb #byForm .byrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ssb #byForm .byrow select,.ssb #byForm .byrow input{width:100%;min-height:60px;padding:0 16px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font:600 18px/1 var(--fb)}
+.ssb #byForm #byGo{grid-column:1/-1;min-height:60px;border:0;border-radius:999px;background:var(--act);color:#fff;font:600 18px/1 var(--fb)}
+.ssb #byForm:has(.bymsg:not([hidden]) button) :is(.byrow,.byearly){display:none}
+.ssb #byForm .bymsg{margin:0;font:400 16px/1.5 var(--fb);color:var(--ink)}
+.ssb #byForm .bymsg button{display:block;width:100%;min-height:56px;margin-top:12px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 17px/1.2 var(--fb)}
 </style>
 </body>
 </html>
