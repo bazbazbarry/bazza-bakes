@@ -660,7 +660,7 @@ body.psheet-open{overflow:hidden}
 <div id="proj" hidden>
   <div class="wrap crumb">
     <button class="back" id="back" type="button" aria-label="All bakes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptw"><img class="pmark" src="/img/bazza-head.png?v=1" alt="" draggable="false"><h1 class="ptitle" id="pTitle"></h1></div>
-    <button class="pill" id="planHdr" type="button" aria-label="The plan" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="pill" id="setBtn" type="button" aria-label="Bake settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M12 4h2M2 12h2M7 12h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.5" cy="4" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="12" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="setSum" hidden></span><span id="setLbl"></span></button>
+    <button class="pill" id="planHdr" type="button" aria-label="The plan" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="pill" id="setBtn" type="button" aria-label="Bake settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span id="setSum" hidden></span><span id="setLbl"></span></button>
   </div>
   <main class="wrap app">
     <section aria-live="polite">
@@ -716,7 +716,7 @@ body.psheet-open{overflow:hidden}
         </div>
         <div class="meta" id="meta">
         <div class="mr" data-l="Baking" id="whenLine" hidden></div>
-        <div class="mr" data-l="Bread out" id="outLine"></div>
+        <div class="mr" data-l="Ready to eat" id="outLine"></div>
         <div id="flChip" hidden></div>
 
         <div class="mr" data-l="Last step" id="nLast"></div>
@@ -728,7 +728,7 @@ body.psheet-open{overflow:hidden}
     <div class="psheet" id="planS" hidden role="dialog" aria-modal="true" aria-labelledby="psT"><div class="bd" data-psclose></div><div class="pn">
       <div class="pgrab"></div>
       <div class="phd"><button class="pbtn" type="button" data-psclose aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h3 id="psT">The plan</h3><button class="pbtn ok" type="button" id="psOk" aria-label="Use this plan" disabled><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-      <div class="pcard" id="psCard"><p class="pbl psum"><span>Bread out <b id="psSum"></b></span><button type="button" id="psChg">Change</button></p><div class="pbo"><select id="psDay" aria-label="Day"></select><input type="time" id="psTime" aria-label="Time" step="300"></div><div id="psNote"></div></div>
+      <div class="pcard" id="psCard"><p class="pbl psum"><span>Ready to eat <b id="psSum"></b></span><button type="button" id="psChg">Change</button></p><div class="pbo"><select id="psDay" aria-label="Day"></select><input type="time" id="psTime" aria-label="Time" step="300"></div><div id="psNote"></div></div>
       <div id="psList"></div>
     </div></div>
 
@@ -1290,7 +1290,7 @@ html body #home .hh{margin:-10px 0 0}
     <div class="ssb fedq" data-ssb="fedq" hidden><p>If not, it comes off its record.</p><button type="button" class="bigset" data-fedq="0">No, I didn't</button><button type="button" class="bigset alt" data-fedq="1">Yes, I did</button></div>
     <div class="ssb" data-ssb="born" hidden><input type="date" class="bigin" id="stBorn" aria-label="Birthday"><button class="bigset" type="button" data-setok>Save</button></div>
     <div id="setMain">
-    <div id="bakeRows"><button class="mrow" type="button" id="rvOutR" data-ss="out"><span>Bread out</span><b id="rvOut"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvTempR" data-ss="temp"><span><i id="rvTempL"></i></span><b id="rvTemp"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvFlavR" data-ss="flav"><span>Flavour</span><b id="rvFlav"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvLoavesR" data-ss="loaves"><span>Loaves</span><b id="rvLoaves"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvNameR" data-ss="name"><span>Name</span><b id="rvName"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvFedR" data-ss="fed"><span>Last fed</span><b id="rvFed"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvBornR" data-ss="born"><span>Birthday</span><b id="rvBorn"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvWhoR" data-ss="who"><span>Alerts</span><b id="rvWho"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvPlanR" data-ss="plan"><span>Full plan</span><b id="rvPlan"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvNextR" data-ss="next"><span>Skip ahead to</span><b id="rvNext"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvUndoR" data-ss="undo"><span>Undo last step</span><b id="rvUndo"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvStepR" data-ss="step"><span>I'm on a different step</span><b id="rvStep"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div id="bakeRows"><button class="mrow" type="button" id="rvOutR" data-ss="out"><span>Ready to eat</span><b id="rvOut"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvTempR" data-ss="temp"><span><i id="rvTempL"></i></span><b id="rvTemp"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvFlavR" data-ss="flav"><span>Flavour</span><b id="rvFlav"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvLoavesR" data-ss="loaves"><span>Loaves</span><b id="rvLoaves"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvNameR" data-ss="name"><span>Name</span><b id="rvName"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvFedR" data-ss="fed"><span>Last fed</span><b id="rvFed"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvBornR" data-ss="born"><span>Birthday</span><b id="rvBorn"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvWhoR" data-ss="who"><span>Alerts</span><b id="rvWho"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvPlanR" data-ss="plan"><span>Full plan</span><b id="rvPlan"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvNextR" data-ss="next"><span>Skip ahead to</span><b id="rvNext"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvUndoR" data-ss="undo"><span>Undo last step</span><b id="rvUndo"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvStepR" data-ss="step"><span>I'm on a different step</span><b id="rvStep"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <button class="del" type="button" id="delP">Abandon this bake</button>
     </div>
   </div>
@@ -1896,7 +1896,6 @@ function status(p){
   return{line:'Next: '+lc(nx.t)+(nx.sub&&/^f\d$/.test(nx.id)?' ('+nx.sub.toLowerCase()+')':''),b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late};
 }
 const cdOf=t=>{const m=(t-Date.now())/M,h=Math.round(m/30)/2,[n,u]=m<90?[Math.max(1,Math.ceil(m)),'min']:h<36?[h,'hr']:[Math.round(m/1440),'day'];return `<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}${n===1?'':'s'}<br>to go</span></div>`};
-const atHalf=t=>{const c=new Date(Math.ceil(t/(30*M))*30*M),n=Date.now();return(sameDay(c,n)?'Today':sameDay(c,n+864e5)?'Tomorrow':c.toLocaleDateString('en-GB',{weekday:'long'}))+' at '+hm(c)};   // rounded up, so it's a promise that holds
 function renderHome(){
   const h=new Date().getHours();$('hello').innerHTML=esc((h<12?'Morning':h<18?'Afternoon':'Evening')+(me?',':''))+(me?'<br>'+esc(nm(me)):'');
   const gone=p=>p.outcome&&p.outcome.r==='abandoned';
@@ -2059,7 +2058,7 @@ function renderProj(p){
   {const cl=isL&&rows.find(r=>r.id==='cool'),sh=rows.find(r=>r.id==='shape'),bk=rows.find(r=>r.id==='bake');let w='';
    if(fr&&sh&&sh.time&&bk&&bk.time&&!bk.done){const h=(bk.time-sh.time)/36e5-.5;if(h<8)w=' · under 8 h in the fridge';else if(h>16)w=' · over 16 h in the fridge'}
    $('outLine').textContent='';if(cl&&cl.time&&!cl.done&&nx&&nx.id!=='cool'&&!fs&&!$('done').dataset.out){const by=isL&&!$('byT').hidden,can=isL&&!['shape','chill','heat','bake','lid','off'].includes(p.last),late=p.byT&&cl.time>p.byT+10*M;
-     $('nAt').insertAdjacentHTML('beforeend',`<br>Bread out ${fmt(cl.time)}${w}${!p.byT&&can&&nightOf(p).bad&&nightOf(p).bad.time-Date.now()>60*M?` · <span style="color:var(--red)">needs you at ${fmt(nightOf(p).bad.time)}</span>`:''}${can&&!by?` · <button type="button" class="linkb" data-bychg>${p.byT?'change':'set a time'}</button>`:''}`)}}
+     $('nAt').insertAdjacentHTML('beforeend',`<br>Ready to eat ${fmtE(cl.time)}${w}${!p.byT&&can&&nightOf(p).bad&&nightOf(p).bad.time-Date.now()>60*M?` · <span style="color:var(--red)">needs you at ${fmt(nightOf(p).bad.time)}</span>`:''}${can&&!by?` · <button type="button" class="linkb" data-bychg>${p.byT?'change':'set a time'}</button>`:''}`)}}
   const nd=rows.filter(r=>r.done).length,fold=nd>1&&!stepsOpen[p.id],unf=nd>1&&stepsOpen[p.id];
   $('steps').innerHTML=(nd>1?`<li class="stfold${unf?' open':''}"><button type="button" data-showdone>${CHK} ${nd} steps done <span>${unf?'Hide':'Show'}</span></button></li>`:'')+(()=>{let lastDay='';return rows.filter(r=>!(fold&&r.done)).map(r=>{const isN=r===nx;const dh=!r.done&&r.time?dayName(r.time):'';const hd=dh&&dh!==lastDay?(lastDay=dh,`<li class="sday">${dh}</li>`):'';const sub=r.done?(p.by&&p.by[r.id]?'Done by '+nm(p.by[r.id]):'Done'):(isN?'Up next':r.sub||'')+(r.fl?(isN||r.sub?' · ':'')+'+ '+r.fl:'');
     return hd+`<li class="st${r.done?' done':''}"><div class="ic" style="background:var(${TINT[r.ph]})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[r.ph]}</svg>${r.done?'<span class="tk">'+CHK+'</span>':''}</div><div><span class="stt">${r.t}</span>${sub?`<span class="sts">${sub}</span>`:''}</div>${isN?`<button class="mini" type="button" data-done aria-label="Mark ${r.t} as done">Done</button>`:`<span class="stm">${r.time?(r.done?fmt(r.time):hm(new Date(r.time))):'–'}</span>`}</li>`}).join('')})();
@@ -2089,18 +2088,21 @@ function renderFed(p,S){const el=$('night'),d=fmt(S.at),H=`<span class="lab">Qui
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fresh]');if(!b||!cur)return;const S=starterP();if(!S)return;
   act(d=>{const q=d.projects.find(x=>x.id===cur),st=d.projects.find(x=>x.type==='starter');if(!q||!st)return;
     if(b.dataset.fresh==='1'){useFeed(q,st);nightAuto(q)}else unfeed(d,st,st.at)});window.scrollTo({top:0,behavior:'smooth'})});
+/* the plan works to the loaf leaving the oven; people only ever see when they can eat it, 3 hours on */
 let whenC=null;
 function whenPicks(p){const k=JSON.stringify([p.id,p.tl,p.temp,p.loaves,p.flavour,Math.floor(Date.now()/(2*M))]);if(whenC&&whenC.k===k)return whenC.v;
-  const A=startFor(p,null),v=[];if(A){v.push(A);const d=new Date(A.out);d.setHours(9,30,0,0);while(+d<A.out+8*36e5)d.setDate(d.getDate()+1);for(let k=0;k<2;k++,d.setDate(d.getDate()+1)){const B=startFor(p,+d);if(B&&+d-B.out<36e5){v.push(Object.assign(B,{by:+d}));break}}}   // the soonest, and in time for the next free breakfast; 09:30 because the oven can't go on before 07:00
+  const A=startFor(p,null),v=[];   // the soonest meal it can be ready for, then the next one that's really a different bake
+  if(A){let e=nextMeal(A.out+EAT-10*M);v.push(Object.assign(A,{eat:e}));
+    for(let n=0;n<6&&v.length<2;n++){e=nextMeal(e+M);const B=startFor(p,e-EAT);if(B&&B.out-A.out>3*36e5)v.push(Object.assign(B,{eat:e}))}}
   whenC={k,v};return v}
 const askWhen=(p,i,nx)=>p.type==='loaf'&&!p.outcome&&i<0&&nx&&nx.id==='feed'&&!p.when&&!p.byT&&!p.startAt;
-function renderWhen(p){const el=$('night'),v=whenPicks(p),H=`<span class="lab">Quick question</span><p class="nh">When do you want it?</p><div class="nb2">${v.map((c,j)=>`<button type="button"${j?'':' class="go"'} data-when="${j}">${esc(atHalf(c.by||c.out))}</button>`).join('')}<button type="button" data-when="x">Another time</button></div>`;
+function renderWhen(p){const el=$('night'),v=whenPicks(p),H=`<span class="lab">Quick question</span><p class="nh">When do you want to eat it?</p><p>Sourdough takes about a day. These are the soonest.</p><div class="nb2">${v.map((c,j)=>`<button type="button"${j?'':' class="go"'} data-when="${j}">${esc(mealAt(c.eat))}</button>`).join('')}<button type="button" data-when="x">Pick a time</button></div>`;
   $('proj').classList.add('asking');el.hidden=false;if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-when]');if(!b||!cur)return;const c=b.dataset.when!=='x'&&whenPicks(byId(cur))[+b.dataset.when];
   if(c)startApply(c);else{open('set');setSub('out')}});
 function renderWait(p,i,nx,fs,showLeft,due){
   const now=Date.now(),wait=!!nx&&!fs&&!p.outcome,E=$('earlier'),P=$('proj');P.classList.toggle('waiting',wait);
-  {const L=p.type==='loaf'&&!p.outcome;$('setLbl').textContent=L?'This bake':'';$('setBtn').classList.toggle('lbl',L)}
+  {const L=p.type==='loaf'&&!p.outcome;$('setLbl').textContent='';$('setBtn').setAttribute('aria-label',L?'This bake':'Settings')}
   renderRows(p,i,nx);
   if(!wait){P.classList.remove('look');delete E.dataset.l;$('night').hidden=true;$('fThenAsk').hidden=true;P.classList.remove('asking');const S=freshFeed(p,i,nx);if(S)renderFed(p,S);else if(askWhen(p,i,nx))renderWhen(p);return}
   const out=$('done').dataset.out,planned=i<0&&p.startAt>now,t=planned?p.startAt:nx.time,m=(t-now)/M,lk=LOOK[nx.id]&&!out&&i>=0?LOOK[nx.id](p):null;
@@ -2138,7 +2140,8 @@ function renderRows(p,i,nx){
   const row=(id,show,v,fixed)=>{const R=$(id+'R');R.hidden=!show;R.classList.toggle('fixed',!!fixed);$(id).textContent=v||''};
   const opts=(el,a,attr,sel)=>{const h=a.map(([v,n,e])=>`<button type="button" class="ropt" role="radio" data-${attr}="${esc(v)}" aria-checked="${String(v)===String(sel)}">${esc(n)}${e?`<em>${e}</em>`:''}</button>`).join('');if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}};
   const c=L&&plan(p).rows.find(r=>r.id==='cool');
-  row('rvOut',c&&c.time&&nx.id!=='cut',begun||p.startAt>Date.now()?c&&c.time?fmt(c.time).replace(/^t/,'T'):'':'Soonest',begun&&!CANOUT(p));
+  {const set=begun||p.when||p.startAt>Date.now(),o=!c||!c.time?0:begun||p.startAt>Date.now()?c.time:(fedNow(p)||{}).out||c.time;   // the meal you chose, for as long as it holds
+    row('rvOut',c&&c.time&&nx.id!=='cut',!set?'Choose':p.eat&&o+EAT<=p.eat+10*M?mealAt(p.eat):fmtE(o).replace(/^t/,'T'),begun&&!CANOUT(p))}
   // before the first feed it's the kitchen; after that it's the jar or the dough, wherever it's standing
   if(!begun){const T=Tat(p,Date.now());$('rvTempL').textContent='Kitchen';row('rvTemp',on,KITCHEN[kitOfT(T)][1]+', '+T+'°C');opts($('ssTemp'),KITCHEN.map(([v,n],k)=>[v,n,(k===kitOfT(T)?T:v)+'°C']),'kitchen',KITCHEN[kitOfT(T)][0])}
   else{const T=Tat(p,Date.now()),pl=placeOf(T);$('rvTempL').textContent=isL&&p.last!=='feed'?'Dough is in':'Jar is in';row('rvTemp',!$('where').hidden,pl?`${PLACES[pl][1]}, ${T}°C`:'Fridge');opts($('ssTemp'),PLACES.map(([v,n],k)=>[v,n,(k===pl?T:v)+'°C']),'place',PLACES[pl][0])}
@@ -2154,7 +2157,7 @@ function renderRows(p,i,nx){
   if(can)opts($('ssFlav'),[['plain','Plain'],...Object.entries(FLAV).filter(([id])=>flavourPlan(p,id)[0]).map(([id,x])=>[id,x.name])],'f',F?f.id:'plain');
 }
 const KITCHEN=[[18,'Cool'],[20,'Normal'],[23,'Warm'],[26,'Hot']],kitOfT=T=>T<19.5?0:T<22?1:T<25?2:3;
-const SST={fed:'Last fed',out:'Bread out',flav:'Flavour',loaves:'How many loaves?',who:'Who gets the alerts?',name:'Name',born:'Birthday'};
+const SST={fed:'Last fed',out:'Ready to eat',flav:'Flavour',loaves:'How many loaves?',who:'Who gets the alerts?',name:'Name',born:'Birthday'};
 /* a loaf that hasn't been fed for yet: every sensible time to start, the night kept free */
 function startFor(p,T){
   const now=Date.now(),end=T||now+30*36e5,C=[],HH=30*M;
@@ -2164,9 +2167,9 @@ function startFor(p,T){
       if(!out||T&&out>T+5*M||nightOf(q).bad)continue;if(k==='fridge'){const h=(t('bake')-t('shape'))/36e5;if(h<8||h>20)continue}
       C.push({q,out,S})}}
   {const n=fedNow(p);if(n&&(!T||n.out<=T+5*M))C.push({q:Object.assign(JSON.parse(JSON.stringify(p)),{startAt:null,route:'same',coldBulk:false}),out:n.out,S:now})}   // or start now and let the jar stand somewhere cool
-  C.sort((a,b)=>T?b.out-a.out||b.S-a.S:a.out-b.out);const a=C[0]||null;if(!a||T)return a;
-  return C.find(c=>c.S===now&&c.out<=a.out+75*M)||a}   // you're in the kitchen: start now unless waiting really gets bread sooner
-function startApply(c){const s=c.q;upd(q=>{q.when=1;q.startAt=s.startAt;q.route=s.route;q.bakeAt=s.bakeAt;q.coldBulk=s.coldBulk;q.bulkCut=0;q.target=q.byT=c.out;q.byNote=null;delete q.paused});close();window.scrollTo({top:0})}
+  C.sort((a,b)=>T?b.out-a.out||b.S-a.S:a.out-b.out);const a=C[0]||null;if(!a||a.S===now)return a;
+  return C.find(c=>c.S===now&&(T?c.out>=a.out-75*M&&a.S-now<3*36e5:c.out<=a.out+75*M))||a}   // you're in the kitchen: start now unless waiting really gets bread sooner
+function startApply(c){const s=c.q;upd(q=>{q.when=1;q.startAt=s.startAt;q.route=s.route;q.bakeAt=s.bakeAt;q.coldBulk=s.coldBulk;q.bulkCut=0;q.target=q.byT=c.out;q.eat=c.eat||null;q.byNote=null;delete q.paused});close();window.scrollTo({top:0})}
 /* put the starter's record straight: last really fed at t, and anything logged after that never happened */
 function notFed(l){if(l.outcome)l.unfed=1;else if(l.last==='feed')Object.assign(l,{last:null,at:Date.now(),log:{},by:{},extra:0,put:0,cool:null})}   // a loaf still waiting on that feed goes back to the start
 function fedAt(st,t,d){const now=Date.now(),out=t+90*M;for(const l of (d||D).projects)if(l.type==='loaf'&&l.log&&l.log.feed>t+5*M)notFed(l);
@@ -2174,6 +2177,9 @@ function fedAt(st,t,d){const now=Date.now(),out=t+90*M;for(const l of (d||D).pro
   if(out<now){st.last='fridge';st.at=out;st.log={feed:t,fridge:out}}else{st.last='feed';st.at=t;st.log={feed:t}}st.by={feed:(st.by&&st.by.feed)||me||Object.keys(D.people)[0]}}
 function unfeed(d,st,f){let loaf=false;for(const l of d.projects)if(l.type==='loaf'&&l.log&&l.log.feed===f){notFed(l);loaf=true}   // that feed never happened
   if(loaf&&st.src)return;const l=(st.feeds||[]).filter(x=>x!==f&&x<f);st.feeds=l;if(l.length)fedAt(st,l[l.length-1],d);else Object.assign(st,{last:null,at:Date.now(),log:{},by:{},extra:0,kept:false})}
+const EAT=180*M,fmtE=t=>fmt(t+EAT),MEALS=[[8,'Breakfast'],[13,'Lunch'],[19,'Dinner']];
+const mealAt=t=>{const d=new Date(t),n=d.getMinutes()?0:(MEALS.find(m=>m[0]===d.getHours())||[])[1],now=Date.now();if(!n)return fmt(t).replace(/^t/,'T');return n+' '+(new Date().getHours()<5&&!sameDay(t,now)?'on '+d.toLocaleDateString('en-GB',{weekday:'long'}):sameDay(t,now)?(d.getHours()>=18?'tonight':'today'):sameDay(t,now+864e5)?'tomorrow':'on '+d.toLocaleDateString('en-GB',{weekday:'long'}))};
+const nextMeal=t=>{const d=new Date(t);for(let k=0;k<2;k++,d.setDate(d.getDate()+1))for(const [h] of MEALS){d.setHours(h,0,0,0);if(+d>=t)return +d}return null};
 const fedFor=p=>{const st=D.projects.find(x=>x.type==='starter');return !!(st&&p.type==='loaf'&&p.log&&p.log.feed!=null&&!mixedOn(p)&&st.last==='feed'&&st.at===p.log.feed)};
 function abandon(id,fed){dropAlert(id);close();location.hash='';act(d=>{const q=d.projects.find(x=>x.id===id);if(!q)return;
   if(fed)q.fed=1;if(fed===false)q.unfed=1;
@@ -2187,9 +2193,9 @@ function dayPick(k){k=Math.max(outLo,Math.min(2,k));$('byDay').value=String(k);c
 function setSub(k){const p=byId(cur);$('setMain').hidden=!!k;document.querySelectorAll('#mSet .ssb').forEach(x=>x.hidden=x.dataset.ssb!==k);$('shB').hidden=!k;sheet.scrollTop=0;
   $('shT').textContent=k==='fedq'?`Did you feed ${sname()}?`:k==='temp'?(p.last?'Where is it?':'Your kitchen'):k?SST[k]:p.type==='loaf'?'This bake':'Settings';
   if(k==='fed'){const d=new Date(p.log.feed||Date.now());$('stFed').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${hm(d)}`}
-  if(k==='out'){const c=plan(p).rows.find(r=>r.id==='cool'),E=byE=p.last?earliest(p):startFor(p,null),keep=p.last?!nightOf(p).bad:p.startAt>Date.now(),t=keep||!E?c.time:Math.ceil(E.out/(5*M))*5*M;
-    $('byMsg').hidden=true;outLo=E?Math.min(2,Math.max(0,outDay(Math.min(E.out,t)))):0;dayPick(outDay(t));$('byTime').value=hm(new Date(t));
-    $('byEarly').textContent=E?`Earliest, with your night free: ${fmt(E.out)}`:''}}
+  if(k==='out'){const c=plan(p).rows.find(r=>r.id==='cool'),E=byE=p.last?earliest(p):startFor(p,null),keep=p.last?!nightOf(p).bad:p.startAt>Date.now(),t=(keep||!E?c.time:Math.ceil(E.out/(5*M))*5*M)+EAT;
+    $('byMsg').hidden=true;outLo=E?Math.min(2,Math.max(0,outDay(Math.min(E.out+EAT,t)))):0;dayPick(outDay(t));$('byTime').value=hm(new Date(t));
+    $('byEarly').textContent=E?`Soonest: ${fmt(Math.ceil((E.out+EAT)/(5*M))*5*M)}`:''}}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s),a=q('[data-ss]'),t=q('[data-place]'),f=q('#ssFlav [data-f]'),kt=q('[data-kitchen]'),lv=q('[data-loaves]'),wh=q('[data-who]'),d=q('[data-day]');
   if(a){const k=a.dataset.ss;if(k==='plan'){close();openPlan()}else if(k==='step')open('edit');else if(k==='next'){close();skipAhead()}else if(k==='undo'){close();undo();window.scrollTo({top:0})}else setSub(k)}
   else if(d)dayPick(+d.dataset.day);
@@ -2262,7 +2268,7 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
   if(!nx)return['Bread done','Out of the oven and cooled. Enjoy it.'];
   const gr=D.projects.find(x=>x.type==='grow');
   if(!L&&gr&&!D.projects.some(x=>x.type==='starter'))return['Starter still growing',`${Sname()} isn't ready to bake with yet. Keep up the daily feeds and it'll tell you when.`];
-  return {null:p.startAt&&p.startAt>Date.now()?['Planned',`${p.paused?`Put ${sname()} back in the fridge for tonight. `:''}Feed ${sname()} ${atT(p.startAt)} for bread out ${fmt(p.target)}.`]:['Not started yet',`Feed ${sname()} when you're ready to begin.`],
+  return {null:p.startAt&&p.startAt>Date.now()?['Planned',`${p.paused?`Put ${sname()} back in the fridge for tonight. `:''}Feed ${sname()} ${atT(p.startAt)} to eat it ${fmtE(p.target)}.`]:['Not started yet',`Feed ${sname()} when you're ready to begin.`],
     feed:['Starter rising',`Lid resting loosely on top, ${w}.`],
     mix:['Dough resting',`Covered with a tea towel or shower cap, ${w}.`],
     salt:['Between folds',`Covered, ${w}.`],
@@ -2333,14 +2339,14 @@ const ro=new ResizeObserver(()=>{const p=cur&&byId(cur);if(p&&p.type==='loaf')dr
 const prepOpen={};
 function kernNum(t){return [...t].map((d,i)=>`<span${d==='1'&&t[i+1]==='1'?' class="k11"':''}>${d}</span>`).join('')}
 $('nPrep').onclick=e=>{e.stopPropagation();const k=$('nPrep').dataset.k;prepOpen[k]=!$('nxBox').classList.contains('open');render()};
-function fullPlanText(p){try{if(!p||p.type!=='loaf')return null;const r=plan(p).rows.find(x=>x.id==='cool');return r&&r.time?'Bread out '+fmt(r.time):''}catch(e){return ''}}
+function fullPlanText(p){try{if(!p||p.type!=='loaf')return null;const r=plan(p).rows.find(x=>x.id==='cool');return r&&r.time?'Ready to eat '+fmtE(r.time):''}catch(e){return ''}}
 {const st=document.querySelector('.app .stage');if(st)st.insertAdjacentHTML('afterend','<button type="button" class="fplan" id="fullPlan" hidden><span class="fpl">See the plan</span><span id="fpOut"></span><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
  const sec=$('recFold')&&$('recFold').closest('section'),pn=$('planS')&&$('planS').querySelector('.pn');if(sec&&pn){const eb=$('editBtn');if(eb){const w=document.createElement('p');w.className='psedit';w.appendChild(eb);pn.appendChild(w)}pn.appendChild(sec)}}
 $('fullPlan').onclick=()=>openPlan();
 function setTable(){const el=document.querySelector(document.body.classList.contains('inproj')?'#proj .float':'#cards>.hcard:first-child');if(!el||!el.offsetParent){document.body.style.removeProperty('--tabley');if((setTable.n=(setTable.n||0)+1)<40){clearTimeout(setTable.t);setTable.t=setTimeout(setTable,150)}return}setTable.n=0;const y=Math.round(el.getBoundingClientRect().top+scrollY);document.body.style.setProperty('--tabley',y+'px');
   // home: centre the greeting between the top of the screen and the top of the tiles
   const h=$('hello');if(h&&!document.body.classList.contains('inproj')){h.style.transform='';const W=Math.min(innerWidth,600),imgH=W*789/1404,tiles=y-imgH*(1-.476),r=h.getBoundingClientRect(),top=r.top+scrollY,mid=(top+r.bottom+scrollY)/2,b=$('meBtn'),minTop=b?b.getBoundingClientRect().top+scrollY:0;let d=tiles/2-mid;if(top+d<minTop)d=minTop-top;if(d<0)h.style.transform='translateY('+Math.round(d)+'px)'}}
-try{new ResizeObserver(()=>requestAnimationFrame(setTable)).observe(document.body)}catch(e){}addEventListener('hashchange',()=>setTimeout(setTable,60));addEventListener('load',setTable);$('planHdr').onclick=()=>openPlan();$('bakeOut').onclick=()=>openPlan();$('psChg').onclick=()=>$('psCard').classList.toggle('ed');
+try{new ResizeObserver(()=>requestAnimationFrame(setTable)).observe(document.body)}catch(e){}addEventListener('hashchange',()=>setTimeout(setTable,60));addEventListener('load',setTable);$('planHdr').onclick=()=>openPlan();$('bakeOut').onclick=()=>openPlan();$('psChg').onclick=()=>{closePlan();open('set');setSub('out')};
 function yay(){let p={};try{p=(cur&&byId(cur))||{}}catch(e){}const n=p.loaves||1,t=(p.log&&p.log.off)||Date.now(),f=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const st=document.body.dataset.stage||'oat';$('yImg').src='/img/bazza-cheer-'+(['oat','sage','sky','peach'].includes(st)?st:'oat')+'.png';
   $('yName').textContent=p.name||'Bazza Bakes';$('ySub').innerHTML='On a rack, uncovered. <b>Cut it at '+f(t+180*M)+'.</b>';
@@ -2541,7 +2547,7 @@ function nightOpts(p){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),o
   return o.map(x=>Object.assign(x,nightOf(x.q)))}
 function nightCheck(p){const {bad}=nightOf(p);if(!bad)return null;
   const os=nightOpts(p);return `<p class="flh">This plan needs you at ${fmt(bad.time)}</p><p>${esc(bad.t)} lands between 10pm and 7am. Pick a way round it:</p>`+
-    os.map(x=>`<button type="button" data-night="${x.k}"><b>${x.t}</b><span>${x.bad?`Still needs you at ${fmt(x.bad.time)}. `:''}Bread out ${fmt(x.out)}. ${x.d}</span></button>`).join('')+(os.length?'':'<p>It\'s past shaping, so the times are fixed now. Tap "Not ready" or set the bake time to move them.</p>')}
+    os.map(x=>`<button type="button" data-night="${x.k}"><b>${x.t}</b><span>${x.bad?`Still needs you at ${fmt(x.bad.time)}. `:''}Ready to eat ${fmtE(x.out)}. ${x.d}</span></button>`).join('')+(os.length?'':'<p>It\'s past shaping, so the times are fixed now. Tap "Not ready" or set the bake time to move them.</p>')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-night]');if(!b)return;const k=b.dataset.night,now=Date.now();
   upd(q=>{if(k==='warm'){q.tl=(q.tl||[]).concat({t:now,v:25});q.route='fridge';q.bakeAt='08:00';q.coldBulk=false}else{q.coldBulk=true;q.route='same'}})});
 // "bread by": try the plan as it is, then warmer, then an overnight fridge rise; nothing between 10pm and 7am
@@ -2575,27 +2581,28 @@ function byNoteOf(p){if(!p.byT&&p.byNote&&p.target)p=Object.assign({},p,{byT:p.t
   if(p.coldBulk){if(at('cbulk'))L.push(`Into the fridge by ${at('cbulk')}`);if(at('wake'))L.push(`Out at ${at('wake')}, shape about ${at('shape')}`)}else if(at('shape'))L.push(`Shape by ${at('shape')}, then the fridge overnight`);
   if(at('heat'))L.push(`Oven on ${at('heat')}, bake ${at('bake')}`);
   const late=out&&out>p.byT+10*M,bad=nightOf(p).bad;
-  return `<b>Bread out ${fmt(out)}</b>${p.byMiss?` (earliest that works for ${fmt(p.byT)})`:late?` <span style="color:var(--red)">· later than your ${fmt(p.byT)}</span>`:''}${bad?`<br><span style="color:var(--red)">${esc(bad.t)} now lands at ${fmt(bad.time)}. Change the time to replan.</span>`:''}<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+  return `<b>Ready to eat ${fmtE(out)}</b>${p.byMiss?` (earliest that works for ${fmtE(p.byT)})`:late?` <span style="color:var(--red)">· later than your ${fmtE(p.byT)}</span>`:''}${bad?`<br><span style="color:var(--red)">${esc(bad.t)} now lands at ${fmt(bad.time)}. Change the time to replan.</span>`:''}<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 const byEdit={};$('byChg').onclick=()=>{byEdit[cur]=1;render()};
 document.addEventListener('click',e=>{if(!e.target.closest('[data-bychg]'))return;if(byId(cur)&&byId(cur).type==='loaf'){openPlan();return}byEdit[cur]=!byEdit[cur];$('byMsg').hidden=true;byE=null;
   if(byEdit[cur]){const p=byId(cur);byE=p&&earliest(p);if(byE){const t=Math.ceil(byE.out/(5*M))*5*M,d=new Date(t),n=new Date();n.setHours(0,0,0,0);const days=Math.round((new Date(d).setHours(0,0,0,0)-n)/864e5);
     const cur_=new Date();cur_.setDate(cur_.getDate()+ +$('byDay').value);const [h,m]=$('byTime').value.split(':').map(Number);cur_.setHours(h,m,0,0);
     if(+cur_<t&&days<=2){$('byDay').value=String(days);$('byTime').value=pad(d.getHours())+':'+pad(d.getMinutes())}}}
   render()});
-function byApply(c){delete byEdit[cur];$('byMsg').hidden=true;close();upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.bulkCut=c.q.bulkCut||0;{const t=Date.now();q.tl=(q.tl||[]).concat((c.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})))}q.extra=c.k==='cool'?c.q.extra:q.extra;if(c.k==='cool')q.cool=c.q.cool;else delete q.cool;q.put=c.k==='cool'||c.warm?1:0;q.nightOK=c.bad?1:0;q.target=c.out;q.byT=c.out;q.byMiss=false;q.byNote=null;if(c.q.paused){q.last=null;q.log={};q.by={};q.at=null;q.startAt=c.q.startAt;q.paused=1}})}
+function byApply(c){delete byEdit[cur];$('byMsg').hidden=true;close();upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.bulkCut=c.q.bulkCut||0;{const t=Date.now();q.tl=(q.tl||[]).concat((c.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})))}q.extra=c.k==='cool'?c.q.extra:q.extra;if(c.k==='cool')q.cool=c.q.cool;else delete q.cool;q.put=c.k==='cool'||c.warm?1:0;q.nightOK=c.bad?1:0;q.target=c.out;q.byT=c.out;q.eat=c.eat||null;q.byMiss=false;q.byNote=null;if(c.q.paused){q.last=null;q.log={};q.by={};q.at=null;q.startAt=c.q.startAt;q.paused=1}})}
 let byE=null;
-$('byGo').onclick=()=>{const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('byDay').value);d.setHours(h,m,0,0);const T=+d;if(T<=Date.now())return;
-  if(!p.last){const c=startFor(p,T);if(c&&T-c.out<3*36e5){startApply(c);return}const E=startFor(p,null);$('byMsg').hidden=false;$('byMsg').innerHTML=E?`<p>${T<E.out?`The earliest is ${fmt(E.out)}.`:`${fmt(T).replace(/^./,c=>c.toUpperCase())} would need you up in the night.`}</p><button type="button" id="byUseE">Make it ${fmt((c||E).out)}</button>`:'<p>Try a later time.</p>';if(E)$('byUseE').onclick=()=>startApply(c||E);return}
+$('byGo').onclick=()=>{const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('byDay').value);d.setHours(h,m,0,0);const T=+d-EAT;if(+d<=Date.now())return;
+  if(!p.last){const c=startFor(p,T);if(c&&T-c.out<14*36e5){c.eat=+d;startApply(c);return}const E=startFor(p,null);$('byMsg').hidden=false;$('byMsg').innerHTML=E?`<p>${T<E.out?`The earliest is ${fmtE(E.out)}.`:`${fmtE(T).replace(/^./,c=>c.toUpperCase())} would need you up in the night.`}</p><button type="button" id="byUseE">Make it ${fmtE((c||E).out)}</button>`:'<p>Try a later time.</p>';if(E)$('byUseE').onclick=()=>startApply(c||E);return}
   const win=byPlans(p,T).filter(c=>c.ok).sort((a,b)=>!!a.warm-!!b.warm||b.out-a.out)[0];
+  if(win)win.eat=+d;
   if(win&&!win.warm){byApply(win);return}
-  if(win){$('byMsg').hidden=false;$('byMsg').innerHTML=`For bread out <b>${fmt(T)}</b>, it needs somewhere warm, about <b>${win.warm}°C</b>, from now. OK with that?<button type="button" id="byLate">Yes, ${fmt(win.out)}</button>`;$('byLate').onclick=()=>byApply(win);return}
+  if(win){$('byMsg').hidden=false;$('byMsg').innerHTML=`To eat it <b>${fmtE(T)}</b>, it needs somewhere warm, about <b>${win.warm}°C</b>, from now. OK with that?<button type="button" id="byLate">Yes, ${fmtE(win.out)}</button>`;$('byLate').onclick=()=>byApply(win);return}
   const E=byE||earliest(p);$('byMsg').hidden=false;
   const late=byPlans(p,T).filter(c=>c.okLate).sort((a,b)=>a.night.length-b.night.length||!!a.warm-!!b.warm||b.out-a.out)[0];
   if(late){const n=late.night,hr=x=>new Date(x.time).getHours(),eve=n.filter(x=>hr(x)>=22||hr(x)<5).pop(),morn=n.find(x=>hr(x)>=5&&hr(x)<7);
     const parts=[eve&&`be up until <b>${hm(new Date(eve.time))}</b> (last step: ${eve.t.toLowerCase()})`,morn&&`be up at <b>${hm(new Date(morn.time))}</b> (${morn.t.toLowerCase()})`].filter(Boolean);
-    $('byMsg').innerHTML=`For bread out <b>${fmt(T)}</b> you'd need to ${parts.join(', and ')}.${warmTxt(late)} OK with that?<button type="button" id="byLate">Yes, ${fmt(late.out)}</button>${E?`<button type="button" id="byUseE" class="sec">No, make it ${fmt(E.out)}</button>`:''}`;
+    $('byMsg').innerHTML=`To eat it <b>${fmtE(T)}</b> you'd need to ${parts.join(', and ')}.${warmTxt(late)} OK with that?<button type="button" id="byLate">Yes, ${fmtE(late.out)}</button>${E?`<button type="button" id="byUseE" class="sec">No, make it ${fmtE(E.out)}</button>`:''}`;
     $('byLate').onclick=()=>byApply(late);if(E)$('byUseE').onclick=()=>byApply(E);return}
-  $('byMsg').innerHTML=E?`<b>${fmt(T).replace(/^./,c=>c.toUpperCase())} won't work</b> without a step after 10pm. The earliest is <b>${fmt(E.out)}</b>${E.q.paused?`: ${sname()} back in the fridge tonight, and a fresh feed at 07:00`:''}.${warmTxt(E)}<button type="button" id="byUseE">Use ${fmt(E.out)}</button>`:`<b>Nothing works</b> without a step after 10pm. Try a later day.`;
+  $('byMsg').innerHTML=E?`<b>${fmtE(T).replace(/^./,c=>c.toUpperCase())} won't work</b> without a step after 10pm. The earliest is <b>${fmtE(E.out)}</b>${E.q.paused?`: ${sname()} back in the fridge tonight, and a fresh feed at 07:00`:''}.${warmTxt(E)}<button type="button" id="byUseE">Use ${fmtE(E.out)}</button>`:`<b>Nothing works</b> without a step after 10pm. Try a later day.`;
   if(E)$('byUseE').onclick=()=>byApply(E)};
 // ---- The plan: bread out on top, steps count back from it, grouped by day ----
 function dayName(t){const d=new Date(t),n=new Date(),k=Math.round((new Date(d.toDateString())-new Date(n.toDateString()))/864e5);return k===0?'Today':k===1?'Tomorrow':k===-1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'long'})}
@@ -2606,7 +2613,7 @@ function psPick(t){const d=new Date(t),n=new Date(),k=Math.round((new Date(d.toD
   $('psDay').value=String(Math.max(0,Math.min(2,k)));$('psTime').value=hm(d)}
 function psT(){const tv=$('psTime').value;if(!tv)return null;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('psDay').value);d.setHours(h,m,0,0);return +d}
 function openPlan(){const p=byId(cur);if(!p||p.type!=='loaf')return;const cl=plan(p).rows.find(r=>r.id==='cool');
-  PS={T:null,c:null,E:null};psPick(cl&&cl.time?cl.time:Date.now()+9*36e5);$('psCard').classList.remove('ed');$('psSum').textContent=cl&&cl.time?fmt(cl.time):'';renderPlan();$('planS').hidden=false;document.body.classList.add('psheet-open')}
+  PS={T:null,c:null,E:null};psPick(cl&&cl.time?cl.time:Date.now()+9*36e5);$('psCard').classList.remove('ed');$('psChg').hidden=!!p.last&&!CANOUT(p);$('psSum').textContent=cl&&cl.time?fmtE(cl.time):'';renderPlan();$('planS').hidden=false;document.body.classList.add('psheet-open')}
 function closePlan(){$('planS').hidden=true;document.body.classList.remove('psheet-open');PS=null}
 function renderPlan(){const p=byId(cur);if(!p||!PS)return;let rows=plan(p).rows,c=null,note='';
   if(PS.T){const C=byPlans(p,PS.T);
@@ -2614,7 +2621,7 @@ function renderPlan(){const p=byId(cur);if(!p||!PS)return;let rows=plan(p).rows,
     PS.c=c;if(c)rows=plan(c.q).rows;
     const bits=[];
     if(!c){PS.E=PS.E||earliest(p);note=`<p class="pnote bad"><b>Too soon for ${fmt(PS.T)}.</b> The earliest with nothing after 10pm is <b>${PS.E?fmt(PS.E.out):'not in the next two days'}</b>.</p>${PS.E?`<button class="puse" type="button" id="psUseE">Use ${fmt(PS.E.out)}</button>`:''}`}
-    else{if(PS.T-c.out>10*M)bits.push(`Bread out <b>${fmt(c.out)}</b>: as late as it can go without another night in the fridge.`);
+    else{if(PS.T-c.out>10*M)bits.push(`Ready to eat <b>${fmtE(c.out)}</b>: as late as it can go without another night in the fridge.`);
       if(c.q.paused)bits.push(`Starts fresh: ${sname()} back in the fridge tonight, fed at <b>07:00</b>.`);
       if(c.warm)bits.push(`Needs somewhere warm, about <b>${c.warm}°C</b>.`);
       if(!c.ok){PS.E=PS.E||earliest(p);bits.push(`<b>Needs you after 10pm</b>, marked below.`)}
@@ -2625,7 +2632,7 @@ function renderPlan(){const p=byId(cur);if(!p||!PS)return;let rows=plan(p).rows,
   const done=rows.filter(r=>r.done).length,todo=rows.filter(r=>!r.done&&r.time),nxr=todo[0];let lateShown=false,html=done?`<p class="pdone">${done} step${done>1?'s':''} done</p>`:'',day='';
   todo.forEach(r=>{const dn=dayName(r.time);if(dn!==day){html+=(day?'</ol>':'')+`<p class="pdh">${dn}</p><ol class="pl">`;day=dn}
     const late=r.id!=='cut'&&r.id!=='cool'&&QH(r.time);
-    html+=`<li class="${r===nxr?'nx':''}${late?' late':''}"><i class="o"></i><time>${hm(new Date(r.time))}</time><div><b>${r.t}</b>${oneLine(r.a)?`<span>${esc(oneLine(r.a))}</span>`:''}${late&&!lateShown&&(lateShown=true)?'<i class="tag">After 10pm from here</i>':''}${r.id==='cool'?'<i class="tag out">Bread out</i>':''}</div></li>`});
+    html+=`<li class="${r===nxr?'nx':''}${late?' late':''}"><i class="o"></i><time>${hm(new Date(r.time))}</time><div><b>${r.t}</b>${oneLine(r.a)?`<span>${esc(oneLine(r.a))}</span>`:''}${late&&!lateShown&&(lateShown=true)?'<i class="tag">After 10pm from here</i>':''}${r.id==='cut'?'<i class="tag out">Ready to eat</i>':''}</div></li>`});
   $('psList').innerHTML=html+(day?'</ol>':'');$('psList').onclick=e=>{const li=e.target.closest('li');if(li&&li.querySelector('span'))li.classList.toggle('open')};
   const u=$('psUseE');if(u)u.onclick=()=>{PS.T=PS.E.out;psPick(PS.E.out);renderPlan()}}
 $('psDay').onchange=$('psTime').onchange=()=>{const T=psT();if(!PS||!T)return;if(T<=Date.now()+30*M)return;PS.T=T;renderPlan()};
@@ -3591,8 +3598,6 @@ html body #proj #night .nb2{display:grid;gap:12px;margin-top:32px}
 html body #proj #night button{margin:0;min-height:64px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 18px/1.2 var(--fb);text-align:center}
 html body #proj #night button.go{border-color:var(--act);background:var(--act);color:#fff}
 /* header: the way into everything else says what it is */
-html body.inproj #proj .crumb #setBtn.lbl{width:auto;padding:0 18px;border-radius:999px;font:600 15px/1 var(--fb);background:rgba(255,255,255,.88)!important}
-html body.inproj #proj .crumb #setBtn.lbl svg{display:none}
 /* This bake: a row opens only the thing it names */
 .ssb[hidden],#setMain[hidden]{display:none!important}
 #bakeRows .mrow{min-height:60px;border-bottom:1px solid var(--line);font:500 17px/1.2 var(--fb)}
@@ -3656,6 +3661,20 @@ html body #proj #night .lab::before{animation:bzPulse 2s ease-out infinite}
 .sn{display:inline-block;max-width:100%;text-wrap:balance}
 .hback,#proj p,#proj li,#proj li>span,#sheet p,.psheet p{text-wrap:balance!important}
 .about p{text-wrap:pretty}
+/* the corner button: an icon the same weight as Back, so the kitchen has the room */
+html body #proj .crumb #setBtn svg{width:24px;height:24px}
+#psOk{visibility:hidden}
+/* Home rows: every row is a line, the same space, its content, the same space, the next line. No row adds a margin of its own. */
+html body #home{--row:20px;--rule:#E6CFB9}
+html body #home .hbtn{margin-bottom:0}
+html body #home .hcard>.hmain{padding-bottom:0!important;margin-bottom:0!important}
+html body #home .addb{padding-top:18px!important;padding-bottom:18px!important;line-height:1.2!important;min-height:0!important;height:auto!important}
+html body #home .hcard>.sstrip{margin-top:24px!important;padding:var(--row) 0;border-top:1px solid var(--rule)}
+html body #home .duo{margin-top:0;border-color:var(--rule)}
+html body #home .kitrow{margin:0 0 var(--row)}
+html body #home .duob{padding-top:var(--row);padding-bottom:var(--row);line-height:1.2;border-color:var(--rule)}
+html body #home .duob+.duob{padding-right:0}
+html body #home .kitrow .chev,html body #home .hchev,html body #home .duob::after{content:"";font-size:0;flex:none;width:8px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5' fill='none' stroke='%231B2145' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/8px 14px no-repeat}
 </style>
 <script>
 (function(){
