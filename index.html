@@ -690,7 +690,7 @@ body.psheet-open{overflow:hidden}
         <details class="help" id="help" hidden><summary id="helpQ"></summary><div class="sg" id="helpB" hidden style="margin-top:8px"><button type="button" data-b="round">Round banneton</button><button type="button" data-b="oval">Oval banneton</button></div><ol id="helpL"></ol><p class="small" id="helpT"></p></details>
         <p class="cue" id="nCue"></p>
         <div class="rdy" id="rdy" hidden></div>
-        <div class="when" id="when" hidden><div id="whenFull"><p class="flh" style="display:flex;justify-content:space-between;align-items:center">When do you want to bake?<button type="button" class="link tgl open" id="whenX" hidden style="display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;min-height:40px">Close</button></p><div id="whenL"></div><p class="small">Ratings are a rule of thumb. Cold dough holds a score best, and a long cold proof adds flavour.</p></div></div>
+        <div class="when" id="when" hidden><div id="whenFull"><p class="flh" style="display:flex;justify-content:space-between;align-items:center">When do you want to bake?<button type="button" class="link tgl open" id="whenX" hidden style="display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;min-height:40px">Close</button></p><div id="whenL"></div></div></div>
         <p class="nb" id="nNew" hidden></p>
         <p class="kt" id="kitTip" hidden></p>
         <div class="rate" id="rate" hidden>
@@ -1569,9 +1569,9 @@ const HELP={
    t:'Don\'t worry if it looks messy or tears a little: stop pulling that bit and carry on. The drag at the end tidies it up. Gentle and quick beats perfect.'},
  bake:{q:'Need help scoring?',l:['Dust the top of the loaf lightly with flour so the score shows.','Hold the blade at a shallow angle, about 30° to the surface.','One quick, confident stroke from end to end, about 1cm deep and slightly off centre.','One pass only. Don\'t saw or go back over it.'],t:'Cold dough straight from the fridge holds a score best.'}};
 // when to bake: same day, a quick chill tonight, or overnight in the fridge, with the trade-offs
-const WHEN=[{r:'same',t:'Tonight, straight through',ear:2,fl:3,d:'Proofs on the side. Warm, soft dough drags under the blade, so the score opens less.'},
- {r:'chill',t:'Tonight, with a chill',ear:4,fl:3,d:'An hour on the side, then about 1½ hours in the fridge. Firm, cold dough scores almost as well as overnight.'},
- {r:'fridge',t:'Tomorrow, from the fridge',ear:5,fl:5,d:'Overnight in the fridge. The best ear and the most flavour, and it keeps happily until you\'re ready.'}];
+const WHEN=[{r:'same',t:'Tonight, straight through',ear:2,fl:3,d:'Proof on the side, then bake.'},
+ {r:'chill',t:'Tonight, with a chill',ear:4,fl:3,d:'An hour on the side, 1½ hours in the fridge.'},
+ {r:'fridge',t:'Tomorrow, from the fridge',ear:5,fl:5,d:'Overnight in the fridge. Bake when you like.'}];
 const dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
 function whenOpts(p){const now=Date.now(),from=p.last==='shape'?p.at:null;
   return WHEN.map(w=>{const q=Object.assign({},p,{route:w.r,bakeAt:w.r==='fridge'&&p.route!=='fridge'?'08:00':p.bakeAt});const rows=plan(q).rows,bk=(rows.find(r=>r.id==='bake')||{}).time;return Object.assign({},w,{at:bk})})}
@@ -1966,7 +1966,7 @@ function renderProj(p){
     const hp=p.type==='loaf'?(/^f\d$/.test(nx.id)&&!nx.fla?HELP.f:HELP[nx.id]):null,hb=$('help');hb.hidden=!hp;
     if(hp){if(hb.dataset.k!==p.id+nx.id){hb.open=false;hb.dataset.k=p.id+nx.id}$('helpQ').textContent=hp.q;const bk=(D.kitchen&&D.kitchen.basket)||'round';$('helpB').hidden=!hp.by;if(hp.by)for(const b of $('helpB').children)b.setAttribute('aria-pressed',b.dataset.b===bk);
       $('helpL').innerHTML=(hp.by?hp.by[bk]:hp.l).map(x=>`<li>${esc(x)}</li>`).join('');$('helpT').textContent=hp.t||''}
-    const wo=isL&&(nx.id==='shape'||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;
+    const wo=isL&&(nx.id==='shape'||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;{const w=$('when'),dk=$('dock'),r=$('rdy');if(wo&&nx.id==='shape'&&dk){if(w.nextElementSibling!==dk)dk.parentNode.insertBefore(w,dk)}else if(r&&w.previousElementSibling!==r)r.after(w)}
     const compact=wo&&p.last==='shape'&&!whenOpen[p.id];$('whenLine').hidden=!compact;$('whenFull').hidden=compact;$('whenX').hidden=!(wo&&p.last==='shape'&&whenOpen[p.id]);
     if(compact){const w=whenOpts(p).find(x=>x.r===p.route)||{};$('whenLine').innerHTML=`<span>${w.at?fmt(w.at):''}, ${({same:'same day',chill:'after a chill',fridge:'from the fridge'})[p.route]||''}</span><button type="button" id="whenChg">Change</button>`}
     if(wo)$('whenL').innerHTML=whenOpts(p).map(w=>`<button type="button" class="wo" data-r="${w.r}" aria-pressed="${p.route===w.r}"><b>${esc(w.t)}<i>${w.at?'Bake '+fmt(w.at):''}</i></b><span class="rt"><span>Ear <em>${dots(w.ear)}</em></span><span>Flavour <em>${dots(w.fl)}</em></span></span><span class="d">${esc(w.d)}</span></button>`).join('');
@@ -2277,7 +2277,7 @@ function focusSteps(p,nx){
   if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
     {t:'Cut it in half across the score, making a cross. Serrated knife, long gentle strokes, no pressing.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to camera, ear at the top.',cam:'crumb'},'Tap Done and say how it turned out.'];
   if(p.type==='loaf'&&nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
-  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push({t:'Keep it somewhere warm, about 25°C.',fig:'<span class="ssub">No warm spot? Put the jar in the microwave, not switched on, beside a mug of just-boiled water, and shut the door. Swap the water for fresh every hour.</span>'});return L;
+  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24)L.push({t:'Keep it warm, about 25°C.',fig:'<span class="ssub">No warm spot? The microwave, switched off, with a mug of just-boiled water. Fresh mug every hour.</span>'});return L;
 }
 
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
@@ -3313,6 +3313,12 @@ html body #nowBox>div>*:not(.lab):not(#nowH):not(#nowLeft):not(#nowT):not(#where
 html body #proj #coolScale{border-bottom:0!important}
 /* This bake sheet: the close button already closes it */
 html body #setEdit+.save[data-close]{display:none!important}
+</style>
+<style>
+/* shape step: the bake-time choice comes before Done, as the next section */
+html body #proj .float>#when{margin-top:17px!important}
+/* shape step: the chosen card already says what happens next */
+html body #proj:has(.float>#when:not([hidden])) #fCue{display:none!important}
 </style>
 </body>
 </html>
