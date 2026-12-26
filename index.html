@@ -1668,8 +1668,8 @@ function plan(p){
     if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,rows:[r0,R(it[1],0,it[0].e(now))],nx:r0}}
     {const L=usedBy(p);if(L){const r1=R(Object.assign({},LEFT,{left:1}),0,L.log.mix);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1}}}
     if(p.last==='feed'){const r1=R(it[1],0,it[0].e(p.at)+(p.extra||0)*M);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1}}
-    let wk=p.at+(7*1440-60+(p.extra||0))*M;if(!(p.extra<0)&&QH(wk)){const d=new Date(wk),h=d.getHours();d.setHours(h>=22?20:8,0,0,0);wk=+d}   // the weekly feed keeps out of the night too
-    const r2=R(it[0],0,wk);r2.sub='Next feed';return{it,i:1,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
+    let wk=p.at+(7*1440-60)*M;if(QH(wk)){const d=new Date(wk),h=d.getHours();d.setHours(h>=22?20:8,0,0,0);wk=+d}   // the weekly feed keeps out of the night too
+    const r2=R(it[0],0,wk+(p.extra||0)*M);r2.sub='Next feed';return{it,i:1,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
   }
   const it=applyFlavour(p,loafItems(p)),i=it.findIndex(x=>x.id===p.last),rows=[],c={},bo=[];BOOST.set(p,bo);
   let t=i<0?(p.startAt&&p.startAt>now?p.startAt:now):p.at;
