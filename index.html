@@ -683,6 +683,7 @@ body.psheet-open{overflow:hidden}
           <button class="pri" id="done" type="button">Done</button>
           <button class="usefeed" id="bakeWith" type="button" hidden>Bake a loaf with this feed</button>
           <div class="secs"><button id="earlier" type="button">Done earlier</button><button id="later" type="button">Not yet, +30 min</button><button id="planBtn" type="button" hidden>Plan it for a time</button><button id="skipOff" type="button" hidden>Skip to the rack</button><button id="fxOff" type="button" hidden>More detail</button><button id="fxOn" type="button" hidden>Less detail</button><button id="undoBtn" type="button" hidden></button></div>
+          <div class="facts" id="facts" hidden><details class="flrow" id="flav" hidden><summary><span class="fk">Flavour</span><span class="fv" id="flVal"></span><b class="fc"></b></summary><div class="flist" id="flList" role="radiogroup" aria-label="Flavour"></div></details></div>
         </div>
       </div>
       <div class="howto">
@@ -713,15 +714,10 @@ body.psheet-open{overflow:hidden}
           <button class="link" type="button" id="nameLink">Give your starter a name</button>
           <div class="row" id="nameRow" hidden style="margin-top:8px"><input type="text" id="nameIn" placeholder="Bubbles" maxlength="24" autocomplete="off" style="flex:1;width:auto;min-height:46px;border:0;border-radius:12px;background:#fff;padding:0 14px;font-size:16px"><button class="chip" type="button" id="nameGo" style="background:var(--ink);color:#fff;min-height:46px">Save</button></div>
         </div>
-        <div class="flav" id="flav" hidden>
-          <p class="wh">Plain, or a little something?</p>
-          <div class="sg" id="flMode"><button type="button" data-m="plain">Plain</button><button type="button" data-m="subtle">Subtle</button><button type="button" data-m="bold">Bold</button></div>
-          <div class="flist" id="flList"></div>
-        </div>
         <div class="meta" id="meta">
         <div class="mr" data-l="Baking" id="whenLine" hidden></div>
         <div class="mr" data-l="Bread out" id="outLine"></div>
-        <div class="mr" data-l="Flavour" id="flChip" hidden><span id="flName"></span><button type="button" id="flChange">Change</button></div>
+        <div id="flChip" hidden></div>
 
         <div class="mr" data-l="Last step" id="nLast"></div>
         <div class="mr" data-l="Alert" id="aLine"></div>
@@ -2035,6 +2031,7 @@ function renderProj(p){
   {const frz=p.type==='loaf'&&nx&&i>=0&&Tat(p,now)<=5&&!$('where').hidden;$('done').dataset.out=frz?1:'';
    if(frz){$('nowH').textContent='Resting in the fridge';$('nowT').textContent='Covered, on the middle shelf. The rise is all but paused.';$('nAt').innerHTML='Once it\'s out of the fridge';$('nowLeft').hidden=true;$('done').textContent='It\'s out of the fridge'}
    $('done').classList.toggle('wait',!!(nx&&i>=0&&!due&&!p.outcome))}   // red only when it's time; ahead of time it's a quiet outline
+  renderWait(p,i,nx,!!fs,showLeft,due);
   const l=look(p);$('plate').innerHTML=plate(l.ph,l.rise,l.prog,true,l.fold,l.covered);
   const last=$('nLast');const lt=(rows.filter(r=>r.done).pop()||{t:''}).t;last.textContent=i<0?'':lt+', '+fmt(p.at)+(p.by&&p.by[p.last]&&p.by[p.last]!==me?' by '+nm(p.by[p.last]):'');
   if(U){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;last.append(b)}
@@ -2061,19 +2058,66 @@ function renderProj(p){
   if(typeof fabState==='function')fabState();
 }
 const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'Living room','20°'],[23,'Warm spot','23°'],[25,'Microwave and mug','25°'],[30,'By the oven or Aga','30°']];
-const flUi={};
-function renderFlav(p,i,nx){
-  const order=loafItems(p).map(x=>x.id),open=p.type==='loaf'&&nx&&i<order.indexOf('pre');
-  const f=p.flavour;$('flav').hidden=!(open&&!f);
-  $('flChip').hidden=true;
-  if(f){const F=FLAV[f.id],order2=loafItems(p).map(x=>x.id),at=(f.at||[]).filter(Boolean),inNow=at.some(s=>order2.indexOf(s)<=i),left=at.filter(s=>order2.indexOf(s)>i);
-    const eff='';
-    $('flName').textContent=!F?'Plain':inNow?`${F.name}, at ${STEPNAME[at[0]]}${left.length?', then '+left.map(s=>STEPNAME[s]).join(' and '):''}`:`${F.name}, goes in at ${STEPNAME[at[0]]}`;
-    $('flChange').hidden=!open||inNow;$('flChip').hidden=!(p.type==='loaf'&&F&&(!inNow||left.length))}
-  if(!open||f)return;
-  const m=flUi[p.id];for(const b of $('flMode').children)b.setAttribute('aria-pressed',b.dataset.m===m);
-  $('flList').innerHTML=!m||m==='plain'?'':Object.entries(FLAV).filter(([,F])=>F.mode===m).map(([id,F])=>{const at=flavourPlan(p,id),first=at[0];
-    return `<button type="button" class="fo" data-f="${id}"${first?'':' disabled'}><b>${F.name}</b><span>${F.blurb}</span><i>${first?'Goes in at '+STEPNAME[first]+(at[1]?', then '+STEPNAME[at[1]]:''):'Too late for this loaf: it goes in at '+STEPNAME[F.adds[0].steps[0]]}</i></button>`}).join('');
+/* ---------- the waiting screen: one answer (when), one button, one card of facts ---------- */
+const EARLY={mix:"It's doubled already",pre:"It's risen already"};   // steps that go by eye: bring the check forward
+const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
+function renderWait(p,i,nx,fs,showLeft,due){
+  const now=Date.now(),wait=!!nx&&!fs&&!p.outcome,F=$('facts'),B=$('bakeOut'),W=$('where');
+  $('proj').classList.toggle('waiting',wait);
+  if(wait){F.prepend(B,W);const c=plan(p).rows.find(r=>r.id==='cool');
+    if(!B.hidden&&c&&c.time&&nx.id!=='cut')B.innerHTML=`<span class="fk">Bread out</span><span class="fv">${esc(fmt(c.time).replace(/^t/,'T'))}</span><b class="fc go"></b>`;else B.hidden=true}
+  else{$('nowH').after(B);$('nowT').after(W)}
+  F.hidden=!wait||![B,W,$('flav')].some(x=>!x.hidden);
+  if(!wait){delete $('earlier').dataset.l;$('night').hidden=true;return}
+  // a wait that ends on another day is a time to come back, not hours to count
+  const m=(nx.time-now)/M,merge=showLeft&&!due&&$('nPrep').hidden&&!$('nowLeft').hidden,clock=merge&&m>180&&m<36*60&&!sameDay(nx.time,now);
+  $('nowLeft').classList.toggle('clock',clock);
+  if(clock){$('cdN').textContent=hm(new Date(nx.time));$('cdU').textContent=''}
+  if(merge){$('nxBox').hidden=true;const t=esc($('nTitle').textContent),f=fmt(nx.time);$('backAt').innerHTML=`<b>${t}</b> ${clock?f.replace(/ \d.*$/,''):/^\d/.test(f)?'at '+f:f}${p.extra>0?` <span class="pb">(pushed back ${dur(p.extra)})</span>`:''}`}
+  $('later').hidden=true;                                   // "not yet" only makes sense once it's time
+  if(EARLY[nx.id]&&!due&&!$('done').dataset.out)$('earlier').dataset.l=EARLY[nx.id];else delete $('earlier').dataset.l;
+  if(p.cool&&p.last==='feed'&&p.cool.until>now)$('nowT').textContent=`Somewhere cool overnight, about ${p.cool.v}°C: a hallway or an unheated room. Lid resting loosely on top.`;
+  renderNight(p,nx);
+}
+/* a step that lands in the night: say so, and offer the way round it that keeps tonight's work */
+function coolPlan(p){ // the starter's already fed: a cooler spot holds it back until morning
+  if(p.last!=='feed')return null;const now=Date.now(),T=Tat(p,now);if(T<=5)return null;
+  for(const v of [21,20,19,18,17,16]){if(v>=T)continue;const q=JSON.parse(JSON.stringify(p));q.extra=0;q.tl=(q.tl||[]).filter(e=>e.t<=now).concat({t:now,v});
+    const mx=plan(q).nx.time,h=new Date(mx).getHours();if(sameDay(mx,now)||h<7||h>=10)continue;
+    q.tl.push({t:mx,v:T});const n=nightOf(q);if(!n.bad)return{cool:v,until:mx,tl:q.tl,out:n.out}}
+  return null}
+let nightC=null;
+function nightTxt(f,p){const b=f.q.bakeAt,w=f.warm,S=Sname();return{   // what "Let me sleep" will do, in plain words
+  as:`Shape it, rest it in the fridge overnight and bake at ${b}.`,
+  warm:`Keep it warm, about ${w}°C, then rest it in the fridge overnight and bake at ${b}.`,
+  early:`Keep it warm, about ${w}°C, and shape a little early. The fridge finishes the rise overnight.`,
+  cold:'Let the dough rise in the fridge overnight and shape it in the morning.',
+  warmcold:`Keep it warm, about ${w}°C, then let the dough rise in the fridge overnight and shape it in the morning.`,
+  same:'Shape it, give it a short rise and bake the same day.',chill:'Shape it, chill it and bake the same day.',
+  re:`Put ${lc(S)} back in the fridge tonight and start with a fresh feed at 07:00.`,rew:`Put ${lc(S)} back in the fridge tonight and start with a fresh feed at 07:00, somewhere warm.`,
+  ref:`Put ${lc(S)} back in the fridge tonight, start with a fresh feed at 07:00 and bake the next day.`}[f.k]||f.t+'.'}
+function nightFix(p){const k=JSON.stringify([p.id,p.at,p.last,p.extra,p.tl,p.route,p.flavour,p.loaves,Math.floor(Date.now()/(5*M))]);
+  if(!nightC||nightC.k!==k)nightC={k,f:coolPlan(p)||earliest(p)};return nightC.f}
+function renderNight(p,nx){
+  const el=$('night'),b=p.type==='loaf'&&!p.byT&&!p.nightOK&&['feed','mix','salt','f1','f2','f3','cbulk','wake','pre'].includes(p.last)?nightOf(p).bad:null;
+  if(!b||b.time-Date.now()<=60*M){el.hidden=true;return}
+  const f=nightFix(p),T=t=>fmt(t);
+  el.innerHTML=`<p class="nh">${b.t} at ${hm(new Date(b.time))}?</p><p>${!f?'Pick a later time to keep your night free.':f.cool?`Move the jar somewhere cooler, about ${f.cool}°C, and it'll be ready at ${hm(new Date(f.until))} instead. Bread out ${T(f.out)}.`:`${esc(nightTxt(f,p))} Bread out ${T(f.out)}.`}</p><div class="nb2"><button type="button" class="go" data-nfix="${f?1:0}">${!f?'Pick a time':'Let me sleep'}</button><button type="button" data-nok>I'll be up</button></div>`;
+  el.hidden=false}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-nfix]'),k=e.target.closest('[data-nok]');if(!cur||!a&&!k)return;
+  if(k){upd(q=>{q.nightOK=1});return}
+  const p=byId(cur),f=nightFix(p);if(!f){openPlan();return}
+  if(f.cool)upd(q=>{q.tl=f.tl;q.extra=0;q.cool={v:f.cool,until:f.until}});else byApply(f);
+  window.scrollTo({top:0,behavior:'smooth'})});
+function renderFlav(p,i,nx){ // one row on the waiting screen: the flavour, and a named list to pick from until it goes in
+  const f=p.flavour,F=f&&FLAV[f.id],order=loafItems(p).map(x=>x.id),at=((f&&f.at)||[]).filter(Boolean),inNow=!!F&&at.some(s=>order.indexOf(s)<=i);
+  const can=p.type==='loaf'&&!!nx&&i<order.indexOf('pre')&&!inNow,row=$('flav');$('flChip').hidden=true;
+  row.hidden=!(can||F&&nx&&i<order.indexOf('cool'));row.classList.toggle('fixed',!can);if(!can)row.open=false;
+  $('flVal').textContent=F?F.name:'Plain';if(row.hidden||!can)return;
+  const opt=(id,n,d,w,off)=>`<button type="button" class="fo" role="radio" data-f="${id}" aria-checked="${(F?f.id:'plain')===id}"${off?' disabled':''}><b>${n}</b><span>${d}</span>${w?`<i>${w}</i>`:''}</button>`;
+  const h=opt('plain','Plain','Just flour, water and salt.')+Object.entries(FLAV).map(([id,x])=>{const w=flavourPlan(p,id);
+    return opt(id,x.name,x.blurb,w[0]?'Goes in at '+STEPNAME[w[0]]+(w[1]?', then '+STEPNAME[w[1]]:''):'Too late for this loaf',!w[0])}).join('');
+  if($('flList').dataset.h!==h){$('flList').innerHTML=h;$('flList').dataset.h=h}
 }
 const WHERE={std:'at room temperature',4:'in the fridge (4°C)'};
 function whereNow(p){const now=Date.now(),tl=(p.tl||[]).filter(e=>e.t<=now),e=tl[tl.length-1],v=e?e.v:'std';return WHERE[v]||(v==='std'?WHERE.std:`at about ${v}°C`)}
@@ -2122,7 +2166,7 @@ function renderWhere(p,i,nx,fr){
 }
 function setTemp(v){
   const p=byId(cur);if(!p)return;const before=plan(p),now=Date.now();
-  upd(q=>{q.tl=(q.tl||[]).slice();const l=q.tl[q.tl.length-1];if(l&&now-l.t<2*M&&l.t<=now)l.v=v;else q.tl.push({t:now,v})});
+  upd(q=>{q.tl=(q.tl||[]).filter(e=>e.t<=now);delete q.cool;const l=q.tl[q.tl.length-1];if(l&&now-l.t<2*M&&l.t<=now)l.v=v;else q.tl.push({t:now,v})});
   const after=plan(byId(cur)),pick=(pl,id)=>pl.rows.find(r=>r.id===id&&!r.done),parts=[];
   const nb=before.nx,na=after.nx;
   if(nb&&na&&Math.abs(na.time-nb.time)>=M)parts.push(`${na.t}${na.sub&&/^f\d$/.test(na.id)?' ('+na.sub.toLowerCase()+')':''} now ${fmt(na.time)}, was ${fmt(nb.time)}`);
@@ -2283,9 +2327,8 @@ function focusSteps(p,nx){
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
 $('wNS').onclick=()=>setTemp('std');$('wFr').onclick=()=>setTemp(4);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const p=byId(cur);if(!p)return;{const c=Tat(p,Date.now());setTemp(Math.max(10,Math.min(32,Math.round(c<=5?p.temp:c)+ +b.dataset.wd)))}});
-$('flMode').onclick=e=>{const m=e.target.dataset.m;if(!m||!cur)return;if(m==='plain'){upd(q=>{q.flavour={id:'plain'}});return}flUi[cur]=m;render()};
-$('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=flavourPlan(byId(cur),id);upd(q=>{q.flavour={id,at}})};
-$('flChange').onclick=()=>{delete flUi[cur];upd(q=>{delete q.flavour})};
+$('flav').querySelector('summary').onclick=e=>{if($('flav').classList.contains('fixed'))e.preventDefault()};
+$('flList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const id=b.dataset.f,at=id==='plain'?null:flavourPlan(byId(cur),id);$('flav').open=false;upd(q=>{q.flavour=at?{id,at}:{id}})};
 $('aLine').onclick=e=>{if(e.target.closest('[data-alerts]'))open('me')};
 $('nAt').onclick=e=>{if(e.target.id==='exReset')upd(q=>{q.extra=0})};
 $('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx)return;const ad=nx.id==='off'?5:30,ex=p.extra||0,base=nx.time-ex*M,want=Math.ceil((Date.now()+ad*M-base)/M);
@@ -2293,7 +2336,8 @@ $('later').onclick=()=>{const p=byId(cur);if(!p)return;const {nx}=plan(p);if(!nx
   toastMsg(`${nx.id==='off'?'Another':'Pushed back'} ${ad} min`,pp&&pp.on&&online?`We'll alert ${p.owner===me?'you':nm(p.owner)} at ${at}.`:`Check it again at ${at}.`);
   const l=$('nowLeft');l.classList.add('flash');setTimeout(()=>l.classList.remove('flash'),1400);window.scrollTo({top:0,behavior:'smooth'})};
 function toastMsg(t,sub){$('tT').textContent=t;$('tS').textContent=sub||'';tPid=null;$('tGo').textContent='OK';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},6000)}
-$('earlier').onclick=()=>open('earlier');
+$('earlier').onclick=()=>{if(!$('earlier').dataset.l){open('earlier');return}   // ready early: bring its checklist forward to now
+  const p=byId(cur),{nx}=plan(p),base=nx.time-(p.extra||0)*M;upd(q=>{const now=Date.now();q.extra=Math.floor((now-base)/M);if(q.cool){const l=(q.tl||[]).slice(-1)[0];q.tl=(q.tl||[]).filter(e=>e.t<=now);if(l&&l.t>now)q.tl.push({t:now,v:l.v});delete q.cool}});window.scrollTo({top:0,behavior:'smooth'})};
 $('editBtn').onclick=$('setEdit').onclick=()=>open('edit');
 $('setBtn').onclick=()=>open('set');
 $('meBtn').onclick=()=>open('me');
@@ -3356,7 +3400,7 @@ function place(){
   if(!skip.hidden&&cue&&!cue.hidden){if(skip.previousElementSibling!==cue)cue.after(skip);pill(skip,'inl')}
   else{skip.classList.remove('inl');if(skip.parentNode!==secs)secs.appendChild(skip)}
   // a step done at another time: tap Done, then fix the time from the next screen
-  earlier.textContent='Already done it';earlier.classList.toggle('gone',due);
+  {const l=earlier.dataset.l||'Already done it';if(earlier.textContent!==l)earlier.textContent=l}earlier.classList.toggle('gone',due);
   // just done: feedback with its two fixes, at the top of the waiting screen
   let jd=$('justDone');
   if(!jd){jd=document.createElement('div');jd.id='justDone';jd.innerHTML='<p id="jdT"></p><div class="jdB"><button type="button" id="jdTime">Change the time</button></div>';jd.querySelector('#jdTime').onclick=()=>$('editBtn').click()}
@@ -3389,21 +3433,79 @@ html body #justDone .jdB button{min-height:36px;padding:0 14px;border:0;border-r
    Edges: every block sits on the page margin; content inside a box is inset 16px.
    Shapes: things you press are pills; things that hold information are 16px-radius cards.
    Weight: one red primary; secondaries are white pills with a navy outline; info cards are the pale wash. */
-:root{--bx:16px;--card:16px;--wash2:#F1F0EC;--ink:#1B2145}
+:root{--bx:16px;--rad:16px;--wash2:#F1F0EC;--ink:#1B2145}
 /* info cards: on the margin, 16px radius, 16px inset */
-html body #proj #nowBox>div>#where{margin:14px 0 0!important;padding:0!important;width:100%!important;box-sizing:border-box;border-radius:var(--card)!important;background:var(--wash2)!important}
+html body #proj #nowBox>div>#where{margin:14px 0 0!important;padding:0!important;width:100%!important;box-sizing:border-box;border-radius:var(--rad)!important;background:var(--wash2)!important}
 html body #proj #nowBox>div>#where>summary{padding-left:var(--bx)!important;padding-right:var(--bx)!important;margin:0!important;width:auto!important}
 html body #proj #nowBox>div>#where[open]>*:not(summary){padding-left:var(--bx)!important;padding-right:var(--bx)!important}
-html body #nowBox>div>#justDone,html body #nowBox>div>#useFeed:not([hidden]){margin-left:0!important;margin-right:0!important;border-radius:var(--card)!important;background:var(--wash2)!important;padding-left:var(--bx)!important}
+html body #nowBox>div>#justDone,html body #nowBox>div>#useFeed:not([hidden]){margin-left:0!important;margin-right:0!important;border-radius:var(--rad)!important;background:var(--wash2)!important;padding-left:var(--bx)!important}
 html body #nowBox>div>#justDone{order:5!important;padding:12px var(--bx)!important}
 html body #proj #nowBox>div>#where{order:6!important}
 /* secondary buttons, everywhere on the bake page */
 html body #proj .float .secs button,html body #nowBox>div>button.pl.inl,html body #justDone .jdB button{background:#fff!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important;font:600 15px/1.2 var(--fb)!important;border-radius:999px!important;min-height:48px!important;padding:0 18px!important;box-sizing:border-box}
 html body #justDone .jdB button{min-height:40px!important;font-size:14px!important;padding:0 14px!important}
 html body #proj .float .secs{gap:10px!important;margin-top:12px!important}
-/* flavour chooser: a full-width control, labels readable */
-html body #proj #flMode{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;width:100%!important;border-radius:999px!important;background:var(--wash2)!important;padding:4px!important;box-sizing:border-box}
-html body #proj #flMode button{color:var(--ink)!important;font-weight:500!important;padding:0!important;min-height:40px}
+</style>
+<style>
+/* ===== Waiting screen (26 Dec, evening): one answer, one button, one card of facts =====
+   Ground: the cream of the kitchen tiles, everywhere, so white means "a thing you can use" and Bazza's white lifts off it.
+   Vertical steps: 8 / 16 / 24 / 32, measured to ink. */
+:root{--fcard:#fff;--frule:#F1E7DB}
+:root,body[data-stage]{--worktop:#FFF6EC;--line:#EFE3D5!important;--wash:#FBEBDC!important;--wash2:#FBEBDC;--field:#F6E9DB!important;--field2:#F0DECC!important;--field3:#E6CFB9!important;--soft:#6B6F80;--onf2:#6B6F80}
+body[data-stage]{--ink:#1B2145!important;--onf:#1B2145!important}
+#paper{background:var(--worktop)}
+html body .yay,html body .about{background:var(--worktop)!important}
+html body #proj.waiting #nowH{font-size:24px!important}
+html body #proj.waiting #nowLeft{margin-top:16px!important}
+html body #proj.waiting #nowLeft .cdn{font-size:112px}
+html body #proj.waiting #nowLeft .cdu{font-size:30px}
+html body #proj.waiting #nowLeft.clock .cdn{font-size:104px;letter-spacing:0}
+html body #proj.waiting #nowLeft .bar{height:8px;margin-top:20px;border-radius:4px}
+html body #proj.waiting #nowLeft .bar i{border-radius:4px}
+html body #proj.waiting #nowLeft .backat{margin-top:20px!important;font:400 18px/1.35 var(--fb);color:var(--ink)}
+html body #proj.waiting #nowLeft .backat b{font:700 18px/1.35 var(--fb)}
+html body #proj.waiting .pb{font-size:15px;color:var(--soft)}
+html body #proj.waiting #nowT{margin-top:4px!important;font-size:16px!important;line-height:1.45!important;color:#5D6275!important;text-wrap:pretty}
+html body #proj.waiting .float .secs{margin-top:24px!important}
+html body #proj.waiting .float .secs button{min-height:52px!important;font-size:16px!important}
+/* facts: rows of label, value, chevron */
+html body #proj #facts#facts{margin:24px 0 0;border-radius:20px;background:var(--fcard);padding:4px 0}
+html body #proj #facts#facts[hidden]{display:none!important}
+html body #proj #facts#facts>*{display:block;width:100%;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-sizing:border-box}
+html body #proj #facts#facts>[hidden]{display:none!important}
+html body #proj #facts#facts>#bakeOut,html body #proj #facts#facts summary{display:flex!important;align-items:center;gap:10px;min-height:56px;padding:0 20px!important;margin:0!important;box-sizing:border-box;width:100%!important;list-style:none;cursor:pointer;font:400 16px/1.2 var(--fb)!important;color:var(--ink)!important}
+html body #proj #facts#facts summary::-webkit-details-marker{display:none}
+html body #proj #facts#facts>:not([hidden])~:not([hidden]){box-shadow:0 1.5px 0 -.5px var(--frule) inset!important}
+html body #proj #facts#facts .fk,html body #proj #facts#facts .wl{font:400 16px/1.2 var(--fb)!important;color:var(--ink)!important}
+html body #proj #facts#facts .fv,html body #proj #facts#facts #wSum{margin-left:auto;font:600 16px/1.2 var(--fb)!important;color:var(--ink)!important}
+html body #proj #facts#facts b.fc,html body #proj #facts#facts .wsum b{margin:0;display:inline-flex;width:12px;justify-content:center}
+html body #proj #facts#facts .wsum b::before{content:none!important}
+html body #proj #facts#facts .fc::after{content:"";width:7px;height:7px;border-right:1.7px solid var(--ink);border-bottom:1.7px solid var(--ink);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+html body #proj #facts#facts .fc.go::after{transform:translateX(-2px) rotate(-45deg)}
+html body #proj #facts#facts .flrow[open] .fc::after{transform:translateY(2px) rotate(-135deg)}
+html body #proj #facts#facts .flrow.fixed summary{cursor:default}
+html body #proj #facts#facts .flrow.fixed .fc{display:none}
+html body #proj #facts#facts #where[open]>*:not(summary){padding-left:20px!important;padding-right:20px!important}
+html body #proj #facts#facts #wNote{color:#5D6275!important;padding-bottom:16px!important;margin:0!important}
+html body #proj.waiting #nxBox .nprep{width:100%;margin:2px 0 0;padding:6px 0}
+html body #proj.waiting #nxBox .prep{margin-left:0!important;margin-right:0!important;width:100%!important;box-sizing:border-box;border-radius:20px!important;background:var(--fcard)!important}
+/* named flavours, one tap each */
+html body #proj #facts#facts .flist{display:grid;gap:2px;margin:0!important;padding:4px 12px 12px!important}
+html body #proj #facts#facts .fo{position:relative;padding:11px 48px 11px 16px;border:2px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font:400 15px/1.4 var(--fb)}
+html body #proj #facts#facts .fo b{font:600 16px/1.3 var(--fb)}
+html body #proj #facts#facts .fo span{font-size:15px;line-height:1.4;color:var(--ink);text-wrap:pretty}
+html body #proj #facts#facts .fo i{font-size:14px;margin-top:2px;color:#6B6F80}
+html body #proj #facts#facts .fo::after{content:"";position:absolute;right:16px;top:13px;width:18px;height:18px;border-radius:50%;border:1.7px solid #A9ADBA;box-sizing:border-box}
+html body #proj #facts#facts .fo[aria-checked=true]{border-color:var(--ink)}
+html body #proj #facts#facts .fo[aria-checked=true]::after{border:5.5px solid var(--act)}
+/* a night step: navy, the one thing to answer */
+html body #proj #night{margin:24px 0 0!important;padding:20px!important;border-radius:20px;background:#1B2145;color:#fff}
+html body #proj #night[hidden]{display:none!important}
+html body #proj #night p{margin:0;opacity:1;font:400 16px/1.45 var(--fb);color:#fff;text-wrap:pretty}
+html body #proj #night .nh{font:700 20px/1.2 var(--fh);margin-bottom:8px}
+html body #proj #night .nb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+html body #proj #night button{margin:0;min-height:48px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:none;color:#fff;font:600 16px/1.2 var(--fb);text-align:center}
+html body #proj #night button.go{border-color:var(--act);background:var(--act)}
 </style>
 </body>
 </html>
