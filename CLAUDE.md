@@ -18,6 +18,7 @@ Baz is a creative director. Precision and system thinking are expected on every 
 - Lines break where the sentence breaks. Check the longest real wording, and the smallest phone.
 
 ## Before you push
+Art-only changes (a pose image or loop swapped in, plus its sizing lines and NPFIG entry) skip the full check: run `node --check` on the scripts and screenshot that one step at 375 wide. Everything else:
     python3 check/check.py
 It opens every page and sheet at 375, 393 and 430 wide and measures them against the system. It must pass. Then look at the pictures in `check/out`: the check finds what is wrong, not what is ugly.
 A new page or state goes in `check/states.py` in the same change. Needs Python with playwright, numpy and pillow.
