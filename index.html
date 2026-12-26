@@ -1986,7 +1986,7 @@ function renderProj(p){
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?(f=>/^\d/.test(f)?`At <b>${f}</b>`:`<b>${f[0].toUpperCase()+f.slice(1)}</b>`)(fmt(nx.time))+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
     $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'Done, start the timer':p.type==='starter'?(nx.id==='feed'?'Done, start the timer':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
-    $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done, +5 min':nx.id==='cut'?'Not yet, +30 min':'Not yet, +30 min';$('earlier').hidden=false;$('planBtn').hidden=true;
+    $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done yet, +5 min':nx.id==='cut'?'Still warm, +30 min':'Not ready yet, +30 min';$('earlier').hidden=false;$('planBtn').hidden=true;
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('when').hidden=true;$('kitTip').hidden=true;
     $('nAct').textContent='This one is finished. It sits under Recent bakes on the home screen.';$('nCue').textContent='';
@@ -3339,5 +3339,50 @@ html body #nowBox>div>#useFeed::after{content:"\203A";position:absolute;right:16
 function go(){document.querySelectorAll('.secs').forEach(sc=>{lay(sc);if(!sc.__o){sc.__o=new MutationObserver(()=>lay(sc));sc.__o.observe(sc,{subtree:true,attributes:true,attributeFilter:['hidden']})}})}
 if(document.readyState!=='loading')go();else addEventListener('DOMContentLoaded',go)})();
 </script>
+<script>
+/* journey order (26 Dec): each action sits where its decision is made */
+(function(){
+const $=id=>document.getElementById(id);
+function pill(b,cls){b.classList.add('pl');if(cls)b.classList.add(cls)}
+function place(){
+  window.__pc=(window.__pc||0)+1;
+  const nb=document.querySelector('#nowBox>div'),secs=document.querySelector('#proj .float .secs');if(!nb||!secs)return;
+  const due=!!document.querySelector('#proj .float #dock')&&getComputedStyle($('dock')).display!=='none'&&$('nowBox').querySelector('.lab').textContent==='Do this now';
+  const later=$('later'),chk=$('fChk'),skip=$('skipOff'),cue=$('fCue'),earlier=$('earlier'),undo=$('undoBtn');
+  // not ready yet: the answer to the readiness check, right under it
+  if(!later.hidden&&chk&&!chk.hidden){if(later.previousElementSibling!==chk)chk.after(later);pill(later,'inl')}
+  else{later.classList.remove('inl');if(later.parentNode!==secs)secs.insertBefore(later,secs.firstChild)}
+  // skip the crisping: next to the line that says it's optional
+  if(!skip.hidden&&cue&&!cue.hidden){if(skip.previousElementSibling!==cue)cue.after(skip);pill(skip,'inl')}
+  else{skip.classList.remove('inl');if(skip.parentNode!==secs)secs.appendChild(skip)}
+  // a step done at another time: tap Done, then fix the time from the next screen
+  earlier.textContent='Already done it';earlier.classList.toggle('gone',due);
+  // just done: feedback with its two fixes, at the top of the waiting screen
+  let jd=$('justDone');
+  if(!jd){jd=document.createElement('div');jd.id='justDone';jd.innerHTML='<p id="jdT"></p><div class="jdB"><button type="button" id="jdTime">Change the time</button></div>';jd.querySelector('#jdTime').onclick=()=>$('editBtn').click()}
+  const uv=!undo.hidden;
+  if(uv&&!due){const p=(typeof cur!=='undefined'&&cur&&typeof byId==='function')?byId(cur):null,t=(undo.textContent.match(/"(.+)"/)||[])[1]||'Last step';
+    jd.querySelector('#jdT').textContent='✓  '+t+', done';
+    undo.textContent='Undo';const bx=jd.querySelector('.jdB');if(undo.parentNode!==bx)bx.appendChild(undo);if(jd.parentNode!==nb)nb.appendChild(jd);jd.hidden=false}
+  else{jd.hidden=true;if(undo.parentNode!==secs)secs.appendChild(undo)}
+}
+window.__place=place;
+let mo,q=0;const tgt=()=>document.getElementById('proj');
+function run(){q=0;const t=tgt();if(!t)return;mo.disconnect();try{place()}catch(e){window.__pe=String(e)}mo.observe(t,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden'],characterData:true})}
+mo=new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)});
+function start(){const t=tgt();if(!t)return;run()}
+if(document.readyState!=='loading')setTimeout(start,0);else addEventListener('DOMContentLoaded',()=>setTimeout(start,0));
+})();
+</script>
+<style>
+html body #proj #earlier.gone{display:none!important}
+html body #nowBox>div>button.pl.inl{order:7;margin-top:12px!important;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--wash,#F3F2EF);font:500 15px/1.2 var(--fb);color:#1B2145;text-decoration:none;align-self:flex-start;display:inline-flex;align-items:center}
+html body #nowBox>div>#justDone{order:5;margin-top:14px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--wash,#F3F2EF);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+html body #nowBox>div>#justDone p{flex:1 1 140px}
+html body #nowBox>div>#justDone[hidden]{display:none}
+html body #justDone p{margin:0;font:500 14px/1.3 var(--fb);color:#1B2145}
+html body #justDone .jdB{display:flex;gap:8px;flex-shrink:0}
+html body #justDone .jdB button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;font:500 14px/1 var(--fb);color:#1B2145;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+</style>
 </body>
 </html>
