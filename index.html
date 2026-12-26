@@ -1279,35 +1279,22 @@ html body #home .hh{margin:-10px 0 0}
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
   <div class="sh"><div class="shl"><button class="x bk" id="shB" type="button" aria-label="Back" hidden><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M6.5 1.5 1.5 7l5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="shT">Settings</h2></div><button class="x" id="shX" type="button" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div id="mSet">
-    <div class="ssb" data-ssb="out" hidden><div id="byForm"><p class="byl">When do you want bread out?</p><p class="byearly" id="byEarly"></p><div class="byrow"><select id="byDay"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="2">Day after</option></select><input type="time" id="byTime" value="09:00"><button type="button" id="byGo">Set</button></div><p class="bymsg" id="byMsg" hidden></p></div></div>
+    <div class="ssb" data-ssb="out" hidden><div id="byForm"><div class="daypick" id="byDays" role="radiogroup" aria-label="Day"></div><select id="byDay" hidden><option value="0"></option><option value="1"></option><option value="2"></option></select><input type="time" id="byTime" class="bigtime" value="09:00" aria-label="Time"><p class="byearly" id="byEarly"></p><button type="button" class="bigset" id="byGo">Set</button><p class="bymsg" id="byMsg" hidden></p></div></div>
     <div class="ssb" data-ssb="temp" id="ssTemp" role="radiogroup" aria-label="Where it's sitting" hidden></div>
     <div class="ssb" data-ssb="flav" id="ssFlav" role="radiogroup" aria-label="Flavour" hidden></div>
+    <div class="ssb" data-ssb="loaves" id="ssLoaves" role="radiogroup" aria-label="Loaves" hidden></div>
+    <div class="ssb" data-ssb="who" id="ssWho" role="radiogroup" aria-label="Alerts" hidden></div>
+    <div class="ssb" data-ssb="name" hidden><input type="text" class="bigin" id="pNameIn" aria-label="Name" autocomplete="off" maxlength="40"><button class="bigset" type="button" data-setok>Save</button></div>
+    <div class="ssb" data-ssb="born" hidden><input type="date" class="bigin" id="stBorn" aria-label="Birthday"><button class="bigset" type="button" data-setok>Save</button></div>
     <div id="setMain">
-    <div id="bakeRows"><button class="mrow" type="button" id="rvOutR" data-ss="out"><span>Bread out</span><b id="rvOut"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvTempR" data-ss="temp"><span>Where it's sitting</span><b id="rvTemp"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvFlavR" data-ss="flav"><span>Flavour</span><b id="rvFlav"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvPlanR" data-ss="plan"><span>Full plan</span><b id="rvPlan"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <div id="loafOnly">
-      <div class="f" id="loavesF"><span>How many loaves?</span><div class="sg" id="loaves"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><p class="small">Sets the quantities. Can't change once the dough is mixed.</p></div>
-      <div class="f" id="routeF"><span>When do you want to bake?</span><div class="sg" id="route"><button type="button" data-v="same">Same day</button><button type="button" data-v="chill">Same day, chilled</button><button type="button" data-v="fridge">Next morning</button></div><p class="small">You can change this when you shape it.</p></div>
-      <div class="f" id="bakeF"><label for="bakeAt">Next morning, bake at</label><input type="time" id="bakeAt" value="08:00"></div>
-      <div class="f" id="tgtF"><label for="tgt">Or, want bread by a set time?</label><div class="row"><input type="datetime-local" id="tgt" style="flex:1;width:auto"><button class="chip" type="button" id="tgtGo" style="background:var(--ink);color:#fff;min-height:48px">Plan it</button></div><p class="small" id="tgtNote">Works backwards to tell you when to feed the starter.</p></div>
-    </div>
-    <div class="f" id="tempF">
-      <label for="temp">How warm is your kitchen?</label>
-      <div class="row"><span class="tval" id="tVal">20°C</span><input type="range" id="temp" min="4" max="28" step="0.5" value="20"></div>
-      <p class="small">Timings start from this. As you go, tell us where it's sitting and they adjust.</p>
-    </div>
-    <div id="stOnly" class="f"><label for="stBorn">Birthday</label><input type="date" id="stBorn"><p class="small">When you first made it. Used for its age.</p></div>
-    <div class="f" id="ownerF"><span>Alerts go to</span><div class="sg wrapg" id="owner"></div></div>
-    <div class="f" id="nameF"><label for="pNameIn">Name</label><input type="text" id="pNameIn" autocomplete="off"></div>
-    <button class="chip" type="button" id="setEdit" style="width:100%;min-height:48px;margin-top:4px">Change where I'm at</button>
-    <button class="save" type="button" data-close>Done</button>
+    <div id="bakeRows"><button class="mrow" type="button" id="rvOutR" data-ss="out"><span>Bread out</span><b id="rvOut"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvTempR" data-ss="temp"><span><i id="rvTempL"></i></span><b id="rvTemp"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvFlavR" data-ss="flav"><span>Flavour</span><b id="rvFlav"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvLoavesR" data-ss="loaves"><span>Loaves</span><b id="rvLoaves"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvNameR" data-ss="name"><span>Name</span><b id="rvName"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvBornR" data-ss="born"><span>Birthday</span><b id="rvBorn"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvWhoR" data-ss="who"><span>Alerts</span><b id="rvWho"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvPlanR" data-ss="plan"><span>Full plan</span><b id="rvPlan"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mrow" type="button" id="rvStepR" data-ss="step"><span>I'm on a different step</span><b id="rvStep"></b><svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <button class="del" type="button" id="delP">Abandon this bake</button>
     </div>
   </div>
   <div id="mTime" hidden>
-    <div class="f"><label for="eStep">Last thing done</label><select id="eStep"></select></div>
-    <div class="f"><label for="eAt">When</label><input type="datetime-local" id="eAt"></div>
-    <button class="save" type="button" id="eSave">Save</button>
-    <p class="small">Every time after this moves to match.</p>
+    <div class="f"><label for="eStep">Last step you finished</label><select id="eStep"></select></div>
+    <div class="f"><label for="eAt">When you finished it</label><input type="datetime-local" id="eAt"></div>
+    <button class="bigset" type="button" id="eSave">Save</button>
   </div>
   <div id="mPhoto" hidden>
     <p class="small" style="margin:0 0 14px;font-size:14px;color:var(--ink)">Shoot every loaf the same way, so your photos sit with everyone else's as one set. Take them in the app: it frames 9:16 portrait, shows a guide for each shot and a level so the top-down is truly flat.</p>
@@ -1726,16 +1713,6 @@ function bulkF(p){ // nudges bulk timing from how earlier loaves turned out
 /* ---------- bread by: work backwards from when the loaf should come out of the oven ---------- */
 function simAt(p,S){const q=Object.assign({},p,{last:null,startAt:S,log:{},by:{}});return plan(q).rows}
 const rowT=(rows,id)=>(rows.find(r=>r.id===id)||{}).time;
-function planBack(p,target){
-  const now=Date.now(),fr=p.route==='fridge';let bakeAt=p.bakeAt,want,f;
-  if(fr){const bk=new Date(target-65*M);bakeAt=pad(bk.getHours())+':'+pad(bk.getMinutes());want=target-65*M-12*36e5;f=S=>rowT(simAt(Object.assign({},p,{bakeAt}),S),'shape')}
-  else{want=target;f=S=>rowT(simAt(p,S),'cool')}
-  let lo=target-96*36e5,hi=target;
-  for(let k=0;k<40;k++){const mid=(lo+hi)/2;if(f(mid)<want)lo=mid;else hi=mid}
-  const S=Math.round(lo/M)*M;
-  if(S<now){const out=rowT(simAt(Object.assign({},p,{bakeAt}),now+M),'cool');return{late:true,earliest:out}}
-  return{startAt:S,bakeAt};
-}
 
 /* ---------- data ---------- */
 function blankLoaf(owner){const d=new Date();return{id:'l'+Date.now().toString(36),type:'loaf',name:d.toLocaleDateString('en-GB',{weekday:'long'})+' loaf',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},temp:20,route:'same',bakeAt:'08:00',loaves:1,notes:'',extra:0}}
@@ -1879,6 +1856,7 @@ function render(){
   $('meAv').textContent=me?nm(me).charAt(0).toUpperCase():'?';$('meAv').style.background=me?avc(me):'';$('meName').textContent=me?'':'Who are you?';$('meName').hidden=!!me;
   if(cur&&!byId(cur)){location.hash='';return}
   cur?renderProj(byId(cur)):renderHome();
+  requestAnimationFrame(setTable);   // the worktop line follows Bazza, even when the page keeps its height
   syncAlerts();
 }
 function status(p){
@@ -2074,6 +2052,11 @@ function renderWait(p,i,nx,fs,showLeft,due){
   renderRows(p,i,nx);
   if(!wait){delete $('earlier').dataset.l;$('night').hidden=true;$('proj').classList.remove('asking');return}
   if(showLeft&&!due&&!$('nowLeft').hidden)$('backAt').innerHTML=`<b>${esc($('nTitle').textContent)}</b> ${whenT(nx.time)}`;
+  const planned=i<0&&p.startAt>now;$('nowLeft').classList.toggle('nobar',planned);
+  if(planned){const m=(p.startAt-now)/M,h=Math.round(m/30)/2,[n,u]=m<90?[Math.max(1,Math.ceil(m)),'min']:h<36?[h,'hr']:[Math.round(m/1440),'day'];
+    $('nowLeft').hidden=$('cd').hidden=false;$('nowLeft').classList.remove('due');$('nowH').textContent='Nothing to do yet';
+    $('cdN').innerHTML=kernNum(String(n));$('cdU').innerHTML=u+(n===1?'':'s')+'<br>left';
+    $('backAt').innerHTML=`<b>${esc($('nTitle').textContent)}</b> ${whenT(p.startAt)}`;const c=plan(p).rows.find(r=>r.id==='cool');$('nowT').textContent=c&&c.time?`For bread out ${fmt(c.time)}.`:''}
   $('nxBox').hidden=$('prep').hidden;                       // only the get-ready list, and only just before it's needed
   $('later').hidden=true;
   $('earlier').dataset.l=$('done').dataset.out?"It's out of the fridge":NOWL[nx.id]||'Feed it now';
@@ -2088,27 +2071,55 @@ const PLACES=[[4,'Fridge'],[18,'Cool room'],[20,'Living room'],[23,'Warm spot'],
 const placeOf=T=>T<=5?0:T<19.5?1:T<22?2:T<24.5?3:T<28?4:5;
 const CANOUT=p=>p.last&&!['shape','chill','heat','bake','lid','off','cool','cut'].includes(p.last);
 function renderRows(p,i,nx){
-  const L=p.type==='loaf'&&!!nx&&!p.outcome&&i>=0,row=(id,show,v,fixed)=>{const R=$(id+'R');R.hidden=!show;R.classList.toggle('fixed',!!fixed);$(id).textContent=v||''};
-  const c=L&&plan(p).rows.find(r=>r.id==='cool'),T=Tat(p,Date.now()),pl=placeOf(T);
-  row('rvOut',c&&c.time&&nx.id!=='cut',c&&c.time?fmt(c.time):'',!CANOUT(p));
-  row('rvTemp',!$('where').hidden,pl?`${PLACES[pl][1]}, ${T}°C`:'Fridge');
-  row('rvPlan',L,'');
-  $('ssTemp').innerHTML=PLACES.map(([v,n],k)=>`<button type="button" class="ropt" role="radio" data-place="${v}" aria-checked="${k===pl}">${n}<em>${k===pl?T:v}°C</em></button>`).join('');
+  const isL=p.type==='loaf',on=!!nx&&!p.outcome,L=isL&&on,begun=!!p.last,ppl=Object.keys(D.people||{});
+  const row=(id,show,v,fixed)=>{const R=$(id+'R');R.hidden=!show;R.classList.toggle('fixed',!!fixed);$(id).textContent=v||''};
+  const opts=(el,a,attr,sel)=>{const h=a.map(([v,n,e])=>`<button type="button" class="ropt" role="radio" data-${attr}="${esc(v)}" aria-checked="${String(v)===String(sel)}">${esc(n)}${e?`<em>${e}</em>`:''}</button>`).join('');if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}};
+  const c=L&&plan(p).rows.find(r=>r.id==='cool');
+  row('rvOut',c&&c.time&&nx.id!=='cut',begun||p.startAt>Date.now()?c&&c.time?fmt(c.time).replace(/^t/,'T'):'':'Soonest',begun&&!CANOUT(p));
+  // before the first feed it's the kitchen; after that it's the jar or the dough, wherever it's standing
+  if(!begun){const T=Tat(p,Date.now());$('rvTempL').textContent='Kitchen';row('rvTemp',on,KITCHEN[kitOfT(T)][1]+', '+T+'°C');opts($('ssTemp'),KITCHEN.map(([v,n],k)=>[v,n,(k===kitOfT(T)?T:v)+'°C']),'kitchen',KITCHEN[kitOfT(T)][0])}
+  else{const T=Tat(p,Date.now()),pl=placeOf(T);$('rvTempL').textContent=isL&&p.last!=='feed'?'Dough is in':'Jar is in';row('rvTemp',!$('where').hidden,pl?`${PLACES[pl][1]}, ${T}°C`:'Fridge');opts($('ssTemp'),PLACES.map(([v,n],k)=>[v,n,(k===pl?T:v)+'°C']),'place',PLACES[pl][0])}
+  row('rvLoaves',L&&p.log.mix==null,String(p.loaves));opts($('ssLoaves'),[[1,'1 loaf'],[2,'2 loaves'],[3,'3 loaves']],'loaves',p.loaves);
+  row('rvName',!L,p.name);if(document.activeElement!==$('pNameIn'))$('pNameIn').value=p.name;
+  const born=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);row('rvBorn',p.type==='starter',new Date(born+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));if(document.activeElement!==$('stBorn'))$('stBorn').value=born;
+  row('rvWho',on&&ppl.length>1,nm(p.owner));opts($('ssWho'),ppl.map(id=>[id,nm(id)]),'who',p.owner);
+  row('rvPlan',L&&(begun||p.startAt>Date.now()),'');row('rvStep',on&&begun,'');
   // flavour: names only, and only the ones that can still go in
-  const f=p.flavour,F=f&&FLAV[f.id],order=p.type==='loaf'?loafItems(p).map(x=>x.id):[],at=((f&&f.at)||[]).filter(Boolean),inNow=!!F&&at.some(s=>order.indexOf(s)<=i);
-  const can=p.type==='loaf'&&!!nx&&!p.outcome&&i<order.indexOf('pre')&&!inNow;$('flChip').hidden=true;
-  row('rvFlav',can||F&&nx,F?F.name:'Plain',!can);
-  if(can)$('ssFlav').innerHTML=[['plain','Plain'],...Object.entries(FLAV).filter(([id])=>flavourPlan(p,id)[0]).map(([id,x])=>[id,x.name])].map(([id,n])=>`<button type="button" class="ropt" role="radio" data-f="${id}" aria-checked="${(F?f.id:'plain')===id}">${n}</button>`).join('');
+  const f=p.flavour,F=f&&FLAV[f.id],order=isL?loafItems(p).map(x=>x.id):[],at=((f&&f.at)||[]).filter(Boolean),inNow=!!F&&at.some(s=>order.indexOf(s)<=i);
+  const can=L&&i<order.indexOf('pre')&&!inNow;$('flChip').hidden=true;row('rvFlav',can||F&&nx,F?F.name:'Plain',!can);
+  if(can)opts($('ssFlav'),[['plain','Plain'],...Object.entries(FLAV).filter(([id])=>flavourPlan(p,id)[0]).map(([id,x])=>[id,x.name])],'f',F?f.id:'plain');
 }
-const SST={out:'Bread out',temp:"Where's it sitting?",flav:'Flavour'};
-function setSub(k){$('setMain').hidden=!!k;document.querySelectorAll('#mSet .ssb').forEach(x=>x.hidden=x.dataset.ssb!==k);$('shB').hidden=!k;$('shT').textContent=k?SST[k]:(byId(cur)||{}).type==='loaf'?'This bake':'Settings';sheet.scrollTop=0;
-  if(k==='out'){const p=byId(cur),c=plan(p).rows.find(r=>r.id==='cool'),d=new Date(c.time),n=new Date();byE=earliest(p);
-    $('byMsg').hidden=true;$('byDay').value=String(Math.min(2,Math.max(0,Math.round((new Date(d).setHours(0,0,0,0)-n.setHours(0,0,0,0))/864e5))));$('byTime').value=hm(d);
-    $('byEarly').textContent=byE?`Earliest without a night shift: ${fmt(byE.out)}.`:''}}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ss]'),t=e.target.closest('[data-place]'),f=e.target.closest('#ssFlav [data-f]');
-  if(a){if(a.dataset.ss==='plan'){close();openPlan()}else setSub(a.dataset.ss)}
+const KITCHEN=[[18,'Cool'],[20,'Normal'],[23,'Warm'],[26,'Hot']],kitOfT=T=>T<19.5?0:T<22?1:T<25?2:3;
+const SST={out:'Bread out',flav:'Flavour',loaves:'How many loaves?',who:'Who gets the alerts?',name:'Name',born:'Birthday'};
+/* a loaf that hasn't been fed for yet: every sensible time to start, the night kept free */
+function startFor(p,T){
+  const now=Date.now(),end=T||now+30*36e5,C=[],HH=30*M;
+  for(let S=now;S<end;S=S===now?Math.ceil((now+10*M)/HH)*HH:S+HH){if(S>now&&QH(S))continue;
+    for(const k of ['same','chill','cold','fridge']){
+      const q=Object.assign(JSON.parse(JSON.stringify(p)),{last:null,log:{},by:{},extra:0,bulkCut:0,coldBulk:k==='cold',route:k==='cold'?'same':k,startAt:S>now?S:null,bakeAt:T?hm(new Date(T-65*M)):'08:00'}),{rows}=plan(q),t=id=>(rows.find(r=>r.id===id)||{}).time,out=t('cool');
+      if(!out||T&&out>T+5*M||nightOf(q).bad)continue;if(k==='fridge'){const h=(t('bake')-t('shape'))/36e5;if(h<8||h>20)continue}
+      C.push({q,out,S})}}
+  return C.sort((a,b)=>T?b.out-a.out||b.S-a.S:a.out-b.out)[0]||null}
+function startApply(c){const s=c.q;upd(q=>{q.startAt=s.startAt;q.route=s.route;q.bakeAt=s.bakeAt;q.coldBulk=s.coldBulk;q.bulkCut=0;q.target=q.byT=c.out;q.byNote=null;delete q.paused});close();window.scrollTo({top:0});
+  toastMsg('Bread out '+fmt(c.out),s.startAt?`Feed ${sname()} ${whenT(s.startAt)}.`:`Feed ${sname()} now.`)}
+let outLo=0;
+const outDay=t=>Math.round((new Date(t).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);
+function dayPick(k){k=Math.max(outLo,Math.min(2,k));$('byDay').value=String(k);const n=t=>{const d=new Date();d.setDate(d.getDate()+t);return t===0?'Today':t===1?'Tomorrow':d.toLocaleDateString('en-GB',{weekday:'long'})};
+  $('byDays').innerHTML=[0,1,2].filter(t=>t>=outLo).map(t=>`<button type="button" role="radio" data-day="${t}" aria-checked="${t===k}">${n(t)}</button>`).join('')}
+function setSub(k){const p=byId(cur);$('setMain').hidden=!!k;document.querySelectorAll('#mSet .ssb').forEach(x=>x.hidden=x.dataset.ssb!==k);$('shB').hidden=!k;sheet.scrollTop=0;
+  $('shT').textContent=k==='temp'?(p.last?'Where is it?':'Your kitchen'):k?SST[k]:p.type==='loaf'?'This bake':'Settings';
+  if(k==='out'){const c=plan(p).rows.find(r=>r.id==='cool'),E=byE=p.last?earliest(p):startFor(p,null),keep=p.last?!nightOf(p).bad:p.startAt>Date.now(),t=keep||!E?c.time:Math.ceil(E.out/(5*M))*5*M;
+    $('byMsg').hidden=true;outLo=E?Math.min(2,Math.max(0,outDay(Math.min(E.out,t)))):0;dayPick(outDay(t));$('byTime').value=hm(new Date(t));
+    $('byEarly').textContent=E?`Earliest, with your night free: ${fmt(E.out)}`:''}}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s),a=q('[data-ss]'),t=q('[data-place]'),f=q('#ssFlav [data-f]'),kt=q('[data-kitchen]'),lv=q('[data-loaves]'),wh=q('[data-who]'),d=q('[data-day]');
+  if(a){const k=a.dataset.ss;if(k==='plan'){close();openPlan()}else if(k==='step')open('edit');else setSub(k)}
+  else if(d)dayPick(+d.dataset.day);
   else if(t){setTemp(+t.dataset.place);close();const {nx}=plan(byId(cur));toastMsg(t.firstChild.textContent,+t.dataset.place<=5?'The clock is all but paused.':nx?`${nx.t} ${whenT(nx.time)}`:'')}
-  else if(f){const id=f.dataset.f,at=id==='plain'?null:flavourPlan(byId(cur),id);upd(q=>{q.flavour=at?{id,at}:{id}});close();toastMsg(id==='plain'?'Plain':FLAV[id].name,at?'Goes in at '+STEPNAME[at[0]]+'.':'Flour, water, salt.')}});
+  else if(f){const id=f.dataset.f,at=id==='plain'?null:flavourPlan(byId(cur),id);upd(q=>{q.flavour=at?{id,at}:{id}});if(at){close();toastMsg(FLAV[id].name,'Goes in at '+STEPNAME[at[0]]+'.')}else setSub(null)}
+  else if(kt){upd(q=>{q.temp=+kt.dataset.kitchen;delete q.tl});setSub(null)}
+  else if(lv){upd(q=>{q.loaves=+lv.dataset.loaves});setSub(null)}
+  else if(wh){upd(q=>{q.owner=wh.dataset.who});setSub(null)}
+  else if(q('[data-setok]'))setSub(null)});
 /* ---------- nothing hands-on between 10pm and 7am ----------
    Where the way round it needs nothing you can't do there and then, tapping Done just does it. Otherwise it's asked, on its own page. */
 let coolC=null;
@@ -2123,7 +2134,7 @@ function coolPlan(p){ // the starter's already fed: a cooler spot holds it back 
 let nightC=null;
 function nightFix(p){const k=JSON.stringify([p.id,p.at,p.last,p.extra,p.tl,p.route,p.flavour,p.loaves,Math.floor(Date.now()/(5*M))]);
   if(!nightC||nightC.k!==k)nightC={k,f:coolPlan(p)||earliest(p)};return nightC.f}
-function nightBad(p){const b=p.type==='loaf'&&!p.outcome&&!p.byT&&!p.nightOK&&['feed','mix','salt','f1','f2','f3','cbulk','wake','pre'].includes(p.last)?nightOf(p).bad:null;return b&&b.time-Date.now()>60*M?b:null}
+function nightBad(p){const b=p.type==='loaf'&&!p.outcome&&!p.nightOK&&['feed','mix','salt','f1','f2','f3','cbulk','wake','pre'].includes(p.last)?nightOf(p).bad:null;return b&&b.time-Date.now()>60*M?b:null}
 const applyFix=(q,f)=>{const t=Date.now();q.route=f.q.route;q.bakeAt=f.q.bakeAt;q.coldBulk=!!f.q.coldBulk;q.bulkCut=f.q.bulkCut||0;q.tl=(q.tl||[]).filter(e=>e.t<=t).concat((f.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})));if(f.k==='cool'){q.extra=f.q.extra;q.cool=f.q.cool}};
 function nightAuto(q){try{nightC=coolC=null;if(!nightBad(q))return;const f=nightFix(q);if(f&&!f.warm&&!f.q.paused)applyFix(q,f)}catch(e){}}
 function nightTxt(f,p){const b=f.q.bakeAt,w=f.warm,S=Sname();return{   // the one thing to do differently, in plain words
@@ -2267,9 +2278,9 @@ const sheet=$('sheet'),scrim=$('scrim');
 function open(mode){
   sheet.classList.toggle('fixh',mode==='me'||mode==='kit');
   $('mSet').hidden=mode!=='set';$('mTime').hidden=!(mode==='earlier'||mode==='edit');$('mMe').hidden=mode!=='me';$('mPhoto').hidden=mode!=='photo';$('mKit').hidden=mode!=='kit';
-  $('shT').textContent={set:(byId(cur)||{}).type==='loaf'?'This bake':'Settings',earlier:'When was it done?',edit:"Where it's at",me:'Settings',photo:'How to shoot your loaf',kit:'Your kit'}[mode];
+  $('shT').textContent={set:(byId(cur)||{}).type==='loaf'?'This bake':'Settings',earlier:'When was it done?',edit:'Your step',me:'Settings',photo:'How to shoot your loaf',kit:'Your kit'}[mode];
   const p=cur&&byId(cur);
-  if(mode==='set'&&p){$('pNameIn').value=p.name;$('loafOnly').hidden=p.type!=='loaf';$('stOnly').hidden=p.type!=='starter';$('stBorn').value=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);$('delP').hidden=p.type!=='loaf'||!!p.outcome;$('delP').textContent='Abandon this bake';fillSet(p)}
+  if(mode==='set'&&p){$('pNameIn').value=p.name;$('stBorn').value=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);$('delP').hidden=p.type!=='loaf'||!!p.outcome;$('delP').textContent='Abandon this bake'}
   if((mode==='earlier'||mode==='edit')&&p){const {it,nx}=plan(p);
     $('eStep').innerHTML='<option value="">Nothing yet</option>'+it.map(x=>`<option value="${x.id}">${x.t}${x.sub&&/^f\d$/.test(x.id)?', '+x.sub.toLowerCase():''}</option>`).join('');
     $('eStep').value=mode==='earlier'&&nx?nx.id:(p.last||'');
@@ -2277,7 +2288,7 @@ function open(mode){
   $('shB').hidden=!(mode==='kit'&&meFrom);if(mode!=='kit')meFrom=false;
   if(mode==='me'){meSub(null);fillMe();$('kDel').dataset.armed='';$('kDel').textContent='Delete this kitchen';$('kDelT').hidden=true}
   if(mode==='kit')fillKit();
-  if(mode==='set')setSub(null);
+  if(mode==='set')setSub(null);if(mode==='edit')$('shB').hidden=false;
   sheet.hidden=scrim.hidden=false;$('shX').focus();
 }
 function close(){sheet.hidden=scrim.hidden=true;sheet.style.transform='';sheet.style.transition=''}
@@ -2285,18 +2296,6 @@ function close(){sheet.hidden=scrim.hidden=true;sheet.style.transform='';sheet.s
   sh.addEventListener('touchstart',e=>{if(innerWidth>860)return;y0=e.touches[0].clientY;dy=0;sheet.style.transition='none'},{passive:true});
   sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sheet.style.transform=`translateX(-50%) translateY(${dy}px)`},{passive:true});
   sh.addEventListener('touchend',()=>{if(y0==null)return;y0=null;sheet.style.transition='transform .2s';if(dy>90)close();else sheet.style.transform=''})})();
-function fillSet(p){
-  const L=p.type==='loaf',started=!!p.last,mixed=L&&p.log&&p.log.mix!=null,{nx}=plan(p),busy=!!nx&&started;
-  $('loavesF').hidden=!L||mixed;$('routeF').hidden=!L||started;$('tempF').hidden=L&&started;
-  $('ownerF').hidden=Object.keys(D.people).length<2;$('nameF').hidden=L&&busy;$('setEdit').hidden=!busy;
-  $('tgtF').hidden=!!p.last;if(document.activeElement!==$('tgt')){const d=new Date(p.target||Date.now()+30*36e5);$('tgt').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${hm(d)}`}
-  if(p.target&&!p.last&&p.startAt)$('tgtNote').textContent=`Start by feeding ${sname()} at ${fmt(p.startAt)}.`;
-  $('tVal').textContent=p.temp+'°C';$('temp').value=p.temp;
-  $('owner').innerHTML=Object.keys(D.people).map(id=>`<button type="button" data-v="${esc(id)}" aria-pressed="${id===p.owner}">${esc(nm(id))}</button>`).join('');
-  if(p.type==='loaf'){for(const b of $('route').children)b.setAttribute('aria-pressed',b.dataset.v===p.route);
-    for(const b of $('loaves').children)b.setAttribute('aria-pressed',+b.dataset.v===p.loaves);
-    $('bakeF').hidden=started||p.route!=='fridge';$('bakeAt').value=p.bakeAt}
-}
 let meFrom=false;
 const SUBT={alerts:'Alerts',bake:'Bake together',who:'Whose phone?',lvl:'Baking experience',kname:'Kitchen name'};
 function meSub(k){$('meMain').hidden=!!k;document.querySelectorAll('#mMe .msub').forEach(x=>x.hidden=x.dataset.sub!==k);$('shB').hidden=!k;$('shT').textContent=k?SUBT[k]:'Settings';sheet.scrollTop=0}
@@ -2321,7 +2320,7 @@ function fillKit(){
   $('kitList').innerHTML=KG.map((g,gi)=>{const ks=KIT.filter(k=>k.g===gi&&fk(k)).sort((a,b)=>kitSnap.has(a.id)-kitSnap.has(b.id));const got=ks.filter(k=>has(k.id)).length;return ks.length?`<p class="kg">${g}<span>${got} of ${ks.length}</span></p>`+ks.map(k=>`<div class="kitem${kitSnap.has(k.id)?' have':''}"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span>${SHOP[k.id]?`<em><a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a></em>`:''}</div><button type="button" class="tick" data-k="${k.id}" aria-pressed="${has(k.id)}" aria-label="I have ${esc(k.n.toLowerCase())}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`).join(''):''}).join('')||'<p class="small" style="margin-top:16px">Nothing here.</p>';
   $('kitAff').hidden=!Object.keys(SHOP).length;
 }
-const after=f=>()=>{f();const p=cur&&byId(cur);if(p&&!$('mSet').hidden)fillSet(p);if(!$('mMe').hidden)fillMe()};
+const after=f=>()=>{f();const p=cur&&byId(cur);if(!$('mMe').hidden)fillMe()};
 
 $('done').onclick=()=>{if($('done').dataset.out){const p=byId(cur),prev=(p.tl||[]).filter(e=>e.t<=Date.now()&&!(+e.v<=5)).pop();setTemp(prev?prev.v:'std');
     // cold dough: give it ~45 min to warm up before the next step, and point them at a warm spot
@@ -2370,7 +2369,7 @@ $('earlier').onclick=()=>{   // ready before the clock says so: open the next st
   const p=byId(cur),{nx,i}=plan(p);if(!nx)return;
   upd(q=>{const now=Date.now();if(i<0){q.startAt=null;return}
     q.extra=Math.floor((now-(nx.time-(p.extra||0)*M))/M);if(q.cool){const l=(q.tl||[]).slice(-1)[0];q.tl=(q.tl||[]).filter(e=>e.t<=now);if(l&&l.t>now)q.tl.push({t:now,v:l.v});delete q.cool}});window.scrollTo({top:0,behavior:'smooth'})};
-$('editBtn').onclick=$('setEdit').onclick=()=>open('edit');
+$('editBtn').onclick=()=>open('edit');
 $('setBtn').onclick=()=>open('set');
 $('meBtn').onclick=()=>open('me');
 $('back').onclick=()=>{location.hash=''};
@@ -2378,12 +2377,6 @@ $('shX').onclick=close;scrim.onclick=close;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('pNameIn').onchange=e=>{const v=e.target.value.trim().slice(0,40);if(v)upd(q=>{q.name=v})};
-$('temp').oninput=e=>{$('tVal').textContent=e.target.value+'°C'};$('temp').min=14;
-$('temp').onchange=after(()=>{const v=+$('temp').value;upd(q=>{q.temp=v})});
-$('owner').onclick=e=>{const v=e.target.dataset.v;if(!v)return;after(()=>upd(q=>{q.owner=v}))()};
-$('route').onclick=e=>{const v=e.target.dataset.v;if(v)after(()=>upd(q=>{q.route=v}))()};
-$('loaves').onclick=e=>{const v=e.target.dataset.v;if(v)after(()=>upd(q=>{q.loaves=+v}))()};
-$('bakeAt').onchange=e=>{const v=e.target.value;if(v)upd(q=>{q.bakeAt=v})};
 $('delP').onclick=()=>{if($('delP').textContent!=='Tap again to abandon'){$('delP').textContent='Tap again to abandon';return}const id=cur;dropAlert(id);close();location.hash='';act(d=>{const q=d.projects.find(x=>x.id===id);if(q)q.outcome={r:'abandoned',at:Date.now(),by:me||Object.keys(d.people)[0]}})};
 let nT=null;$('notes').oninput=e=>{const v=e.target.value;clearTimeout(nT);nT=setTimeout(()=>upd(q=>{q.notes=v}),700)};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
@@ -2453,9 +2446,6 @@ $('rateU').onclick=()=>upd(q=>{delete q.outcome});
 $('nameLink').onclick=()=>{$('nameRow').hidden=false;$('nameLink').hidden=true;$('nameIn').focus()};
 $('nameGo').onclick=()=>{const v=$('nameIn').value.trim().slice(0,24);if(v)upd(q=>{q.name=v})};
 $('stBorn').onchange=e=>{const v=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v))upd(q=>{q.born=v})};
-$('tgtGo').onclick=()=>{const p=byId(cur),v=$('tgt').value;if(!p||!v)return;const target=+new Date(v),r=planBack(p,target);
-  if(r.late){$('tgtNote').textContent=`That's too soon to fit everything in. The earliest it could be out is ${fmt(r.earliest)}.`;return}
-  upd(q=>{q.target=target;q.startAt=r.startAt;q.bakeAt=r.bakeAt});$('tgtNote').textContent=`Done. Start by feeding ${sname()} at ${fmt(r.startAt)}.`};
 $('planBtn').onclick=()=>open('set');
 $('again').onclick=()=>{const p=byId(cur);if(!p)return;const l=blankLoaf(me||Object.keys(D.people)[0]);Object.assign(l,{route:p.route,bakeAt:p.bakeAt,loaves:p.loaves,temp:p.temp,from:p.id});
   if(p.flavour)l.flavour=p.flavour.id==='plain'?{id:'plain'}:{id:p.flavour.id,at:flavourPlan(l,p.flavour.id)};
@@ -2510,9 +2500,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-bychg]'))retur
     const cur_=new Date();cur_.setDate(cur_.getDate()+ +$('byDay').value);const [h,m]=$('byTime').value.split(':').map(Number);cur_.setHours(h,m,0,0);
     if(+cur_<t&&days<=2){$('byDay').value=String(days);$('byTime').value=pad(d.getHours())+':'+pad(d.getMinutes())}}}
   render()});
-function byApply(c){delete byEdit[cur];$('byMsg').hidden=true;close();toastMsg('Bread out '+fmt(c.out),nightTxt(c,byId(cur)));upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.bulkCut=c.q.bulkCut||0;{const t=Date.now();q.tl=(q.tl||[]).concat((c.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})))}q.extra=c.k==='cool'?c.q.extra:q.extra;if(c.k==='cool')q.cool=c.q.cool;else delete q.cool;q.target=c.out;q.byT=c.out;q.byMiss=false;q.byNote=null;if(c.q.paused){q.last=null;q.log={};q.by={};q.at=null;q.startAt=c.q.startAt;q.paused=1}})}
+function byApply(c){delete byEdit[cur];$('byMsg').hidden=true;close();toastMsg('Bread out '+fmt(c.out),nightTxt(c,byId(cur)));upd(q=>{q.route=c.q.route;q.bakeAt=c.q.bakeAt;q.coldBulk=!!c.q.coldBulk;q.bulkCut=c.q.bulkCut||0;{const t=Date.now();q.tl=(q.tl||[]).concat((c.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})))}q.extra=c.k==='cool'?c.q.extra:q.extra;if(c.k==='cool')q.cool=c.q.cool;else delete q.cool;q.nightOK=c.bad?1:0;q.target=c.out;q.byT=c.out;q.byMiss=false;q.byNote=null;if(c.q.paused){q.last=null;q.log={};q.by={};q.at=null;q.startAt=c.q.startAt;q.paused=1}})}
 let byE=null;
 $('byGo').onclick=()=>{const p=byId(cur),tv=$('byTime').value;if(!p||!tv)return;const [h,m]=tv.split(':').map(Number),d=new Date();d.setDate(d.getDate()+ +$('byDay').value);d.setHours(h,m,0,0);const T=+d;if(T<=Date.now())return;
+  if(!p.last){const c=startFor(p,T);if(c&&T-c.out<3*36e5){startApply(c);return}const E=startFor(p,null);$('byMsg').hidden=false;$('byMsg').innerHTML=E?`<p>${T<E.out?`The earliest is ${fmt(E.out)}.`:`${fmt(T).replace(/^./,c=>c.toUpperCase())} would need you up in the night.`}</p><button type="button" id="byUseE">Make it ${fmt((c||E).out)}</button>`:'<p>Try a later time.</p>';if(E)$('byUseE').onclick=()=>startApply(c||E);return}
   const win=byPlans(p,T).filter(c=>c.ok).sort((a,b)=>!!a.warm-!!b.warm||b.out-a.out)[0];
   if(win&&!win.warm){byApply(win);return}
   if(win){$('byMsg').hidden=false;$('byMsg').innerHTML=`For bread out <b>${fmt(T)}</b>, it needs somewhere warm, about <b>${win.warm}°C</b>, from now. OK with that?<button type="button" id="byLate">Yes, ${fmt(win.out)}</button>`;$('byLate').onclick=()=>byApply(win);return}
@@ -2583,7 +2574,7 @@ $('rowLvl').onclick=()=>{if(!me)return;const m=me,v=lvl()==='new'?'some':'new';a
 $('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v||!me)return;const m=me;act(d=>{d.people[m]=Object.assign({},d.people[m],{level:v})});fillMe()};
 $('kitBtn').onclick=$('kitLink').onclick=()=>{meFrom=false;kitSnap=null;open('kit')};$('kitOpen').onclick=()=>{meFrom=true;kitSnap=null;open('kit')};
 {let sx=0,sy=0;sheet.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});sheet.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);if(dx>70&&dy<45&&!$('shB').hidden&&!e.target.closest('input,select,textarea'))$('shB').click()},{passive:true})}
-$('shB').onclick=()=>{if(!$('mKit').hidden&&meFrom){meFrom=false;open('me')}else if(!$('mSet').hidden)setSub(null);else meSub(null)};
+$('shB').onclick=()=>{if(!$('mKit').hidden&&meFrom){meFrom=false;open('me')}else if(!$('mTime').hidden)open('set');else if(!$('mSet').hidden)setSub(null);else meSub(null)};
 document.querySelectorAll('#meMain .mrow[data-sub]').forEach(b=>b.onclick=()=>meSub(b.dataset.sub));
 
 $('kitList').onclick=e=>{if(e.target.closest('a'))return;const row=e.target.closest('.kitem'),b=e.target.closest('[data-k]')||(row&&row.querySelector('[data-k]'));if(!b)return;const id=b.dataset.k,base=Object.fromEntries(KIT.map(k=>[k.id,has(k.id)]));
@@ -3519,23 +3510,37 @@ html body.inproj #proj .crumb #setBtn.lbl{width:auto;padding:0 18px;border-radiu
 html body.inproj #proj .crumb #setBtn.lbl svg{display:none}
 /* This bake: a row opens only the thing it names */
 .ssb[hidden],#setMain[hidden]{display:none!important}
-#bakeRows{margin:0 0 24px}
+#bakeRows .mrow{min-height:60px;border-bottom:1px solid var(--line);font:500 17px/1.2 var(--fb)}
 #bakeRows .mrow[hidden]{display:none!important}
-#bakeRows .mrow.fixed{pointer-events:none}#bakeRows .mrow.fixed svg{visibility:hidden}
-.ropt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:500 17px/1.25 var(--fb);text-align:left}
+#bakeRows .mrow b{font-size:16px;color:#5D6275}
+#bakeRows .mrow i{font-style:normal}
+#bakeRows .mrow svg{color:#A9ADBA}
+#bakeRows .mrow.fixed{pointer-events:none}#bakeRows .mrow.fixed svg{display:none}
+#mSet #delP{margin-top:16px;min-height:52px;font-size:16px!important}
+.ropt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:500 17px/1.25 var(--fb);text-align:left}
 .ropt:first-child{border-top:0}
 .ropt em{margin-left:auto;font:400 16px/1 var(--fb);color:#5D6275}
 .ropt::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1.7px solid #A9ADBA;box-sizing:border-box}
 .ropt[aria-checked=true]::before{border:7px solid var(--act)}
-.ssb #byForm .byl{display:none}
-.ssb #byForm .byearly:empty{display:none}
-.ssb #byForm .byearly{margin:0 0 16px;font:400 16px/1.45 var(--fb);color:#5D6275}
-.ssb #byForm .byrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ssb #byForm .byrow select,.ssb #byForm .byrow input{width:100%;min-height:60px;padding:0 16px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font:600 18px/1 var(--fb)}
-.ssb #byForm #byGo{grid-column:1/-1;min-height:60px;border:0;border-radius:999px;background:var(--act);color:#fff;font:600 18px/1 var(--fb)}
-.ssb #byForm:has(.bymsg:not([hidden]) button) :is(.byrow,.byearly){display:none}
-.ssb #byForm .bymsg{margin:0;font:400 16px/1.5 var(--fb);color:var(--ink)}
-.ssb #byForm .bymsg button{display:block;width:100%;min-height:56px;margin-top:12px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 17px/1.2 var(--fb)}
+/* bread out: a day, a big time, one button */
+.daypick{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--wash2)}
+.daypick button{flex:1;min-height:48px;padding:0 6px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 16px/1 var(--fb)}
+.daypick button[aria-checked=true]{background:#fff;font-weight:600;box-shadow:0 1px 4px rgba(27,33,69,.12)}
+html body #sheet .bigtime{-webkit-appearance:none;appearance:none;display:block;width:100%;height:112px;margin:12px 0 0;padding:0;border:0;border-radius:20px;background:none;color:var(--ink);font:900 72px/112px var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;text-align:center}
+html body #sheet .bigtime::-webkit-date-and-time-value{text-align:center;margin:0}
+html body #sheet .bigtime::-webkit-datetime-edit{display:inline-block;padding:0}
+html body #sheet .bigtime::-webkit-calendar-picker-indicator{display:none}
+.ssb #byForm .byearly{margin:4px 0 24px;font:400 16px/1.4 var(--fb);color:#5D6275;text-align:center}
+.bigset{display:block;width:100%;min-height:60px;border:0;border-radius:999px;background:var(--act);color:#fff;font:600 18px/1 var(--fb)}
+html body #sheet .bigin{display:block;width:100%;box-sizing:border-box;min-height:60px;margin:0 0 16px;padding:0 20px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font:600 18px/1.2 var(--fb)}
+html body #sheet #mTime .f>label{font:500 16px/1.2 var(--fb);color:#5D6275;margin-bottom:10px}
+html body #sheet #mTime :is(select,input){display:block;width:100%;box-sizing:border-box;min-height:60px;margin:0;padding:0 20px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font:600 17px/58px var(--fb);-webkit-appearance:none;appearance:none}
+html body #sheet #mTime input::-webkit-date-and-time-value{text-align:left;line-height:58px;margin:0}
+html body #proj #nowLeft.nobar .bar{display:none}
+.ssb #byForm:has(.bymsg:not([hidden]) button) :is(.daypick,.bigtime,.byearly,#byGo){display:none!important}
+.ssb #byForm .bymsg{margin:0;font:400 17px/1.5 var(--fb);color:var(--ink)}
+.ssb #byForm .bymsg button{display:block;width:100%;min-height:60px;margin-top:12px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 18px/1.2 var(--fb)}
+.ssb #byForm .bymsg p{margin:0 0 20px}
 </style>
 </body>
 </html>
