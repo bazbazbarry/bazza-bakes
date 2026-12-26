@@ -1489,6 +1489,7 @@ function loafItems(p){
   {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Top-down photo first, before the knife goes in. Then cut it down the middle, across the score, and photograph the cut face of one half. Tap Done and say how it turned out.',c:'',e:t=>t}]);
 }
 const usedBy=p=>p.type==='starter'&&p.last==='feed'&&D&&D.projects.find(l=>l.type==='loaf'&&l.log&&l.log.feed===p.at&&l.log.mix);
+const busyIn=p=>p.type==='starter'&&p.last==='feed'&&D&&D.projects.find(l=>l.type==='loaf'&&!l.outcome&&l.log&&l.log.feed===p.at&&!l.log.mix);   // the loaf this feed is for, until it's mixed
 const LEFT={id:'feed',ph:'starter',t:'Feed what\'s left',k:[['All','of what\'s left'],['40g','flour'],['40g','water 25°C']],a:'Scrape the sides down so every bit is at the bottom of the jar. Add the flour and water and stir well. Rest the lid loosely on top.',c:'Then it sits out for an hour or two, until there are a few bubbles, and goes in the fridge until your next bake.',e:t=>t+90*M};
 function npose(p,nx,due){if(!nx||p.outcome)return'';if(nx.id==='feed')return due?'bzfeed':'';if(nx.id==='fridge')return due?'bznight':'bzrise';if(nx.id==='mix')return due?'bzfloat':'bzrise';if(nx.id==='salt')return due?'bzsalt':'bzrest';if(['f1','f2','f3'].includes(nx.id)&&due)return'bzfold';if(nx.id==='pre'&&due)return'bzscrape';if(nx.id==='shape'&&due)return'bzshape';if(nx.id==='heat'&&due)return'bztimer';if(nx.id==='bake'&&due)return'bzscore';if(!due&&(nx.id==='chill'||nx.id==='heat'&&p.route!=='fridge'&&p.route!=='chill'))return'bzpeek';return''}
 const NPFIG={bzscrape:'<div class="bzfig"><img src="/img/bazza-scrape.png?v=2" data-still="/img/bazza-scrape.png?v=2" alt=""></div>',bzscore:'<div class="bzfig"><img src="/img/bazza-score.png?v=3" data-still="/img/bazza-score.png?v=3" alt=""></div>',bztimer:'<div class="bzfig"><img src="/img/bazza-timer.png?v=1" data-still="/img/bazza-timer.png?v=1" alt=""></div>',bzpeek:'<div class="bzfig"><img src="/img/bazza-peek.webp?v=1" data-still="/img/bazza-peek-still.png?v=1" alt=""></div>',bzshape:'<div class="bzfig"><img src="/img/bazza-shape.png?v=1" data-still="/img/bazza-shape.png?v=1" alt=""></div>',bzpoke:'<div class="bzfig"><img src="/img/bazza-poke.png?v=1" data-still="/img/bazza-poke.png?v=1" alt=""></div>',bzfold:'<div class="bzfig"><img src="/img/bazza-fold.png?v=1" data-still="/img/bazza-fold.png?v=1" alt=""></div>',bzsalt:'<div class="bzfig"><img src="/img/bazza-salt.png?v=1" data-still="/img/bazza-salt.png?v=1" alt=""><i class="salt"><b></b><b></b><b></b><b></b><b></b></i></div>',bzrest:'<div class="bzfig"><img src="/img/bazza-rest.png?v=1" data-still="/img/bazza-rest.png?v=1" alt=""></div>',bzfeed:'<div class="bzfig"><img src="/img/bazza-feed.webp?v=1" data-still="/img/bazza-feed.png?v=1" alt=""></div>',bzrise:'<div class="bzfig"><img src="/img/bazza-rise-check.png?v=1" data-still="/img/bazza-rise-check.png?v=1" alt=""></div>',bznight:'<div class="bzfig"><img src="/img/bazza-night.webp?v=1" data-still="/img/bazza-night.png?v=1" alt=""></div>',bzfloat:'<div class="bzfig"><img src="/img/bazza-float.png?v=1" data-still="/img/bazza-float.png?v=1" alt=""></div>'};
@@ -1667,6 +1668,7 @@ function plan(p){
     const it=starterItems(p),R=(x,done,time)=>Object.assign({},x,{done,time});
     if(!p.last){const r0=R(it[0],0,now);return{it,i:-1,rows:[r0,R(it[1],0,it[0].e(now))],nx:r0}}
     {const L=usedBy(p);if(L){const r1=R(Object.assign({},LEFT,{left:1}),0,L.log.mix);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1}}}
+    {const B=busyIn(p);if(B){const mx=plan(B).rows.find(r=>r.id==='mix'),r1=R(Object.assign({},LEFT,{left:1}),0,mx&&mx.time||now);BOOST.delete(p);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1,busy:B}}}
     if(p.last==='feed'){const r1=R(it[1],0,it[0].e(p.at)+(p.extra||0)*M);return{it,i:0,rows:[R(it[0],1,p.at),r1],nx:r1}}
     let wk=p.at+(7*1440-60)*M;if(QH(wk)){const d=new Date(wk),h=d.getHours();d.setHours(h>=22?20:8,0,0,0);wk=+d}   // the weekly feed keeps out of the night too
     const r2=R(it[0],0,wk+(p.extra||0)*M);r2.sub='Next feed';return{it,i:1,rows:[R(it[0],1,p.log.feed??null),R(it[1],1,p.at),r2],nx:r2};
@@ -1893,6 +1895,8 @@ function status(p){
   const m=(nx.time-now)/6e4,late=m<-.5;
   return{line:'Next: '+lc(nx.t)+(nx.sub&&/^f\d$/.test(nx.id)?' ('+nx.sub.toLowerCase()+')':''),b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late};
 }
+const cdOf=t=>{const m=(t-Date.now())/M,h=Math.round(m/30)/2,[n,u]=m<90?[Math.max(1,Math.ceil(m)),'min']:h<36?[h,'hr']:[Math.round(m/1440),'day'];return `<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}${n===1?'':'s'}<br>left</span></div>`};
+const breadBy=t=>{const c=new Date(Math.ceil(t/(30*M))*30*M),n=Date.now();return hm(c)+(sameDay(c,n)?c.getHours()>=18?' tonight':' today':sameDay(c,n+864e5)?' tomorrow':' on '+c.toLocaleDateString('en-GB',{weekday:'long'}))};   // rounded up to the half hour, so it's a promise that holds
 function renderHome(){
   const h=new Date().getHours();$('hello').innerHTML=esc((h<12?'Morning':h<18?'Afternoon':'Evening')+(me?',':''))+(me?'<br>'+esc(nm(me)):'');
   const gone=p=>p.outcome&&p.outcome.r==='abandoned';
@@ -1907,12 +1911,13 @@ function renderHome(){
   {const firstL=live.find(p=>p.type==='loaf');
   const stP=live.find(p=>p.type==='starter');
   const ord=[firstL,...live.filter(p=>p!==firstL&&p.type!=='starter')].filter(Boolean);
-  const strip=stP?(()=>{const {nx}=plan(stP),now=Date.now(),act=nx&&nx.id==='fridge',m=nx?(nx.time-now)/6e4:0,due=!!nx&&m<=0,f=nx?fmt(nx.time):'',sp=f.lastIndexOf(' '),day=sp>0?f.slice(0,sp):'',tm=sp>0?f.slice(sp+1):f;
-     const k=act?(due?'Into the fridge':'Fridge at'):(due?'Feed due':'Next feed'),v=due?(m<-1?dur(-m)+' late':'Now'):(act?tm:(day?day.replace(/^\w/,c=>c.toUpperCase()):tm));
-     return `<a class="sstrip" href="#p-${esc(stP.id)}"><span class="sjw"><img src="/img/jar-${act?'active':'rest'}.png?v=2" alt="">${act?'<svg class="bub" viewBox="0 0 247 264" aria-hidden="true"><circle class="b1" cx="80" cy="214" r="6.5"/><circle class="b2" cx="176" cy="232" r="5"/><circle class="b3" cx="132" cy="160" r="7"/></svg>':''}</span><div><b>${esc(Sname())}</b><span>${act?'Rising on the counter':'Resting in the fridge'}</span></div><div class="sr"><span>${k}</span><b class="${due?'late':''}">${esc(v)}</b></div><i class="hchev">›</i></a>`})():'';
+  const strip=stP?(()=>{const {nx,busy}=plan(stP),now=Date.now(),up=!!nx&&nx.id==='fridge',due=!!nx&&!busy&&nx.time<=now,rise=busy||up,d=nx?new Date(nx.time):null,
+       day=d&&(sameDay(d,now)?'later today':sameDay(d,now+864e5)?'tomorrow':(nx.time-now<6*864e5?'':'next ')+d.toLocaleDateString('en-GB',{weekday:'long'}));
+     const [t,btn]=!nx||stP.last==null?['Ready for its first feed','Feed']:busy?['Rising for your loaf']:due?(up?['Ready for the fridge','Put away']:['Needs a feed','Feed']):up?[`Rising, fridge at ${hm(d)}`]:[`In the fridge until ${day}`];
+     return `<a class="sstrip${btn?' act':''}" href="#p-${esc(stP.id)}"><span class="sjw"><img src="/img/jar-${rise?'active':'rest'}.png?v=2" alt="">${rise?'<svg class="bub" viewBox="0 0 247 264" aria-hidden="true"><circle class="b1" cx="80" cy="214" r="6.5"/><circle class="b2" cx="176" cy="232" r="5"/><circle class="b3" cx="132" cy="160" r="7"/></svg>':''}</span><div><b>${esc(Sname())}</b><span>${esc(t)}</span></div>${btn?`<span class="sbtn">${btn}</span>`:'<i class="hchev">›</i>'}</a>`})():'';
   const DEF=/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) loaf( \d+)?$/;
   const bn=!$('bakeNow').hidden;$('bakeNow').hidden=true;$('bakeNow').dataset.show=bn?'1':'';
-  const bnHtml=bn?(()=>{const c=soonest();return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait2.webp?v=2" data-still="/img/bazza-wait2.png?v=1" alt=""><svg class="wch" viewBox="0 0 1000 419"><g transform="matrix(18.940 -2.344 5.764 14.266 778.18 336.08)"><g transform="rotate(-55)"><g class="hh"><path d="M-0.0750 0L-0.0570 -0.57L0.0570 -0.57L0.0750 0Z"/><circle cx="0" cy="-0.57" r="0.0570"/><circle r="0.0750"/></g></g><g transform="rotate(60)"><g class="mh"><path d="M-0.0575 0L-0.0437 -0.82L0.0437 -0.82L0.0575 0Z"/><circle cx="0" cy="-0.82" r="0.0437"/><circle r="0.0575"/></g></g><circle r="0.09"/></g></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="hmain"><span class="hlab nodot">Nothing in the oven</span><h2 class="htitle">Bake a loaf</h2><p class="hback">Start now and the bread's out <b>${esc(fmt(c.out))}</b>. It starts with a feed for ${esc(Sname())}.</p><button type="button" class="hbtn red" id="bnGo">Start</button></div>${strip}</div>`})():'';
+  const bnHtml=bn?(()=>{const c=soonest();return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait2.webp?v=2" data-still="/img/bazza-wait2.png?v=1" alt=""><svg class="wch" viewBox="0 0 1000 419"><g transform="matrix(18.940 -2.344 5.764 14.266 778.18 336.08)"><g transform="rotate(-55)"><g class="hh"><path d="M-0.0750 0L-0.0570 -0.57L0.0570 -0.57L0.0750 0Z"/><circle cx="0" cy="-0.57" r="0.0570"/><circle r="0.0750"/></g></g><g transform="rotate(60)"><g class="mh"><path d="M-0.0575 0L-0.0437 -0.82L0.0437 -0.82L0.0575 0Z"/><circle cx="0" cy="-0.82" r="0.0437"/><circle r="0.0575"/></g></g><circle r="0.09"/></g></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="hmain"><h2 class="htitle hbig">Bread by\u00a0${esc(breadBy(c.out))}</h2><button type="button" class="hbtn red" id="bnGo">Start a loaf</button></div>${strip}</div>`})():'';
   const _H=bnHtml+ord.map(p=>{const s=status(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
     if(p!==firstL&&!(p===stP&&(firstL||bn))){const loaf=p.type==='loaf';let st=s.line,b=s.b,sm=s.s,late=s.late;
       if(loaf){const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;st=(dueN?'Now: ':'Next: ')+nx.t;const f=fmt(nx.time),sp=f.lastIndexOf(' ');b=dueN?(m<-1?dur(-m)+' late':'Now'):(sp>0?f.slice(sp+1):f);sm=dueN?'':(sp>0?f.slice(0,sp)+', ':'')+(go?'in '+dur(m):'');late=dueN}
@@ -1924,13 +1929,13 @@ function renderHome(){
     const np=npose(p,nx,dueN),pose=np||((nx.id==='cut'||nx.id==='cool'&&dueN)?'bze':hasChk?'bzc':dueN&&PREPID.includes(nx.id)?'bzd':'bzwait');
     const fig=np?NPFIG[np]:pose==='bze'?`<div class="bzfig"><img src="/img/bazza-eager-loaf.png" alt=""><img class="him" src="/img/bazza-eager-him.png" alt=""></div>`:pose==='bzc'?`<div class="bzfig"><img src="/img/bazza-check.webp" alt=""></div>`:pose==='bzd'?`<div class="bzfig"><img src="/img/bazza-do.webp" alt=""></div>`:`<div class="bzfig"><img src="/img/bazza-wait2.webp?v=2" data-still="/img/bazza-wait2.png?v=1" alt=""><svg class="wch" viewBox="0 0 1000 419"><g transform="matrix(18.940 -2.344 5.764 14.266 778.18 336.08)"><g transform="rotate(-55)"><g class="hh"><path d="M-0.0750 0L-0.0570 -0.57L0.0570 -0.57L0.0750 0Z"/><circle cx="0" cy="-0.57" r="0.0570"/><circle r="0.0750"/></g></g><g transform="rotate(60)"><g class="mh"><path d="M-0.0575 0L-0.0437 -0.82L0.0437 -0.82L0.0575 0Z"/><circle cx="0" cy="-0.82" r="0.0437"/><circle r="0.0575"/></g></g><circle r="0.09"/></g></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div>`;
     let lock='';
-    if(go&&!dueN){let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=String(h);u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
-      lock=`<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}<br>left</span></div><p class="hback">${(f=>{const sp=f.lastIndexOf(' ');return sp>0?'Back '+esc(f.slice(0,sp))+' at <b>'+esc(f.slice(sp+1))+'</b>':'Back at <b>'+esc(f)+'</b>'})(fmt(nx.time))}</p>`}
-    else if(dueN&&m<-1)lock=`<p class="hlate">${dur(-m)} late</p>`;
-    else if(!go)lock=`<p class="hback">${p.startAt&&p.startAt>now?'Starts at <b>'+fmt(nx.time)+'</b>':'Ready when you are'}</p>`;
+    const calm=go&&!dueN,ask=calm&&nightBad(p),mv=calm&&!ask&&putting(p),lk=calm&&!ask&&!mv&&LOOK[nx.id]&&LOOK[nx.id](p),look=lk&&m>10&&m<=Math.min(lk.w,Math.max(20,(nx.time-p.at)/M*.3)),
+      iced=calm&&Tat(p,now)<=5&&['mix','salt','f1','f2','f3','wake'].includes(p.last),need=dueN||ask||mv;
+    if(calm&&!ask&&!mv&&!iced){let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=String(h);u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
+      lock=`<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}<br>left</span></div>${look?'':`<p class="hback">Nothing to do until ${esc(untilT(nx.time))}.</p>`}`}
     const later_=!go&&p.startAt&&p.startAt>now,co=go?null:later_?(plan(p).rows.find(r=>r.id==='cool')||{}).time:(startFor(p,null)||{}).out;const named=!DEF.test(p.name);
-    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab nodot">${later_?'Planned':'Ready to start'}</span><h2 class="htitle">${named?esc(p.name):'Your next loaf'}</h2><p class="hback">${later_?`Feed ${esc(sname())} <b>${esc(whenT(p.startAt))}</b>. ${co?`Bread out <b>${esc(fmt(co))}</b>.`:''}`:`${co?`Start now and the bread's out <b>${esc(fmt(co))}</b>. `:''}It starts with a feed for ${esc(sname())}.`}</p><span class="hbtn${later_?'':' red'}">${later_?'Open the bake':'Start'}</span></a>${strip}</div>`}
-    return `<div class="hcard ${pose}c${dueN?' due':''}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab">${dueN?'Do this now':'Right now'}</span>${named?`<span class="hname">${esc(p.name)}${own}</span>`:own?`<span class="hname">${own}</span>`:''}<h2 class="htitle">${esc(dueN?step:((nowText(p,i,nx,p.route==='fridge')||[step])[0]||step))}</h2>${lock}<span class="hbtn ${dueN?'red':'line'}">Open the bake</span></a>${strip}</div>`}).join('');
+    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}">${named?`<span class="hlab nodot">${esc(p.name)}</span>`:''}${later_?`<span class="hlab">Right now</span><h2 class="htitle">Not started yet</h2>${cdOf(p.startAt)}<p class="hback">Nothing to do until ${esc(untilT(p.startAt))}.</p>`:`<h2 class="htitle hbig">${co?`Bread by\u00a0${esc(breadBy(co))}`:'Ready when you are'}</h2>`}<span class="hbtn${later_?' line':' red'}">${later_?'Open the bake':'Start a loaf'}</span></a>${strip}</div>`}
+    return `<div class="hcard ${pose}c${need?' due':''}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}"><span class="hlab">${ask?'Quick question':need?'Do this now':look?'Take a look':'Right now'}</span>${named?`<span class="hname">${esc(p.name)}${own}</span>`:own?`<span class="hname">${own}</span>`:''}<h2 class="htitle${need?' hbig':''}">${esc(dueN?step:ask?'Stay up, or sleep?':mv?`Put the ${p.last==='feed'?'jar':'bowl'} somewhere ${p.cool?'cool':'warm'}`:look?lk.h:iced?'Resting in the fridge':((nowText(p,i,nx,p.route==='fridge')||[step])[0]||step))}</h2>${lock}<span class="hbtn ${need?'red':'line'}">${ask?'Choose':need?"Let's go":'Open the bake'}</span></a>${strip}</div>`}).join('');
   {const C=$('cards'),T=document.createElement('div');T.innerHTML=_H;
     const oc=C.firstElementChild,nc=T.firstElementChild,op=oc&&oc.querySelector(':scope>.bzpose'),np=nc&&nc.querySelector(':scope>.bzpose');
     if(op&&np&&op.className===np.className){oc.className=nc.className;[...oc.children].forEach(e=>{if(e!==op)e.remove()});[...nc.children].forEach(e=>{if(e!==np)oc.appendChild(e)});[...C.children].slice(1).forEach(e=>e.remove());[...T.children].slice(1).forEach(e=>C.appendChild(e))}
@@ -1989,7 +1994,7 @@ function renderProj(p){
     else if(i<0)$('nAt').innerHTML=p.startAt&&p.startAt>now?`Start ${atT(nx.time).replace(/(\d\d:\d\d)/,'<b>$1</b>')} · in ${dur((nx.time-now)/6e4)}`:'Whenever you are ready';
     else{const m=(nx.time-now)/6e4;$('nAt').innerHTML=Math.abs(m)<1?'<b>Now</b>':m>0?(f=>/^\d/.test(f)?`At <b>${f}</b>`:`<b>${f[0].toUpperCase()+f.slice(1)}</b>`)(fmt(nx.time))+(showLeft?'':` · in ${dur(m)}`):`Was due ${fmt(nx.time)} · <span class="late">${dur(m)} ago</span>`
       if(p.extra>0)$('nAt').innerHTML+=`<br><span style="font-size:13px">Pushed back ${dur(p.extra)} <button class="link" type="button" id="exReset" style="min-height:32px">Reset</button></span>`}
-    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'Done':p.type==='starter'?(nx.id==='feed'?'Done, start the timer':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
+    $('done').textContent=nx.id==='ready'?'Make it my starter':p.type==='loaf'&&nx.id==='feed'&&i<0?'Done':p.type==='starter'?(nx.id==='feed'?'Done':'It\'s back in the fridge'):i<0?'Start: done it':'Done';
     $('later').hidden=!(['mix','pre','fridge','off','cut'].includes(nx.id)||(isL&&!fr&&nx.id==='heat'));$('later').textContent=nx.id==='off'?'Not done yet, +5 min':nx.id==='cut'?'Still warm, +30 min':'Not ready yet, +30 min';$('earlier').hidden=false;$('planBtn').hidden=true;
   }else{
     $('nTitle').textContent='Bread done';$('nAt').textContent='Enjoy it';$('tiles').innerHTML='';$('flCall').hidden=true;$('lesson').hidden=true;$('nNew').hidden=true;$('rdy').hidden=true;$('help').hidden=true;$('when').hidden=true;$('kitTip').hidden=true;
@@ -2239,9 +2244,9 @@ function nowText(p,i,nx,fr){ // [headline, detail] for where the dough is right 
   return {null:p.startAt&&p.startAt>Date.now()?['Planned',`${p.paused?`Put ${sname()} back in the fridge for tonight. `:''}Feed ${sname()} ${atT(p.startAt)} for bread out ${fmt(p.target)}.`]:['Not started yet',`Feed ${sname()} when you're ready to begin.`],
     feed:['Starter rising',`Lid resting loosely on top, ${w}.`],
     mix:['Dough resting',`Covered with a tea towel or shower cap, ${w}.`],
-    salt:['Bulk rise, between folds',`Covered, ${w}.`],
-    f1:['Bulk rise, between folds',`Covered, ${w}.`],
-    f2:['Bulk rise, between folds',`Covered, ${w}.`],
+    salt:['Between folds',`Covered, ${w}.`],
+    f1:['Between folds',`Covered, ${w}.`],
+    f2:['Between folds',`Covered, ${w}.`],
     f3:p.bulkCut?['Bulk rise',`Folds all done. Covered, ${w}, until it's about 50% bigger, domed and bubbly. The long fridge proof finishes the rise.`]:p.coldBulk?['Resting before the fridge',`Folds all done. Covered, ${w}, then into the fridge for the night.`]:['Bulk rise',`Folds done. Leave it covered ${w} until it's about 75% bigger.`],
     cbulk:['In the fridge overnight','Covered. It barely moves until morning, so sleep well.'],
     wake:['Finishing its rise',`Covered, ${w}. Pre-shape once it's about 75% bigger and wobbly.`],
@@ -2710,7 +2715,8 @@ function dropAlert(pid){delete sent[pid];if(online)sched({pid,cancel:true}).catc
 function syncAlerts(){
   if(!online||!D)return;const now=Date.now();
   for(const p of D.projects){
-    const pp=D.people[p.owner],{i,nx}=plan(p);
+    const pp=D.people[p.owner],{i,nx,busy}=plan(p);
+    if(busy){if(sent[p.id]!=='off'){sent[p.id]='off';sched({pid:p.id,cancel:true}).catch(()=>{})}continue}   // the loaf's own alert covers it
     const nudge=p.type==='starter'&&nx&&i>=0&&nx.id==='feed'&&nx.time<=now+20000,at=nudge?now+48*36e5:nx&&nx.time;
     if(pp&&pp.on&&nx&&!p.outcome&&(i>=0||(p.startAt&&p.startAt>now))&&at>now+20000&&at<now+7*864e5-6e4){
       const key=p.owner+'|'+nx.id+'|'+(nudge?'nudge'+Math.floor(now/(48*36e5)):Math.round(at/6e4));if(sent[p.id]===key)continue;sent[p.id]=key;
@@ -3610,6 +3616,19 @@ html body #proj #nowLeft.nobar .bar{display:none}
 .ssb #byForm .bymsg{margin:0;font:400 17px/1.5 var(--fb);color:var(--ink)}
 .ssb #byForm .bymsg button{display:block;width:100%;min-height:60px;margin-top:12px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 18px/1.2 var(--fb)}
 .ssb #byForm .bymsg p{margin:0 0 20px}
+</style>
+<style>
+/* ===== Home (26 Dec, late): the biggest words are the one thing worth knowing ===== */
+html body #home .htitle{text-wrap:balance}
+html body #home .hbig{font-size:42px;line-height:1.04;letter-spacing:-.015em;margin:4px 0 0}
+html body #home .hback{margin-top:16px;font:400 17px/1.4 var(--fb);color:var(--ink)}
+html body #home .hbtn{min-height:60px;margin-top:24px;font-size:18px}
+html body #home .sstrip{grid-template-columns:54px minmax(0,1fr) auto;gap:16px;padding:18px 0}
+html body #home .sstrip b{font-size:19px}
+html body #home .sstrip div span{margin-top:3px;font-size:16px;line-height:1.3;color:#5D6275}
+html body #home .sstrip.act div span{color:var(--ink)}
+html body .kitrow .chev{width:auto;height:auto;border:0;transform:none;color:var(--ink)}
+html body #home .sbtn{display:flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:600 16px/1 var(--fb);white-space:nowrap}
 </style>
 <style>
 /* ===== Short copy: break where the sentence breaks =====
