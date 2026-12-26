@@ -1895,8 +1895,8 @@ function status(p){
   const m=(nx.time-now)/6e4,late=m<-.5;
   return{line:'Next: '+lc(nx.t)+(nx.sub&&/^f\d$/.test(nx.id)?' ('+nx.sub.toLowerCase()+')':''),b:fmt(nx.time),s:Math.abs(m)<1?'now':late?dur(m)+' late':'in '+dur(m),late};
 }
-const cdOf=t=>{const m=(t-Date.now())/M,h=Math.round(m/30)/2,[n,u]=m<90?[Math.max(1,Math.ceil(m)),'min']:h<36?[h,'hr']:[Math.round(m/1440),'day'];return `<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}${n===1?'':'s'}<br>left</span></div>`};
-const breadBy=t=>{const c=new Date(Math.ceil(t/(30*M))*30*M),n=Date.now();return hm(c)+(sameDay(c,n)?c.getHours()>=18?' tonight':' today':sameDay(c,n+864e5)?' tomorrow':' on '+c.toLocaleDateString('en-GB',{weekday:'long'}))};   // rounded up to the half hour, so it's a promise that holds
+const cdOf=t=>{const m=(t-Date.now())/M,h=Math.round(m/30)/2,[n,u]=m<90?[Math.max(1,Math.ceil(m)),'min']:h<36?[h,'hr']:[Math.round(m/1440),'day'];return `<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}${n===1?'':'s'}<br>to go</span></div>`};
+const atHalf=t=>{const c=new Date(Math.ceil(t/(30*M))*30*M),n=Date.now();return(sameDay(c,n)?'Today':sameDay(c,n+864e5)?'Tomorrow':c.toLocaleDateString('en-GB',{weekday:'long'}))+' at '+hm(c)};   // rounded up, so it's a promise that holds
 function renderHome(){
   const h=new Date().getHours();$('hello').innerHTML=esc((h<12?'Morning':h<18?'Afternoon':'Evening')+(me?',':''))+(me?'<br>'+esc(nm(me)):'');
   const gone=p=>p.outcome&&p.outcome.r==='abandoned';
@@ -1904,7 +1904,7 @@ function renderHome(){
   live.sort((a,b)=>(a.type!=='loaf')-(b.type!=='loaf')||(plan(a).nx.time-plan(b).nx.time));
   const nl=live.filter(p=>p.type==='loaf').length,gr=D.projects.find(p=>p.type==='grow');
   {const st=starterP(),show=!nl&&st&&st.type==='starter'&&!gr;$('bakeNow').hidden=!show;$('newLoaf').hidden=!!show;
-   if(show){const c=soonest();$('bnH').textContent='Bake a loaf';$('bnT').innerHTML=`Bread out <b>${esc(fmt(c.out))}</b>. It starts with a feed for ${esc(Sname())}.`}}
+  }
   $('hSub').hidden=true;$('hSub').textContent=nl?'':gr?(gDays(gr)?'Growing '+(named()?sname():'your starter')+'. Day '+gDays(gr)+' of about 7.':'First job: start your starter.'):'Nothing in the oven. Time to start one?';
   $('newGrow').hidden=D.projects.some(p=>p.type==='starter'||p.type==='grow');if(live.some(p=>p.type==='loaf'&&plan(p).i<0))$('newLoaf').hidden=true;
   renderInvite();$('kitBtn').hidden=kitKnown();$('kitLink').hidden=!kitKnown();const kn=KIT.filter(k=>has(k.id)).length;$('kitN').textContent=kitKnown()?`${kn} of ${KIT.length} · what helps at each stage`:'Tell us what you\'ve got';
@@ -1913,11 +1913,11 @@ function renderHome(){
   const ord=[firstL,...live.filter(p=>p!==firstL&&p.type!=='starter')].filter(Boolean);
   const strip=stP?(()=>{const {nx,busy}=plan(stP),now=Date.now(),up=!!nx&&nx.id==='fridge',due=!!nx&&!busy&&nx.time<=now,rise=busy||up,d=nx?new Date(nx.time):null,
        day=d&&(sameDay(d,now)?'later today':sameDay(d,now+864e5)?'tomorrow':(nx.time-now<6*864e5?'':'next ')+d.toLocaleDateString('en-GB',{weekday:'long'}));
-     const [t,btn]=!nx||stP.last==null?['Ready for its first feed','Feed']:busy?['Rising for your loaf']:due?(up?['Ready for the fridge','Put away']:['Needs a feed','Feed']):up?[`Rising, fridge at ${hm(d)}`]:[`In the fridge until ${day}`];
+     const [t,btn]=!nx||stP.last==null?['Ready for its first feed','Feed']:busy?['Rising for your loaf']:due?(up?['Ready for the fridge','Put away']:['Needs a feed','Feed']):up?[`Rising, then fridge at ${hm(d)}`]:nextUse()&&nextUse()<=now+M?['Ready for your loaf']:(d=>[sameDay(d,now)?'Happy until its feed today':sameDay(d,now+864e5)?"Happy until tomorrow's feed":`Happy until ${new Date(d).toLocaleDateString('en-GB',{weekday:'long'})}'s feed`])(Math.min(d,nextUse()||d));
      return `<a class="sstrip${btn?' act':''}" href="#p-${esc(stP.id)}"><span class="sjw"><img src="/img/jar-${rise?'active':'rest'}.png?v=2" alt="">${rise?'<svg class="bub" viewBox="0 0 247 264" aria-hidden="true"><circle class="b1" cx="80" cy="214" r="6.5"/><circle class="b2" cx="176" cy="232" r="5"/><circle class="b3" cx="132" cy="160" r="7"/></svg>':''}</span><div><b>${esc(Sname())}</b><span>${esc(t)}</span></div>${btn?`<span class="sbtn">${btn}</span>`:'<i class="hchev">›</i>'}</a>`})():'';
   const DEF=/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) loaf( \d+)?$/;
   const bn=!$('bakeNow').hidden;$('bakeNow').hidden=true;$('bakeNow').dataset.show=bn?'1':'';
-  const bnHtml=bn?(()=>{const c=soonest();return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait2.webp?v=2" data-still="/img/bazza-wait2.png?v=1" alt=""><svg class="wch" viewBox="0 0 1000 419"><g transform="matrix(18.940 -2.344 5.764 14.266 778.18 336.08)"><g transform="rotate(-55)"><g class="hh"><path d="M-0.0750 0L-0.0570 -0.57L0.0570 -0.57L0.0750 0Z"/><circle cx="0" cy="-0.57" r="0.0570"/><circle r="0.0750"/></g></g><g transform="rotate(60)"><g class="mh"><path d="M-0.0575 0L-0.0437 -0.82L0.0437 -0.82L0.0575 0Z"/><circle cx="0" cy="-0.82" r="0.0437"/><circle r="0.0575"/></g></g><circle r="0.09"/></g></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="hmain"><h2 class="htitle hbig">Bread by\u00a0${esc(breadBy(c.out))}</h2><button type="button" class="hbtn red" id="bnGo">Start a loaf</button></div>${strip}</div>`})():'';
+  const bnHtml=bn?(()=>{return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true"><div class="bzfig"><img src="/img/bazza-wait2.webp?v=2" data-still="/img/bazza-wait2.png?v=1" alt=""><svg class="wch" viewBox="0 0 1000 419"><g transform="matrix(18.940 -2.344 5.764 14.266 778.18 336.08)"><g transform="rotate(-55)"><g class="hh"><path d="M-0.0750 0L-0.0570 -0.57L0.0570 -0.57L0.0750 0Z"/><circle cx="0" cy="-0.57" r="0.0570"/><circle r="0.0750"/></g></g><g transform="rotate(60)"><g class="mh"><path d="M-0.0575 0L-0.0437 -0.82L0.0437 -0.82L0.0575 0Z"/><circle cx="0" cy="-0.82" r="0.0437"/><circle r="0.0575"/></g></g><circle r="0.09"/></g></svg><img class="stm s1" src="/img/bazza-steam-1.png" alt=""><img class="stm s2" src="/img/bazza-steam-2.png" alt=""></div></div><div class="hmain"><h2 class="htitle hbig">Fancy a loaf?</h2><button type="button" class="hbtn red" id="bnGo">Let's bake</button></div>${strip}</div>`})():'';
   const _H=bnHtml+ord.map(p=>{const s=status(p),own=p.owner!==me?`<span class="own">${av(p.owner)}${esc(nm(p.owner))}</span>`:'';
     if(p!==firstL&&!(p===stP&&(firstL||bn))){const loaf=p.type==='loaf';let st=s.line,b=s.b,sm=s.s,late=s.late;
       if(loaf){const {i,nx}=plan(p),now=Date.now(),go=i>=0,dueN=go&&nx.time<=now,m=(nx.time-now)/6e4;st=(dueN?'Now: ':'Next: ')+nx.t;const f=fmt(nx.time),sp=f.lastIndexOf(' ');b=dueN?(m<-1?dur(-m)+' late':'Now'):(sp>0?f.slice(sp+1):f);sm=dueN?'':(sp>0?f.slice(0,sp)+', ':'')+(go?'in '+dur(m):'');late=dueN}
@@ -1933,8 +1933,8 @@ function renderHome(){
       iced=calm&&Tat(p,now)<=5&&['mix','salt','f1','f2','f3','wake'].includes(p.last),need=dueN||ask||mv;
     if(calm&&!ask&&!mv&&!iced){let n,u;if(m<90){n=Math.max(1,Math.ceil(m));u=n===1?'min':'mins'}else if(m<36*60){const h=Math.round(m/30)/2;n=String(h);u=h===1?'hr':'hrs'}else{n=Math.round(m/1440);u=n===1?'day':'days'}
       lock=`<div class="cd"><span class="cdn">${kernNum(String(n))}</span><span class="cdu">${u}<br>left</span></div>${look?'':`<p class="hback">Nothing to do until ${esc(untilT(nx.time))}.</p>`}`}
-    const later_=!go&&p.startAt&&p.startAt>now,co=go?null:later_?(plan(p).rows.find(r=>r.id==='cool')||{}).time:(startFor(p,null)||{}).out;const named=!DEF.test(p.name);
-    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}">${named?`<span class="hlab nodot">${esc(p.name)}</span>`:''}${later_?`<h2 class="htitle">Not started yet</h2>${cdOf(p.startAt)}<p class="hback">Nothing to do until ${esc(untilT(p.startAt))}.</p>`:`<h2 class="htitle hbig">${co?`Bread by\u00a0${esc(breadBy(co))}`:'Ready when you are'}</h2>`}<span class="hbtn${later_?' line':' red'}">${later_?'Open the bake':'Start a loaf'}</span></a>${strip}</div>`}
+    const later_=!go&&p.startAt&&p.startAt>now,co=go?null:later_?(plan(p).rows.find(r=>r.id==='cool')||{}).time:null;const named=!DEF.test(p.name);
+    if(!go){return `<div class="hcard bzwaitc"><div class="bzpose bzwait" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}">${named?`<span class="hlab nodot">${esc(p.name)}</span>`:''}${later_?`<h2 class="htitle">Not started yet</h2>${cdOf(p.startAt)}<p class="hback">Nothing to do until ${esc(untilT(p.startAt))}.</p>`:p.when?`<span class="hlab">Do this now</span><h2 class="htitle hbig">Feed ${esc(sname())}</h2>`:`<h2 class="htitle hbig">Fancy a loaf?</h2>`}<span class="hbtn${later_?' line':' red'}">${later_?'Open the bake':p.when?"Let's go":"Let's bake"}</span></a>${strip}</div>`}
     return `<div class="hcard ${pose}c${need||look?' due':''}"><div class="bzpose ${pose}" aria-hidden="true">${fig}</div><a class="hmain" href="#p-${esc(p.id)}">${need||look?`<span class="hlab">${ask?'Quick question':need?'Do this now':'Take a look'}</span>`:''}${named?`<span class="hname">${esc(p.name)}${own}</span>`:own?`<span class="hname">${own}</span>`:''}<h2 class="htitle${need?' hbig':''}">${esc(dueN?step:ask?'Stay up, or sleep?':mv?`Put the ${p.last==='feed'?'jar':'bowl'} somewhere ${p.cool?'cool':'warm'}`:look?lk.h:iced?'Resting in the fridge':((nowText(p,i,nx,p.route==='fridge')||[step])[0]||step))}</h2>${lock}<span class="hbtn ${need?'red':'line'}">${ask?'Choose':need?"Let's go":'Open the bake'}</span></a>${strip}</div>`}).join('');
   {const C=$('cards'),T=document.createElement('div');T.innerHTML=_H;
     const oc=C.firstElementChild,nc=T.firstElementChild,op=oc&&oc.querySelector(':scope>.bzpose'),np=nc&&nc.querySelector(':scope>.bzpose');
@@ -2073,6 +2073,8 @@ const WH=[['std','Not sure',''],[4,'Fridge','4°'],[17,'Cool room','17°'],[20,'
 /* ---------- between steps the app only speaks when it needs you ----------
    1. something to do right now (put the jar somewhere cool)   2. nothing to do, and until when
    3. a quick look, only near the time and only for steps that go by eye, saying what you're looking for */
+const fedAgo=t=>{if(!t)return'a while ago';const d=outDay(Date.now())-outDay(t);return d<=0?'today':d===1?'yesterday':d<14?d+' days ago':Math.round(d/7)+' weeks ago'};
+const nextUse=()=>{const l=D.projects.find(l=>l.type==='loaf'&&!l.outcome&&l.last==null&&(l.when||l.startAt));return l?Math.max(l.startAt||0,Date.now()):0};   // a loaf that's agreed and waiting to start
 const LOOK={
   mix:p=>({w:90,h:'Has it doubled?',t:"It's ready at twice the size, even if there's time left. If not, leave it be.",b:"Yes, it's doubled"}),
   pre:p=>({w:90,h:p.bulkCut?'Has it grown by half?':'Has it grown by three quarters?',t:'Check it against your mark. It should be domed and wobble when you nudge the bowl. If not, leave it be.',b:"Yes, it's ready"}),
@@ -2087,16 +2089,25 @@ function renderFed(p,S){const el=$('night'),d=fmt(S.at),H=`<span class="lab">Qui
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fresh]');if(!b||!cur)return;const S=starterP();if(!S)return;
   act(d=>{const q=d.projects.find(x=>x.id===cur),st=d.projects.find(x=>x.type==='starter');if(!q||!st)return;
     if(b.dataset.fresh==='1'){useFeed(q,st);nightAuto(q)}else unfeed(d,st,st.at)});window.scrollTo({top:0,behavior:'smooth'})});
+let whenC=null;
+function whenPicks(p){const k=JSON.stringify([p.id,p.tl,p.temp,p.loaves,p.flavour,Math.floor(Date.now()/(2*M))]);if(whenC&&whenC.k===k)return whenC.v;
+  const A=startFor(p,null),v=[];if(A){v.push(A);const d=new Date(A.out);d.setHours(9,30,0,0);while(+d<A.out+8*36e5)d.setDate(d.getDate()+1);for(let k=0;k<2;k++,d.setDate(d.getDate()+1)){const B=startFor(p,+d);if(B&&+d-B.out<36e5){v.push(Object.assign(B,{by:+d}));break}}}   // the soonest, and in time for the next free breakfast; 09:30 because the oven can't go on before 07:00
+  whenC={k,v};return v}
+const askWhen=(p,i,nx)=>p.type==='loaf'&&!p.outcome&&i<0&&nx&&nx.id==='feed'&&!p.when&&!p.byT&&!p.startAt;
+function renderWhen(p){const el=$('night'),v=whenPicks(p),H=`<span class="lab">Quick question</span><p class="nh">When do you want it?</p><div class="nb2">${v.map((c,j)=>`<button type="button"${j?'':' class="go"'} data-when="${j}">${esc(atHalf(c.by||c.out))}</button>`).join('')}<button type="button" data-when="x">Another time</button></div>`;
+  $('proj').classList.add('asking');el.hidden=false;if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-when]');if(!b||!cur)return;const c=b.dataset.when!=='x'&&whenPicks(byId(cur))[+b.dataset.when];
+  if(c)startApply(c);else{open('set');setSub('out')}});
 function renderWait(p,i,nx,fs,showLeft,due){
   const now=Date.now(),wait=!!nx&&!fs&&!p.outcome,E=$('earlier'),P=$('proj');P.classList.toggle('waiting',wait);
   {const L=p.type==='loaf'&&!p.outcome;$('setLbl').textContent=L?'This bake':'';$('setBtn').classList.toggle('lbl',L)}
   renderRows(p,i,nx);
-  if(!wait){P.classList.remove('look');delete E.dataset.l;$('night').hidden=true;$('fThenAsk').hidden=true;P.classList.remove('asking');const S=freshFeed(p,i,nx);if(S)renderFed(p,S);return}
+  if(!wait){P.classList.remove('look');delete E.dataset.l;$('night').hidden=true;$('fThenAsk').hidden=true;P.classList.remove('asking');const S=freshFeed(p,i,nx);if(S)renderFed(p,S);else if(askWhen(p,i,nx))renderWhen(p);return}
   const out=$('done').dataset.out,planned=i<0&&p.startAt>now,t=planned?p.startAt:nx.time,m=(t-now)/M,lk=LOOK[nx.id]&&!out&&i>=0?LOOK[nx.id](p):null;
   $('later').hidden=true;$('nowLeft').classList.toggle('nobar',planned);
   if(planned){const h=Math.round(m/30)/2,[n,u]=m<90?[Math.max(1,Math.ceil(m)),'min']:h<36?[h,'hr']:[Math.round(m/1440),'day'];
     $('nowLeft').hidden=$('cd').hidden=false;$('nowLeft').classList.remove('due');$('nowH').textContent='Not started yet';
-    $('cdN').innerHTML=kernNum(String(n));$('cdU').innerHTML=u+(n===1?'':'s')+'<br>left'}
+    $('cdN').innerHTML=kernNum(String(n));$('cdU').innerHTML=u+(n===1?'':'s')+'<br>to go'}
   const prep=!$('prep').hidden,look=!!lk&&!prep&&m<=Math.min(lk.w,Math.max(20,(t-p.at)/M*.3));
   $('nxBox').hidden=!prep;                                  // what to have ready, in the last few minutes
   $('coolScale').hidden=$('coolScale').hidden||now-p.at<45*M;   // cutting early only matters once it could be cut
@@ -2104,8 +2115,13 @@ function renderWait(p,i,nx,fs,showLeft,due){
     $('backAt').innerHTML=prep||look?'':`Nothing to do until ${untilT(t)}.`;
     $('nowT').textContent=prep||look?'':on?`We'll nudge ${p.owner===me?'you':nm(p.owner)}.`:'Come back then.'}
   P.classList.toggle('look',look);if(look)$('nowBox').querySelector('.lab').textContent='Take a look';
+  if(p.type==='starter'&&p.last==='fridge'&&!nx.left){   // you open this page to see it's all right, or because you want to feed it
+    $('nowH').textContent=`${Sname()} is happy`;const u=nextUse(),t=u&&u<nx.time?u:nx.time,box=document.createElement('div');   // whichever comes first: its own feed, or a loaf's
+    if(u===0||u>Date.now()+M){box.innerHTML=cdOf(t);$('cdN').innerHTML=box.querySelector('.cdn').innerHTML;$('cdU').innerHTML=box.querySelector('.cdu').innerHTML}else $('nowLeft').hidden=$('cd').hidden=true;
+    const wd=t=>sameDay(t,Date.now())?'today':sameDay(t,Date.now()+864e5)?'tomorrow':new Date(t).toLocaleDateString('en-GB',{weekday:'long'});
+    $('backAt').textContent=t!==u?`Next feed is ${wd(t)}.`:u<=Date.now()+M?'Ready for your loaf.':`Your loaf feeds it ${wd(t)}.`;$('nowT').textContent=`Last fed ${fedAgo(p.log.feed)}.`}
   const A=$('fThenAsk');A.hidden=!look;if(look)A.innerHTML=`<p class="nh">${lk.h}</p><p>${lk.t}</p>`;
-  E.hidden=!(look||out);E.dataset.l=out?"It's out of the fridge":look?lk.b:'';
+  const stF=p.type==='starter'&&p.last==='fridge';E.hidden=!(look||out||stF);E.dataset.l=out?"It's out of the fridge":look?lk.b:stF?'Feed it now':'';
   renderNight(p,nx);
 }
 function skipAhead(){   // ready before the clock says so: open the next step now
@@ -2148,8 +2164,9 @@ function startFor(p,T){
       if(!out||T&&out>T+5*M||nightOf(q).bad)continue;if(k==='fridge'){const h=(t('bake')-t('shape'))/36e5;if(h<8||h>20)continue}
       C.push({q,out,S})}}
   {const n=fedNow(p);if(n&&(!T||n.out<=T+5*M))C.push({q:Object.assign(JSON.parse(JSON.stringify(p)),{startAt:null,route:'same',coldBulk:false}),out:n.out,S:now})}   // or start now and let the jar stand somewhere cool
-  return C.sort((a,b)=>T?b.out-a.out||b.S-a.S:a.out-b.out)[0]||null}
-function startApply(c){const s=c.q;upd(q=>{q.startAt=s.startAt;q.route=s.route;q.bakeAt=s.bakeAt;q.coldBulk=s.coldBulk;q.bulkCut=0;q.target=q.byT=c.out;q.byNote=null;delete q.paused});close();window.scrollTo({top:0})}
+  C.sort((a,b)=>T?b.out-a.out||b.S-a.S:a.out-b.out);const a=C[0]||null;if(!a||T)return a;
+  return C.find(c=>c.S===now&&c.out<=a.out+75*M)||a}   // you're in the kitchen: start now unless waiting really gets bread sooner
+function startApply(c){const s=c.q;upd(q=>{q.when=1;q.startAt=s.startAt;q.route=s.route;q.bakeAt=s.bakeAt;q.coldBulk=s.coldBulk;q.bulkCut=0;q.target=q.byT=c.out;q.byNote=null;delete q.paused});close();window.scrollTo({top:0})}
 /* put the starter's record straight: last really fed at t, and anything logged after that never happened */
 function notFed(l){if(l.outcome)l.unfed=1;else if(l.last==='feed')Object.assign(l,{last:null,at:Date.now(),log:{},by:{},extra:0,put:0,cool:null})}   // a loaf still waiting on that feed goes back to the start
 function fedAt(st,t,d){const now=Date.now(),out=t+90*M;for(const l of (d||D).projects)if(l.type==='loaf'&&l.log&&l.log.feed>t+5*M)notFed(l);
@@ -2198,12 +2215,15 @@ function fedNow(p){   // start this loaf now: when is the bread really out, once
   return f&&!f.q.paused?{out:f.out,q}:nightOf(q).bad?null:{out:nightOf(q).out,q}}
 const coolNext=p=>{const now=Date.now(),q=Object.assign(JSON.parse(JSON.stringify(p)),{last:'feed',at:now,log:{feed:now},extra:0});return !!(nightBad(q)&&coolPlan(q))};   // fed now, would it need to stand somewhere cool?
 let nightC=null;
+function holdPlan(p){if(p.last!=='feed')return null;const raw=plan(p).nx.time,m=new Date(raw);m.setHours(7,0,0,0);const w=(+m-raw)/M;if(!(w>0&&w<=45))return null;
+  const q=JSON.parse(JSON.stringify(p));q.extra=(q.extra||0)+w+.5;const n=nightOf(q);return n.bad?null:{k:'hold',until:+m,q,add:[],out:n.out}}
 function nightFix(p){const k=JSON.stringify([p.id,p.at,p.last,p.extra,p.tl,p.route,p.flavour,p.loaves,Math.floor(Date.now()/(5*M))]);
-  if(!nightC||nightC.k!==k)nightC={k,f:coolPlan(p)||earliest(p)};return nightC.f}
+  if(!nightC||nightC.k!==k)nightC={k,f:holdPlan(p)||coolPlan(p)||earliest(p)};return nightC.f}
 function nightBad(p){const b=p.type==='loaf'&&!p.outcome&&!p.nightOK&&['feed','mix','salt','f1','f2','f3','cbulk','wake','pre'].includes(p.last)?nightOf(p).bad:null;return b&&b.time-Date.now()>60*M?b:null}
-const applyFix=(q,f)=>{const t=Date.now();q.route=f.q.route;q.bakeAt=f.q.bakeAt;q.coldBulk=!!f.q.coldBulk;q.bulkCut=f.q.bulkCut||0;q.tl=(q.tl||[]).filter(e=>e.t<=t).concat((f.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})));q.put=f.k==='cool'||f.warm?1:0;if(f.k==='cool'){q.extra=f.q.extra;q.cool=f.q.cool}else delete q.cool};
+const applyFix=(q,f)=>{const t=Date.now();q.route=f.q.route;q.bakeAt=f.q.bakeAt;q.coldBulk=!!f.q.coldBulk;q.bulkCut=f.q.bulkCut||0;q.tl=(q.tl||[]).filter(e=>e.t<=t).concat((f.add||[]).map(e=>({t:Math.max(e.t,t),v:e.v})));q.put=f.k==='cool'||f.warm?1:0;if(f.k==='hold')q.extra=f.q.extra;if(f.k==='cool'){q.extra=f.q.extra;q.cool=f.q.cool}else delete q.cool};
 function nightAuto(q){try{nightC=coolC=null;if(!nightBad(q))return;const f=nightFix(q);if(f&&!f.warm&&!f.q.paused)applyFix(q,f)}catch(e){}}
 function nightTxt(f,p){const b=f.q.bakeAt,w=f.warm,S=Sname();return{   // the one thing to do differently, in plain words
+  hold:`Leave it till 07:00. It'll still be good.`,
   cool:`Stand the jar somewhere cool, about ${f.q.cool&&f.q.cool.v}°C, and it'll be ready in the morning.`,
   as:`It rests in the fridge overnight, then bakes at ${b}.`,
   warm:`Keep it warm, about ${w}°C, so it's in the fridge by bedtime. Bake at ${b}.`,
@@ -2617,16 +2637,7 @@ $('dkMid').appendChild($('done'));{const f=document.querySelector('#proj .float'
 function useFeed(l,S){l.log=Object.assign({},l.log,{feed:S.at});l.by=Object.assign({},l.by,{feed:(S.by&&S.by.feed)||me||Object.keys(D.people)[0]});l.last='feed';l.at=S.at;l.startAt=null}
 $('bakeWith').onclick=()=>{if($('bakeWith').dataset.rest){$('bakeNow').onclick();return}const S=byId(cur);if(!S)return;const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);useFeed(l,S);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('useFeed').onclick=()=>{const S=starterP();if(!S)return;upd(q=>useFeed(q,S))};
-// the soonest loaf from a starter in the fridge: feed now, then the first plan that keeps 10pm to 7am free
-function soonest(){const l=blankLoaf(me||Object.keys(D.people)[0]),now=Date.now();l.log={feed:now};l.last='feed';l.at=now;const C=[];
-  for(const [r,b] of [['same','08:00'],['fridge','08:00'],['fridge','09:00'],['fridge','10:00']])for(const w of [0,25])for(const cut of [0,.65]){if(r==='same'&&cut)continue;
-    const q=Object.assign(JSON.parse(JSON.stringify(l)),{route:r,bakeAt:b,bulkCut:cut});if(w)q.tl=[{t:now,v:w}];const n=nightOf(q),{rows}=plan(q),sh=(rows.find(x=>x.id==='shape')||{}).time,bk=(rows.find(x=>x.id==='bake')||{}).time;
-    if(r==='fridge'&&sh&&bk&&bk-sh<6*36e5)continue;C.push(Object.assign(n,{r,b,w,cut,cost:(w?1:0)+(cut?1:0)}))}
-  const ok=C.filter(c=>!c.bad&&c.out).sort((a,b)=>a.out-b.out||a.cost-b.cost);if(ok[0])return ok[0];
-  // nothing works straight through: the jar stands somewhere cool overnight, which is what tapping Done will set up
-  const cp=coolPlan(Object.assign(JSON.parse(JSON.stringify(l)),{tl:[{t:now,v:25}]}));if(cp)return{r:'same',b:'08:00',w:25,cut:0,out:cp.out};
-  return C.sort((a,b)=>a.out-b.out)[0]}
-$('bakeNow').onclick=()=>{const c=soonest(),l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);l.route=c.r;l.bakeAt=c.b;l.bulkCut=c.cut||0;if(c.w)l.tl=[{t:Date.now(),v:25}];act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
+$('bakeNow').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 $('newLoaf').onclick=()=>{const l=blankLoaf(me||Object.keys(D.people)[0]);const same=D.projects.filter(p=>p.name.startsWith(l.name)).length;if(same)l.name+=' '+(same+1);act(d=>{d.projects.push(l)});location.hash='p-'+l.id};
 document.addEventListener('click',e=>{const f=e.target.closest('.fold2');if(!f)return;const sec=$(f.dataset.fold);const on=sec.classList.toggle('open');if(!on){sec.classList.remove('editing');$('rcEdit').textContent='Edit'}});
 document.addEventListener('click',e=>{if(e.target.closest('#bnGo'))$('bakeNow').onclick()});
