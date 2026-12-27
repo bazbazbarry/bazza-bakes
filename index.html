@@ -2818,6 +2818,10 @@ setInterval(dueWatch,5000);
 
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+// a home-screen app can stay open for days: when a new version is live, load it as soon as the app comes back to the front
+let liveTag=null;const tagNow=()=>fetch('/',{method:'HEAD',cache:'no-store'}).then(r=>r.headers.get('etag')||r.headers.get('last-modified')).catch(()=>null);
+tagNow().then(t=>liveTag=t);
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!liveTag)return;tagNow().then(t=>{if(t&&t!==liveTag&&!document.querySelector('input:focus,textarea:focus'))location.reload()})});
 /* ---------- Baked: the year in sourdough, story style ---------- */
 const photoUrl=(pid,kind,v)=>`/api/photo${kq()}&pid=${encodeURIComponent(pid)}&kind=${kind}&v=${v}`;
 // crop to 1080 x 1920 portrait, centred, so every kitchen's photos match
