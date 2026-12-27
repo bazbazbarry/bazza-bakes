@@ -2803,8 +2803,7 @@ function dueWatch(){
   if(document.hidden||!D)return;const now=Date.now();
   for(const p of D.projects){if(p.outcome||p.hidden)continue;const {i,nx}=plan(p);if(!nx||i<0||nx.id==='ready'||nx.left&&D.projects.some(leftFor))continue;const key=p.id+'|'+nx.id+'|'+p.at;
     if(nx.time<=now&&now-nx.time<10*6e4&&!rung[key]){rung[key]=1;chime();
-      if(cur!==p.id){$('tT').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('tS').textContent=p.name+' · now';tPid=p.id;$('tGo').textContent='Open';$('toast').hidden=false;}
-      clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true},20000);render();break}
+      render();break}   // no in-app banner: the home card and the step page already show what's due
     if(nx.time<=now&&!rung[key])rung[key]=1;}
 }
 $('tGo').onclick=()=>{$('toast').hidden=true;if(tPid)location.hash='p-'+tPid};
