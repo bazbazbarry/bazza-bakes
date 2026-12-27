@@ -1514,13 +1514,19 @@ const KIT=[
  {id:'cap',g:2,s:'Shower caps',n:'Shower caps or a bowl cover',w:'Keeps the dough from drying out. Reusable and easy.',at:'Bulk'},
  {id:'band',g:2,s:'Rubber band',n:'Rubber band',w:'Round the jar to mark where the starter began.',at:'The starter'},
  {id:'rack',g:2,s:'Cooling rack',n:'Cooling rack',w:'Air all round so the base stays crisp.',at:'Cooling'},
- {id:'knife',g:2,s:'Bread knife',n:'Bread knife',w:'Clean slices without squashing the crumb.',at:'Cutting'}];
+ {id:'knife',g:2,s:'Bread knife',n:'Bread knife',w:'Clean slices without squashing the crumb.',at:'Cutting'},
+ {id:'othermo',g:2,s:'Oven thermometer',n:'Oven thermometer',w:'Many ovens run 10 to 20°C off. Check yours once and set the dial to match.',at:'Baking'},
+ {id:'proofer',g:2,s:'Proofing box',n:'Proofing box',w:'Holds the dough at an exact warmth, so timings come out the same every bake. The best fix for a cold kitchen.',at:'Starter, bulk and proofing'}];
 const KG=['You’ll need','Better bread','Makes it easier'];
 const kitOf=id=>KIT.find(k=>k.id===id);
 // Where to buy each item. Empty for now: add a URL (affiliate tag included, if any) and a "Get one" link appears
 const SHOP={};
 const kitKnown=()=>!!(D&&D.kitchen&&D.kitchen.kit);
-const has=id=>!kitKnown()||!!D.kitchen.kit[id];
+const EXTRA=new Set(['othermo','proofer']);   // extras nobody is assumed to have
+const has=id=>kitKnown()?!!D.kitchen.kit[id]:!EXTRA.has(id);
+const owns=has;
+const MW='pop it in the microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour.';
+const warmHow=T=>owns('proofer')?`pop it in the proofing box at ${T||25}°C.`:MW;
 const KTIP={feed:['band'],mix:['scraper'],pre:['scraper'],heat:['pot'],shape:['banneton','duster','rice'],bake:['lame','sling'],lid:['thermo'],cool:['rack'],cut:['knife']};
 function kitFit(it){
   if(!kitKnown())return it;const g=id=>it.find(x=>x.id===id),rep=(x,a,b)=>{if(x)x.a=x.a.replace(a,b)};
@@ -2155,6 +2161,7 @@ function skipAhead(){   // ready before the clock says so: open the next step no
     q.extra=Math.floor((now-(nx.time-(p.extra||0)*M))/M);if(q.cool){const l=(q.tl||[]).slice(-1)[0];q.tl=(q.tl||[]).filter(e=>e.t<=now);if(l&&l.t>now)q.tl.push({t:now,v:l.v});delete q.cool}});window.scrollTo({top:0,behavior:'smooth'})}
 /* ---------- This bake: the rows, each opening only the thing it names ---------- */
 const PLACES=[[4,'Fridge'],[18,'Cool room'],[20,'Living room'],[23,'Warm spot'],[25,'Microwave, hot mug'],[30,'By the oven']];
+const plName=k=>k===4&&owns('proofer')?'Proofing box':PLACES[k][1];   // own a proofer: it takes the microwave's place
 const placeOf=T=>T<=5?0:T<19.5?1:T<22?2:T<24.5?3:T<28?4:5;
 const CANOUT=p=>p.last&&!['shape','chill','heat','bake','lid','off','cool','cut'].includes(p.last);
 function renderRows(p,i,nx){
@@ -2166,7 +2173,7 @@ function renderRows(p,i,nx){
     row('rvOut',c&&c.time&&nx.id!=='cut',!set?'Choose':p.eat&&o+EAT<=p.eat+10*M?mealAt(p.eat):fmtE(o).replace(/^t/,'T'),begun&&!CANOUT(p))}
   // before the first feed it's the kitchen; after that it's the jar or the dough, wherever it's standing
   if(!begun){const T=Tat(p,Date.now());$('rvTempL').textContent='Kitchen';row('rvTemp',on,KITCHEN[kitOfT(T)][1]+', '+T+'°C');opts($('ssTemp'),KITCHEN.map(([v,n],k)=>[v,n,(k===kitOfT(T)?T:v)+'°C']),'kitchen',KITCHEN[kitOfT(T)][0])}
-  else{const T=Tat(p,Date.now()),pl=placeOf(T);$('rvTempL').textContent=isL&&p.last!=='feed'?'Dough is in':'Jar is in';row('rvTemp',!$('where').hidden,pl?`${PLACES[pl][1]}, ${T}°C`:'Fridge');opts($('ssTemp'),PLACES.map(([v,n],k)=>[v,n,(k===pl?T:v)+'°C']),'place',PLACES[pl][0])}
+  else{const T=Tat(p,Date.now()),pl=placeOf(T);$('rvTempL').textContent=isL&&p.last!=='feed'?'Dough is in':'Jar is in';row('rvTemp',!$('where').hidden,pl?`${plName(pl)}, ${T}°C`:'Fridge');opts($('ssTemp'),PLACES.map(([v,n],k)=>[v,plName(k),(k===pl?T:v)+'°C']),'place',PLACES[pl][0])}
   row('rvLoaves',L&&p.log.mix==null,String(p.loaves));opts($('ssLoaves'),[[1,'1 loaf'],[2,'2 loaves'],[3,'3 loaves']],'loaves',p.loaves);
   row('rvName',!L,p.name);if(document.activeElement!==$('pNameIn'))$('pNameIn').value=p.name;
   const born=p.born||new Date(p.created||Date.now()).toISOString().slice(0,10);row('rvBorn',p.type==='starter',new Date(born+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));if(document.activeElement!==$('stBorn'))$('stBorn').value=born;
@@ -2264,7 +2271,7 @@ function nightTxt(f,p){const b=f.q.bakeAt,w=f.warm,S=Sname();return{   // the on
 const DOING={mix:['Mixing','Mix'],salt:['Adding the salt','Add the salt'],f1:['The first fold','Fold'],f2:['The second fold','Fold'],f3:['The last fold','Fold'],pre:['Shaping','Shape'],shape:['Shaping','Shape'],heat:['Preheating the oven','Preheat'],bake:['Baking','Bake'],lid:['Taking the lid off','Lid off'],off:['Finishing the bake','Finish'],cool:['Taking the bread out','Bread out'],cbulk:['Putting it in the fridge','Fridge'],wake:['Taking it out of the fridge','Take it out'],chill:['Chilling it','Chill it']};
 function renderNight(p,nx){
   const el=$('night'),b=nightBad(p),mv=!b&&putting(p);$('proj').classList.toggle('asking',!!b||!!mv);el.hidden=!b&&!mv;if(el.hidden)return;
-  if(mv){const jar=p.last==='feed',T=p.cool?p.cool.v:Math.max(25,Tat(p,Date.now())),cool=!!p.cool,H=`<span class="lab">Do this now</span><p class="nh">Put the ${jar?'jar':'bowl'} somewhere ${cool?'cool':'warm'}</p><p>About ${T}°C. ${cool?'A hallway or an unheated room.':'No warm spot? The microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour.'}${jar?' Leave the lid resting loosely on top.':' Keep it covered.'}</p><div class="nb2"><button type="button" class="go" data-put>Done</button></div>`;
+  if(mv){const jar=p.last==='feed',T=p.cool?p.cool.v:Math.max(25,Tat(p,Date.now())),cool=!!p.cool,H=`<span class="lab">Do this now</span><p class="nh">Put the ${jar?'jar':'bowl'} somewhere ${cool?'cool':'warm'}</p><p>About ${T}°C. ${cool?'A hallway or an unheated room.':owns('proofer')?`In the proofing box at ${T}°C.`:'No warm spot? The microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour.'}${jar?' Leave the lid resting loosely on top.':' Keep it covered.'}</p><div class="nb2"><button type="button" class="go" data-put>Done</button></div>`;
     if(el.dataset.h!==H){el.innerHTML=H;el.dataset.h=H}return}
   const f=nightFix(p),[ing,verb]=DOING[b.id]||[b.t,b.t],h=new Date(b.time).getHours(),part=h>=22?'tonight':h<5?'in the middle of the night':'in the morning';
   const nt=f&&(f.q.paused?null:(plan(f.q).rows.find(r=>r.id===b.id)||{}).time),nl=t=>`${verb} at ${hm(new Date(t))}`;
@@ -2431,7 +2438,7 @@ function fillMe(){
 
 let kitSnap=null;
 function fillKit(){
-  $('kitIntro').textContent=kitKnown()?'Tick what you have. The steps adapt to your kit and say where something would help.':"We've assumed you've got the lot. Untick anything you haven't, and the steps will work around it.";
+  $('kitIntro').textContent=kitKnown()?'Tick what you have. The steps adapt to your kit and say where something would help.':"We've assumed you've got the usual kit. Untick anything you haven't, and the steps will work around it.";
   if(!kitSnap)kitSnap=new Set(KIT.filter(k=>has(k.id)).map(k=>k.id));const fk=()=>true;
   $('kitList').innerHTML=KG.map((g,gi)=>{const ks=KIT.filter(k=>k.g===gi&&fk(k)).sort((a,b)=>kitSnap.has(a.id)-kitSnap.has(b.id));const got=ks.filter(k=>has(k.id)).length;return ks.length?`<p class="kg">${g}<span>${got} of ${ks.length}</span></p>`+ks.map(k=>`<div class="kitem${kitSnap.has(k.id)?' have':''}"><div><b>${esc(k.n)}</b><span>${esc(k.w)}</span>${SHOP[k.id]?`<em><a href="${esc(SHOP[k.id])}" target="_blank" rel="sponsored noopener">Get one</a></em>`:''}</div><button type="button" class="tick" data-k="${k.id}" aria-pressed="${has(k.id)}" aria-label="I have ${esc(k.n.toLowerCase())}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`).join(''):''}).join('')||'<p class="small" style="margin-top:16px">Nothing here.</p>';
   $('kitAff').hidden=!Object.keys(SHOP).length;
@@ -2467,7 +2474,7 @@ function focusSteps(p,nx){
   if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
     {t:'Cut it in half across the score, making a cross. Serrated knife, long gentle strokes, no pressing.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to camera, ear at the top.',cam:'crumb'},'Tap Done and say how it turned out.'];
   if(p.type==='loaf'&&nx.id==='lid')return[...(pot?['Oven gloves on. Pot out onto the side, lid off.','Pot straight back in the oven, no lid.']:['Oven gloves on. Take out the tin of water.']),'Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
-  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24&&!coolNext(p))L.push({t:'Keep it warm, about 25°C.',fig:'<span class="ssub">No warm spot? Pop it in the microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour.</span>'});return L;
+  const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24&&!coolNext(p))L.push(owns('proofer')?'Keep it warm: in the proofing box at 25°C.':{t:'Keep it warm, about 25°C.',fig:'<span class="ssub">No warm spot? Pop it in the microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour.</span>'});return L;
 }
 
 $('steps').onclick=e=>{if(e.target.closest('[data-showdone]')){stepsOpen[cur]=!stepsOpen[cur];render();return}if(e.target.closest('[data-done]'))markDone(Date.now())};
@@ -2564,7 +2571,7 @@ function nightOf(q){const {rows}=plan(q),bad=rows.find(r=>!r.done&&r.time&&r.id!
 function nightOpts(p){const now=Date.now(),cl=x=>JSON.parse(JSON.stringify(x)),o=[];
   const pre=['shape','chill','heat','bake','lid','off','cool','cut'].includes(p.last);if(pre)return o;
   const W=cl(p);W.tl=(W.tl||[]).concat({t:now,v:25});W.route='fridge';W.bakeAt='08:00';W.coldBulk=false;
-  o.push({k:'warm',t:'Speed it up somewhere warm',d:'25°C: pop it in the microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour. Shape by 10pm, fridge overnight, bake at 8.',q:W});
+  o.push({k:'warm',t:'Speed it up somewhere warm',d:'25°C: '+warmHow(25)+' Shape by 10pm, fridge overnight, bake at 8.',q:W});
   if(!['f3','cbulk','wake','pre'].includes(p.last)){const C=cl(p);C.coldBulk=true;C.route='same';o.push({k:'cold',t:'Rise overnight in the fridge',d:'Mix and fold this evening, fridge by 10pm, finish rising and shape in the morning.',q:C})}
   return o.map(x=>Object.assign(x,nightOf(x.q)))}
 function nightCheck(p){const {bad}=nightOf(p);if(!bad)return null;
@@ -2596,8 +2603,8 @@ function earliest(p){const now=Date.now();for(let T=Math.ceil((now+3*36e5)/(30*M
 const warmTxt=c=>c&&c.warm?` It needs somewhere warm, about ${c.warm}°C.`:'';
 function byNoteOf(p){if(!p.byT&&p.byNote&&p.target)p=Object.assign({},p,{byT:p.target});if(!p.byT&&!p.byNote)return '';if(!p.byT)return p.byNote;
   const {rows}=plan(p),now=Date.now(),at=id=>{const x=rows.find(r=>r.id===id&&!r.done);return x&&x.time?fmt(x.time):''},out=(rows.find(r=>r.id==='cool')||{}).time,T=Tat(p,now),L=[];
-  if(T>=24&&p.last==='feed')L.push(T>=29?`Keep it by the warmth (${T}°C). The starter will be quick.`:'Keep it warm: pop it in the microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour.');
-  else if(T>=24&&['mix','salt','f1','f2','f3'].includes(p.last))L.push(`Keep the dough warm, about ${T}°C: pop it in the microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour.`);
+  if(T>=24&&p.last==='feed')L.push(T>=29?`Keep it by the warmth (${T}°C). The starter will be quick.`:'Keep it warm: '+warmHow(25));
+  else if(T>=24&&['mix','salt','f1','f2','f3'].includes(p.last))L.push(`Keep the dough warm, about ${T}°C: `+warmHow(T));
   if(p.bulkCut&&at('pre'))L.push(`Pre-shape about ${at('pre')}, once it's about 50% bigger, domed and bubbly. Don't wait for 75%: the long fridge proof finishes the rise.`);
   if(at('mix'))L.push(`Mix about ${at('mix')}, when the starter floats`);
   if(p.coldBulk){if(at('cbulk'))L.push(`Into the fridge by ${at('cbulk')}`);if(at('wake'))L.push(`Out at ${at('wake')}, shape about ${at('shape')}`)}else if(at('shape'))L.push(`Shape by ${at('shape')}, then the fridge overnight`);
