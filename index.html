@@ -687,7 +687,7 @@ body.psheet-open{overflow:hidden}
       </div>
       <div class="howto">
         <p class="act" id="nAct"></p>
-        <details class="help" id="help" hidden><summary id="helpQ"></summary><div class="sg" id="helpB" hidden style="margin-top:8px"><button type="button" data-b="round">Round banneton</button><button type="button" data-b="oval">Oval banneton</button></div><ol id="helpL"></ol><p class="small" id="helpT"></p></details>
+        <details class="help" id="help" hidden><summary id="helpQ"></summary><div class="sg" id="helpB" hidden style="margin-top:8px"><button type="button" data-b="round">Round banneton</button><button type="button" data-b="oval">Oval banneton</button></div><ol id="helpL"></ol><p class="small" id="helpT"></p><p class="hpro" id="helpP" hidden><b>Pro tip</b> <span></span></p></details>
         <p class="cue" id="nCue"></p>
         <div class="rdy" id="rdy" hidden></div>
         <div class="when" id="when" hidden><div id="whenFull"><p class="flh" style="display:flex;justify-content:space-between;align-items:center">When do you want to bake?<button type="button" class="link tgl open" id="whenX" hidden style="display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;min-height:40px">Close</button></p><div id="whenL"></div></div></div>
@@ -1563,6 +1563,15 @@ const PREP={
  shape:{h:'Get ready for the final shape',l:p=>[has('banneton')?`Banneton floured${has('duster')?' (a last pass with the duster helps)':''}, sitting right next to you`:'Floured, tea-towel-lined bowl next to you',`${has('duster')?'Your flour duster':'A little flour'} to hand. Leave the dough bare while it rests: it only gets dusted when the timer's up, just before you flip it`,has('scraper')?'Your scraper, to slide under and flip it':'Wet hands, to slide under and flip it',p.route==='fridge'?'Space in the fridge, and something to cover the banneton':'A shower cap or tea towel to cover it while it proofs']},
  heat:{h:'Get ready to bake',l:p=>['Oven goes to 230°C fan (250°C without fan), for an hour',has('pot')?'Clear the middle shelf for the Dutch oven':'Clear the middle shelf for a baking tray, and the shelf below for a roasting tin',has('pot')?'The Dutch oven and its lid go in when you turn the oven on':'Tray and tin go in when you turn the oven on']},
  bake:{h:'Have these ready',l:p=>[has('sling')?'Your bread sling':'A sheet of baking paper, a bit bigger than the loaf',has('lame')?'Your lame, with a fresh blade':'A new razor blade or your sharpest knife',`A little ${has('rice')?'rice ':''}flour${has('duster')?' in the duster':''} to dust the top before scoring`,'Thick oven gloves']}};
+// one pro tip per step, tucked inside its help (progressive disclosure: nothing extra on the page)
+const PRO={
+ f1:'A straight-sided, see-through tub makes the rise far easier to judge than a bowl. Worth it for next time.',
+ f2:'Stop each stretch the moment it resists. Tearing undoes the strength you have built.',
+ f3:'Windowpane test: stretch a small piece thin. If light shows through before it tears, the strength is there.',
+ pre:'Watch it in the bench rest. If it spreads flat, shape tighter. If it holds a dome, go gentle.',
+ shape:()=>has('rice')?'Barely any flour on the worktop. A little grip is what lets you build tension.':'Dust the banneton with rice flour. It does not soak in like wheat flour, so the loaf never sticks.',
+ bake:'Bake it cold, straight from the fridge if you can. Cold dough scores cleaner and opens a bigger ear.'};
+const proFor=id=>{const v=PRO[id];return typeof v==='function'?v():v||''};
 // step-by-step help, tucked behind a link next to the instruction
 const HELP={
  f:{q:'Need help with stretch and folds?',l:['Wet your hand so the dough doesn\'t stick.','Grab the edge of the dough furthest from you and stretch it up until it resists. Don\'t tear it.','Fold it over the top of the dough to the other side.','Turn the bowl a quarter and repeat, four times in all.','Cover it again. That\'s one set.'],t:'It should feel a little stronger and smoother with each set.'},
@@ -1972,7 +1981,7 @@ function renderProj(p){
     $('nTitle').textContent=nx.t+(nx.sub&&/^f\d$/.test(nx.id)?', '+nx.sub.toLowerCase():'');$('nAct').textContent=nx.a;$('nCue').textContent=nx.c;
     const hp=p.type==='loaf'?(/^f\d$/.test(nx.id)&&!nx.fla?HELP.f:HELP[nx.id]):null,hb=$('help');hb.hidden=!hp;
     if(hp){if(hb.dataset.k!==p.id+nx.id){hb.open=false;hb.dataset.k=p.id+nx.id}$('helpQ').textContent=hp.q;const bk=(D.kitchen&&D.kitchen.basket)||'round';$('helpB').hidden=!hp.by;if(hp.by)for(const b of $('helpB').children)b.setAttribute('aria-pressed',b.dataset.b===bk);
-      $('helpL').innerHTML=(hp.by?hp.by[bk]:hp.l).map(x=>`<li>${esc(x)}</li>`).join('');$('helpT').textContent=hp.t||''}
+      $('helpL').innerHTML=(hp.by?hp.by[bk]:hp.l).map(x=>`<li>${esc(x)}</li>`).join('');$('helpT').textContent=hp.t||''};{const t=hp?proFor(nx.id):'',e=$('helpP');e.hidden=!t;e.querySelector('span').textContent=t}
     const wo=isL&&(nx.id==='shape'||(p.last==='shape'&&['heat','chill'].includes(nx.id)));$('when').hidden=!wo;{const w=$('when'),dk=$('dock'),r=$('rdy');if(wo&&nx.id==='shape'&&dk){if(w.nextElementSibling!==dk)dk.parentNode.insertBefore(w,dk)}else if(r&&w.previousElementSibling!==r)r.after(w)}
     const compact=wo&&p.last==='shape'&&!whenOpen[p.id];$('whenLine').hidden=!compact;$('whenFull').hidden=compact;$('whenX').hidden=!(wo&&p.last==='shape'&&whenOpen[p.id]);
     if(compact){const w=whenOpts(p).find(x=>x.r===p.route)||{};$('whenLine').innerHTML=`<span>${w.at?fmt(w.at):''}, ${({same:'same day',chill:'after a chill',fridge:'from the fridge'})[p.route]||''}</span><button type="button" id="whenChg">Change</button>`}
@@ -3697,6 +3706,13 @@ html body #home .kitrow .chev,html body #home .hchev,html body #home .duob::afte
    EDGES   32 on a page, 24 in a sheet.   SPACE 8 label or title to its text · 12 between buttons · 24 before a button, and either side of a rule
    BUTTONS 60 tall, full round. One tomato one per page, outlined for the rest.   ARROWS one glyph, 8 x 14, flush to the edge. */
 :root{--edge:32px;--sheet:24px;--btn:60px}
+/* PRO TIP: lives inside a step's help, never on the page itself. 13 label run in, 17 text. Never red. */
+html body #help .hpro{margin:16px 0 20px;font:400 17px/1.45 var(--fb);color:var(--ink,#1B2145)}html body #help .hpro[hidden]{display:none}
+/* help steps number like What to do: bold figures, top-aligned, same gap */
+html body #proj details.help ol{list-style:none!important;counter-reset:h;padding:0!important}
+html body #proj details.help ol li{counter-increment:h;position:relative;padding-left:1.15em;text-wrap:pretty}
+html body #proj details.help ol li::before{content:counter(h);position:absolute;left:0;top:0;font:700 17px/1.45 var(--fb);color:var(--ink,#1B2145)}
+html body #help .hpro b{font:600 13px/1 var(--fb);letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
 html body #proj #nowH{font:700 32px/1.1 var(--fh)!important;font-variation-settings:'SOFT' 100!important;letter-spacing:-.01em;text-wrap:balance}
 html body #proj.waiting #nowH{font-size:26px!important}
 html body #home .htitle:not(.hbig){font-size:26px}
