@@ -1482,7 +1482,7 @@ function loafItems(p){
   ...(ch?[{id:'chill',ph:'proof',t:'Into the fridge',k:[['Cap','still on'],['1½ h','chill']],a:'Put the banneton in the fridge, shower cap still on.',c:'Chilling firms the dough up so it holds a clean score. The oven goes on in about half an hour.',e:t=>t+30*M}]:[]),
   {id:'heat',ph:'proof',t:'Preheat the oven',k:[['230°C','fan'],['60 min','heat']],a:'Oven to 230°C fan (250°C without fan). Dutch oven in with its lid on, for the full hour.',c:fr||ch?'The dough stays in the fridge until the oven is hot.':'The dough should be looking puffy and wobble when nudged.',e:t=>t+60*M},
   {id:'bake',ph:'bake',t:'Score and bake',k:[['230°C','fan'],['25 min','lid on']],a:'Turn out onto the sling. One long score end to end, centred. Lower in and put the lid on.',c:fr||ch?'Straight from the fridge, no warming up.':'Poke test first: the dent should spring back slowly and not fully.',e:t=>t+25*M},
-  {id:'lid',ph:'bake',t:'Lid off',k:[['220°C','fan'],['98–99°C','core']],a:'Take the lid off and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
+  {id:'lid',ph:'bake',t:'Lid off, back in',k:[['220°C','fan'],['98–99°C','core']],a:'Pot out, lid off, then straight back in without it, and turn down. Bake until the core is up to temperature and the crust is a shade darker than feels safe.',c:'About 30 minutes in your oven.',e:t=>t+30*M},
   {id:'off',ph:'bake',t:'Crisp the crust',k:[],a:'Turn the oven off. Lift the loaf out of the pot onto the bare oven shelf. Prop the door open a crack and leave it 10 minutes.',c:'',e:t=>t+10*M},
   {id:'cool',ph:'cool',t:'Out to cool',k:[['3 h','on a rack']],a:'Onto a rack, uncovered. Leave it 3 hours before cutting: the crumb is still setting and the flavour still developing.',c:'',e:t=>t+180*M},
   {id:'cut',ph:'cool',t:'Cut it',k:[],a:'Top-down photo first, before the knife goes in. Then cut it down the middle, across the score, and photograph the cut face of one half. Tap Done and say how it turned out.',c:'',e:t=>t}]);
@@ -1911,7 +1911,7 @@ function renderHome(){
   const ord=[firstL,...live.filter(p=>p!==firstL&&p.type!=='starter')].filter(Boolean);
   const strip=stP?(()=>{const {nx,busy}=plan(stP),now=Date.now(),up=!!nx&&nx.id==='fridge',due=!!nx&&!busy&&nx.time<=now,rise=busy||up,d=nx?new Date(nx.time):null,
        day=d&&(sameDay(d,now)?'later today':sameDay(d,now+864e5)?'tomorrow':(nx.time-now<6*864e5?'':'next ')+d.toLocaleDateString('en-GB',{weekday:'long'}));
-     const [t,btn]=!nx||stP.last==null?['Needs a feed','Feed']:busy?['Rising for your loaf']:firstL&&leftFor(firstL)?['Needs a feed']:due?(up?['Ready for the fridge','Put away']:['Needs a feed','Feed']):up?[`Rising, then fridge at ${hm(d)}`]:nextUse()&&nextUse()<=now+M?['Ready for your loaf']:(d=>[sameDay(d,now)?'Happy until its feed today':sameDay(d,now+864e5)?"Happy until tomorrow's feed":`Happy until ${new Date(d).toLocaleDateString('en-GB',{weekday:'long'})}'s feed`])(Math.min(d,nextUse()||d));
+     const [t,btn]=!nx||stP.last==null?['Needs a feed','Feed']:busy?['On the side, rising for your loaf']:firstL&&leftFor(firstL)?['Needs a feed']:due?(up?['Ready for the fridge','Put away']:['Needs a feed','Feed']):up?[`On the side, into the fridge at ${hm(d)}`]:nextUse()&&nextUse()<=now+M?['In the fridge, ready for your loaf']:(d=>[sameDay(d,now)?'In the fridge until its feed today':sameDay(d,now+864e5)?"In the fridge until tomorrow's feed":`In the fridge until ${new Date(d).toLocaleDateString('en-GB',{weekday:'long'})}'s feed`])(Math.min(d,nextUse()||d));
      return `<a class="sstrip${btn?' act':''}" href="#p-${esc(stP.id)}"><span class="sjw"><img src="/img/jar-${rise?'active':'rest'}.png?v=2" alt="">${rise?'<svg class="bub" viewBox="0 0 247 264" aria-hidden="true"><circle class="b1" cx="80" cy="214" r="6.5"/><circle class="b2" cx="176" cy="232" r="5"/><circle class="b3" cx="132" cy="160" r="7"/></svg>':''}</span><div><b>${esc(Sname())}</b><span>${esc(t)}</span></div>${btn?`<span class="sbtn">${btn}</span>`:'<i class="hchev">›</i>'}</a>`})():'';
   const DEF=/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) loaf( \d+)?$/;
   const bn=!$('bakeNow').hidden;$('bakeNow').hidden=true;$('bakeNow').dataset.show=bn?'1':'';
@@ -2126,14 +2126,14 @@ function renderWait(p,i,nx,fs,showLeft,due){
   $('coolScale').hidden=$('coolScale').hidden||now-p.at<45*M;   // cutting early only matters once it could be cut
   if(!out&&!$('nowLeft').hidden){const pp=D.people[p.owner],on=pp&&pp.on&&online;
     $('backAt').innerHTML=prep||look?'':`Nothing to do until ${untilT(t)}.`;
-    $('nowT').textContent=prep||look?'':on?`We'll nudge ${p.owner===me?'you':nm(p.owner)}.`:'Come back then.'}
+    $('nowT').textContent=prep||look?'':p.type==='starter'&&p.last==='feed'?'On the side, lid resting loosely on top.':on?`We'll nudge ${p.owner===me?'you':nm(p.owner)}.`:'Come back then.'}
   if(p.type==='grow'&&!look){const N=gDays(p);if(N<5)$('nowT').textContent=N<3?'No sign of life yet? That\'s normal.':'Quiet, or a bit smelly? That\'s normal.'}   // the days people give up
   P.classList.toggle('look',look);if(look)$('nowBox').querySelector('.lab').textContent='Take a look';
   if(p.type==='starter'&&p.last==='fridge'&&!nx.left){   // you open this page to see it's all right, or because you want to feed it
     $('nowH').textContent=`${Sname()} is happy`;const u=nextUse(),t=u&&u<nx.time?u:nx.time,box=document.createElement('div');   // whichever comes first: its own feed, or a loaf's
     if(u===0||u>Date.now()+M){box.innerHTML=cdOf(t);$('cdN').innerHTML=box.querySelector('.cdn').innerHTML;$('cdU').innerHTML=box.querySelector('.cdu').innerHTML}else $('nowLeft').hidden=$('cd').hidden=true;
     const wd=t=>sameDay(t,Date.now())?'today':sameDay(t,Date.now()+864e5)?'tomorrow':new Date(t).toLocaleDateString('en-GB',{weekday:'long'});
-    $('backAt').textContent=t!==u?`Next feed is ${wd(t)}.`:u<=Date.now()+M?'Ready for your loaf.':`Your loaf feeds it ${wd(t)}.`;$('nowT').textContent=`Last fed ${fedAgo(p.log.feed)}.`}
+    $('backAt').textContent=t!==u?`Next feed is ${wd(t)}.`:u<=Date.now()+M?'Ready for your loaf.':`Your loaf feeds it ${wd(t)}.`;$('nowT').textContent=`In the fridge, lid on. Last fed ${fedAgo(p.log.feed)}.`}
   const A=$('fThenAsk');A.hidden=!look;if(look)A.innerHTML=`<p class="nh">${lk.h}</p><p>${lk.t}</p>`;
   const stF=p.type==='starter'&&p.last==='fridge';E.hidden=!(look||out||stF);E.dataset.l=out?"It's out of the fridge":look?lk.b:stF?'Feed it now':'';
   if(leftFor(p))renderLeft();else renderNight(p,nx);
@@ -2456,7 +2456,7 @@ function focusSteps(p,nx){
     pot?`Lower it in with the ${sl?'sling':'paper'}, lid on, and back in the oven for 25 minutes.`:'Slide it onto the hot tray, a mug of just-boiled water into the tin below, door shut fast.'];
   if(p.type==='loaf'&&nx.id==='cut')return[{t:'Top-down photo, before you cut.',cam:'top'},
     {t:'Cut it in half across the score, making a cross. Serrated knife, long gentle strokes, no pressing.',fig:CUTFIG},{t:'Crumb photo: one half, cut face to camera, ear at the top.',cam:'crumb'},'Tap Done and say how it turned out.'];
-  if(p.type==='loaf'&&nx.id==='lid')return[pot?'Oven gloves on. Lid off.':'Oven gloves on. Take out the tin of water.','Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
+  if(p.type==='loaf'&&nx.id==='lid')return[...(pot?['Oven gloves on. Pot out onto the side, lid off.','Pot straight back in the oven, no lid.']:['Oven gloves on. Take out the tin of water.']),'Turn the oven down to 220°C fan.',`About 30 minutes more, until the crust is a shade darker than feels safe${has('thermo')?' and the core reads 98–99°C':' and the base sounds hollow'}.`];
   const L=(nx.a||'').split(/(?<=\.)\s+/).filter(Boolean);if(p.type==='loaf'&&nx.id==='feed'&&Tat(p,Date.now())>=24&&!coolNext(p))L.push({t:'Keep it warm, about 25°C.',fig:'<span class="ssub">No warm spot? Pop it in the microwave, switched off, with a mug of just-boiled water and the door shut. Fresh mug every hour.</span>'});return L;
 }
 
