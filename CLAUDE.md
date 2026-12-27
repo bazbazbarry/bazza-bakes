@@ -18,9 +18,11 @@ Baz is a creative director. Precision and system thinking are expected on every 
 - Lines break where the sentence breaks. Check the longest real wording, and the smallest phone.
 
 ## Before you push
-Art-only changes (a pose image or loop swapped in, plus its sizing lines and NPFIG entry) skip the full check: run `node --check` on the scripts and screenshot that one step at 375 wide. Everything else:
+Every change: run `node --check` on the scripts and screenshot each page you changed at 375 wide. Look at the pictures.
+
+The full check takes about ten minutes, so ask Baz before running it, and suggest it only at significant points: a new page or flow, a change to THE SYSTEM, or a batch of changes across many pages. Don't run it for art swaps or small copy changes.
     python3 check/check.py
-It opens every page and sheet at 375, 393 and 430 wide and measures them against the system. It must pass. Then look at the pictures in `check/out`: the check finds what is wrong, not what is ugly.
+It opens every page and sheet at 375, 393 and 430 wide and measures them against the system. When it runs, it must pass. Then look at the pictures in `check/out`: the check finds what is wrong, not what is ugly.
 A new page or state goes in `check/states.py` in the same change. Needs Python with playwright, numpy and pillow.
 
 Pushing to `main` puts it live (Vercel).
