@@ -46,7 +46,7 @@ S={
 'o_set':(state(nightOK=1),seq('#setBtn','#rvOutR','#byGo')),
 's_plan':(state(nightOK=1),seq('#setBtn','#rvPlanR')),
 'early':(state(nightOK=1),seq('#earlier')),
-'fold':(at('salt',5,nightOK=1),None),'askfold':(at('salt',5),None),'askbulk':(at('f3',5),None),
+'fold':(at('salt',5,nightOK=1),None),'d_f1':(at('salt',35,nightOK=1),None),'d_f2':(at('f1',35,nightOK=1),None),'d_f3':(at('f2',35,nightOK=1),None),'askfold':(at('salt',5),None),'askbulk':(at('f3',5),None),
 'mixauto':(state(at=nn-12*H,log={'feed':nn-12*H},tl=[]),seq('#done')),
 'proof':(at('shape',5),None),
 'heat':(at('heat',20),None),'heat10':(at('heat',52),None),'cool':(at('cool',30),None),'fridge':(at('shape',5,route='fridge'),None),
