@@ -30,7 +30,7 @@ SHEETS={
  'Final props 1 Kitchen tools':[[P('K2'),P('K3'),P('T1'),P('T2')],[P('N5'),P('N6')],[P('K1'),P('K6'),P('K7'),P('T5'),P('T6')]],
  'Final props 2 Kitchen kit':[[P('K11'),P('K14'),P('K15'),P('K16'),P('K17'),P('K18')],[P('K19'),P('K20'),P('T3'),P('T4')]],
  'Final props 3 Chess':[[P('C1'),P('C2')]],
- 'Final props 4 Rest moments':[[P('T7'),P('T8'),pill_mask,P('R11')],[P('R1'),P('R2'),P('R3')]],
+ 'Final props 4 Rest moments':[[P('T7'),P('T8'),P('R11')],[P('R1'),P('R2'),P('R3')]],
  'Final props 5 Rest moments':[[P('R5'),P('R6'),P('R7'),P('R9'),P('N1'),P('N2')]],
 }
 def build(rows):

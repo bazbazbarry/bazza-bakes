@@ -23,7 +23,7 @@ One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its
 - `Final props 1 Kitchen tools`: kitchen spray bottle (2 angles), natural wood board with rounded corners (2 angles), IKEA LAMPLIG board (2 angles), bread knife (2 angles), butter knives, wooden spoon (2 angles)
 - `Final props 2 Kitchen kit`: flour bag (2 angles), UFO lame (2 angles), square clock (2 angles), mini fridge (2 angles), striped tea towel (2 positions)
 - `Final props 3 Chess`: the Printworks Play Chess set, pieces and board
-- `Final props 4 Rest moments`: waffle pillows (2), eye mask, waffle throw, A3 dot-grid pad and pencil, hardback book (standing, lying, open)
+- `Final props 4 Rest moments`: waffle pillows (2), waffle throw, A3 dot-grid pad and pencil, hardback book (standing, lying, open)
 - `Final props 5 Rest moments`: paper sheet and screwed-up ball, phone and AirPods case, plant in pot, mirror ball, his conical plant mister (2 angles)
 - `Final props 6 Hero loaf`: whole on the rack, probed, cut halves
 - `Master Kilner jar.png`, `Weekend paper (approved layout art).png`
@@ -32,6 +32,7 @@ One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its
 Still to make (one Gemini take each, then add to a sheet):
 - White J-cloth, for wiping the counter
 - His butter dish: the Labour and Wait glass butter dish, 17 x 10 x 7 cm, clear ribbed glass (photos in reference-photos). Drawn his way: the shallow flat tray is the base with the butter on it, the deeper ribbed half goes over the top as the cover. Draw it closed and open (cover lifted).
+- His eye mask: the old British Airways White Company mask (photos in reference-photos). A plain soft oval with a gentle dip over the nose, a narrow bound edge with a stitch line just inside it, a flat black ribbed elastic band across the back, a small white label tab on one side. In line art: white-filled front, navy bound edge and stitch line, navy band. Never the airline-goggle shape with padded eye cups. (The navy mask on the old rest sheet was wrong and is deleted.)
 - TempPro thermometer on its own (it is currently only drawn inside the loaf props)
 
 Deleted 29 Dec, never use: the old brass plant mister, every other chess set, the plain white boards, plain pillows, plain tea towels and cloths, the old butter dish, the long thin spoon.
