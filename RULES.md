@@ -26,6 +26,8 @@ Every prop in a pose is taken from these sheets, never redrawn or invented, and 
 - `7 Textured props sheet.jpg`: waffle pillows, wooden board with rounded corners, wooden spoon, towels
 - `5 Loaf props.jpg` (hero loaf), `5 Thermometer.jpg` (his TempPro), `4 UFO lame.png`, `Chess set.jpeg`, `Master Kilner jar.png`, `Weekend paper (approved layout art).png`
 - His real kit as photographed: `4 Plant sprayer ref.jpg`
+Scale: every prop is drawn at real size against him using the sheets in `scale/` (14 px = 1 cm at layout size, his head 23 cm). The agreed layouts are already at that scale.
+`Props and scale overview.jpg` shows every sheet on one page.
 A prop not on any sheet: ask Baz before drawing it, then add it to a sheet here.
 
 ## 2. Pre-send test (every take)
