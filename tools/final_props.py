@@ -7,22 +7,23 @@ L='library/props/'; G=(0,255,0)
 out={k:(f,items) for k,f,items in json.load(open('/tmp/cat/boxes.json'))}
 def clean(a, box=None):
     r,g,b=a[...,0],a[...,1],a[...,2]
-    green=(g>180)&(r<120)&(b<120); mag=(r>150)&(b>150)&(g<120)
+    green=(g>180)&(r<120)&(b<120); mag=(r>110)&(b>110)&(g<205)&(abs(r-b)<70)&((r-g)>25)
     m=~green&~mag; m=ndi.binary_opening(m,iterations=2)
     lab,n=ndi.label(ndi.binary_dilation(m,iterations=10)); sizes=ndi.sum(m,lab,range(1,n+1))
     big=max(sizes); keep=np.zeros_like(m)
     for j in range(1,n+1):
         if sizes[j-1]>=0.08*big: keep|=(lab==j)
     keep=ndi.binary_fill_holes(ndi.binary_dilation(keep,iterations=2))
-    rgb=a.copy(); rgb[~keep]=G; rgb[mag&keep]=(255,255,255)
+    rgb=a.copy(); rgb[~keep]=G; rgb[mag]=G
     ys,xs=np.where(keep); return Image.fromarray(rgb.astype('uint8')).crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1))
 def item(code):
     k,i=code[0],int(code[1:])-1; f,items=out[k]; x0,y0,x1,y1=items[i]
     return clean(np.asarray(Image.open(L+f).convert('RGB')).astype(int)[max(0,y0-12):y1+12,max(0,x0-12):x1+12])
 def boxed(f,box): return clean(np.asarray(Image.open(L+f).convert('RGB').crop(box)).astype(int))
-_a=np.asarray(Image.open(L+'7 Rest props sheet.jpg').convert('RGB').crop((1465,1205,1790,1385))).astype(int).copy()
+_a=np.asarray(Image.open(L+'7 Rest props sheet.jpg').convert('RGB').crop((1470,1215,1800,1375))).astype(int).copy()
 _yy,_xx=np.mgrid[0:_a.shape[0],0:_a.shape[1]]
-_a[((_xx+1465)>1590)&((_yy+1205)<1300)]=G
+_X,_Y=_xx+1470,_yy+1215
+_a[_Y < 1195+ (_X-1620)*100/280 + 32]=G   # everything above the pillow's bottom edge
 pill_mask=clean(_a)
 P=lambda c:item(c)
 SHEETS={
