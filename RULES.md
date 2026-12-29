@@ -39,7 +39,7 @@ Deleted 29 Dec, never use: the old brass plant mister, every other chess set, th
 
 A prop not on any sheet: ask Baz before drawing it, then add it to a sheet here.
 
-Scale: every prop is drawn at real size against him using the sheets in `scale/` (14 px = 1 cm at layout size, his head 23 cm). The agreed layouts are already at that scale.
+Scale: every prop is drawn at real size against him using `scale/Real sizes final props.png` (sizes marked "est" await Baz's check) and the other sheets in `scale/` (14 px = 1 cm at layout size, his head 23 cm). The agreed layouts are already at that scale.
 `Props and scale overview.jpg` shows every sheet on one page.
 ## 2. Pre-send test (every take)
 See SOURCES.md for the 13-point test:
