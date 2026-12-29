@@ -21,9 +21,9 @@ It sits above anything remembered or summarised from an earlier chat.
 ## 1b. Props come from the final prop sheets, every time
 One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its own prop, kept identical across scenes, never redrawn or invented.
 - `Final props 1 Kitchen tools`: kitchen spray bottle (2 angles), natural wood board with rounded corners (2 angles), IKEA LAMPLIG board (2 angles), bread knife (2 angles), butter knives, wooden spoon (2 angles)
-- `Final props 2 Kitchen kit`: flour bag (2 angles), UFO lame (2 angles), square clock (2 angles), mini fridge (2 angles), striped tea towel (2 positions)
-- `Final props 3 Chess`: the Printworks Play Chess set, pieces and board
-- `Final props 4 Rest moments`: waffle pillows (2), waffle throw, A3 dot-grid pad and pencil, hardback book (standing, lying, open)
+- `Final props 2 Kitchen kit`: flour bag (flat top, the one bag), UFO lame (2 angles), square clock (2 angles), mini fridge (2 angles), striped tea towel (2 positions)
+- `Final props 3 Chess`: the Printworks Play Chess set, pieces and navy and white board (never brown squares)
+- `Final props 4 Rest moments`: waffle pillows (2), waffle throw (#25, folded under him), A3 dot-grid pad and pencil, the hardback book: navy cover with a white label (standing, lying, open, all the same book)
 - `Final props 5 Rest moments`: paper sheet and screwed-up ball, phone and AirPods case, plant in pot, mirror ball, his conical plant mister (2 angles)
 - `Final props 6 Hero loaf`: whole on the rack, probed, cut halves
 - `Master Kilner jar.png`, `Weekend paper (approved layout art).png`
@@ -68,3 +68,10 @@ See AGREED.md, checked against the layout in `layouts/`. Where the two differ, *
 The Gemini run recipe is in the bazza-pose-builds skill.
 
 Clone this branch to /home/claude/gem (the helpers use that path).
+
+## Decisions on the layouts (29 Dec, 21:42)
+- #22: the book is the navy hardback with the white label (the layout's green was a placeholder).
+- #24: the Printworks set and its navy and white board (the layout's brown squares were a placeholder).
+- #25: the white clock from Final props 2 (the layout's black clock was a placeholder). The waffle throw is folded under him.
+- #27: the striped tea towel from Final props 2 (the layout's beige towel was a placeholder).
+- #23: the flat-top flour bag.
