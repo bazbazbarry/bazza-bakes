@@ -18,6 +18,16 @@ It sits above anything remembered or summarised from an earlier chat.
    - Update the pose tracker after each confirmed image.
 6. **Don't undo agreed work.** Anything Baz has approved or agreed (an image, a layout, a prop, a scale) stays as it is unless he asks for a change.
 
+## 1b. Props come from the approved prop sheets, every time
+Every prop in a pose is taken from these sheets, never redrawn or invented, and kept identical across scenes:
+- `7 New props sheet.jpg` (the one we made): Printworks chess pieces and board, IKEA LAMPLIG boards, his conical plant sprayer
+- `7 Kitchen props sheet.jpg`: kitchen kit incl. the mini fridge and the square clock
+- `7 Rest props sheet.jpg`: mirror ball, phone, AirPods case, waffle throw, books
+- `7 Textured props sheet.jpg`: waffle pillows, wooden board with rounded corners, wooden spoon, towels
+- `5 Loaf props.jpg` (hero loaf), `5 Thermometer.jpg` (his TempPro), `4 UFO lame.png`, `Chess set.jpeg`, `Master Kilner jar.png`, `Weekend paper (approved layout art).png`
+- His real kit as photographed: `4 Plant sprayer ref.jpg`
+A prop not on any sheet: ask Baz before drawing it, then add it to a sheet here.
+
 ## 2. Pre-send test (every take)
 See SOURCES.md for the 13-point test:
 - scale
