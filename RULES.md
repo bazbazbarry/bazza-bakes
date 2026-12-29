@@ -31,7 +31,7 @@ One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its
 
 Still to make (one Gemini take each, then add to a sheet):
 - White J-cloth, for wiping the counter
-- His butter dish (the old one was the wrong model; draw it from his actual dish)
+- His butter dish: the Labour and Wait glass butter dish, 17 x 10 x 7 cm, clear ribbed glass (photos in reference-photos). Drawn his way: the shallow flat tray is the base with the butter on it, the deeper ribbed half goes over the top as the cover. Draw it closed and open (cover lifted).
 - TempPro thermometer on its own (it is currently only drawn inside the loaf props)
 
 Deleted 29 Dec, never use: the old brass plant mister, every other chess set, the plain white boards, plain pillows, plain tea towels and cloths, the old butter dish, the long thin spoon.
