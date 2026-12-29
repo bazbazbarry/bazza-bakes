@@ -1,7 +1,7 @@
 from PIL import ImageFont
 from kit import *
 import os
-LIB=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','library')+'/'
+LIB='/home/claude/gem/library/'
 SC={k:LIB+'approved-scenes/'+v for k,v in {'done':'Is it done.jpeg','cool':'Out to cool.jpeg','cut':'Cool enough to cut.jpeg','bite':'First bite.jpeg'}.items()}
 CT=1300
 HG=(160,160,160)

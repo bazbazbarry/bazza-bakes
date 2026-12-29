@@ -43,3 +43,5 @@ See AGREED.md, checked against the layout in `layouts/`. Where the two differ, *
 - `tools/`: kit.py and paste.py helpers, plus chess pieces.
 
 The Gemini run recipe is in the bazza-pose-builds skill.
+
+Clone this branch to /home/claude/gem (the helpers use that path).
