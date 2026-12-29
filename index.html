@@ -230,6 +230,8 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
 .rc a{color:inherit;text-decoration:none;font-weight:500}
 .rc span{color:var(--soft);font-size:13px}
 .rc button{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;min-height:36px}
+.trytag{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px);padding:5px 12px;border-radius:99px;background:var(--ink,#1c2146);color:#fff;font-size:12px;line-height:1.2;white-space:nowrap;text-decoration:none}
+.trytag u{text-decoration:underline}
 .banner{margin:0 0 18px;padding:12px 16px;border-radius:14px;background:var(--wash);font-size:13px;color:var(--soft)}
 </style>
 <style>
@@ -327,6 +329,7 @@ body:has(#sheet:not([hidden])) .dock,body:has(#planS:not([hidden])) .dock{opacit
   <p class="count" id="sCount"></p>
   <button class="alink" type="button" data-about style="margin-left:0">Who the hell is Bazza?</button>
 </main>
+<a class="trytag" id="tryTag" hidden>Preview, nothing is saved · <u>Leave</u></a>
 <main id="home" class="wrap home" hidden>
   <div class="hh"><h1 id="hello">Hello</h1><p id="hSub"></p></div>
   <p class="banner" id="banner" hidden>Shared sync isn't connected yet, so bakes are saved on this phone only.</p>
@@ -1759,15 +1762,18 @@ const rowT=(rows,id)=>(rows.find(r=>r.id===id)||{}).time;
 function blankLoaf(owner){const d=new Date();return{id:'l'+Date.now().toString(36),type:'loaf',name:d.toLocaleDateString('en-GB',{weekday:'long'})+' loaf',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},temp:20,route:'same',bakeAt:'08:00',loaves:1,notes:'',extra:0}}
 // The kitchen this phone belongs to comes from the link (?k=...) or what this phone remembers
 const qs=new URLSearchParams(location.search);let KID=qs.get('k');
+// Preview (?try=1): tap through everything with the kitchen's real data, but nothing is saved, synced or scheduled
+const TRY=qs.get('try')==='1';
 try{if(KID)localStorage.setItem('bazza-kid',KID);else KID=localStorage.getItem('bazza-kid')}catch(e){}
-if(KID&&qs.get('k')!==KID)history.replaceState(null,'','/?k='+KID+location.hash); // keep the kitchen in the address so Add to Home Screen keeps it
+if(KID&&qs.get('k')!==KID)history.replaceState(null,'','/?k='+KID+(TRY?'&try=1':'')+location.hash);
+{const tt=document.getElementById('tryTag');if(TRY&&tt){tt.hidden=false;tt.href='/?k='+encodeURIComponent(KID||'')}} // keep the kitchen in the address so Add to Home Screen keeps it
 const kq=()=>'?k='+encodeURIComponent(KID||'');
 const hasLegacy=(()=>{try{return !!(localStorage.getItem('bazza-v2')||localStorage.getItem('sourdough-planner-v1'))}catch(e){return false}})();
 function starterFor(owner,name){return{id:'starter',type:'starter',name:name||'The starter',created:Date.now(),owner,last:null,at:Date.now(),log:{},by:{},temp:20,notes:'',extra:0}}
 let D=null,ver=0,online=false,me=null,U=null,cur=null,UD=null,pUD=null;
 const LK=()=>'bazza-k-'+KID;
 function local(){try{return JSON.parse(localStorage.getItem(LK())||localStorage.getItem('bazza-v2'))}catch(e){return null}}
-function keepLocal(){try{if(KID&&D)localStorage.setItem(LK(),JSON.stringify(D))}catch(e){}}
+function keepLocal(){if(TRY)return;try{if(KID&&D)localStorage.setItem(LK(),JSON.stringify(D))}catch(e){}}
 function loadMe(){try{me=localStorage.getItem('bazza-me-'+KID)||localStorage.getItem('bazza-me')}catch(e){}if(me&&D&&D.people&&!D.people[me])me=null}
 function setMe(v){me=v;try{localStorage.setItem('bazza-me-'+KID,v)}catch(e){}}
 
@@ -1775,11 +1781,11 @@ async function api(method,body){const r=await fetch('/api/state'+kq(),{method,he
 let busy=false,queue=[];
 function act(fn){
   U=JSON.stringify(D);UD=pUD;pUD=null;fn(D);reconcile(D);keepLocal();render();
-  if(!online)return;
+  if(!online||TRY)return;
   queue.push(fn);flush();
 }
 async function flush(){
-  if(busy||!queue.length)return;busy=true;
+  if(TRY||busy||!queue.length)return;busy=true;
   const fns=queue.splice(0);
   try{
     let r=await api('PUT',{ver,data:D});
@@ -1789,13 +1795,13 @@ async function flush(){
   keepLocal();busy=false;render();if(queue.length)flush();
 }
 async function pull(){
-  if(!KID||busy||queue.length||document.hidden)return;
+  if(!KID||busy||queue.length||document.hidden||TRY&&ver)return;
   try{const r=await api('GET');
     if(r.status===404){try{localStorage.removeItem('bazza-kid')}catch(e){}KID=null;showStart();return}
     if(r.status===503){online=false;$('banner').hidden=false;return}
     if(r.status!==200)return;
     online=true;$('banner').hidden=true;
-    if(!r.json.data){const s=await api('PUT',{ver:r.json.ver,data:D});if(s.status===200)ver=s.json.ver;setSync('Synced');return}
+    if(!r.json.data){if(TRY)return;const s=await api('PUT',{ver:r.json.ver,data:D});if(s.status===200)ver=s.json.ver;setSync('Synced');return}
     if(r.json.ver!==ver){ver=r.json.ver;D=r.json.data;D.projects.forEach(norm);reconcile(D);D.people=D.people||{};keepLocal();loadMe();render()}
     setSync('Synced');
   }catch(e){setSync('Offline')}
@@ -2526,6 +2532,7 @@ const CUTFIG='<span class="ffig"><svg viewBox="0 0 240 150" aria-hidden="true"><
 const CAMI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.4-2h5.2l1.4 2h3v9.5H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 document.addEventListener('click',e=>{if(e.target.closest('[data-skipside]'))upd(q=>{q.skipSide=true})});
 async function savePhoto(pid,kind,data){
+  if(TRY)throw 0;
   const r=await fetch(`/api/photo${kq()}&pid=${encodeURIComponent(pid)}&kind=${kind}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});if(!r.ok)throw 0;
   const v=Date.now();act(d=>{const q=d.projects.find(x=>x.id===pid);if(q)q.photos=Object.assign({},q.photos,{[kind]:v})})}
 // in-app camera: 9:16 frame, a guide for each shot, and a level so top-downs are truly flat
@@ -2758,7 +2765,7 @@ $('pushTest').onclick=async()=>{$('aStat').textContent='Sending...';try{const r=
 $('pushOff').onclick=async()=>{try{const sub=await getSub();if(sub){await fetch('/api/subscribe'+kq(),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:me,endpoint:sub.endpoint})});await sub.unsubscribe()}}catch(e){}$('aStat').textContent='Turned off on this phone.';pushState()};
 
 const sent={};
-function sched(body){return fetch('/api/schedule'+kq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok)}
+function sched(body){if(TRY)return Promise.resolve(true);return fetch('/api/schedule'+kq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok)}
 function dropAlert(pid){delete sent[pid];if(online)sched({pid,cancel:true}).catch(()=>{})}
 function syncAlerts(){
   if(!online||!D)return;const now=Date.now();
