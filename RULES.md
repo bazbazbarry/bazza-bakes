@@ -1,0 +1,45 @@
+# Bazza pose builds: the rules sheet
+
+Read this whole sheet before touching any pose. It is the source of truth.
+It sits above anything remembered or summarised from an earlier chat.
+
+## 1. Gates (stop if any one fails)
+1. **Agreed layouts are final.** If a pose has a file in `layouts/`, that layout IS the composition.
+   - Never redraw, re-composite, re-scale or "tidy" it.
+   - Never swap in a different base body.
+   - Take the scene's position, scale and props from it as drawn: the jar fills the fridge (#03), the double pillow (#25), the chess angle, game and side pieces (#24).
+   - When writing the Gemini prompt, describe what the layout shows. Do not reinterpret it.
+2. **No layout? Ask first.** If a pose has no agreed layout, tell Baz before making one. Never assume one is missing: list `layouts/` first.
+3. **Approved art only.** Pull from `library/` (see SOURCES.md). Never from rejected takes, old prompts or archive folders.
+4. **One pose at a time, one Gemini take at a time.** The Gemini image quota is small.
+5. **Show only what passes.**
+   - Send the title and the raw Gemini image. No other text.
+   - Don't push anything live.
+   - Update the pose tracker after each confirmed image.
+6. **Don't undo agreed work.** Anything Baz has approved or agreed (an image, a layout, a prop, a scale) stays as it is unless he asks for a change.
+
+## 2. Pre-send test (every take)
+See SOURCES.md for the 13-point test:
+- scale
+- body from an approved scene
+- watch on his left wrist
+- hands
+- happy, specific mood, eyes on the thing
+- moustache and lenses
+- recurring props identical and true size
+- perspective
+- physics
+- clutter
+- rest frame
+- no counter line, no Gemini lettering
+- stance differs from neighbouring poses
+
+## 3. Per-pose specs
+See AGREED.md, checked against the layout in `layouts/`. Where the two differ, **the layout wins**. Flag the difference to Baz.
+
+## 4. Kit
+- `library/`: approved character, scenes (also resized to one scale) and prop sheets.
+- `layouts/`: agreed layouts, named by pose.
+- `tools/`: kit.py and paste.py helpers, plus chess pieces.
+
+The Gemini run recipe is in the bazza-pose-builds skill.
