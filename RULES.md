@@ -18,18 +18,28 @@ It sits above anything remembered or summarised from an earlier chat.
    - Update the pose tracker after each confirmed image.
 6. **Don't undo agreed work.** Anything Baz has approved or agreed (an image, a layout, a prop, a scale) stays as it is unless he asks for a change.
 
-## 1b. Props come from the approved prop sheets, every time
-Every prop in a pose is taken from these sheets, never redrawn or invented, and kept identical across scenes:
-- `7 New props sheet.jpg` (the one we made): Printworks chess pieces and board, IKEA LAMPLIG boards, his conical plant sprayer
-- `7 Kitchen props sheet.jpg`: kitchen kit incl. the mini fridge and the square clock
-- `7 Rest props sheet.jpg`: mirror ball, phone, AirPods case, waffle throw, books
-- `7 Textured props sheet.jpg`: waffle pillows, wooden board with rounded corners, wooden spoon, towels
-- `5 Loaf props.jpg` (hero loaf), `5 Thermometer.jpg` (his TempPro), `4 UFO lame.png`, `Chess set.jpeg`, `Master Kilner jar.png`, `Weekend paper (approved layout art).png`
-- His real kit as photographed: `4 Plant sprayer ref.jpg`
-Scale: every prop is drawn at real size against him using the sheets in `scale/` (14 px = 1 cm at layout size, his head 23 cm). The agreed layouts are already at that scale.
-`Props and scale overview.jpg` shows every sheet on one page.
+## 1b. Props come from the final prop sheets, every time
+One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its own prop, kept identical across scenes, never redrawn or invented.
+- `Final props 1 Kitchen tools`: kitchen spray bottle (2 angles), natural wood board with rounded corners (2 angles), IKEA LAMPLIG board (2 angles), bread knife (2 angles), butter knives, wooden spoon (2 angles)
+- `Final props 2 Kitchen kit`: flour bag (2 angles), UFO lame (2 angles), square clock (2 angles), mini fridge (2 angles), striped tea towel (2 positions)
+- `Final props 3 Chess`: the Printworks Play Chess set, pieces and board
+- `Final props 4 Rest moments`: waffle pillows (2), eye mask, waffle throw, A3 dot-grid pad and pencil, hardback book (standing, lying, open)
+- `Final props 5 Rest moments`: paper sheet and screwed-up ball, phone and AirPods case, plant in pot, mirror ball, his conical plant mister (2 angles)
+- `Final props 6 Hero loaf`: whole on the rack, probed, cut halves
+- `Master Kilner jar.png`, `Weekend paper (approved layout art).png`
+- `reference-photos/` are photos of his real kit to draw from, never props themselves.
+
+Still to make (one Gemini take each, then add to a sheet):
+- White J-cloth, for wiping the counter
+- His butter dish (the old one was the wrong model; draw it from his actual dish)
+- TempPro thermometer on its own (it is currently only drawn inside the loaf props)
+
+Deleted 29 Dec, never use: the old brass plant mister, every other chess set, the plain white boards, plain pillows, plain tea towels and cloths, the old butter dish, the long thin spoon.
+
 A prop not on any sheet: ask Baz before drawing it, then add it to a sheet here.
 
+Scale: every prop is drawn at real size against him using the sheets in `scale/` (14 px = 1 cm at layout size, his head 23 cm). The agreed layouts are already at that scale.
+`Props and scale overview.jpg` shows every sheet on one page.
 ## 2. Pre-send test (every take)
 See SOURCES.md for the 13-point test:
 - scale
