@@ -95,3 +95,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.10 0.63 0.54 0.90 0.69 0.14
         0.09 0.29 0.41 0.30 0.40 0.12
 - Verdict and lesson: near pass, a big step up from take 1. Fixed in one take: everyday hair (size-still lint worked), open bright eyes (new absorbed wording worked), chin-stroke (no propping), far lens filled, and the flip made the front cover and label wide and square on. Left: Gemini swapped the arms (book in his right hand, watch hand stroking his chin), which reads naturally and keeps the watch on show, so adopted rather than fought; eyebrows a touch high; and the staging twins #21 (him standing right, bowl left). Next take: seated a little right of centre, arms as Gemini drew them.
+
+## #22 take 3 (2026-12-30)
+    counter_top 0.856  top_of_him 0.050  line_on_bare_counter_edge 0
+    vs previous take: 0.075 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.03 0.00 0.00
+        0.00 0.00 0.27 0.22 0.04 0.00
+        0.05 0.13 0.38 0.31 0.15 0.00
+        0.04 0.10 0.01 0.04 0.01 0.01
+- Verdict and lesson: pass on everything that matters (everyday hair, open keen face, chin-stroke, watch on the left wrist, label wide and blank, bowl matches #21, size 0.32). But the seated, more central change didn't move at all: his figure came back in exactly the same place as take 2 (x 0.500 to 0.792, top 0.050); only the book moved. A 5 to 6% nudge in the layout is too small to register. Lesson: to make a pose differ from a neighbour, change it boldly in the layout (other side, clearly lower, different posture), not by a few percent. An identical figure across takes can also mean the same Gemini chat was reused.
