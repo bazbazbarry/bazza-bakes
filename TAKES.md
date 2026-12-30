@@ -223,3 +223,6 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 
 ## #props_scraper take 1 (2026-12-30)
     counter_top 0.000  top_of_him 0.150  line_on_bare_counter_edge 0
+
+## #23 take 1 (2026-12-30)
+    counter_top 0.857  top_of_him 0.130  line_on_bare_counter_edge 0

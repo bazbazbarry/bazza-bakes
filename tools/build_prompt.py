@@ -45,6 +45,10 @@ FACE = {
               "wry half-smile, one eyebrow lifted a little higher than the other, his chin tucked down a touch, his eyes open and "
               "bright with the dot pupils on {target}. Curious and amused, never worried, sad, cross or looking at us"),
  # Fresh build from the lean wireframe (#22 take 17)
+ # #23 take 2 (Baz OK): smug gym regular admiring his curl
+ 'gym_smug': ("the smug, delighted face of a gym regular admiring his own curl: chin up, his head turned to {target}, his eyes on it, "
+              "one eyebrow cocked higher than the other, a big cheeky grin pushing his cheeks up. Proud and pleased with himself, never "
+              "strained, gritted or looking at us"),
  'lean_peer': ("the knowing, sceptical look of a headmistress peering over her glasses, as he leans in: his head lowered and tipped towards "
                "{target}, his face turned towards it, his glasses pulled down to the end of his nose so the top bar of the frames sits below "
                "his pupils, and both pupils in the lower corners of his eyes nearest it, looking over the top of the frames, never through "
