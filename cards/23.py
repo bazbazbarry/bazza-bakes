@@ -10,7 +10,7 @@ CARD = dict(
  true_scale=True,
  stands_tall=True,
  scene=("He stands tall behind the counter a little right of the middle of the frame, chest puffed out like a gym regular, doing "
-        "alternating bicep curls with two of {flour_bag}, one in each hand like dumbbells, exactly as the plan shows: one arm curled "
+        "alternating bicep curls with two flour bags, one in each hand like dumbbells, each one {flour_bag}, exactly as the plan shows: one arm curled "
         "right up, the other lowered halfway. Each bag lies on its side across his upturned palm, gripped round its middle, both bags "
         "the same. On our left, {bowl} stands upright and level on the counter, its base flat on the counter and its cap on."),
  right_arm=("His right arm (no watch), on our left, is curled right up: the elbow tucked in low by his side, the forearm upright, "
