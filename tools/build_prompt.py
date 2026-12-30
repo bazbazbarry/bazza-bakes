@@ -48,6 +48,10 @@ FACE = {
  # #23 take 2 (Baz OK): smug gym regular admiring his curl
  # #23 piano break: serenading the bowl
  # #23 rise portrait: a deadly serious photographer
+ # #24 take 2: deep in the game (Baz: does he look invested?)
+ 'chess_invested': ("utterly absorbed in the game: his face close over the board, his eyes locked on {target}, one eyebrow raised high, "
+                    "his lips pursed to one side under the moustache in a long, thoughtful 'hmm'. Deep in thought and enjoying it, never "
+                    "worried, sad, cross or looking at us"),
  'photographer': ("completely serious about his shoot: his near eye pressed to the back of the camera, his other eye squeezed tight shut "
                   "with that eyebrow pulled down over it, the near eyebrow lifted, and the tip of his tongue poking out under his moustache "
                   "in concentration, his head turned towards {target}. Focused and pleased with himself, never cross, sad or looking at us"),
