@@ -53,3 +53,32 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.00 0.00 0.03 0.03 0.09 0.01
         0.12 0.19 0.14 0.02 0.02 0.02
 - Verdict and lesson: board FIXED by the base-prop lever: 0.041 -> 0.002 over the counter in one take, so the thin board is now standard. New issues: (1) fresh chat redraw lost the approved wink and changed his mouth (face cell 0.08 changed); (2) the flattened hanging hole sits half under the knife handle and reads as a tail. Process change: redraw poses now keep the approved still and take only the changed region from the take (tools/redraw_composite.py), so face drift can't cost a take. Card note for any board+knife scene: the knife lies clear of the hole.
+
+## #18 take 4 (2026-12-30)
+    counter_top 0.863  top_of_him 0.092  line_on_bare_counter_edge 1  prop_over_counter 0.002  prop_depth_ratio 0.204
+    vs previous take: 0.031 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.00 0.05 0.08 0.02 0.00
+        0.00 0.00 0.03 0.03 0.09 0.01
+        0.07 0.16 0.12 0.02 0.03 0.01
+      prop over counter 0.002 -> 0.002, depth ratio 0.186 -> 0.204
+    vs approved still: 0.038 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.02 0.00 0.00
+        0.00 0.00 0.03 0.03 0.02 0.00
+        0.00 0.00 0.03 0.03 0.09 0.02
+        0.14 0.24 0.17 0.03 0.03 0.03
+
+## #18 take 4 (2026-12-30)
+    counter_top 0.863  top_of_him 0.092  line_on_bare_counter_edge 1  prop_over_counter 0.002  prop_depth_ratio 0.204
+    vs previous take: 0.031 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.00 0.05 0.08 0.02 0.00
+        0.00 0.00 0.03 0.03 0.09 0.01
+        0.07 0.16 0.12 0.02 0.03 0.01
+      prop over counter 0.002 -> 0.002, depth ratio 0.186 -> 0.204
+    vs approved still: 0.038 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.02 0.00 0.00
+        0.00 0.00 0.03 0.03 0.02 0.00
+        0.00 0.00 0.03 0.03 0.09 0.02
+        0.14 0.24 0.17 0.03 0.03 0.03
+- Verdict and lesson: hole FIXED (fully clear) and knife diagonal FIXED; board still in the strip. Diagonal came out reversed (handle back right, blade front left) and the handle runs just past the board's back edge. Lesson: front/back words get misread; give directions in frame terms (left, right, higher, lower in the picture). Composited onto the approved still.

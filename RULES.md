@@ -34,6 +34,8 @@ It sits above anything remembered or summarised from an earlier chat.
 - To change a prompt, change its card, the master block, the registry or the face library, then rebuild. Never patch prompt.txt.
 - After every take, add what Gemini did right or wrong to `LESSONS.md`. Tested wording moves into the builder.
 
+- Placement words: say where things go in frame terms (left, right, higher, lower in the picture), never only front and back (#18 take 4).
+
 ## 1c. Size (30 Dec)
 - The agreed layouts draw him at about 0.27 of frame height. The approved stills draw him at 0.33 to 0.39.
 - Size comes from the approved still and the real-size sheet. The layout gives positions, facing and lean only.
