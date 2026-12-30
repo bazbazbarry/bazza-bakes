@@ -6,6 +6,7 @@ CARD = dict(
  props=['book', 'bowl', 'kilner_tape'],
  held=['book'],
  seated=True,
+ true_scale=True,
  scene=("He sits on a tall bar stool behind the counter, a little right of the middle of the frame, turned to face our left. He has "
         "been reading {book} about mother issues, has just read a line, and without lowering the book peers over the top of its pages, "
         "like a posh schoolmaster, at his sourdough starter: {kilner_tape}, which stands upright and level on the counter on our left of him, between him and the bowl, its lid "

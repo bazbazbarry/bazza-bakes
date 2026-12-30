@@ -129,9 +129,16 @@ def build(pose):
               "the same size and place. Change only what the pose below says to change.")
         master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[2])
     else:
-        lp = (f"Layout: the {ORD[2]} attached image is the agreed plan for this scene. Copy from it where he stands, which way he faces, "
-              "how he leans and where each prop sits, left to right. Its grey shapes are only placeholders that mark his position; they "
-              "are drawn smaller than he really is, so never copy his size from them, and never draw grey shapes.")
+        if C.get('true_scale'):
+            # Layouts drawn at true scale (head placeholder 0.34 of the frame, props sized from it): #22 take 8 showed Gemini
+            # copies prop sizes from the layout in pixels while drawing him at the approved still's size.
+            lp = (f"Layout: the {ORD[2]} attached image is the agreed plan for this scene, drawn at true size. Copy from it where he "
+                  "stands, which way he faces, how he leans, where each prop sits and how big everything is: his head and every prop "
+                  "are drawn at their real sizes against each other. Its grey shapes only mark him; never draw grey shapes.")
+        else:
+            lp = (f"Layout: the {ORD[2]} attached image is the agreed plan for this scene. Copy from it where he stands, which way he faces, "
+                  "how he leans and where each prop sits, left to right. Its grey shapes are only placeholders that mark his position; they "
+                  "are drawn smaller than he really is, so never copy his size from them, and never draw grey shapes.")
         master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[4])
 
     if C.get('seated'):

@@ -38,7 +38,7 @@ It sits above anything remembered or summarised from an earlier chat.
 
 - Every take: if any attachment changed since his last take, send the full numbered set, 1 to the last, in order, never just the changed ones. If none changed, send nothing and tell him to attach the same images again. Compare build/<pose>/ against the last set sent before deciding.
 
-- Layouts Claude draws put every prop at its true size against his head placeholder (px per cm = the placeholder's hair-to-chin height / 23), and the builder adds each prop's size relative to his head to the prompt (#22 take 7: a jar drawn at 0.75 of his head came out 1.5 times too big).
+- Layouts Claude draws are true scale: his head placeholder is drawn at his real drawn size, 0.34 of the frame height from hair to chin (the approved stills), and every prop is sized from it (px per cm = that head height / 23). The card sets true_scale so the prompt tells Gemini to copy sizes from the layout. Why (#22 take 8, spotted by Baz): Gemini copies prop sizes from the layout in pixels but draws him at the approved still's size, so props sized against a small placeholder head come out about 25% small. Before that, and the builder adds each prop's size relative to his head to the prompt (#22 take 7: a jar drawn at 0.75 of his head came out 1.5 times too big).
 
 ## 1c. Size (30 Dec)
 - The agreed layouts draw him at about 0.27 of frame height. The approved stills draw him at 0.33 to 0.39.

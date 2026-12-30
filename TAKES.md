@@ -135,3 +135,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.15 0.26 0.50 0.46 0.46 0.20
         0.17 0.21 0.43 0.10 0.22 0.17
 - Verdict and lesson: near pass on story and face (sceptical look, glasses gesture, KILNER kept, tape strip ready for MOTHER, watch right). Scale fail: jar about 20.5 cm tall against his 23 cm head (should be 14), bowl 28 cm (right), book about 19.5 cm (should be 24). Cause: my layout drew the jar at 0.75 of his head height (true 0.61), and Gemini reads cm figures loosely. Fix: layouts drawn at true relative size from the cm figures, and the builder now gives every prop's size relative to his head as well as in cm.
+
+## #22 take 8 (2026-12-30)
+    counter_top 0.856  top_of_him 0.050  line_on_bare_counter_edge 24
+    vs previous take: 0.251 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.34 0.19 0.00
+        0.00 0.00 0.45 0.58 0.39 0.01
+        0.21 0.33 0.64 0.70 0.58 0.21
+        0.19 0.20 0.47 0.15 0.23 0.17
+- Verdict and lesson: scale fail the other way: jar about 10.5 cm, bowl about 22 cm against his 23 cm head. Baz spotted the cause: Gemini copies prop sizes in pixels from the layout but draws him at the approved still's size (head about 0.34 of the frame), while my layout's head placeholder was only 0.27. Props drawn true to the small placeholder come out about 25% small. Fix: layout head placeholder drawn at his real drawn size (0.34 of frame height) and every prop sized from that.
