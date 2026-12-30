@@ -220,3 +220,6 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 ## #22 take 17f (2026-12-30)
     counter_top 0.858  top_of_him 0.221  line_on_bare_counter_edge 13
 - Verdict (take 17): APPROVED by Baz 21:12, as is. The fresh build from the lean wireframe worked first time: real forward lean, head lowered towards the jar, big book turned counter clockwise with its label in perspective, scale true (head 0.33 of the frame, jar about 14 cm). Post (tools/finish_22_titles.py): far lens filled white, MOTHER ISSUES set on the label and MOTHER on the jar tape in Fraunces Bold as drawn, mapped to each surface's slant; counter line stripped. Lesson: when edits of a take stop converging, go back to a fresh build from a true-scale wireframe of the new pose rather than editing further.
+
+## #props_scraper take 1 (2026-12-30)
+    counter_top 0.000  top_of_him 0.150  line_on_bare_counter_edge 0
