@@ -1,0 +1,26 @@
+# Take log
+One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it is used.
+
+## #18 take 1 (2026-12-30)
+    counter_top 0.864  top_of_him 0.093  line_on_bare_counter_edge 0  prop_over_counter 0.041  prop_depth_ratio 0.248
+    vs approved still: 0.048 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.00 0.04 0.05 0.02 0.00
+        0.00 0.00 0.03 0.03 0.09 0.01
+        0.18 0.37 0.22 0.01 0.02 0.01
+- Verdict and lesson: fail: board drawn as the sheet's thick front view, 4% over the counter. Next lever tried: words.
+
+## #18 take 2 (2026-12-30)
+    counter_top 0.863  top_of_him 0.092  line_on_bare_counter_edge 1  prop_over_counter 0.041  prop_depth_ratio 0.273
+    vs previous take: 0.037 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.00 0.05 0.06 0.02 0.00
+        0.00 0.00 0.04 0.04 0.10 0.02
+        0.11 0.17 0.13 0.04 0.05 0.03
+      prop over counter 0.041 -> 0.041, depth ratio 0.248 -> 0.273
+    vs approved still: 0.050 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.02 0.00 0.00
+        0.00 0.00 0.03 0.03 0.02 0.00
+        0.00 0.00 0.03 0.04 0.09 0.01
+        0.19 0.39 0.23 0.03 0.04 0.04
+- Verdict and lesson: fail, didn't move: 0.041 over the counter both takes. Words were the wrong lever; the reference was the cause. Switched lever: base prop thinned and flattened (RULES 1d).

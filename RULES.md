@@ -47,6 +47,16 @@ Every prop miss gets this diagnosis before the next take, and the answer is logg
 5. Before every take, the builder runs a fit check: any flat prop lying on the counter (flat_cm in the registry) must fit inside the 14% magenta strip at his size (head 0.40 of the frame). A prop whose sheet view is too deep or thick fails the build, so step 2 happens before a take is wasted, not after. Props held in his hands go in the card's held list.
 Base prop changes: 30 Dec, wood board (Final props 1) thinned to 1 cm and its front view flattened to a counter view (height/width 0.28 to 0.16); its three-quarter view thinned to match. Original in git history. The LAMPLIG board fails the fit check too and needs the same fix before any pose puts it flat on the counter.
 
+## 1e. Every take teaches the next one (30 Dec)
+1. Log every take with tools/take_review.py before giving a verdict: its measurements, what changed against the previous take and against the approved still, and one line of verdict and lesson. The log is TAKES.md.
+2. Judge the change made since the last take by how far it moved the failing measurement:
+   - Fixed (into range): keep the change as standard. Promote it from the card to the master block, the registry or the base prop, so every future pose gets it without asking.
+   - Moved part way: the lever is right but too weak. Strengthen the same lever once.
+   - Didn't move: the lever is wrong. Switch lever (words, reference image, base prop, layout) rather than rewording. Two takes that come back the same never get a third try with words.
+   - Broke something else: undo that part of the change and log why.
+3. Before building any take, read the TAKES.md entries for that pose and for every prop it uses, and carry forward anything already learned.
+4. A lesson that applies beyond one pose also goes into LESSONS.md, and if it can be checked automatically, into the builder's lint or fit check.
+
 ## 1b. Props come from the final prop sheets, every time
 One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its own prop, kept identical across scenes, never redrawn or invented.
 - `Final props 1 Kitchen tools`: kitchen spray bottle (2 angles), natural wood board with rounded corners (2 angles), IKEA LAMPLIG board (2 angles), bread knife (2 angles), butter knives, wooden spoon (2 angles)
