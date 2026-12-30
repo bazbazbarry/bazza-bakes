@@ -37,6 +37,10 @@ FACE = {
               "in a thoughtful line under the moustache, his eyes open and intent on {target} behind the glasses, his upper eyelids "
               "never drooping, his eyebrows relaxed and lifted a little at their outer ends, never raised or pinched in the middle, "
               "no worry lines. Never sleepy, sad, worried, smug or looking at us"),
+ 'appraising': ("a posh, schoolmasterly look of appraisal, suspicious but amused: his glasses slid a little way down his nose so his "
+               "eyes peer over the top of the frames at {target}, his eyes open and bright with the dot pupils on {target}, one "
+               "eyebrow lifted a little higher than the other, his chin tucked down a touch, and a small knowing purse of the lips "
+               "under the moustache. Never cross, worried, sad or looking at us"),
  'proud': ("puffed-up and proud: chin up, a big cheeky grin, cheeks pushed up, his eyes on {target} and narrowed with pleasure, "
            "his eyebrows lifted at the outer ends, never pinched in the middle. Never strained, sad or looking at us"),
  'stumped': ("happily stumped: lips pursed to one side under the moustache in a puzzled half-smile, one eyebrow lifted higher than "
