@@ -126,6 +126,21 @@ def build(pose):
     prompt = master + '\n\n' + f"Pose: {C['title']}.\n\n" + '\n\n'.join(body) + '\n'
 
     # ---- lint ----
+    # Fit check (RULES 1d): a flat prop lying on the counter must fit inside the magenta strip at his size.
+    # Gemini copies the prop sheet's view, so the sheet's first view sets how deep the prop will be drawn.
+    HEAD, ROOM = 0.40, 0.124
+    for k in C['props']:
+        fc = REG[k].get('flat_cm')
+        if not fc or k in C.get('held', []): continue
+        sh = REG[k]['sheet']; x0, y0, x1, y1 = items(sh)[REG[k]['items'][0]]
+        c = np.asarray(Image.open(os.path.join(KIT, 'library/props', sh + '.jpg')).convert('RGB'))[y0:y1, x0:x1].astype(int)
+        ys, xs = np.where(~((c[..., 1] > 170) & (c[..., 0] < 140)))
+        ratio = (ys.max() - ys.min()) / (xs.max() - xs.min())
+        need = fc * HEAD / 23 * ratio
+        if need > ROOM:
+            errs.append(f'fit: {k} would be drawn {need:.3f} of the frame deep but the counter strip holds {ROOM}; '
+                        f'its sheet view is too deep or thick (height/width {ratio:.2f}). Fix the base prop (tools/thin_prop.py, RULES 1d), '
+                        f'or list it in the card\'s held list if it is not lying on the counter')
     pose_text = '\n'.join(body)
     for pat, why in BANNED:
         if re.search(pat, pose_text, re.I) or (why.startswith('em') and re.search(pat, prompt)): errs.append(f'banned: {why}')

@@ -38,6 +38,15 @@ It sits above anything remembered or summarised from an earlier chat.
 - The agreed layouts draw him at about 0.27 of frame height. The approved stills draw him at 0.33 to 0.39.
 - Size comes from the approved still and the real-size sheet. The layout gives positions, facing and lean only.
 
+## 1d. When a take misses on a prop: reference or prompt? (30 Dec)
+Every prop miss gets this diagnosis before the next take, and the answer is logged in LESSONS.md.
+1. Measure the prop in the output against its view on the prop sheet (height/width, edge thickness, angle).
+2. If the output copies the sheet view's proportions (within about 10%), the reference is the cause. Words cannot fix it: #18 takes 1 and 2 came back pixel for pixel the same after a prompt fix. Fix the base prop once on its final sheet (tools/thin_prop.py for edge thickness and viewing angle, or ask Baz before anything bigger), check it at 2x, commit, then rerun. The fix then holds for every future pose that uses the prop.
+3. If the output departs from the sheet view, the prompt is the cause: fix the master block or the card, never a one-off hand edit.
+4. A prop fix in post on the output (tools/flatten_board.py) is a last resort, offered to Baz, never the default; he prefers a fresh Gemini take.
+5. Before every take, the builder runs a fit check: any flat prop lying on the counter (flat_cm in the registry) must fit inside the 14% magenta strip at his size (head 0.40 of the frame). A prop whose sheet view is too deep or thick fails the build, so step 2 happens before a take is wasted, not after. Props held in his hands go in the card's held list.
+Base prop changes: 30 Dec, wood board (Final props 1) thinned to 1 cm and its front view flattened to a counter view (height/width 0.28 to 0.16); its three-quarter view thinned to match. Original in git history. The LAMPLIG board fails the fit check too and needs the same fix before any pose puts it flat on the counter.
+
 ## 1b. Props come from the final prop sheets, every time
 One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its own prop, kept identical across scenes, never redrawn or invented.
 - `Final props 1 Kitchen tools`: kitchen spray bottle (2 angles), natural wood board with rounded corners (2 angles), IKEA LAMPLIG board (2 angles), bread knife (2 angles), butter knives, wooden spoon (2 angles)
