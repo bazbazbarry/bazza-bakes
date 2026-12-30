@@ -15,8 +15,8 @@ CARD = dict(
         "The book is held up square on to us in front of his lower face, covering his mouth and moustache, its top edge just below "
         "his eyes, so only his eyes, glasses, brows and hair show above it. It is drawn like the open view on the right of its image "
         "but turned to face us flat: open, with its outside towards us, both solid navy covers side by side and the spine straight "
-        "down the middle. Its front cover, with the big blank white label, is on our right. The label is blank: no words or marks "
-        "on it. The book in the plan is a green placeholder: draw it navy, exactly as in its attached image: a big hardback as tall "
+        "down the middle. Its front cover, with the big blank white label, is on our right; the label is drawn on the cover in the same "
+        "perspective as the cover, its edges parallel to the cover's edges. The label is blank: no words or marks on it. The book in the plan is a green placeholder: draw it navy, exactly as in its attached image: a big hardback as tall "
         "as his head from hair to chin, never a small paperback. "
         "On the far left of the frame, {bowl} stands upright and level on the counter, its base flat on the counter and its cap on."),
  right_arm=("His right arm (no watch) comes up on our left, and his right hand holds the open book up in front of his lower face: "
