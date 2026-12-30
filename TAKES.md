@@ -122,3 +122,7 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.04 0.11 0.39 0.23 0.14 0.00
         0.02 0.07 0.19 0.09 0.02 0.00
 - Verdict and lesson: fail. Knee came up but at mid height with thin, spindly legs; the arm isn't draped over the knee (hand to chin from the side); the studious wording gave a worried downturned mouth. Third take on a leg pose behind the counter without success. Lesson: the counter strip hides his legs, so any pose built on legs has to float a knee above the counter and Gemini can't make that read; avoid leg-led poses behind the counter, or show the legs properly. 'Studious' face wording fails: lips pressed reads as worried; keep 'absorbed'.
+
+## #22 take 6 (2026-12-30)
+    counter_top 0.856  top_of_him 0.065  line_on_bare_counter_edge 50
+- Verdict and lesson: partial. The jar idea and glasses gesture landed; bowl 26.5 cm and jar 13.5 cm measure true against his head (22 px per cm). Fails: the book came out about 15 cm tall (should be 24, as tall as his head) because the layout placeholder book was drawn smaller than his head; the KILNER lettering was dropped because the master says no lettering anywhere; the tape strip was ignored (words only); the mouth turned down reads worried. Fixes: layout book now head-sized and raised to just under his eyes; prop lettering kept by a registry 'keep' exception; the tape is drawn onto a jar variant image (reference lever); new 'sceptical' face.

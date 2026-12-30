@@ -41,6 +41,9 @@ FACE = {
                "eyes peer over the top of the frames at {target}, his eyes open and bright with the dot pupils on {target}, one "
                "eyebrow lifted a little higher than the other, his chin tucked down a touch, and a small knowing purse of the lips "
                "under the moustache. Never cross, worried, sad or looking at us"),
+ 'sceptical': ("a curious, sceptical 'hmm, is that what you're up to?': his lips pushed to one side under the moustache in a "
+              "wry half-smile, one eyebrow lifted a little higher than the other, his chin tucked down a touch, his eyes open and "
+              "bright with the dot pupils on {target}. Curious and amused, never worried, sad, cross or looking at us"),
  'proud': ("puffed-up and proud: chin up, a big cheeky grin, cheeks pushed up, his eyes on {target} and narrowed with pleasure, "
            "his eyebrows lifted at the outer ends, never pinched in the middle. Never strained, sad or looking at us"),
  'stumped': ("happily stumped: lips pursed to one side under the moustache in a puzzled half-smile, one eyebrow lifted higher than "
@@ -128,6 +131,12 @@ def build(pose):
         assert a0 in master, 'master wording for the waist-up view changed'
         master = master.replace(a0, "He sits on a tall bar stool behind the counter, as at a kitchen island, so he is about as high in "
                                     "the frame as when standing, never low; seen from the waist up")
+    keeps = [REG[k]['keep'] for k in C['props'] if REG[k].get('keep')]
+    if keeps:
+        a0 = "No lettering, numbers or logos anywhere."
+        assert a0 in master
+        master = master.replace(a0, "No lettering, numbers or logos anywhere, except " + " and ".join(dict.fromkeys(keeps)) +
+                                ", which stays exactly as drawn in its attached image.")
     def propref(m):
         k = m.group(1)
         if k not in slot: errs.append(f'{{{k}}} used in the card but not in its props list'); return k
