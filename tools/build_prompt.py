@@ -49,7 +49,7 @@ FACE = {
               "eyes look clearly over the top of the frames, not through the lenses; both pupils pushed into the corners of his eyes "
               "nearest {target}, so it is obvious he is looking at it and not at the book; both eyebrows lifted. 'Hmm, is that what "
               "you're up to?' Amused and suspicious, never worried, sad, cross or looking at us"),
- 'proud': ("puffed-up and proud: chin up, a big cheeky grin, cheeks pushed up, his eyes on {target} and narrowed with pleasure, "
+ 'proud': ("puffed-up and proud: chin up, a big cheeky grin, cheeks pushed up, his eyes on {target}, squeezed into happy, smiling crescents (never sleepy half-lids), "
            "his eyebrows lifted at the outer ends, never pinched in the middle. Never strained, sad or looking at us"),
  'stumped': ("happily stumped: lips pursed to one side under the moustache in a puzzled half-smile, one eyebrow lifted higher than "
              "the other, his eyes fixed on {target}. Amused, never worried, sad or cross, and never looking at us"),

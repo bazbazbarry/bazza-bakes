@@ -25,6 +25,8 @@ REG = {
  'fridge': dict(sheet='Final props 2 Kitchen kit', items=[5,6], cm='26 cm tall', words='the small mini fridge with a glass door'),
  'tea_towel': dict(sheet='Final props 2 Kitchen kit', items=[7,8], cm='22 cm wide folded', words='the striped tea towel'),
  'chess': dict(sheet='Final props 3 Chess', items=[0,1], cm='board 30 cm square', words='his Printworks chess set and its navy and white board'),
+ 'chess_position': dict(file='../../layouts/24 Chess position.png', cm='the agreed game',
+   words='the agreed position of the game, to set up exactly on his board (its brown squares are only a diagram: the board itself is his navy and white board)'),
  'pillows': dict(sheet='Final props 4 Rest moments', items=[0,1], cm='75 cm wide', words='the white waffle pillows'),
  'throw': dict(sheet='Final props 4 Rest moments', items=[2], cm='40 cm wide folded', words='the folded waffle throw'),
  'a3_pad': dict(sheet='Final props 4 Rest moments', items=[3], cm='42 cm tall', words='the A3 dot-grid pad and pencil'),
