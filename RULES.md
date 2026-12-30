@@ -29,11 +29,9 @@ One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its
 - `Master Kilner jar.png`, `Weekend paper (approved layout art).png`
 - `reference-photos/` are photos of his real kit to draw from, never props themselves.
 
-Still to make (one Gemini take each, then add to a sheet):
-- White J-cloth, for wiping the counter
-- His butter dish: the Labour and Wait glass butter dish, 17 x 10 x 7 cm, clear ribbed glass (photos in reference-photos). Drawn his way: the shallow flat tray is the base with the butter on it, the deeper ribbed half goes over the top as the cover. Draw it closed and open (cover lifted).
-- His eye mask: the old British Airways White Company mask (photos in reference-photos). A plain soft oval with a gentle dip over the nose, a narrow bound edge with a stitch line just inside it, a flat black ribbed elastic band across the back, a small white label tab on one side. In line art: white-filled front, navy bound edge and stitch line, navy band. Never the airline-goggle shape with padded eye cups. (The navy mask on the old rest sheet was wrong and is deleted.)
-- TempPro thermometer on its own (it is currently only drawn inside the loaf props)
+- `Final props 7 New kit` (made 30 Dec): the mixing bowl with its polka-dot shower cap (the one bowl, everywhere), the white J-cloth (thin; when folded it stays thin, never towel-thick), his Labour and Wait butter dish closed and open (shallow tray at the bottom, ribbed cover over it), his BA eye mask (white front, navy band), his TempPro (solid navy body) folded and open.
+
+Nothing left to make.
 
 Deleted 29 Dec, never use: the old brass plant mister, every other chess set, the plain white boards, plain pillows, plain tea towels and cloths, the old butter dish, the long thin spoon.
 
