@@ -110,7 +110,7 @@ The Gemini run recipe is in the bazza-pose-builds skill.
 Clone this branch to /home/claude/gem (the helpers use that path).
 
 ## Decisions on the layouts (29 Dec, 21:42)
-- #22: the book is the navy hardback with the white label (the layout's green was a placeholder).
+- #22: the book is the navy hardback with the white label (the layout's green was a placeholder). 30 Dec, Baz: scene flipped, him on the right facing left, bowl on the left, so the book's front cover (the half nearest his face) faces us. The layout file is the agreed one mirrored, with the placeholder book left unmirrored so its label sits on the half nearest him; the original is in git history.
 - #24: the Printworks set and its navy and white board (the layout's brown squares were a placeholder).
 - #25: the white clock from Final props 2 (the layout's black clock was a placeholder). The waffle throw is folded under him.
 - #27: the striped tea towel from Final props 2 (the layout's beige towel was a placeholder).
