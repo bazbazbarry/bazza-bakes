@@ -162,3 +162,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.22 0.20 0.50 0.53 0.23 0.07
         0.17 0.28 0.23 0.04 0.01 0.01
 - Verdict and lesson: close. Book now square on over his lower face, cover prominent, over-the-glasses gesture and watch right, scale held. Fails (Baz): the label was drawn flat, out of perspective with the cover (fixable when I set the title, and the prompt now asks for it in the cover's perspective); tape a little low (jar image tape raised); gaze ambiguous, he could be reading the book (face now has pupils pushed into the corners towards the jar and his head turned to it; jar moved closer to him in the layout).
+
+## #22 take 11 (2026-12-30)
+    counter_top 0.857  top_of_him 0.050  line_on_bare_counter_edge 20
+    vs previous take: 0.125 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.08 0.03 0.00
+        0.00 0.00 0.19 0.31 0.22 0.00
+        0.34 0.25 0.28 0.20 0.18 0.00
+        0.16 0.30 0.35 0.08 0.02 0.01
+- Verdict and lesson: fail, a step back on the story. Gains kept: label now in the cover's perspective, tape diagonal across the middle over KILNER, scale holds (jar about 13.3 cm, bowl about 22.5 cm, book about 21 cm against his head). Lost: the book dropped below his moustache, he looks down through his lenses at the book, not over them at the jar; moustache drifted droopy/walrus; forehead lines added. Cause found: physics, not words. From his eyes, the line of sight down to a jar on the counter passes straight through the book when the book covers his lower face, so Gemini can't draw the gaze and resolves it by lowering the book. Gaze words have now failed three takes (9 to 11): switch lever to the layout. Proposed fix (needs Baz's OK, agreed layout): book shifted to our right so its top-left corner sits just under his near eye, head turned to our left peeking past that corner at the jar.

@@ -37,3 +37,6 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 ## Contradictions that have slipped in
 - "Two soft motion strokes" in a pose, against "no motion lines" in the master block.
 - Image numbers drifting when the attachment list changes. Never type an ordinal by hand: the builder fills them in.
+
+### #22 take 11
+- Words lever exhausted for gaze (takes 9, 10, 11 didn't move it). Before rewording a failed beat, check the physics: can he actually see the thing from where his eyes are? Here the book blocked the jar. Rule: draw a sight line in the layout from his eyes to what he looks at; nothing he holds may cross it.
