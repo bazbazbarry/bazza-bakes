@@ -126,3 +126,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 ## #22 take 6 (2026-12-30)
     counter_top 0.856  top_of_him 0.065  line_on_bare_counter_edge 50
 - Verdict and lesson: partial. The jar idea and glasses gesture landed; bowl 26.5 cm and jar 13.5 cm measure true against his head (22 px per cm). Fails: the book came out about 15 cm tall (should be 24, as tall as his head) because the layout placeholder book was drawn smaller than his head; the KILNER lettering was dropped because the master says no lettering anywhere; the tape strip was ignored (words only); the mouth turned down reads worried. Fixes: layout book now head-sized and raised to just under his eyes; prop lettering kept by a registry 'keep' exception; the tape is drawn onto a jar variant image (reference lever); new 'sceptical' face.
+
+## #22 take 7 (2026-12-30)
+    counter_top 0.857  top_of_him 0.070  line_on_bare_counter_edge 0
+    vs previous take: 0.208 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.31 0.21 0.00
+        0.00 0.00 0.11 0.63 0.38 0.01
+        0.15 0.26 0.50 0.46 0.46 0.20
+        0.17 0.21 0.43 0.10 0.22 0.17
+- Verdict and lesson: near pass on story and face (sceptical look, glasses gesture, KILNER kept, tape strip ready for MOTHER, watch right). Scale fail: jar about 20.5 cm tall against his 23 cm head (should be 14), bowl 28 cm (right), book about 19.5 cm (should be 24). Cause: my layout drew the jar at 0.75 of his head height (true 0.61), and Gemini reads cm figures loosely. Fix: layouts drawn at true relative size from the cm figures, and the builder now gives every prop's size relative to his head as well as in cm.

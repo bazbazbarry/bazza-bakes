@@ -63,6 +63,15 @@ BANNED = [
  (r'(copy|match)[^.]{0,40}(its|the layout\'?s?) size', 'copying his size from the layout'),
 ]
 
+def rel(cm):
+    """Size relative to his head (23 cm hair to chin): Gemini reads cm loosely but follows comparisons to his head (#22 take 7)."""
+    m = re.match(r'(?:about )?(\d+(?:\.\d+)?) cm (tall|wide|long)', cm)
+    if not m: return ''
+    r = float(m.group(1)) / 23
+    word = {'tall': 'tall', 'wide': 'wide', 'long': 'long'}[m.group(2)]
+    if 0.9 <= r <= 1.1: return ', about the height of his head' if word == 'tall' else f', about as {word} as his head is tall'
+    return f', about {r:.1f} times the height of his head, {"smaller" if r < 1 else "bigger"} than his head'
+
 def items(sheet):
     a = np.asarray(Image.open(os.path.join(KIT, 'library/props', sheet + '.jpg')).convert('RGB')).astype(int)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -140,7 +149,7 @@ def build(pose):
     def propref(m):
         k = m.group(1)
         if k not in slot: errs.append(f'{{{k}}} used in the card but not in its props list'); return k
-        p = REG[k]; return f"{p['words']} (the {ORD[slot[k]]} attached image; {p['cm']})"
+        p = REG[k]; return f"{p['words']} (the {ORD[slot[k]]} attached image; {p['cm']}{rel(p['cm'])})"
     body = []
     for f in ['scene', 'right_arm', 'left_arm', 'extra']:
         if C.get(f): body.append(re.sub(r'\{(\w+)\}', propref, C[f]))

@@ -26,6 +26,7 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 - 30 Dec, #22 take 4: "left knee raised, pokes a little above the counter" came out as a low bulge at counter height. A seated pose with a raised knee needs the knee drawn at chest height in the layout, with the shin standing up and the arm draped over it (Baz's stool references).
 - 30 Dec, #22 takes 4 and 5: two takes on a raised knee behind the counter both failed (a low lump, then thin legs at mid height). The counter strip hides his legs, so leg-led poses fight the system. Avoid them unless the scene shows his legs properly. "Lips pressed together in a thoughtful line" reads as worried; the tested "absorbed" wording stays.
 - 30 Dec, #22 take 6: Gemini sizes props from the layout placeholders as much as from the cm figures: a placeholder book drawn smaller than his head gave a 15 cm book. Draw layout placeholders at true relative size. The master "no lettering" line also strips lettering that belongs to a prop (KILNER), so props can now carry a keep exception. A detail asked for in words only (a tape strip) was ignored; drawing it onto the prop image is the lever.
+- 30 Dec, #22 take 7: jar drawn about 1.5 times too big. My layout had it at 0.75 of his head (true 0.61) and Gemini reads cm loosely. Now: layouts at true relative size, and prompts say each prop's size against his head.
 
 ## Props
 - Gemini thins the line weight on props drawn on their own. Attach a prop with the right weight (the bowl) and say "same bold navy outline".
