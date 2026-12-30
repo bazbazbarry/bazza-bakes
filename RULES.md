@@ -71,7 +71,8 @@ Base prop changes: 30 Dec, the navy hardback's white label made much bigger on a
 4. Redraw poses (one change to an approved still): only the changed region is judged. The final image is the approved still with that region copied in from the take (tools/redraw_composite.py), so drift anywhere else, such as his face, never costs a take. Learned on #18 take 3.
 5. Before rewording a beat that failed, check the physics: could a real person do it from where things are drawn? For a look, draw his sight line in the layout from his eyes to what he looks at; nothing he holds may cross it. Learned on #22 take 11 (the book blocked his view of the jar, so Gemini lowered the book).
 6. Redraws move small features with words (eyes, a head tip), never the body. To move his body (a lean, a hinge), make the move by hand on the approved still as a rough paste-up (library/pasteups/, card option pasteup=True) and have Gemini redraw it clean. Learned on #22 take 14: 'hinge forward from the hips' left him upright and shrank the book.
-7. A lesson that applies beyond one pose also goes into LESSONS.md, and if it can be checked automatically, into the builder's lint or fit check.
+7. When a pose needs a body change (a lean, a new stance), draw a new true-scale grey wireframe of the pose (head at 0.34 of the frame, props at true size, both arms placed, the sight line checked and shown to Baz only) and run a fresh build from it. Never stack edits on the old take: #22 takes 12 to 16 (redraws and warped paste-ups) never made a lean; the wireframe build (take 17) was approved first time.
+8. A lesson that applies beyond one pose also goes into LESSONS.md, and if it can be checked automatically, into the builder's lint or fit check.
 
 ## 1b. Props come from the final prop sheets, every time
 One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its own prop, kept identical across scenes, never redrawn or invented.

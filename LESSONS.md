@@ -43,3 +43,6 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 
 ### #22 take 15
 - Gemini copies a paste-up faithfully, so the paste-up must be right. Rotating a flat figure in the picture makes a sideways bend, never a forward lean. A forward lean seen from the front: head lower, a little bigger, tipped towards the target; body stays upright. Show Baz a paste-up before spending a take on it.
+
+### #22 take 17 (approved)
+- After five edit takes failed to make a lean, one fresh build from a true-scale grey wireframe of the new pose landed it. A body change gets a new wireframe and a fresh build, never edits of the old take. Paste-ups only for small, flat changes.

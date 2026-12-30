@@ -208,3 +208,15 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.01 0.00 0.15 0.50 0.17 0.00
         0.02 0.01 0.05 0.14 0.01 0.01
 - Verdict and lesson (take 16): fail, skewed. Gemini copied paste-up F faithfully, including the shear I used to fake the waist hinge. Why #22 stopped converging after take 13: (1) every take since 11 edits one upright, front-on drawing; words can only move small features, and warping a flat drawing can only skew it, while a forward lean is a 3D change (head drops and comes forward, torso shortens). (2) Each correction stacked on the last take, inheriting its flaws. (3) The frame is tight: with his head lowered, a head-height book held below his chin no longer fits above the counter, so Gemini shrinks or skews the book or keeps him upright. Fix: back to a fresh build from a true-scale wireframe layout of the pose (grey shapes, no line art to copy), with the lean drawn as form, the book dipping behind the counter edge, the raised forearm behind the book's top corner, and a sight line from his eyes to the jar checked clear of the book (shown to Baz only).
+
+## #22 take 17 (2026-12-30)
+    counter_top 0.857  top_of_him 0.221  line_on_bare_counter_edge 38
+    vs previous take: 0.196 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.54 0.11 0.00
+        0.00 0.00 0.20 0.74 0.54 0.00
+        0.10 0.05 0.20 0.62 0.54 0.06
+        0.09 0.04 0.17 0.47 0.23 0.00
+
+## #22 take 17f (2026-12-30)
+    counter_top 0.858  top_of_him 0.221  line_on_bare_counter_edge 13
+- Verdict (take 17): APPROVED by Baz 21:12, as is. The fresh build from the lean wireframe worked first time: real forward lean, head lowered towards the jar, big book turned counter clockwise with its label in perspective, scale true (head 0.33 of the frame, jar about 14 cm). Post (tools/finish_22_titles.py): far lens filled white, MOTHER ISSUES set on the label and MOTHER on the jar tape in Fraunces Bold as drawn, mapped to each surface's slant; counter line stripped. Lesson: when edits of a take stop converging, go back to a fresh build from a true-scale wireframe of the new pose rather than editing further.
