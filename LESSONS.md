@@ -40,3 +40,6 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 
 ### #22 take 11
 - Words lever exhausted for gaze (takes 9, 10, 11 didn't move it). Before rewording a failed beat, check the physics: can he actually see the thing from where his eyes are? Here the book blocked the jar. Rule: draw a sight line in the layout from his eyes to what he looks at; nothing he holds may cross it.
+
+### #22 take 15
+- Gemini copies a paste-up faithfully, so the paste-up must be right. Rotating a flat figure in the picture makes a sideways bend, never a forward lean. A forward lean seen from the front: head lower, a little bigger, tipped towards the target; body stays upright. Show Baz a paste-up before spending a take on it.
