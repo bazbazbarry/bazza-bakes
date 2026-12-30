@@ -180,3 +180,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.01 0.01 0.03 0.02 0.02 0.00
         0.03 0.02 0.07 0.01 0.01 0.01
 - Verdict and lesson: redraw held (1.6% of the frame changed, now at full size, so take 12 becomes the base). Pupils moved sideways but stayed level, so he reads as looking across at the bowl, not down at the jar (Baz). Far lens still green. Eyes alone can't aim that steeply (the jar is about 57 degrees below his eye line): switch lever to the head, which tips forward and down towards the jar (take 13).
+
+## #22 take 13 (2026-12-30)
+    counter_top 0.856  top_of_him 0.052  line_on_bare_counter_edge 47
+    vs previous take: 0.026 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.19 0.04 0.00
+        0.00 0.00 0.00 0.13 0.10 0.00
+        0.01 0.00 0.02 0.01 0.05 0.00
+        0.02 0.01 0.03 0.01 0.01 0.00
+- Verdict and lesson (take 13): the head-tip lever moved it part way (2.6% changed, head only): glasses lower, eyes over them, looking down-left, far lens now white. Still not clearly on the jar. Baz: hinge forward at the hips to exaggerate. Lever moved part way, so strengthen the same lever once, boldly (only bold changes register): his upper body hinges forward and down towards the jar, head about half a head lower. Take 13 becomes the base.
