@@ -12,6 +12,9 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 - Gemini copies size from whichever image it is told to copy. A prompt that says "copy the layout's size" and "match the approved scene's size" gives the smaller figure. On #21 he came out small and upright.
 - **Rule:** size comes from the approved still only. The layout gives positions only, and the prompt says its figure is drawn smaller.
 
+## Results log
+- 30 Dec, #21 take 3 (first built with the builder): approved. His head was at 0.31 of the frame height, so telling Gemini that size comes from the still worked better than copying the layout (0.30 before). The beaming wording held. The spout still pointed across rather than down, so a pointing direction for a held prop needs a stronger anchor next time.
+
 ## Props
 - Gemini thins the line weight on props drawn on their own. Attach a prop with the right weight (the bowl) and say "same bold navy outline".
 - Name every colour that matters (TempPro body solid navy, eye mask band navy). Otherwise it draws them white.
