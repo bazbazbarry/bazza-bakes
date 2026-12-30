@@ -1,7 +1,8 @@
 CARD = dict(
  title='Playing chess against himself while the dough rests, stumped by his own move',
  layout='24 Chess against himself',
- scale='Cool enough to cut',
+ scale=None,   # 30 Dec: no size still (the 'Cool enough to cut' still leaks its palm-up hold); layout at true scale
+ true_scale=True,
  hair='everyday',
  props=['chess', 'chess_position', 'bowl'],
  scene=("He stands behind the counter on the left of the frame, turned to face our right, leaning in over {chess}, which lies on "
