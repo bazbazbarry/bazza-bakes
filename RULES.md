@@ -7,7 +7,7 @@ It sits above anything remembered or summarised from an earlier chat.
 1. **Agreed layouts are final.** If a pose has a file in `layouts/`, that layout IS the composition.
    - Never redraw, re-composite, re-scale or "tidy" it.
    - Never swap in a different base body.
-   - Take the scene's position, scale and props from it as drawn: the jar fills the fridge (#03), the double pillow (#25), the chess angle, game and side pieces (#24).
+   - Take the scene's positions and props from it as drawn (his SIZE comes from the approved still, see 1c): the jar fills the fridge (#03), the double pillow (#25), the chess angle, game and side pieces (#24).
    - When writing the Gemini prompt, describe what the layout shows. Do not reinterpret it.
 2. **No layout? Ask first.** If a pose has no agreed layout, tell Baz before making one. Never assume one is missing: list `layouts/` first.
 3. **Approved art only.** Pull from `library/` (see SOURCES.md). Never from rejected takes, old prompts or archive folders.
@@ -17,6 +17,26 @@ It sits above anything remembered or summarised from an earlier chat.
    - Don't push anything live.
    - Update the pose tracker after each confirmed image.
 6. **Don't undo agreed work.** Anything Baz has approved or agreed (an image, a layout, a prop, a scale) stays as it is unless he asks for a change.
+
+## 1a. Prompts are built, never hand-written (30 Dec)
+- Every prompt comes from `python3 tools/build_prompt.py <pose>`, which joins:
+  - `prompts/MASTER.txt`
+  - the pose card in `cards/`
+  - the prop registry in `tools/props_registry.py`
+  - the tested face wording in the builder
+- It numbers the attachments itself and lints the result. It refuses to build if it finds:
+  - a contradiction, such as motion strokes, or copying his size from the layout
+  - an arm left undescribed
+  - the watch off his left wrist
+  - an attachment that is never referred to, or a wrong image number
+  - an em dash
+  - too many words
+- To change a prompt, change its card, the master block, the registry or the face library, then rebuild. Never patch prompt.txt.
+- After every take, add what Gemini did right or wrong to `LESSONS.md`. Tested wording moves into the builder.
+
+## 1c. Size (30 Dec)
+- The agreed layouts draw him at about 0.27 of frame height. The approved stills draw him at 0.33 to 0.39.
+- Size comes from the approved still and the real-size sheet. The layout gives positions, facing and lean only.
 
 ## 1b. Props come from the final prop sheets, every time
 One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its own prop, kept identical across scenes, never redrawn or invented.

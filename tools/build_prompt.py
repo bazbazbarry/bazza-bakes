@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Build a Gemini prompt and its numbered attachments for one pose, then lint it.
+
+    python3 tools/build_prompt.py 21        # reads cards/21.py, writes build/21/
+
+Never hand-write or hand-edit a pose prompt. Change the card, the master block,
+the prop registry or the expression library, then rebuild. The build fails
+loudly if the prompt contradicts itself or the rules.
+"""
+import sys, os, re, importlib.util, shutil
+from PIL import Image
+import numpy as np
+from scipy import ndimage as ndi
+
+KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(KIT, 'tools'))
+from props_registry import REG
+
+ORD = ['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth']
+HAIR = {'everyday':'4 Everyday hair.png','bed':'4 Bed hair.png','wild':'4 Wild hair.png','frazzled':'4 Frazzled hair.png'}
+SCALE = {k: f'{k}.jpeg' for k in ['Is it done','Out to cool','Cool enough to cut','First bite']}
+
+# Tested wording first (see LESSONS.md). {target} = what his eyes are on.
+FACE = {
+ 'beaming': ("beaming, really pleased with himself: a big, warm grin with his cheeks pushed up, his eyes squeezed into happy, "
+             "smiling crescents that look at {target}, with short crow's feet at their outer corners. His eyebrows are relaxed and "
+             "lifted a little at their outer ends; they never rise or pinch together in the middle, and there are no worry lines on "
+             "his forehead. Never sad, worried, wistful, wide-eyed, surprised or confused, and never looking at us"),
+ 'absorbed': ("absorbed and earnest, quietly delighted: a small closed-lip smile with the corners lifted, his eyes narrowed and "
+              "intent on {target}, his eyebrows relaxed and level, never raised or pinched in the middle, no worry lines. Never sad, "
+              "bored, wide-eyed or looking at us"),
+ 'proud': ("puffed-up and proud: chin up, a big cheeky grin, cheeks pushed up, his eyes on {target} and narrowed with pleasure, "
+           "his eyebrows lifted at the outer ends, never pinched in the middle. Never strained, sad or looking at us"),
+ 'stumped': ("happily stumped: lips pursed to one side under the moustache in a puzzled half-smile, one eyebrow lifted higher than "
+             "the other, his eyes fixed on {target}. Amused, never worried, sad or cross, and never looking at us"),
+ 'blissful': ("blissful: his eyes gently closed as happy curved lines, a big open-mouthed smile as if singing along, his eyebrows "
+              "lifted and relaxed, never pinched in the middle. Never sad, pained or looking at us"),
+ 'tender': ("tender and pleased: a soft, warm smile with the corners lifted, his eyes on {target} and softened with affection, his "
+            "eyebrows relaxed, never raised or pinched in the middle. Never sad, worried or looking at us"),
+ 'asleep': ("contentedly asleep: his face relaxed under the eye mask, a small happy smile, cheeks soft. Never frowning or sad"),
+ 'nosy': ("cosy and nosy: a sly, pleased half-smile, his eyebrows lifted at the outer ends, his eyes peering at {target}. Never sad, "
+          "worried or looking at us"),
+}
+
+BANNED = [
+ (r'[\u2014\u2013]', 'em or en dash'),
+ (r'motion (stroke|line)s?(?!;)', 'motion strokes in a pose (the master block bans motion lines)'),
+ (r'(copy|match)[^.]{0,40}(its|the layout\'?s?) size', 'copying his size from the layout'),
+ (r'same size and place', '"same size and place" (size comes from the approved still)'),
+]
+
+def items(sheet):
+    a = np.asarray(Image.open(os.path.join(KIT, 'library/props', sheet + '.jpg')).convert('RGB')).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    green = (g - np.maximum(r, b)) > 40
+    mag = (r > 110) & (b > 110) & (g < 205) & ((r - g) > 25)
+    m = ndi.binary_opening(~green & ~mag, iterations=2)
+    lab, k = ndi.label(ndi.binary_dilation(m, iterations=25))
+    sz = ndi.sum(m, lab, range(1, k + 1))
+    bx = [s for s, z in zip(ndi.find_objects(lab), sz) if z > 1500]
+    bx = sorted(bx, key=lambda s: (round(s[0].stop / 300), s[1].start))
+    return [(s[1].start, s[0].start, s[1].stop, s[0].stop) for s in bx]
+
+def prop_image(key):
+    p = REG[key]
+    if 'file' in p:
+        im = Image.open(os.path.join(KIT, 'library/props', p['file'])).convert('RGBA')
+        bg = Image.new('RGBA', im.size, (0, 255, 0, 255)); bg.alpha_composite(im); return bg.convert('RGB')
+    sheet = Image.open(os.path.join(KIT, 'library/props', p['sheet'] + '.jpg')).convert('RGB')
+    bx = items(p['sheet']); crops = []
+    for i in p['items']:
+        x0, y0, x1, y1 = bx[i]; crops.append(sheet.crop((max(0, x0 - 20), max(0, y0 - 20), x1 + 20, y1 + 20)))
+    W = sum(c.width for c in crops) + 40 * (len(crops) - 1); H = max(c.height for c in crops)
+    out = Image.new('RGB', (W, H), (0, 255, 0)); x = 0
+    for c in crops: out.paste(c, (x, H - c.height)); x += c.width + 40
+    return out
+
+def save(im, path, mx=1600):
+    im = im.convert('RGB'); im.thumbnail((mx, mx)); im.save(path, quality=88)
+
+def build(pose):
+    spec = importlib.util.spec_from_file_location('card', os.path.join(KIT, 'cards', f'{pose}.py'))
+    card = importlib.util.module_from_spec(spec); spec.loader.exec_module(card); C = card.CARD
+    errs = []
+    for f in ['title', 'layout', 'scale', 'hair', 'props', 'scene', 'right_arm', 'left_arm', 'face', 'eyes_on']:
+        if f not in C: errs.append(f'card is missing {f}')
+    if errs: sys.exit('\n'.join(errs))
+    out = os.path.join(KIT, 'build', str(pose)); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
+    att = [('Character head', Image.open(os.path.join(KIT, 'library/character/1 Character head front.png'))),
+           ('Model sheet', Image.open(os.path.join(KIT, 'library/character/2 Model sheet clean.jpg'))),
+           ('Layout', Image.open(os.path.join(KIT, 'layouts', C['layout'] + '.png'))),
+           (f"{C['hair'].capitalize()} hair", Image.open(os.path.join(KIT, 'library/character', HAIR[C['hair']]))),
+           ('His size', Image.open(os.path.join(KIT, 'library/approved-scenes/normalised', SCALE[C['scale']])))]
+    slot = {}
+    for k in C['props']:
+        if k not in REG: errs.append(f'prop {k} is not in the registry'); continue
+        slot[k] = len(att); att.append((k.replace('_', ' ').capitalize(), prop_image(k)))
+    if errs: sys.exit('\n'.join(errs))
+    master = open(os.path.join(KIT, 'prompts/MASTER.txt')).read().strip()
+    master = master.format(HEAD=ORD[0], SHEET=ORD[1], LAYOUT=ORD[2], HAIR=ORD[3], SCALE=ORD[4])
+
+    def propref(m):
+        k = m.group(1)
+        if k not in slot: errs.append(f'{{{k}}} used in the card but not in its props list'); return k
+        p = REG[k]; return f"{p['words']} (the {ORD[slot[k]]} attached image; {p['cm']})"
+    body = []
+    for f in ['scene', 'right_arm', 'left_arm', 'extra']:
+        if C.get(f): body.append(re.sub(r'\{(\w+)\}', propref, C[f]))
+    face = FACE[C['face']].format(target=C['eyes_on'])
+    body.append('His face: ' + face + '.')
+    body.append(f"Hair: his {C['hair']} hair, as in the {ORD[3]} attached image. Everything rests flat and grounded on the counter, "
+                "with only the props named here on it. Charming and in proportion, never flamboyant.")
+    prompt = master + '\n\n' + f"Pose: {C['title']}.\n\n" + '\n\n'.join(body) + '\n'
+
+    # ---- lint ----
+    pose_text = '\n'.join(body)
+    for pat, why in BANNED:
+        if re.search(pat, pose_text, re.I) or (why.startswith('em') and re.search(pat, prompt)): errs.append(f'banned: {why}')
+    if not re.search(r'\bright (arm|hand)\b', C['right_arm'], re.I): errs.append('right_arm must say what his right arm/hand does')
+    if not re.search(r'\bleft (arm|hand)\b', C['left_arm'], re.I): errs.append('left_arm must say what his left arm/hand does')
+    if 'watch' in C['right_arm'].lower() and 'no watch' not in C['right_arm'].lower(): errs.append('watch is on the right arm')
+    if 'watch' not in C['left_arm'].lower(): errs.append('left_arm must mention the watch on that wrist')
+    used = set(re.findall(r'the (\w+) attached image', prompt))
+    for i, (name, _) in enumerate(att):
+        if ORD[i] not in used: errs.append(f'attachment {i+1} ({name}) is never referred to')
+    for o in used:
+        if o not in ORD[:len(att)]: errs.append(f'prompt refers to the {o} attached image but only {len(att)} are attached')
+    n = len(prompt.split())
+    if n > 1700: errs.append(f'prompt too long: {n} words')
+    if errs: sys.exit('BUILD FAILED\n- ' + '\n- '.join(errs))
+
+    names = []
+    for i, (name, im) in enumerate(att):
+        fn = f'{i+1} {name}.jpg'; save(im, os.path.join(out, fn)); names.append(fn)
+    open(os.path.join(out, 'prompt.txt'), 'w').write(prompt)
+    open(os.path.join(out, 'attach.txt'), 'w').write('\n'.join(names) + '\n')
+    print(f"OK  #{pose} {C['title']}: {len(att)} attachments, {n} words\n" + '\n'.join('  ' + x for x in names))
+
+if __name__ == '__main__':
+    build(sys.argv[1])

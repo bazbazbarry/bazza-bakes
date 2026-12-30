@@ -1,0 +1,22 @@
+# What Gemini does with our prompts (keep adding to this)
+
+build_prompt.py uses this list. Each lesson has the wording that works.
+
+## Faces
+- **Fails:** pupil positions ("pupil low in the bottom-left corner"). It was ignored three times on #21 and he looked startled or sad.
+- **Works:** "eyes squeezed into happy, smiling crescents that look down at ...", plus "eyebrows relaxed, lifted at the outer ends, never raised or pinched in the middle, no worry lines". This gave a real beam on #21 (30 Dec).
+- Always say what the brows are NOT doing. Inner-raised brows read as sad.
+
+## Size
+- The agreed layouts draw him at about 0.27 to 0.28 of frame height. The approved stills draw him at 0.33 to 0.39.
+- Gemini copies size from whichever image it is told to copy. A prompt that says "copy the layout's size" and "match the approved scene's size" gives the smaller figure. On #21 he came out small and upright.
+- **Rule:** size comes from the approved still only. The layout gives positions only, and the prompt says its figure is drawn smaller.
+
+## Props
+- Gemini thins the line weight on props drawn on their own. Attach a prop with the right weight (the bowl) and say "same bold navy outline".
+- Name every colour that matters (TempPro body solid navy, eye mask band navy). Otherwise it draws them white.
+- A folded J-cloth comes out like a towel unless the prompt says "thin, never thick like a towel".
+
+## Contradictions that have slipped in
+- "Two soft motion strokes" in a pose, against "no motion lines" in the master block.
+- Image numbers drifting when the attachment list changes. Never type an ordinal by hand: the builder fills them in.
