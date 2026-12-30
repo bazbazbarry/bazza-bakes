@@ -9,7 +9,7 @@ nong=~((a[:,:,1]>180)&(a[:,:,0]<140)&(a[:,:,2]<140))
 fig=np.zeros((H,W),bool); fig[:CT-8,1150:2200]=nong[:CT-8,1150:2200]
 F=np.asarray(Image.fromarray((fig*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5)))>128
 src=base.copy(); d=ImageDraw.Draw(src)
-for (cx,cy,bx,by) in [(1492,385,1489,396),(1603,375,1605,389)]:
+for (cx,cy,bx,by) in [(1492,385,1478,394),(1603,375,1590,386)]:
     d.ellipse((cx-15,cy-15,cx+15,cy+9),fill=(255,255,255)); d.ellipse((bx-12,by-13,bx+12,by+5),fill=tuple(int(v) for v in navy))
 S=np.asarray(src).astype(float)
 # 1) head tip (head + glasses hand) about the neck, before the warp
@@ -22,7 +22,7 @@ _m=Image.new('L',(W,H),0); _D.Draw(_m).polygon(BOOKPOLY,fill=255); BOOK=np.asarr
 hm=np.zeros((H,W),bool); hm[:600,1300:1760]=True; hm[:600,1760:1910]=True; hm&=F&~BOOK
 R=rot_layer(S,hm,head_ang,(1600,560)); al=R[...,3:]/255
 S2=S.copy(); F2=F.copy()
-S2[hm & ~(al[...,0]>0.5)]=S[hm & ~(al[...,0]>0.5)]   # keep original under any gap
+S2[hm]=[0,255,0]; F2=F2&~hm   # no unrotated head left behind (Baz: duplicated head and hairline)
 S2=S2*(1-al)+R[...,:3]*al; F2=F2|(al[...,0]>0.5); HM2=(al[...,0]>0.5)
 # 2) waist hinge seen from the front: torso foreshortens, upper body comes down, a touch bigger and towards the jar
 WY,WX=900,1700
