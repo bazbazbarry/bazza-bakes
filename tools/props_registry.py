@@ -41,6 +41,10 @@ REG = {
  'scraper': dict(sheet='Final props 8 Dough and scraper', items=[2,3], cm='15 cm tall and 11 cm wide', words='his own flexible silicone dough scraper: a thin, soft sheet with one long straight edge, one short straight edge and a big smooth curve round the other sides, edges tapering thinner, and one round hole near the bottom'),
  # #23 (30 Dec): his own Yamaha P45 keys, built into the counter for the piano break; photo crop of his model's keys
  'p45_keys': dict(file='Yamaha P45 keys (his).png', cm='white keys 2.3 cm wide and 15 cm long', words='the keys of his own Yamaha P45 digital piano, plain white keys and black keys, copied from the photo but drawn in navy and white, with no buttons, lettering or logo'),
+ # Final props 9 (30 Dec): his own Olympus mju-ii and a plain 35mm film canister, for #23 the rise portrait
+ 'mju_ii': dict(sheet='Final props 9 Camera and film', items=[0,1], cm='11 cm wide and 6 cm tall', words='his own small, rounded compact film camera with its sliding cover pulled back to show the round lens and the small flash window'),
+ 'film_canister': dict(sheet='Final props 9 Camera and film', items=[2,3], cm='5 cm tall and 3 cm across', words='a plain 35mm film canister, open, with its snap-on lid lying beside it'),
+ 'sweep_paper': dict(sheet='Final props 5 Rest moments', items=[0], cm='an A3 sheet, 30 cm wide and 42 cm long', words='a plain white sheet of paper, the same paper as in its image but larger, with no writing on it'),
  'kilner': dict(file='Master Kilner jar.png', cm='14 cm tall', words='the master Kilner jar of starter', keep='the raised KILNER lettering on the jar'),
  # #22 only: the master jar with a blank strip of masking tape, where Claude writes MOTHER in post (agreed with Baz 30 Dec)
  'kilner_tape': dict(file='Master Kilner jar with tape.png', cm='14 cm tall', words='the master Kilner jar of starter with a wide strip of plain white masking tape stuck across the middle of the jar on a slight diagonal, over the lower part of the KILNER lettering, exactly as drawn', keep='the raised KILNER lettering on the jar'),

@@ -47,6 +47,10 @@ FACE = {
  # Fresh build from the lean wireframe (#22 take 17)
  # #23 take 2 (Baz OK): smug gym regular admiring his curl
  # #23 piano break: serenading the bowl
+ # #23 rise portrait: a deadly serious photographer
+ 'photographer': ("completely serious about his shoot: his near eye pressed to the back of the camera, his other eye squeezed tight shut "
+                  "with that eyebrow pulled down over it, the near eyebrow lifted, and the tip of his tongue poking out under his moustache "
+                  "in concentration, his head turned towards {target}. Focused and pleased with himself, never cross, sad or looking at us"),
  'serenade': ("tender and theatrical, a concert pianist serenading his audience of one: his head tilted towards {target}, his eyes "
               "on it, both eyebrows lifted high and soft, a gentle, adoring smile under his moustache. Lost in the music, never "
               "sad, sleepy, eyes closed or looking at us"),
