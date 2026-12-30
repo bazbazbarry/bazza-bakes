@@ -42,6 +42,7 @@ It sits above anything remembered or summarised from an earlier chat.
 
 - 30 Dec, Baz OK'd: props in the agreed layouts rescaled to true size against a 0.34 head (LAYOUT-SCALE-AUDIT.md): #03 fridge and jar x1.65, #23 flour bag x0.75, #26 lame x1.62, #27 spoon replaced by the real 30 cm spoon and mirror ball x1.52, #31 dough round x1.24. The #31 newspaper stays as drawn (rescaling it would cover his head); its size goes in words. Positions and everything else are unchanged; originals in git.
 
+- A prop he owns is drawn from his own item: before building any prop sheet, look in library/reference-photos and the chat for the photo or link he shared of it, and attach it. Never draw a generic version or copy one from an old pose. Learned on Final props 8 (30 Dec): the scraper came from the old shaping pose, not his Lazymi silicone scraper.
 - New prop sheets are built too (tools/build_propsheet.py, cards/props_*.py), never hand-written. Next: Final props 8, the pre-shaped dough round (20 cm across, 8 cm tall) and the D-shaped bench scraper, from the approved scraper pose (Baz OK 30 Dec).
 - Size reference: a pose whose hair no approved still shares (#25 bed hair) uses no size still; its layout is drawn at true scale and carries his size (scale=None, true_scale=True).
 
