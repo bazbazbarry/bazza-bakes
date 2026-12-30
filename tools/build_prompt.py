@@ -114,13 +114,11 @@ def build(pose):
         master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[4])
 
     if C.get('seated'):
+        # Bar stool at a kitchen island (Baz, 30 Dec): sitting about as high as standing, never low.
         a0 = "He is behind the counter, seen from the waist up"
         assert a0 in master, 'master wording for the waist-up view changed'
-        master = master.replace(a0, "He sits on a stool behind the counter, low in the frame, seen from the chest up: the top of his hair is "
-                                    "about a third of the way down from the top of the frame, with a wide band of clear green above his head, "
-                                    "and his shoulders are only a little above the counter top")
-        master = master.replace("leaning in close over the counter, never slim, small, far back or upright",
-                                "sitting low and settled behind the counter, never slim, small or far back, and never standing")
+        master = master.replace(a0, "He sits on a tall bar stool behind the counter, as at a kitchen island, so he is about as high in "
+                                    "the frame as when standing, never low; seen from the waist up")
     def propref(m):
         k = m.group(1)
         if k not in slot: errs.append(f'{{{k}}} used in the card but not in its props list'); return k

@@ -28,7 +28,7 @@ REG = {
  'pillows': dict(sheet='Final props 4 Rest moments', items=[0,1], cm='75 cm wide', words='the white waffle pillows'),
  'throw': dict(sheet='Final props 4 Rest moments', items=[2], cm='40 cm wide folded', words='the folded waffle throw'),
  'a3_pad': dict(sheet='Final props 4 Rest moments', items=[3], cm='42 cm tall', words='the A3 dot-grid pad and pencil'),
- 'book': dict(sheet='Final props 4 Rest moments', items=[4,5], cm='24 cm tall', words='the hardback book with a solid navy cover and a white label'),
+ 'book': dict(sheet='Final props 4 Rest moments', items=[4,5], cm='24 cm tall', words='the hardback book with a solid navy cover and a big white label'),
  'paper': dict(sheet='Final props 5 Rest moments', items=[0], cm='A4 sheet', words='a sheet of paper and a screwed-up paper ball'),
  'phone': dict(sheet='Final props 5 Rest moments', items=[1], cm='15 cm long', words='his phone and AirPods case'),
  'plant': dict(sheet='Final props 5 Rest moments', items=[2], cm='30 cm tall', words='the plant in its pot'),
