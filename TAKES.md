@@ -86,3 +86,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 ## #22 take 1 (2026-12-30)
     counter_top 0.856  top_of_him 0.146  line_on_bare_counter_edge 2
 - Verdict and lesson: fail. Passed: layout positions, navy book with blank label, watch on left wrist, size (head about 0.37), bowl and cap match approved #21. Failed: (1) wild hair copied from the size still (First bite) instead of everyday: the size still leaks hair, so the builder now requires the size still's hair to match the pose's; (2) 'eyes narrowed' gave sleepy half-lids and a smug, bored look: absorbed wording rewritten with open bright eyes; (3) 'hand rests at his chin' became a cheek prop with elbow on the counter, which reads bored: arm now says chin-stroke, elbow tucked in, never propping his head; (4) far lens sticks out past his face with green showing, despite the fill rule: lever switched to geometry, the far lens stays inside the outline of his face.
+
+## #22 take 2 (2026-12-30)
+    counter_top 0.856  top_of_him 0.050  line_on_bare_counter_edge 2
+    vs previous take: 0.329 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.19 0.05 0.54 0.11 0.00
+        0.00 0.71 0.43 0.77 0.49 0.00
+        0.10 0.63 0.54 0.90 0.69 0.14
+        0.09 0.29 0.41 0.30 0.40 0.12
+- Verdict and lesson: near pass, a big step up from take 1. Fixed in one take: everyday hair (size-still lint worked), open bright eyes (new absorbed wording worked), chin-stroke (no propping), far lens filled, and the flip made the front cover and label wide and square on. Left: Gemini swapped the arms (book in his right hand, watch hand stroking his chin), which reads naturally and keeps the watch on show, so adopted rather than fought; eyebrows a touch high; and the staging twins #21 (him standing right, bowl left). Next take: seated a little right of centre, arms as Gemini drew them.

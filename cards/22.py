@@ -15,12 +15,13 @@ CARD = dict(
         "the sixth attached image, about as tall as his head. "
         "On the left of the frame, well away from him, {bowl} stands upright and level on the counter, its base flat on the counter "
         "and its cap on."),
- right_arm=("His right arm (the far arm, no watch) is bent with the elbow tucked in against his side, and his right hand is raised "
-            "to his chin in a thinker's chin-stroke: his thumb under his chin and his index finger curled across it just below his "
-            "lower lip. His elbow never rests on the counter and his hand never props up his cheek or head."),
- left_arm=("His left arm (the near arm, with the watch on its wrist) comes forward and up on our left, and his left hand holds the "
-           "open book upright in front of his face, a little to our left of it, at the height of his eyes: his palm and fingers under "
-           "the spine at the bottom of the book, the watch showing just below it."),
+ right_arm=("His right arm (no watch) comes forward on our left, and his right hand holds the open book upright in front of his "
+            "face, a little to our left of it, at the height of his eyes: his fingers spread under and behind the bottom of the back "
+            "cover, his thumb over the edge of the pages."),
+ left_arm=("His left arm (with the watch on its wrist) is bent with the elbow tucked in against his side, and his left hand is raised "
+           "to his chin in a thinker's chin-stroke: his thumb under his chin and his index finger curled across it just below his "
+           "lower lip, the watch face showing on his wrist. His elbow never rests on the counter and his hand never props up his "
+           "cheek or head."),
  face='absorbed',
  eyes_on='the open pages of the book',
 )

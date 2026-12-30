@@ -21,6 +21,7 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 - 30 Dec, #18 take 3: base-prop fix worked first time (board 0.041 -> 0.002 over the counter). Side effects: a fresh-chat redraw drifts the face (wink lost), and a flattened hole can disappear under another prop. So redraws are now composited onto the approved still, and the board's words say nothing covers its hole.
 - 30 Dec, #18 take 4: "handle near the front right corner, blade angled back to the left" came out reversed. Gemini reads front and back loosely; describe placement in frame terms (left, right, higher or lower in the picture), which the counter view makes unambiguous.
 - 30 Dec, #22 take 1: the size still leaks its hair (First bite's wild hair came through), so the builder now refuses a size still whose hair differs from the pose's. "Eyes narrowed" reads as sleepy and smug: ask for open, bright eyes with upper lids never drooping. "Hand rests at his chin" became a bored cheek-prop with the elbow on the counter: describe the chin-stroke and forbid propping. The far lens stuck out past his face despite the fill rule, so the master now keeps the far lens inside the face outline.
+- 30 Dec, #22 take 2: when Gemini picks a different but natural arrangement that breaks no rule (it swapped which hand held the book, keeping the watch on his left wrist), adopt it in the card rather than spend takes fighting it.
 
 ## Props
 - Gemini thins the line weight on props drawn on their own. Attach a prop with the right weight (the bowl) and say "same bold navy outline".
