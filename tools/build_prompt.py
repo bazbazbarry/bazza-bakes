@@ -30,7 +30,7 @@ FACE = {
              "his forehead. Never sad, worried, wistful, wide-eyed, surprised or confused, and never looking at us"),
  'absorbed': ("absorbed and keen, quietly delighted by what he is reading: a small, eager closed-lip smile with the corners "
               "lifted, his eyes open, round and bright behind the glasses with the dot pupils on {target}, his upper eyelids never "
-              "drooping or half-closed, his eyebrows lifted a little with interest, never pinched in the middle, no worry lines. "
+              "drooping or half-closed, his eyebrows relaxed and lifted a little at their outer ends, never raised or pinched in the middle, no worry lines. "
               "Never sleepy, smug, bored, sad or looking at us"),
  'proud': ("puffed-up and proud: chin up, a big cheeky grin, cheeks pushed up, his eyes on {target} and narrowed with pleasure, "
            "his eyebrows lifted at the outer ends, never pinched in the middle. Never strained, sad or looking at us"),
