@@ -36,6 +36,8 @@ It sits above anything remembered or summarised from an earlier chat.
 
 - Placement words: say where things go in frame terms (left, right, higher, lower in the picture), never only front and back (#18 take 4).
 
+- Every take: send Baz the full numbered set of attachments, 1 to the last, in order, even when only one has changed. Never send just the changed ones.
+
 ## 1c. Size (30 Dec)
 - The agreed layouts draw him at about 0.27 of frame height. The approved stills draw him at 0.33 to 0.39.
 - Size comes from the approved still and the real-size sheet. The layout gives positions, facing and lean only.
