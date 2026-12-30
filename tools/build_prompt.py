@@ -95,6 +95,8 @@ FACE = {
 }
 
 BANNED = [
+ (r'\btongue\b', 'tongue out: rejected by Baz twice (19:03 and 22:47 on 30 Dec); SOURCES 5 says no gags unless asked'),
+
  (r'[\u2014\u2013]', 'em or en dash'),
  (r'motion (stroke|line)s?(?!;)', 'motion strokes in a pose (the master block bans motion lines)'),
  (r'(copy|match)[^.]{0,40}(its|the layout\'?s?) size', 'copying his size from the layout'),
