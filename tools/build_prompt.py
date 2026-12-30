@@ -44,6 +44,11 @@ FACE = {
  'sceptical': ("a curious, sceptical 'hmm, is that what you're up to?': his lips pushed to one side under the moustache in a "
               "wry half-smile, one eyebrow lifted a little higher than the other, his chin tucked down a touch, his eyes open and "
               "bright with the dot pupils on {target}. Curious and amused, never worried, sad, cross or looking at us"),
+ # Redraw: head tips down to look at something low on the counter (#22 take 13: eyes alone read as looking level, at the bowl)
+ 'head_down_to': ("the same brows, glasses, moustache and mouth as in the approved drawing, but his head leans forward and tips down, "
+                  "chin dropping towards his chest and turned a little to our left, so his face points down at {target}; his glasses sit "
+                  "low on his nose and both pupils are pushed into the lower corners of his eyes on our left, looking down over the top "
+                  "of his glasses at it. It must be obvious he is looking down at the jar on the counter, not at the book and not across at the bowl"),
  # Redraw of one feature: everything as the still except where his eyes look (#22 take 12, 30 Dec)
  'eyes_only': ("exactly as in the approved drawing, with the same brows, glasses, moustache, mouth and head angle, except his eyes: "
                "both pupils moved hard into the lower corners of his eyes nearest {target}, so it is obvious he is looking sideways and down "
