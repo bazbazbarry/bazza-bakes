@@ -113,3 +113,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.08 0.27 0.34 0.23 0.13 0.00
         0.04 0.12 0.22 0.20 0.02 0.01
 - Verdict and lesson: partial: bar stool height right (not low), front cover square on with the bigger label, face and watch right. Knee pose wrong: drawn as a low bulge at counter height like sitting on the floor. Baz's references: foot up on the stool seat, knee pulled up to chest height, forearm draped over the knee, hand to chin. Next: layout knee raised to chest height with the shin standing up behind the counter edge, forearm across the knee top; book moved left clear of the knee; studious 'profound' face.
+
+## #22 take 5 (2026-12-30)
+    counter_top 0.856  top_of_him 0.050  line_on_bare_counter_edge 3
+    vs previous take: 0.090 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.02 0.00 0.00
+        0.00 0.05 0.58 0.17 0.03 0.00
+        0.04 0.11 0.39 0.23 0.14 0.00
+        0.02 0.07 0.19 0.09 0.02 0.00
+- Verdict and lesson: fail. Knee came up but at mid height with thin, spindly legs; the arm isn't draped over the knee (hand to chin from the side); the studious wording gave a worried downturned mouth. Third take on a leg pose behind the counter without success. Lesson: the counter strip hides his legs, so any pose built on legs has to float a knee above the counter and Gemini can't make that read; avoid leg-led poses behind the counter, or show the legs properly. 'Studious' face wording fails: lips pressed reads as worried; keep 'absorbed'.

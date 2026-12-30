@@ -32,7 +32,7 @@ FACE = {
               "lifted, his eyes open, round and bright behind the glasses with the dot pupils on {target}, his upper eyelids never "
               "drooping or half-closed, his eyebrows relaxed and lifted a little at their outer ends, never raised or pinched in the middle, no worry lines. "
               "Never sleepy, smug, bored, sad or looking at us"),
- 'studious': ("very earnest and studious, keen to look clever, as if reading something deeply profound: his lips pressed together "
+ 'studious': ("UNTESTED-FAILED #22 t5, reads worried. very earnest and studious, keen to look clever, as if reading something deeply profound: his lips pressed together "
               "in a thoughtful line under the moustache, his eyes open and intent on {target} behind the glasses, his upper eyelids "
               "never drooping, his eyebrows relaxed and lifted a little at their outer ends, never raised or pinched in the middle, "
               "no worry lines. Never sleepy, sad, worried, smug or looking at us"),

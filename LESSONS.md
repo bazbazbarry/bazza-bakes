@@ -24,6 +24,7 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 - 30 Dec, #22 take 2: when Gemini picks a different but natural arrangement that breaks no rule (it swapped which hand held the book, keeping the watch on his left wrist), adopt it in the card rather than spend takes fighting it.
 - 30 Dec, #22 take 3: nudging him 6% left and 5% lower in the layout changed nothing. Small layout nudges don't register; variation between neighbouring poses needs a bold layout change.
 - 30 Dec, #22 take 4: "left knee raised, pokes a little above the counter" came out as a low bulge at counter height. A seated pose with a raised knee needs the knee drawn at chest height in the layout, with the shin standing up and the arm draped over it (Baz's stool references).
+- 30 Dec, #22 takes 4 and 5: two takes on a raised knee behind the counter both failed (a low lump, then thin legs at mid height). The counter strip hides his legs, so leg-led poses fight the system. Avoid them unless the scene shows his legs properly. "Lips pressed together in a thoughtful line" reads as worried; the tested "absorbed" wording stays.
 
 ## Props
 - Gemini thins the line weight on props drawn on their own. Attach a prop with the right weight (the bowl) and say "same bold navy outline".
