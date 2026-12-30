@@ -82,3 +82,7 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.00 0.00 0.03 0.03 0.09 0.02
         0.14 0.24 0.17 0.03 0.03 0.03
 - Verdict and lesson: hole FIXED (fully clear) and knife diagonal FIXED; board still in the strip. Diagonal came out reversed (handle back right, blade front left) and the handle runs just past the board's back edge. Lesson: front/back words get misread; give directions in frame terms (left, right, higher, lower in the picture). Composited onto the approved still.
+
+## #22 take 1 (2026-12-30)
+    counter_top 0.856  top_of_him 0.146  line_on_bare_counter_edge 2
+- Verdict and lesson: fail. Passed: layout positions, navy book with blank label, watch on left wrist, size (head about 0.37), bowl and cap match approved #21. Failed: (1) wild hair copied from the size still (First bite) instead of everyday: the size still leaks hair, so the builder now requires the size still's hair to match the pose's; (2) 'eyes narrowed' gave sleepy half-lids and a smug, bored look: absorbed wording rewritten with open bright eyes; (3) 'hand rests at his chin' became a cheek prop with elbow on the counter, which reads bored: arm now says chin-stroke, elbow tucked in, never propping his head; (4) far lens sticks out past his face with green showing, despite the fill rule: lever switched to geometry, the far lens stays inside the outline of his face.

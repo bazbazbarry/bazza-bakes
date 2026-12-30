@@ -19,6 +19,8 @@ from props_registry import REG
 ORD = ['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth']
 HAIR = {'everyday':'4 Everyday hair.png','bed':'4 Bed hair.png','wild':'4 Wild hair.png','frazzled':'4 Frazzled hair.png'}
 SCALE = {k: f'{k}.jpeg' for k in ['Is it done','Out to cool','Cool enough to cut','First bite']}
+# Hair in each size still. Gemini copies hair from it (#22 take 1), so it must match the pose's hair.
+SCALE_HAIR = {'Is it done':'everyday','Out to cool':'everyday','Cool enough to cut':'everyday','First bite':'wild'}
 
 # Tested wording first (see LESSONS.md). {target} = what his eyes are on.
 FACE = {
@@ -26,9 +28,10 @@ FACE = {
              "smiling crescents that look at {target}, with short crow's feet at their outer corners. His eyebrows are relaxed and "
              "lifted a little at their outer ends; they never rise or pinch together in the middle, and there are no worry lines on "
              "his forehead. Never sad, worried, wistful, wide-eyed, surprised or confused, and never looking at us"),
- 'absorbed': ("absorbed and earnest, quietly delighted: a small closed-lip smile with the corners lifted, his eyes narrowed and "
-              "intent on {target}, his eyebrows relaxed and level, never raised or pinched in the middle, no worry lines. Never sad, "
-              "bored, wide-eyed or looking at us"),
+ 'absorbed': ("absorbed and keen, quietly delighted by what he is reading: a small, eager closed-lip smile with the corners "
+              "lifted, his eyes open, round and bright behind the glasses with the dot pupils on {target}, his upper eyelids never "
+              "drooping or half-closed, his eyebrows lifted a little with interest, never pinched in the middle, no worry lines. "
+              "Never sleepy, smug, bored, sad or looking at us"),
  'proud': ("puffed-up and proud: chin up, a big cheeky grin, cheeks pushed up, his eyes on {target} and narrowed with pleasure, "
            "his eyebrows lifted at the outer ends, never pinched in the middle. Never strained, sad or looking at us"),
  'stumped': ("happily stumped: lips pursed to one side under the moustache in a puzzled half-smile, one eyebrow lifted higher than "
@@ -126,6 +129,9 @@ def build(pose):
     prompt = master + '\n\n' + f"Pose: {C['title']}.\n\n" + '\n\n'.join(body) + '\n'
 
     # ---- lint ----
+    if not C.get('redraw') and SCALE_HAIR.get(C['scale']) != C['hair']:
+        ok = [k for k, v in SCALE_HAIR.items() if v == C['hair']]
+        errs.append(f"size still '{C['scale']}' has {SCALE_HAIR.get(C['scale'])} hair but the pose has {C['hair']} hair; use one of {ok}")
     # Fit check (RULES 1d): a flat prop lying on the counter must fit inside the magenta strip at his size.
     # Gemini copies the prop sheet's view, so the sheet's first view sets how deep the prop will be drawn.
     HEAD, ROOM = 0.40, 0.124
