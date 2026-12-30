@@ -23,6 +23,7 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 - 30 Dec, #22 take 1: the size still leaks its hair (First bite's wild hair came through), so the builder now refuses a size still whose hair differs from the pose's. "Eyes narrowed" reads as sleepy and smug: ask for open, bright eyes with upper lids never drooping. "Hand rests at his chin" became a bored cheek-prop with the elbow on the counter: describe the chin-stroke and forbid propping. The far lens stuck out past his face despite the fill rule, so the master now keeps the far lens inside the face outline.
 - 30 Dec, #22 take 2: when Gemini picks a different but natural arrangement that breaks no rule (it swapped which hand held the book, keeping the watch on his left wrist), adopt it in the card rather than spend takes fighting it.
 - 30 Dec, #22 take 3: nudging him 6% left and 5% lower in the layout changed nothing. Small layout nudges don't register; variation between neighbouring poses needs a bold layout change.
+- 30 Dec, #22 take 4: "left knee raised, pokes a little above the counter" came out as a low bulge at counter height. A seated pose with a raised knee needs the knee drawn at chest height in the layout, with the shin standing up and the arm draped over it (Baz's stool references).
 
 ## Props
 - Gemini thins the line weight on props drawn on their own. Attach a prop with the right weight (the bowl) and say "same bold navy outline".

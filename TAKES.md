@@ -104,3 +104,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.05 0.13 0.38 0.31 0.15 0.00
         0.04 0.10 0.01 0.04 0.01 0.01
 - Verdict and lesson: pass on everything that matters (everyday hair, open keen face, chin-stroke, watch on the left wrist, label wide and blank, bowl matches #21, size 0.32). But the seated, more central change didn't move at all: his figure came back in exactly the same place as take 2 (x 0.500 to 0.792, top 0.050); only the book moved. A 5 to 6% nudge in the layout is too small to register. Lesson: to make a pose differ from a neighbour, change it boldly in the layout (other side, clearly lower, different posture), not by a few percent. An identical figure across takes can also mean the same Gemini chat was reused.
+
+## #22 take 4 (2026-12-30)
+    counter_top 0.856  top_of_him 0.050  line_on_bare_counter_edge 2
+    vs previous take: 0.105 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.03 0.58 0.15 0.05 0.00
+        0.08 0.27 0.34 0.23 0.13 0.00
+        0.04 0.12 0.22 0.20 0.02 0.01
+- Verdict and lesson: partial: bar stool height right (not low), front cover square on with the bigger label, face and watch right. Knee pose wrong: drawn as a low bulge at counter height like sitting on the floor. Baz's references: foot up on the stool seat, knee pulled up to chest height, forearm draped over the knee, hand to chin. Next: layout knee raised to chest height with the shin standing up behind the counter edge, forearm across the knee top; book moved left clear of the knee; studious 'profound' face.
