@@ -16,6 +16,7 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 - 30 Dec, #21 take 3 (first built with the builder): approved. His head was at 0.31 of the frame height, so telling Gemini that size comes from the still worked better than copying the layout (0.30 before). The beaming wording held. The spout still pointed across rather than down, so a pointing direction for a held prop needs a stronger anchor next time.
 
 - 30 Dec, #18 take 1 (first redraw-mode take): everything matched the approved still line for line (hair top, board width and place identical), so redraw mode works. Fail: the new board was drawn thick and tilted towards us, so its back edge rose 4% of the frame above the counter into the green. Fix: a master line that flat props sit wholly inside the magenta strip, and the card asks for the old board's top-down angle.
+- 30 Dec, #18 take 2: came back almost pixel for pixel the same as take 1 (board still 4% over the counter edge), so words alone don't move a prop Gemini is copying from an attached picture whose angle differs. Fixed in post instead with tools/flatten_board.py, which squashes only the board down into the strip and leaves everything else untouched. Next time: if a prop's angle must differ from its prop sheet view, expect to fix it in post or say so before the take.
 
 ## Props
 - Gemini thins the line weight on props drawn on their own. Attach a prop with the right weight (the bowl) and say "same bold navy outline".
