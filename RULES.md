@@ -45,6 +45,8 @@ It sits above anything remembered or summarised from an earlier chat.
 - New prop sheets are built too (tools/build_propsheet.py, cards/props_*.py), never hand-written. Next: Final props 8, the pre-shaped dough round (20 cm across, 8 cm tall) and the D-shaped bench scraper, from the approved scraper pose (Baz OK 30 Dec).
 - Size reference: a pose whose hair no approved still shares (#25 bed hair) uses no size still; its layout is drawn at true scale and carries his size (scale=None, true_scale=True).
 
+- 30 Dec, sizes set by Claude with Baz's go-ahead: the bowl is 24 cm across (Baz's real bowl is a round glass Pyrex that fits inside his Dutch oven; the approved bowl design stays); the waffle pillows are 45 cm wide so they read as normal pillows at our zoom (75 cm read as a mattress in the true-scale layout).
+
 ## 1c. Size (30 Dec)
 - The agreed layouts draw him at about 0.27 of frame height. The approved stills draw him at 0.33 to 0.39.
 - Size comes from the approved still and the real-size sheet. The layout gives positions, facing and lean only.

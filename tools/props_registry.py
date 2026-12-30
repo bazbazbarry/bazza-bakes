@@ -1,7 +1,7 @@
 # One right version of every prop: which final sheet, which items on it (left to right, top row first),
 # its real size and the words every prompt uses for it. build_prompt.py takes props ONLY from here.
 REG = {
- 'bowl': dict(sheet='Final props 7 New kit', items=[0], cm='28 cm wide',
+ 'bowl': dict(sheet='Final props 7 New kit', items=[0], cm='24 cm wide',
    words='his mixing bowl with its shower cap on: the plain white bowl with a thick rolled rim and a small foot ring, and the white shower cap with big round solid navy polka dots and a gathered, ruffled elastic edge that follows the rim all the way round, domed gently over the top'),
  'jcloth': dict(sheet='Final props 7 New kit', items=[1], cm='about 30 cm square opened, 15 cm folded',
    words='a thin white J-cloth with a fine dashed stitched line near its edge; when folded it stays thin and flat, never thick like a towel'),
@@ -27,7 +27,7 @@ REG = {
  'chess': dict(sheet='Final props 3 Chess', items=[0,1], cm='board 30 cm square', words='his Printworks chess set and its navy and white board'),
  'chess_position': dict(file='../../layouts/24 Chess position.png', cm='the agreed game',
    words='the agreed position of the game, to set up exactly on his board (its brown squares are only a diagram: the board itself is his navy and white board)'),
- 'pillows': dict(sheet='Final props 4 Rest moments', items=[0,1], cm='75 cm wide', words='the white waffle pillows'),
+ 'pillows': dict(sheet='Final props 4 Rest moments', items=[0,1], cm='45 cm wide', words='the white waffle pillows, soft and plump'),
  'throw': dict(sheet='Final props 4 Rest moments', items=[2], cm='40 cm wide folded', words='the folded waffle throw'),
  'a3_pad': dict(sheet='Final props 4 Rest moments', items=[3], cm='42 cm tall', words='the A3 dot-grid pad and pencil'),
  'book': dict(sheet='Final props 4 Rest moments', items=[4,5], cm='24 cm tall', words='the hardback book with a solid navy cover and a big white label'),
