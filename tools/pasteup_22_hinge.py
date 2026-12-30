@@ -9,8 +9,8 @@ nong=~((a[:,:,1]>180)&(a[:,:,0]<140)&(a[:,:,2]<140))
 fig=np.zeros((H,W),bool); fig[:CT-8,1150:2200]=nong[:CT-8,1150:2200]
 F=np.asarray(Image.fromarray((fig*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5)))>128
 src=base.copy(); d=ImageDraw.Draw(src)
-for (cx,cy) in [(1492,385),(1603,375)]:
-    d.ellipse((cx-15,cy-15,cx+15,cy+12),fill=(255,255,255)); d.ellipse((cx-19,cy-9,cx+3,cy+13),fill=tuple(int(v) for v in navy))
+for (cx,cy,bx,by) in [(1492,385,1489,396),(1603,375,1605,389)]:
+    d.ellipse((cx-15,cy-15,cx+15,cy+9),fill=(255,255,255)); d.ellipse((bx-12,by-13,bx+12,by+5),fill=tuple(int(v) for v in navy))
 S=np.asarray(src).astype(float)
 # 1) head tip (head + glasses hand) about the neck, before the warp
 def rot_layer(img,mask,ang,c):
