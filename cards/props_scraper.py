@@ -10,7 +10,7 @@ SHEET = dict(
    "one short straight edge along the bottom meeting it at a square corner, and one big smooth curve sweeping from the bottom left "
    "corner up the left side and over the top, meeting the long straight edge at the top right with a small rounded step. One round "
    "hole near the bottom left, a little in from the curved edge. Plain white with a navy outline, thin and flat like a sheet, never "
-   "a thick block, never a plastic card with sharp corners, and no lettering or logo. Two views: lying flat and seen straight on, "
+   "a thick block, and no lettering or logo. Two views: lying flat and seen straight on, "
    "exactly the shape in the photo; and standing upright on its short straight edge, turned a little to show that it is thin."),
  ],
 )
