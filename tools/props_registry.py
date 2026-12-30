@@ -36,5 +36,5 @@ REG = {
  'hero_loaf': dict(sheet='Final props 6 Hero loaf', items=[0,1,2,3], cm='25 cm long', words='the hero loaf'),
  'kilner': dict(file='Master Kilner jar.png', cm='14 cm tall', words='the master Kilner jar of starter', keep='the raised KILNER lettering on the jar'),
  # #22 only: the master jar with a blank strip of masking tape, where Claude writes MOTHER in post (agreed with Baz 30 Dec)
- 'kilner_tape': dict(file='Master Kilner jar with tape.png', cm='14 cm tall', words='the master Kilner jar of starter with a wide strip of plain white masking tape stuck across its lower front, exactly as drawn', keep='the raised KILNER lettering on the jar'),
+ 'kilner_tape': dict(file='Master Kilner jar with tape.png', cm='14 cm tall', words='the master Kilner jar of starter with a wide strip of plain white masking tape stuck across the middle of the jar on a slight diagonal, over the lower part of the KILNER lettering, exactly as drawn', keep='the raised KILNER lettering on the jar'),
 }
