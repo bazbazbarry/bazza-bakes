@@ -6,6 +6,7 @@ CARD = dict(
  props=['flour_bag', 'bowl'],
  held=['flour_bag'],
  true_scale=True,
+ stands_tall=True,
  scene=("He stands behind the counter a little right of the middle of the frame, turned to face our left, chest puffed out like a "
         "gym regular. He is doing a bicep curl with {flour_bag}, held lying on its side like a dumbbell at the height of his chest, "
         "its flat top pointing to our left, and he admires it. On our left, {bowl} stands upright and level on the counter, its "

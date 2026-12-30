@@ -182,6 +182,11 @@ def build(pose):
             master = master.replace('{LAYOUT}', ORD[2])
         master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[4] if C.get('scale') is not None else '')
 
+    if C.get('stands_tall'):
+        # Poses where he stands tall on purpose (#23 gym curl): drop the master's 'leaning in, never upright' so it can't fight the pose.
+        a0 = 'leaning in close over the counter, never slim, small, far back or upright'
+        assert a0 in master, 'master size wording changed'
+        master = master.replace(a0, 'never slim, small or far back')
     if C.get('seated'):
         # Bar stool at a kitchen island (Baz, 30 Dec): sitting about as high as standing, never low.
         a0 = "He is behind the counter, seen from the waist up"
