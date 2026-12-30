@@ -2,7 +2,7 @@ The {HEAD} attached image is the character: draw exactly this man, matching his 
 
 Size: his size and build come from the {SCALE} attached image, an approved drawing of him: draw him exactly that big in the frame, from the top of his hair to his chin about a third of the frame height, with broad, chunky shoulders and a deep chest, leaning in close over the counter, never slim, small, far back or upright. Every prop is drawn at its real size next to him: his head is about 23 cm from hair to chin, and each prop's real size is given below.
 
-Layout: the {LAYOUT} attached image is the agreed plan for this scene. Copy from it where he stands, which way he faces, how he leans and where each prop sits, left to right. Its grey shapes are only placeholders that mark his position; they are drawn smaller than he really is, so never copy his size from them, and never draw grey shapes.
+{LAYOUT_PARA}
 
 Background: 16:9, pure flat green (#00FF00) above, and a pure flat magenta (#FF00FF) counter strip filling the bottom 14% of the frame, with no line of any kind along its top edge. He is behind the counter, seen from the waist up, with clear green above his head and on both sides. Nothing is cut off by the frame.
 

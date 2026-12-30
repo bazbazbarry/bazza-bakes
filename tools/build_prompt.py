@@ -46,7 +46,6 @@ BANNED = [
  (r'[\u2014\u2013]', 'em or en dash'),
  (r'motion (stroke|line)s?(?!;)', 'motion strokes in a pose (the master block bans motion lines)'),
  (r'(copy|match)[^.]{0,40}(its|the layout\'?s?) size', 'copying his size from the layout'),
- (r'same size and place', '"same size and place" (size comes from the approved still)'),
 ]
 
 def items(sheet):
@@ -82,22 +81,34 @@ def build(pose):
     spec = importlib.util.spec_from_file_location('card', os.path.join(KIT, 'cards', f'{pose}.py'))
     card = importlib.util.module_from_spec(spec); spec.loader.exec_module(card); C = card.CARD
     errs = []
-    for f in ['title', 'layout', 'scale', 'hair', 'props', 'scene', 'right_arm', 'left_arm', 'face', 'eyes_on']:
+    need = ['title', 'hair', 'props', 'scene', 'right_arm', 'left_arm', 'face', 'eyes_on'] + ([] if C.get('redraw') else ['layout', 'scale'])
+    for f in need:
         if f not in C: errs.append(f'card is missing {f}')
     if errs: sys.exit('\n'.join(errs))
     out = os.path.join(KIT, 'build', str(pose)); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     att = [('Character head', Image.open(os.path.join(KIT, 'library/character/1 Character head front.png'))),
            ('Model sheet', Image.open(os.path.join(KIT, 'library/character/2 Model sheet clean.jpg'))),
-           ('Layout', Image.open(os.path.join(KIT, 'layouts', C['layout'] + '.png'))),
+           (('Approved still' if C.get('redraw') else 'Layout'),
+            Image.open(os.path.join(KIT, 'library/approved-scenes', C['redraw'] + '.jpeg')) if C.get('redraw')
+            else Image.open(os.path.join(KIT, 'layouts', C['layout'] + '.png'))),
            (f"{C['hair'].capitalize()} hair", Image.open(os.path.join(KIT, 'library/character', HAIR[C['hair']]))),
-           ('His size', Image.open(os.path.join(KIT, 'library/approved-scenes/normalised', SCALE[C['scale']])))]
+           ] + ([] if C.get('redraw') else [('His size', Image.open(os.path.join(KIT, 'library/approved-scenes/normalised', SCALE[C['scale']])))])
     slot = {}
     for k in C['props']:
         if k not in REG: errs.append(f'prop {k} is not in the registry'); continue
         slot[k] = len(att); att.append((k.replace('_', ' ').capitalize(), prop_image(k)))
     if errs: sys.exit('\n'.join(errs))
     master = open(os.path.join(KIT, 'prompts/MASTER.txt')).read().strip()
-    master = master.format(HEAD=ORD[0], SHEET=ORD[1], LAYOUT=ORD[2], HAIR=ORD[3], SCALE=ORD[4])
+    if C.get('redraw'):
+        lp = (f"Redraw: the {ORD[2]} attached image is an approved drawing of this exact scene. Redraw it exactly, line for line: the "
+              "same body, pose, both arms and hands, watch, face, expression, hair, glasses, moustache, props and framing, all at exactly "
+              "the same size and place. Change only what the pose below says to change.")
+        master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[2])
+    else:
+        lp = (f"Layout: the {ORD[2]} attached image is the agreed plan for this scene. Copy from it where he stands, which way he faces, "
+              "how he leans and where each prop sits, left to right. Its grey shapes are only placeholders that mark his position; they "
+              "are drawn smaller than he really is, so never copy his size from them, and never draw grey shapes.")
+        master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[4])
 
     def propref(m):
         k = m.group(1)
@@ -106,8 +117,10 @@ def build(pose):
     body = []
     for f in ['scene', 'right_arm', 'left_arm', 'extra']:
         if C.get(f): body.append(re.sub(r'\{(\w+)\}', propref, C[f]))
-    face = FACE[C['face']].format(target=C['eyes_on'])
-    body.append('His face: ' + face + '.')
+    if C['face'] == 'as_still':
+        body.append(f"His face: exactly as in the {ORD[2]} attached image.")
+    else:
+        body.append('His face: ' + FACE[C['face']].format(target=C['eyes_on']) + '.')
     body.append(f"Hair: his {C['hair']} hair, as in the {ORD[3]} attached image. Everything rests flat and grounded on the counter, "
                 "with only the props named here on it. Charming and in proportion, never flamboyant.")
     prompt = master + '\n\n' + f"Pose: {C['title']}.\n\n" + '\n\n'.join(body) + '\n'
