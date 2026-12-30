@@ -44,10 +44,11 @@ FACE = {
  'sceptical': ("a curious, sceptical 'hmm, is that what you're up to?': his lips pushed to one side under the moustache in a "
               "wry half-smile, one eyebrow lifted a little higher than the other, his chin tucked down a touch, his eyes open and "
               "bright with the dot pupils on {target}. Curious and amused, never worried, sad, cross or looking at us"),
- 'over_glasses': ("the knowing, sceptical look of a headmistress peering over her glasses: his glasses pulled down to the end of his "
-              "nose, so the top bar of the frames sits below his pupils and his eyes look clearly over the top of the frames, not "
-              "through the lenses; his chin tucked down, both eyebrows lifted, his eyes open and bright with the dot pupils turned "
-              "sideways to {target}. 'Hmm, is that what you're up to?' Amused and suspicious, never worried, sad, cross or looking at us"),
+ 'over_glasses': ("the knowing, sceptical look of a headmistress peering over her glasses: his head turned and tipped down towards "
+              "{target}, his glasses pulled down to the end of his nose so the top bar of the frames sits below his pupils and his "
+              "eyes look clearly over the top of the frames, not through the lenses; both pupils pushed into the corners of his eyes "
+              "nearest {target}, so it is obvious he is looking at it and not at the book; both eyebrows lifted. 'Hmm, is that what "
+              "you're up to?' Amused and suspicious, never worried, sad, cross or looking at us"),
  'proud': ("puffed-up and proud: chin up, a big cheeky grin, cheeks pushed up, his eyes on {target} and narrowed with pleasure, "
            "his eyebrows lifted at the outer ends, never pinched in the middle. Never strained, sad or looking at us"),
  'stumped': ("happily stumped: lips pursed to one side under the moustache in a puzzled half-smile, one eyebrow lifted higher than "

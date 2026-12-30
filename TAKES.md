@@ -153,3 +153,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.33 0.26 0.58 0.15 0.17 0.07
         0.30 0.37 0.37 0.09 0.01 0.00
 - Verdict and lesson: scale FIXED by the true-scale layout: jar 13.2 cm, bowl 27.5 cm, book 23 cm against his head, all within 6%. Keep true-scale layouts as standard. Left: the tape sat low on the jar (Baz wants it diagonal across the middle over KILNER: jar variant redrawn); he looks through his glasses, not over them (new over_glasses face says the top bar sits below his pupils); the book sits beside his face, not over his lower face (Baz's references: eyes just over the top of a square-on book). Gemini again put the watch hand on the glasses and the other hand on the book: adopted.
+
+## #22 take 10 (2026-12-30)
+    counter_top 0.856  top_of_him 0.050  line_on_bare_counter_edge 18
+    vs previous take: 0.174 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.08 0.08 0.00
+        0.00 0.00 0.50 0.46 0.46 0.10
+        0.22 0.20 0.50 0.53 0.23 0.07
+        0.17 0.28 0.23 0.04 0.01 0.01
+- Verdict and lesson: close. Book now square on over his lower face, cover prominent, over-the-glasses gesture and watch right, scale held. Fails (Baz): the label was drawn flat, out of perspective with the cover (fixable when I set the title, and the prompt now asks for it in the cover's perspective); tape a little low (jar image tape raised); gaze ambiguous, he could be reading the book (face now has pupils pushed into the corners towards the jar and his head turned to it; jar moved closer to him in the layout).
