@@ -48,7 +48,7 @@ FACE = {
  'hinge_down_to': ("the same brows, glasses, moustache and mouth as in the approved drawing; his head tips well down and turns a little to our left, "
                    "so his face points down at {target}; his glasses sit low on his nose and both pupils are pushed into the lower corners of his "
                    "eyes on our left, peering down over the top of his glasses at it, both eyebrows lifted. It must be obvious at a glance that he is "
-                   "staring down at the jar on the counter, not at the book and not across at the bowl"),
+                   "staring down at the Kilner jar on the counter, not at the book and not across at the polka-dot bowl"),
  # Redraw: head tips down to look at something low on the counter (#22 take 13: eyes alone read as looking level, at the bowl)
  'head_down_to': ("the same brows, glasses, moustache and mouth as in the approved drawing, but his head leans forward and tips down, "
                   "chin dropping towards his chest and turned a little to our left, so his face points down at {target}; his glasses sit "
