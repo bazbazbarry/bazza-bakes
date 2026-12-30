@@ -3,7 +3,7 @@ CARD = dict(
  # Take 1 failed: palm-up 'waiter' hold, no curl; my card had the curl on his left arm while the layout put it on his right.
  title='Curling two flour bags like dumbbells while the dough rests',
  layout='23 Flour bag curls',
- scale='Cool enough to cut',
+ scale=None,   # take 3: the 'Cool enough to cut' size still leaked its palm-up two-hands pose into takes 1 and 2
  hair='everyday',
  props=['flour_bag', 'bowl'],
  held=['flour_bag'],
@@ -14,7 +14,7 @@ CARD = dict(
         "right up, the other lowered halfway. Each bag lies on its side across his upturned palm, gripped round its middle, both bags "
         "the same. On our left, {bowl} stands upright and level on the counter, its base flat on the counter and its cap on."),
  right_arm=("His right arm (no watch), on our left, is curled right up: the elbow tucked in low by his side, the forearm upright, "
-            "his fist up by his shoulder with one flour bag lying across his upturned palm, and his bicep bulging."),
+            "his clenched fist up by his shoulder gripping one bag, and his bicep flexed in a big round bulge that strains his rolled-up sleeve."),
  left_arm=("His left arm (with the watch on its wrist), on our right, is lowered halfway in the curl: the elbow tucked by his side "
            "and the forearm level, pointing out to our right, with the other flour bag lying across his upturned palm, the watch "
            "showing on his wrist."),

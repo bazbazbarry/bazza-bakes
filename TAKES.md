@@ -226,3 +226,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 
 ## #23 take 1 (2026-12-30)
     counter_top 0.857  top_of_him 0.130  line_on_bare_counter_edge 0
+
+## #23 take 2 (2026-12-30)
+    counter_top 0.857  top_of_him 0.130  line_on_bare_counter_edge 1
+    vs previous take: 0.071 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.01 0.01 0.00
+        0.00 0.00 0.31 0.17 0.03 0.00
+        0.00 0.01 0.19 0.26 0.22 0.32
+        0.00 0.01 0.00 0.00 0.15 0.01
+- Verdict (#23 take 2): fail. Two bags and the face moved the right way, but he still holds both bags palm-up like a waiter, no curl, no bicep, watch hidden; bowl about 27 cm. Cause found: the size still 'Cool enough to cut' shows him holding two loaf halves palm-up, and Gemini copies that hold. Take 3: no size still (true-scale layout carries his size), and a dumbbell grip in words: fist clenched round the bag, fingers over the top, knuckles to us, bicep flexed.
