@@ -199,3 +199,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.02 0.01 0.03 0.01 0.01 0.00
 - Verdict and lesson (take 14): fail. 3.5% changed: he stayed upright (head in the same place), the book came out smaller, lower and tilted, and its label vanished. Words can't move his body in a redraw. Switch lever to a picture: take 13's figure rotated 16 degrees forward about his hips by hand as a rough paste-up, redrawn clean (take 15).
 - Verdict and lesson (take 15): the paste-up lever works (Gemini copied it faithfully), but my paste-up was wrong: rotating the flat drawing about his hips bent him sideways, not forward. A forward hinge seen from the front reads as the head dropping lower and coming towards us, tipped to the jar, with the body upright. Gaze: eyes over the glasses to our left but level, still not clearly on the jar; far lens green again. Paste-up B: take 13, head and glasses hand tipped 12 degrees towards the jar about the neck, whole figure 6% bigger and sunk 110 px lower and 70 px left (forward and down, not sideways). Shown to Baz before spending a take.
+
+## #22 take 16 (2026-12-30)
+    counter_top 0.857  top_of_him 0.161  line_on_bare_counter_edge 32
+    vs previous take: 0.128 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.04 0.55 0.11 0.00
+        0.00 0.00 0.17 0.71 0.42 0.00
+        0.01 0.00 0.15 0.50 0.17 0.00
+        0.02 0.01 0.05 0.14 0.01 0.01
+- Verdict and lesson (take 16): fail, skewed. Gemini copied paste-up F faithfully, including the shear I used to fake the waist hinge. Why #22 stopped converging after take 13: (1) every take since 11 edits one upright, front-on drawing; words can only move small features, and warping a flat drawing can only skew it, while a forward lean is a 3D change (head drops and comes forward, torso shortens). (2) Each correction stacked on the last take, inheriting its flaws. (3) The frame is tight: with his head lowered, a head-height book held below his chin no longer fits above the counter, so Gemini shrinks or skews the book or keeps him upright. Fix: back to a fresh build from a true-scale wireframe layout of the pose (grey shapes, no line art to copy), with the lean drawn as form, the book dipping behind the counter edge, the raised forearm behind the book's top corner, and a sight line from his eyes to the jar checked clear of the book (shown to Baz only).
