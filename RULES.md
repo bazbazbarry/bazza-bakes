@@ -40,6 +40,8 @@ It sits above anything remembered or summarised from an earlier chat.
 
 - Layouts Claude draws are true scale: his head placeholder is drawn at his real drawn size, 0.34 of the frame height from hair to chin (the approved stills), and every prop is sized from it (px per cm = that head height / 23). The card sets true_scale so the prompt tells Gemini to copy sizes from the layout. Why (#22 take 8, spotted by Baz): Gemini copies prop sizes from the layout in pixels but draws him at the approved still's size, so props sized against a small placeholder head come out about 25% small. Before that, and the builder adds each prop's size relative to his head to the prompt (#22 take 7: a jar drawn at 0.75 of his head came out 1.5 times too big).
 
+- 30 Dec, Baz OK'd: props in the agreed layouts rescaled to true size against a 0.34 head (LAYOUT-SCALE-AUDIT.md): #03 fridge and jar x1.65, #23 flour bag x0.75, #26 lame x1.62, #27 spoon replaced by the real 30 cm spoon and mirror ball x1.52, #31 dough round x1.24. The #31 newspaper stays as drawn (rescaling it would cover his head); its size goes in words. Positions and everything else are unchanged; originals in git.
+
 ## 1c. Size (30 Dec)
 - The agreed layouts draw him at about 0.27 of frame height. The approved stills draw him at 0.33 to 0.39.
 - Size comes from the approved still and the real-size sheet. The layout gives positions, facing and lean only.
