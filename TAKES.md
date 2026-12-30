@@ -189,3 +189,12 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.01 0.00 0.02 0.01 0.05 0.00
         0.02 0.01 0.03 0.01 0.01 0.00
 - Verdict and lesson (take 13): the head-tip lever moved it part way (2.6% changed, head only): glasses lower, eyes over them, looking down-left, far lens now white. Still not clearly on the jar. Baz: hinge forward at the hips to exaggerate. Lever moved part way, so strengthen the same lever once, boldly (only bold changes register): his upper body hinges forward and down towards the jar, head about half a head lower. Take 13 becomes the base.
+
+## #22 take 14 (2026-12-30)
+    counter_top 0.856  top_of_him 0.052  line_on_bare_counter_edge 55
+    vs previous take: 0.035 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.02 0.00 0.00
+        0.00 0.00 0.11 0.37 0.04 0.00
+        0.01 0.00 0.07 0.11 0.03 0.00
+        0.02 0.01 0.03 0.01 0.01 0.00
+- Verdict and lesson (take 14): fail. 3.5% changed: he stayed upright (head in the same place), the book came out smaller, lower and tilted, and its label vanished. Words can't move his body in a redraw. Switch lever to a picture: take 13's figure rotated 16 degrees forward about his hips by hand as a rough paste-up, redrawn clean (take 15).

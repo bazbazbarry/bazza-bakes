@@ -133,8 +133,8 @@ def build(pose):
     out = os.path.join(KIT, 'build', str(pose)); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     att = [('Character head', Image.open(os.path.join(KIT, 'library/character/1 Character head front.png'))),
            ('Model sheet', Image.open(os.path.join(KIT, 'library/character/2 Model sheet clean.jpg'))),
-           (('Approved still' if C.get('redraw') else 'Layout'),
-            Image.open(os.path.join(KIT, 'library/approved-scenes', C['redraw'] + '.jpeg')) if C.get('redraw')
+           (('Paste-up' if C.get('pasteup') else 'Approved still' if C.get('redraw') else 'Layout'),
+            Image.open(os.path.join(KIT, 'library/pasteups' if C.get('pasteup') else 'library/approved-scenes', C['redraw'] + '.jpeg')) if C.get('redraw')
             else Image.open(os.path.join(KIT, 'layouts', C['layout'] + '.png'))),
            (f"{C['hair'].capitalize()} hair", Image.open(os.path.join(KIT, 'library/character', HAIR[C['hair']]))),
            ] + ([] if (C.get('redraw') or C.get('scale') is None) else [('His size', Image.open(os.path.join(KIT, 'library/approved-scenes/normalised', SCALE[C['scale']])))])
@@ -144,7 +144,15 @@ def build(pose):
         slot[k] = len(att); att.append((k.replace('_', ' ').capitalize(), prop_image(k)))
     if errs: sys.exit('\n'.join(errs))
     master = open(os.path.join(KIT, 'prompts/MASTER.txt')).read().strip()
-    if C.get('redraw'):
+    if C.get('redraw') and C.get('pasteup'):
+        # Body moves can't be asked for in words in a redraw (#22 take 14: 'hinge forward' left him upright and shrank the book).
+        # The move is made by hand on the approved still as a rough paste-up, and Gemini redraws it clean.
+        lp = (f"Paste-up: the {ORD[2]} attached image is a rough paste-up of this exact scene, made from an approved drawing with his upper "
+              "body tilted forward by hand. Redraw it as one clean, finished drawing, copying exactly his lean, head angle, face, glasses, "
+              "moustache, the book, both arms and hands, watch, hair, props and framing, all at the same size and place. Smooth out the rough "
+              "joins at his waist and apron so his body bends naturally forward at the hips behind the counter.")
+        master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[2])
+    elif C.get('redraw'):
         lp = (f"Redraw: the {ORD[2]} attached image is an approved drawing of this exact scene. Redraw it exactly, line for line: the "
               "same body, pose, both arms and hands, watch, face, expression, hair, glasses, moustache, props and framing, all at exactly "
               "the same size and place. Change only what the pose below says to change.")
