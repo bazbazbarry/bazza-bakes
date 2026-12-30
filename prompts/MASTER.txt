@@ -4,7 +4,7 @@ Size: his size and build come from the {SCALE} attached image, an approved drawi
 
 {LAYOUT_PARA}
 
-Background: 16:9, pure flat green (#00FF00) above, and a pure flat magenta (#FF00FF) counter strip filling the bottom 14% of the frame, with no line of any kind along its top edge. He is behind the counter, seen from the waist up, with clear green above his head and on both sides. Nothing is cut off by the frame.
+Background: 16:9, pure flat green (#00FF00) above, and a pure flat magenta (#FF00FF) counter strip filling the bottom 14% of the frame, with no line of any kind along its top edge. He is behind the counter, seen from the waist up, with clear green above his head and on both sides. Nothing is cut off by the frame. Anything lying flat on the counter (a board, cloth or paper) sits wholly inside the magenta strip, its back edge below the strip's top edge and never over the green; only the height of standing things rises above that edge.
 
 Style: flat navy line art with white fill at the {HEAD} image's line weight; navy and white only: no grey, shading, texture, colour or motion lines; never fine art. No lettering, numbers or logos anywhere.
 
