@@ -110,7 +110,9 @@ def build(pose):
     spec = importlib.util.spec_from_file_location('card', os.path.join(KIT, 'cards', f'{pose}.py'))
     card = importlib.util.module_from_spec(spec); spec.loader.exec_module(card); C = card.CARD
     errs = []
-    need = ['title', 'hair', 'props', 'scene', 'right_arm', 'left_arm', 'face', 'eyes_on'] + ([] if C.get('redraw') else ['layout', 'scale'])
+    need = ['title', 'hair', 'props', 'scene', 'right_arm', 'left_arm', 'face', 'eyes_on'] + ([] if C.get('redraw') else ['layout'])
+    if not C.get('redraw') and 'scale' not in C: errs.append('card is missing scale (set scale=None only with true_scale=True)')
+    if C.get('scale') is None and not C.get('redraw') and not C.get('true_scale'): errs.append('scale=None needs a true_scale layout')
     for f in need:
         if f not in C: errs.append(f'card is missing {f}')
     if errs: sys.exit('\n'.join(errs))
@@ -121,7 +123,7 @@ def build(pose):
             Image.open(os.path.join(KIT, 'library/approved-scenes', C['redraw'] + '.jpeg')) if C.get('redraw')
             else Image.open(os.path.join(KIT, 'layouts', C['layout'] + '.png'))),
            (f"{C['hair'].capitalize()} hair", Image.open(os.path.join(KIT, 'library/character', HAIR[C['hair']]))),
-           ] + ([] if C.get('redraw') else [('His size', Image.open(os.path.join(KIT, 'library/approved-scenes/normalised', SCALE[C['scale']])))])
+           ] + ([] if (C.get('redraw') or C.get('scale') is None) else [('His size', Image.open(os.path.join(KIT, 'library/approved-scenes/normalised', SCALE[C['scale']])))])
     slot = {}
     for k in C['props']:
         if k not in REG: errs.append(f'prop {k} is not in the registry'); continue
@@ -144,7 +146,13 @@ def build(pose):
             lp = (f"Layout: the {ORD[2]} attached image is the agreed plan for this scene. Copy from it where he stands, which way he faces, "
                   "how he leans and where each prop sits, left to right. Its grey shapes are only placeholders that mark his position; they "
                   "are drawn smaller than he really is, so never copy his size from them, and never draw grey shapes.")
-        master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[4])
+        if C.get('scale') is None:
+            # No size still (none exists with this pose's hair): the true-scale layout carries his size (#25, 30 Dec)
+            import re as _re
+            master = _re.sub(r"Size: his size and build come from the \{SCALE\} attached image, an approved drawing of him: draw him exactly that big in the frame,",
+                             "Size: his size comes from the true-scale plan (the {LAYOUT} attached image): draw him exactly as big as it shows,", master)
+            master = master.replace('{LAYOUT}', ORD[2])
+        master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[4] if C.get('scale') is not None else '')
 
     if C.get('seated'):
         # Bar stool at a kitchen island (Baz, 30 Dec): sitting about as high as standing, never low.
@@ -174,7 +182,7 @@ def build(pose):
     prompt = master + '\n\n' + f"Pose: {C['title']}.\n\n" + '\n\n'.join(body) + '\n'
 
     # ---- lint ----
-    if not C.get('redraw') and SCALE_HAIR.get(C['scale']) != C['hair']:
+    if not C.get('redraw') and C.get('scale') is not None and SCALE_HAIR.get(C['scale']) != C['hair']:
         ok = [k for k, v in SCALE_HAIR.items() if v == C['hair']]
         errs.append(f"size still '{C['scale']}' has {SCALE_HAIR.get(C['scale'])} hair but the pose has {C['hair']} hair; use one of {ok}")
     # Fit check (RULES 1d): a flat prop lying on the counter must fit inside the magenta strip at his size.
