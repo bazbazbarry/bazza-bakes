@@ -25,3 +25,10 @@ in a 1920 x 1080 layout that is 16 px per cm (0.34 x 1080 / 23).
 
 True-scale previews, props only rescaled about their base (nothing else touched), in layouts/ALT/: #03, #26, #31.
 Agreed layouts are final, so none of these replace the originals without Baz's OK.
+
+## Live approved poses, first pass (30 Dec, by eye against his head; to measure properly before any redo)
+- Shaping pose (bazza-shape): dough about 27 cm across, 14 tall. Too big for a pre-shaped round, and doesn't match the scraper pose (about 18 by 12). Real: about 20 by 8.
+- Fold, fold 1 to 3, do, poke, salt, rest: the mixing bowl reads about 32 to 36 cm across, against the 28 cm bowl in the prop sheets and #21. Bowl style also varies (some without the foot ring).
+- Night pose: the jar reads small, about 0.45 of his head against 0.6 everywhere else.
+- Jars in day 1, day 2, feed, kill, pong and rise agree (about 0.55 to 0.6 of his head).
+Fix route once Baz agrees: redraw mode (approved still plus one change), keeping only the changed prop from the take.
