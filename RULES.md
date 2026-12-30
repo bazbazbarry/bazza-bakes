@@ -47,7 +47,7 @@ Every prop miss gets this diagnosis before the next take, and the answer is logg
 3. If the output departs from the sheet view, the prompt is the cause: fix the master block or the card, never a one-off hand edit.
 4. A prop fix in post on the output (tools/flatten_board.py) is a last resort, offered to Baz, never the default; he prefers a fresh Gemini take.
 5. Before every take, the builder runs a fit check: any flat prop lying on the counter (flat_cm in the registry) must fit inside the 14% magenta strip at his size (head 0.40 of the frame). A prop whose sheet view is too deep or thick fails the build, so step 2 happens before a take is wasted, not after. Props held in his hands go in the card's held list.
-Base prop changes: 30 Dec, wood board (Final props 1) thinned to 1 cm and its front view flattened to a counter view (height/width 0.28 to 0.16); its three-quarter view thinned to match. Original in git history. The LAMPLIG board fails the fit check too and needs the same fix before any pose puts it flat on the counter.
+Base prop changes: 30 Dec (the thin board now also matches the approved First bite still), wood board (Final props 1) thinned to 1 cm and its front view flattened to a counter view (height/width 0.28 to 0.16); its three-quarter view thinned to match. Original in git history. The LAMPLIG board fails the fit check too and needs the same fix before any pose puts it flat on the counter.
 
 ## 1e. Every take teaches the next one (30 Dec)
 1. Log every take with tools/take_review.py before giving a verdict: its measurements, what changed against the previous take and against the approved still, and one line of verdict and lesson. The log is TAKES.md.
