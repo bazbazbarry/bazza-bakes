@@ -44,6 +44,12 @@ FACE = {
  'sceptical': ("a curious, sceptical 'hmm, is that what you're up to?': his lips pushed to one side under the moustache in a "
               "wry half-smile, one eyebrow lifted a little higher than the other, his chin tucked down a touch, his eyes open and "
               "bright with the dot pupils on {target}. Curious and amused, never worried, sad, cross or looking at us"),
+ # Fresh build from the lean wireframe (#22 take 17)
+ 'lean_peer': ("the knowing, sceptical look of a headmistress peering over her glasses, as he leans in: his head lowered and tipped towards "
+               "{target}, his face turned towards it, his glasses pulled down to the end of his nose so the top bar of the frames sits below "
+               "his pupils, and both pupils in the lower corners of his eyes nearest it, looking over the top of the frames, never through "
+               "the lenses; both eyebrows lifted. 'Hmm, is that what you're up to?' Amused and suspicious, never worried, sad, cross or "
+               "looking at us. It must be obvious at a glance that he is looking at the Kilner jar, not at the book and not at the polka-dot bowl"),
  # Redraw: hinge at the hips to look down at something low on the counter (#22 take 14, Baz: exaggerate the look over the top)
  'hinge_down_to': ("the same brows, glasses, moustache and mouth as in the approved drawing; his head tips well down and turns a little to our left, "
                    "so his face points down at {target}; his glasses sit low on his nose and both pupils are pushed into the lower corners of his "

@@ -1,20 +1,29 @@
 CARD = dict(
- # Take 16: paste-up F (library/pasteups/22 Hinge forward.jpeg), agreed with Baz 20:29. Built from take 13 by hand:
- # waist hinge (upper body lower and towards the jar), book closer, lower and turned counter clockwise to his raised forearm's
- # angle, pupils low-left, stray right-arm piece rubbed out. Baz: say he looks at the jar, not the bowl. Label fixed in post.
- title='Reading a self-help book while the dough rests',
- redraw='22 Hinge forward',
- pasteup=True,
+ # Take 17: fresh build from the lean wireframe layout (Baz OK 20:56). Edits of the upright take 11 to 16 could not make a lean.
+ title='Reading a self-help book while the dough rests, eyeing his starter',
+ layout='22 Therapy book',
+ scale='Is it done',
  hair='everyday',
- props=['kilner_tape'],
- scene=("He is bent forward at the waist towards his sourdough starter, {kilner_tape}, which stands low on the counter to our left of him, "
-        "the nearer and smaller of the two things on the counter, exactly as in the paste-up. He is looking at the jar, never at the "
-        "polka-dot bowl further to our left. The book is held exactly as in the paste-up: lower than his moustache, close to his body and "
-        "turned counter clockwise at the same slant as his raised left forearm, the same big hardback, as tall as his head, with its big "
-        "blank white label on the front cover. Both lenses of his glasses are white-filled."),
- right_arm=("His right hand holds the open book exactly as in the paste-up; draw his right forearm coming up to it naturally from his "
-            "elbow, low by his side, in front of his apron."),
- left_arm="His left arm, with the watch on its wrist, is raised and his left hand pinches the corner of his glasses, exactly as in the paste-up.",
- face='hinge_down_to',
- eyes_on='the starter jar, low on our left',
+ props=['book', 'bowl', 'kilner_tape'],
+ held=['book'],
+ true_scale=True,
+ scene=("He stands behind the counter a little right of the middle of the frame, bent forward at the waist and leaning in towards his "
+        "sourdough starter, exactly as the plan shows: his head and shoulders are lower and further forward than when he stands upright, "
+        "his head lowered and tipped towards the jar. He has been reading {book} about mother issues, and has just looked up from it, over "
+        "the top of his glasses, at his starter: {kilner_tape}, which stands upright and level on the counter on our left, the nearer and "
+        "smaller of the two things on the counter, its lid clipped shut and the leftover starter inside, its masking tape facing us, blank, "
+        "with nothing written on it. He is looking at the jar, never at the polka-dot bowl further to our left. "
+        "The book is held open in front of his chest, its top edge level with his moustache, turned counter clockwise exactly as in the "
+        "plan, its lower part going down behind the counter's edge. Its outside faces us: both solid navy covers, the spine between them, "
+        "and the front cover, with the big blank white label, on our right; the label is drawn in the same perspective as the cover, its "
+        "edges parallel to the cover's edges, with no words or marks on it. The book in the plan is a green placeholder: draw it navy, "
+        "exactly as in its attached image: a big hardback as tall as his head from hair to chin, never a small paperback. "
+        "On the far left of the frame, {bowl} stands upright and level on the counter, its base flat on the counter and its cap on."),
+ right_arm=("His right arm (no watch) hangs low by his side on our left, the elbow bent, and his right hand holds the bottom of the open "
+            "book just at the counter's edge."),
+ left_arm=("His left arm (with the watch on its wrist) is raised on our right, the elbow out and down, his forearm passing behind the "
+           "top right corner of the book, and his left hand pinches the outer corner of his glasses frame between thumb and fingers, "
+           "pulling them down his nose, the watch showing on his wrist."),
+ face='lean_peer',
+ eyes_on='the starter jar on our left',
 )
