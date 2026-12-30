@@ -46,6 +46,10 @@ FACE = {
               "bright with the dot pupils on {target}. Curious and amused, never worried, sad, cross or looking at us"),
  # Fresh build from the lean wireframe (#22 take 17)
  # #23 take 2 (Baz OK): smug gym regular admiring his curl
+ # #23 piano break: serenading the bowl
+ 'serenade': ("tender and theatrical, a concert pianist serenading his audience of one: his head tilted towards {target}, his eyes "
+              "on it, both eyebrows lifted high and soft, a gentle, adoring smile under his moustache. Lost in the music, never "
+              "sad, sleepy, eyes closed or looking at us"),
  'gym_smug': ("the smug, delighted face of a gym regular admiring his own curl: chin up, his head turned to {target}, his eyes on it, "
               "one eyebrow cocked higher than the other, a big cheeky grin pushing his cheeks up. Proud and pleased with himself, never "
               "strained, gritted or looking at us"),
