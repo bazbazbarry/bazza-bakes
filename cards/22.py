@@ -5,8 +5,9 @@ CARD = dict(
  hair='everyday',
  props=['book', 'bowl'],
  held=['book'],
- scene=("He stands behind the counter on the right of the frame, turned to face our left, leaning in a little with his head tipped "
-        "towards the book, like a keen student. He is reading {book}, drawn like the open view on the right of that image: held up "
+ scene=("He sits on a high stool behind the counter, a little right of the middle of the frame, settled in for a good read while the "
+        "dough rests: sitting, he is a little lower than when standing, with his shoulders closer to the counter top. He is turned to "
+        "face our left, leaning in a little with his head tipped towards the book, like a keen student. He is reading {book}, drawn like the open view on the right of that image: held up "
         "in front of his face, open, with its outside towards us and turned a little our way, so we see the solid navy covers and the "
         "spine down the middle while he reads the pages facing him. Its front cover, with the blank white label, is the half nearest "
         "his face, on our right: wide, flat and almost square on to us, so the label is easy to see. The back cover is the half on our "
