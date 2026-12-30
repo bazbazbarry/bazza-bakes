@@ -55,7 +55,8 @@ Base prop changes: 30 Dec, wood board (Final props 1) thinned to 1 cm and its fr
    - Didn't move: the lever is wrong. Switch lever (words, reference image, base prop, layout) rather than rewording. Two takes that come back the same never get a third try with words.
    - Broke something else: undo that part of the change and log why.
 3. Before building any take, read the TAKES.md entries for that pose and for every prop it uses, and carry forward anything already learned.
-4. A lesson that applies beyond one pose also goes into LESSONS.md, and if it can be checked automatically, into the builder's lint or fit check.
+4. Redraw poses (one change to an approved still): only the changed region is judged. The final image is the approved still with that region copied in from the take (tools/redraw_composite.py), so drift anywhere else, such as his face, never costs a take. Learned on #18 take 3.
+5. A lesson that applies beyond one pose also goes into LESSONS.md, and if it can be checked automatically, into the builder's lint or fit check.
 
 ## 1b. Props come from the final prop sheets, every time
 One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its own prop, kept identical across scenes, never redrawn or invented.

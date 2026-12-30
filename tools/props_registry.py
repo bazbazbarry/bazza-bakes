@@ -14,7 +14,7 @@ REG = {
  'mister': dict(sheet='Final props 5 Rest moments', items=[4,5], cm='20 cm tall',
    words='his own conical plant mister: a clear conical bottle that widens to a flat base, with a white trigger head and a slim spout'),
  'kitchen_spray': dict(sheet='Final props 1 Kitchen tools', items=[0,1], cm='25 cm tall', words='the kitchen spray bottle'),
- 'wood_board': dict(sheet='Final props 1 Kitchen tools', items=[2,3], cm='40 cm wide, 1 cm thick', flat_cm=40, words='the natural wood chopping board with rounded corners, a thin 1 cm board'),
+ 'wood_board': dict(sheet='Final props 1 Kitchen tools', items=[2,3], cm='40 cm wide, 1 cm thick', flat_cm=40, words='the natural wood chopping board with rounded corners, a thin 1 cm board with a round hanging hole near one end, which nothing ever covers'),
  'lamplig': dict(sheet='Final props 1 Kitchen tools', items=[4,5], cm='46 cm wide', flat_cm=46, words='the IKEA LAMPLIG board'),
  'bread_knife': dict(sheet='Final props 1 Kitchen tools', items=[6,7], cm='33 cm long', words='the bread knife'),
  'butter_knives': dict(sheet='Final props 1 Kitchen tools', items=[8], cm='18 cm long', words='the butter knives'),

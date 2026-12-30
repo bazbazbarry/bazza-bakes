@@ -24,3 +24,32 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
         0.00 0.00 0.03 0.04 0.09 0.01
         0.19 0.39 0.23 0.03 0.04 0.04
 - Verdict and lesson: fail, didn't move: 0.041 over the counter both takes. Words were the wrong lever; the reference was the cause. Switched lever: base prop thinned and flattened (RULES 1d).
+
+## #18 take 3 (2026-12-30)
+    counter_top 0.863  top_of_him 0.093  line_on_bare_counter_edge 1  prop_over_counter 0.002  prop_depth_ratio 0.186
+    vs previous take: 0.052 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.00 0.05 0.08 0.02 0.00
+        0.00 0.00 0.04 0.03 0.09 0.01
+        0.20 0.37 0.24 0.03 0.04 0.02
+      prop over counter 0.041 -> 0.002, depth ratio 0.273 -> 0.186
+    vs approved still: 0.035 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.00 0.04 0.08 0.02 0.00
+        0.00 0.00 0.03 0.03 0.09 0.01
+        0.12 0.19 0.14 0.02 0.02 0.02
+
+## #18 take 3 (2026-12-30)
+    counter_top 0.863  top_of_him 0.093  line_on_bare_counter_edge 1  prop_over_counter 0.002  prop_depth_ratio 0.186
+    vs previous take: 0.052 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.00 0.05 0.08 0.02 0.00
+        0.00 0.00 0.04 0.03 0.09 0.01
+        0.20 0.37 0.24 0.03 0.04 0.02
+      prop over counter 0.041 -> 0.002, depth ratio 0.273 -> 0.186
+    vs approved still: 0.035 of the frame changed; by area (rows top to bottom, 6 columns):
+        0.00 0.00 0.00 0.04 0.00 0.00
+        0.00 0.00 0.04 0.08 0.02 0.00
+        0.00 0.00 0.03 0.03 0.09 0.01
+        0.12 0.19 0.14 0.02 0.02 0.02
+- Verdict and lesson: board FIXED by the base-prop lever: 0.041 -> 0.002 over the counter in one take, so the thin board is now standard. New issues: (1) fresh chat redraw lost the approved wink and changed his mouth (face cell 0.08 changed); (2) the flattened hanging hole sits half under the knife handle and reads as a tail. Process change: redraw poses now keep the approved still and take only the changed region from the take (tools/redraw_composite.py), so face drift can't cost a take. Card note for any board+knife scene: the knife lies clear of the hole.
