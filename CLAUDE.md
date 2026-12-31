@@ -23,6 +23,11 @@ Every change: run `node --check` on the scripts and screenshot each page you cha
 The full check takes about ten minutes, so ask Baz before running it, and suggest it only at significant points: a new page or flow, a change to THE SYSTEM, or a batch of changes across many pages. Don't run it for art swaps or small copy changes.
     python3 check/check.py
 It opens every page and sheet at 375, 393 and 430 wide and measures them against the system. When it runs, it must pass. Then look at the pictures in `check/out`: the check finds what is wrong, not what is ugly.
-A new page or state goes in `check/states.py` in the same change. Needs Python with playwright, numpy and pillow.
+A new page or state goes in `check/states.py` in the same change.
+
+Any Bazza art change (a new pose, a new image, a resize): one kitchen, one Bazza.
+    python3 check/lineup.py && python3 tools/stage.py --check && python3 tools/flush_worktop.py --check
+His head (hair to the bottom of the moustache) is 69 px on a 375 screen in every pose, the big bowl 1.38 times that, and his body
+ends on the worktop line with no stroke of its own. Measure a new image into `check/stage.json` before it goes in. Needs Python with playwright, numpy and pillow.
 
 Pushing to `main` puts it live (Vercel).

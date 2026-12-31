@@ -1,0 +1,122 @@
+{
+ "_about": "THE STAGE (RULES 15). One kitchen, one Bazza. hm = his hair top (the main mass, not a stray spike) to the bottom of his moustache, in px of the app image, read once per image on a ruler sheet of the phone screen (python3 tools/stage.py --sheet). Standard: 69 css px on a 375 phone (the median of the 25 live poses), 18.4% of the screen width, so it holds at every width. Tolerance 6%: a reading is good to about 2 css px.",
+ "_target_css_at_375": 69,
+ "_tolerance": 0.06,
+ "bzbin": {
+  "src": "/img/bazza-bin.png",
+  "hm": 470.0
+ },
+ "bzcut": {
+  "src": "/img/bazza-cut.png",
+  "hm": 147.6
+ },
+ "bzday1": {
+  "src": "/img/bazza-day1.png",
+  "hm": 501.4
+ },
+ "bzday2": {
+  "src": "/img/bazza-day2.png",
+  "hm": 480.8
+ },
+ "bzdone": {
+  "src": "/img/bazza-done.png",
+  "hm": 220.1,
+  "note": "side view"
+ },
+ "bzfeed": {
+  "src": "/img/bazza-feed2.png",
+  "hm": 497.6
+ },
+ "bzfloat": {
+  "src": "/img/bazza-float-still.png",
+  "hm": 226.1
+ },
+ "bzfold": {
+  "src": "/img/bazza-fold.png",
+  "hm": 322.9,
+  "note": "head tipped back: read from his glasses against fold1 (49 vs 57 css wide)",
+  "bowl": 599.8
+ },
+ "bzfold1": {
+  "src": "/img/bazza-fold1.png",
+  "hm": 386.8,
+  "bowl": 622.3
+ },
+ "bzfold2": {
+  "src": "/img/bazza-fold2.png",
+  "hm": 374.9,
+  "bowl": 619.4
+ },
+ "bzfold3": {
+  "src": "/img/bazza-fold3.png",
+  "hm": 386.7,
+  "bowl": 616.5
+ },
+ "bzkill": {
+  "src": "/img/bazza-kill.png",
+  "hm": 473.9
+ },
+ "bzlidoff": {
+  "src": "/img/bazza-lidoff-still.png",
+  "hm": 179.8
+ },
+ "bzpeek": {
+  "src": "/img/bazza-peek-still.png",
+  "hm": 220.2,
+  "bowl": 280.8
+ },
+ "bzpoke": {
+  "src": "/img/bazza-poke.png",
+  "hm": 475.9,
+  "bowl": 675.9
+ },
+ "bzpong": {
+  "src": "/img/bazza-pong-still.png",
+  "hm": 222.0
+ },
+ "bzrest": {
+  "src": "/img/bazza-rest.png",
+  "hm": 411.2
+ },
+ "bzrise": {
+  "src": "/img/bazza-rise-still.png",
+  "hm": 282.4
+ },
+ "bzsalt": {
+  "src": "/img/bazza-salt.png",
+  "hm": 405.2,
+  "bowl": 549.9
+ },
+ "bzscore": {
+  "src": "/img/bazza-score.png",
+  "hm": 495.2
+ },
+ "bzscrape": {
+  "src": "/img/bazza-scrape.png",
+  "hm": 404.0
+ },
+ "bzshape": {
+  "src": "/img/bazza-shape.png",
+  "hm": 452.4
+ },
+ "bzsmell": {
+  "src": "/img/bazza-smell-still.png",
+  "hm": 172.7
+ },
+ "bzsniff": {
+  "src": "/img/bazza-sniff.png",
+  "hm": 267.8
+ },
+ "bztimer": {
+  "src": "/img/bazza-timer.png",
+  "hm": 514.0
+ },
+ "bzchess": {
+  "src": "/img/bazza-chess.png",
+  "hm": 195.0,
+  "note": "measured on the master (hair 305 to moustache 500); the app cut is the master at 1:1",
+  "bowl": 261.0
+ },
+ "_bowl_ratio": 1.38,
+ "_bowl_about": "The big glass mixing bowl, rim to rim, against his hm. 1.38 is the bulk-rise bowls (poke, salt, chess, peek). Tolerance 8%."
+}
