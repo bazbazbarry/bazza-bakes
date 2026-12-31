@@ -65,11 +65,11 @@ wr=(far[0]-40, CT+18)
 el_l=(far[0]-175, (far[1]+wr[1])/2+10)
 up_l=math.dist(far,el_l)/(P['upper_arm']*H); fo_l=math.dist(el_l,wr)/(P['forearm']*H)
 assert 0.3<=up_l<=1 and 0.3<=fo_l<=1, (up_l,fo_l)
-rig.arm(d,far,H,ang(far,el_l),ang(el_l,wr),a_hand=-95,upper_scale=up_l,fore_scale=fo_l,watch=False); uf=(round(up_l,2),round(fo_l,2))
+rig.arm(d,far,H,ang(far,el_l),ang(el_l,wr),a_hand=-95,upper_scale=up_l,fore_scale=fo_l,watch=True); uf=(round(up_l,2),round(fo_l,2))   # take 8: mirrored below, this braced arm becomes his LEFT (watch) on our right
 # near arm (his right, no watch): reaching forward over the board; thumb and two fingers pinch the knight's head, lifted high
 kx,kb,kh=1105,735,round(95*H/367)                                            # knight centre x, base y, height: base well above the piece tops
 tip=(kx-2,kb-kh+8)
-un=armto(near,elbow(near,tip,0.6,0.6,NS),tip,watch=True)   # take 7: Gemini draws him three-quarters towards us, so the knight arm on our right is his LEFT (watch); the braced arm on our left is his right
+un=armto(near,elbow(near,tip,0.6,0.6,NS),tip,watch=False)   # take 7: Gemini draws him three-quarters towards us, so the knight arm on our right is his LEFT (watch); the braced arm on our left is his right
 # take 4: the props were placed at 16 px per cm for a 367 px head; with his head at 325 px every prop shrinks by 325/367, each about
 # the middle of its base, so it stays standing on the counter where it was
 from scipy import ndimage
@@ -90,8 +90,12 @@ im=Image.fromarray(base); d=ImageDraw.Draw(im)
 kn=[(kx-17,kb),(kx+17,kb),(kx+20,kb-kh*0.35),(kx+28,kb-kh*0.6),(kx+20,kb-kh*0.88),(kx+2,kb-kh),(kx-14,kb-kh*0.8),(kx-20,kb-kh*0.4)]
 d.polygon(kn,fill=NAVY)
 d.ellipse((tip[0]-34,tip[1]-38,tip[0]+34,tip[1]+20),fill=rig.HAND)   # fingers over the knight's head
+# take 8 (Baz OK, 31 Dec 06:58): mirrored, so he stands on the right turned to our left, as in the approved stills. Takes 3 to 7
+# all turned him to our right and every one drooped the moustache and lengthened his face.
+from PIL import ImageOps
+im=ImageOps.mirror(im)
 im.save(os.path.join(KIT,'layouts','24 Chess against himself.png'))
-pv=im.copy(); dp=ImageDraw.Draw(pv); e=rot([(hc[0]+k*98,hc[1]+k*44)],hc,hang)[0]; t=(kx,kb-kh*0.5)
+pv=im.copy(); dp=ImageDraw.Draw(pv); e=rot([(hc[0]+k*98,hc[1]+k*44)],hc,hang)[0]; t=(kx,kb-kh*0.5); e=(W-e[0],e[1]); t=(W-t[0],t[1])
 for i in range(0,20,2):
     a0=i/20; a1=(i+1)/20; dp.line([(e[0]+(t[0]-e[0])*a0,e[1]+(t[1]-e[1])*a0),(e[0]+(t[0]-e[0])*a1,e[1]+(t[1]-e[1])*a1)],fill=(255,0,0),width=6)
 pv.resize((960,540)).save('/tmp/w24.png')
