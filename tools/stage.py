@@ -37,6 +37,7 @@ def run(apply=False,want=None,check=False):
         cx0,cx1,cy0=content(v['src'],i['nw']);sc=w2/i['nw']
         left=x2+cx0*sc;right=x2+cx1*sc;mbp=float(re.findall(r'\.'+k+r' \.bzfig\{margin-bottom:-([\d.]+)%',s)[-1])
         above=(i['nh']-mbp/100*i['nw']-cy0)*sc;top=i['line']-2-above
+        if v.get('bleed')=='left': left=max(left,0)   # art that runs off the left edge on purpose
         fits=left>=-0.5 and right<=SCREEN+0.5 and top>=TOPMIN
         note='' if fits else 'spills: '+ ' '.join(x for x in [f'left {left:.0f}' if left<-0.5 else '',f'right {right:.0f}' if right>SCREEN+.5 else '',f'top {top:.0f}' if top<TOPMIN else ''] if x)
         off=cur/TARGET-1

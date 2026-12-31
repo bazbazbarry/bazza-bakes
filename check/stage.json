@@ -114,8 +114,9 @@
  "bzchess": {
   "src": "/img/bazza-chess.png",
   "hm": 195.0,
-  "note": "measured on the master (hair 305 to moustache 500); the app cut is the master at 1:1",
-  "bowl": 261.0
+  "note": "measured on the master (hair 305 to moustache 500); the app cut is the master at 1:1; the bowl runs off the left edge on purpose (Baz 31 Dec)",
+  "bowl": 261.0,
+  "bleed": "left"
  },
  "_bowl_ratio": 1.38,
  "_bowl_about": "The big glass mixing bowl, rim to rim, against his hm. 1.38 is the bulk-rise bowls (poke, salt, chess, peek). Tolerance 8%."
