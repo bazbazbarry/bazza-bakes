@@ -31,6 +31,7 @@ REG = {
    words="the agreed game: every piece standing on exactly the square this image shows, white nearest us, the f6 square empty because that dark knight is the one in his hand, and only the three captured pieces beside the board (the image is seen from higher up only so every square can be read; its pieces are simple markers, so draw them as his Printworks pieces from the chess set image)"),
  'printworks_pieces': dict(file='Printworks pieces.png', cm='a king is about 9 cm tall',
    words="his Printworks pieces, each one drawn exactly as here, in navy or white: this is what every piece on and beside the board looks like"),
+ 'loops': dict(words="his Loop earplugs: each a small round ring about 2 cm across, a flat loop with a hole in the middle, sitting just outside the ear opening on a short stem, white with a navy outline", cm='2 cm ring', note='words only: too small for a sheet at app size (about 6 css px); add a sheet if they ever show bigger'),
  'panda': dict(file='Panda (his KLAPPAR).png', cm='about 32 cm tall sitting', words="his own old panda soft toy, soft and floppy, its dark fur solid navy"),
  'pillows': dict(sheet='Final props 4 Rest moments', items=[0,1], cm='45 cm wide', words='the white waffle pillows, soft and plump'),
  'throw': dict(sheet='Final props 4 Rest moments', items=[2], cm='40 cm wide folded', words='the folded waffle throw'),
