@@ -49,6 +49,11 @@ FACE = {
  # #23 piano break: serenading the bowl
  # #23 rise portrait: a deadly serious photographer
  # #24 take 2: deep in the game (Baz: does he look invested?)
+ 'putt_squint': ("deadly serious and over-committed, like a golfer reading a putt: his face turned to our left along the board; his "
+                 "near eye squeezed into a squint as he lines the knight up against its square, his far eye wide open and fixed on the "
+                 "board past it, both eyes drawn, never closed; his brows pulled low into a fierce frown of concentration; his lips pushed "
+                 "forward under a level, straight moustache. Absurdly intense about a game against himself, never sad, worried or "
+                 "looking at us"),
  'chess_focused': ("fierce, comic concentration, a man taking on a worthy opponent and losing to himself: his whole face turned down "
                    "towards {target} so his nose points at it; his brows pulled low and close together in hard focus; his eyes narrowed "
                    "and locked on it from under them; his jaw set and his lips pressed tight under a level, straight moustache. Intense, "
@@ -224,6 +229,10 @@ def build(pose):
                                 "shoulders cut from approved scenes: the same face shape and fullness in the cheeks, soft simple features, eye and glasses "
                                 "shapes, hair, line weight and level of detail, never gaunter, older or more detailed. Use it for how he is "
                                 "drawn only, never its expressions, poses, hands or props. Flat navy line art", 1)
+    if C.get('crouched'):   # 31 Dec, #24 'reading a putt': only his head, shoulders and hands show above the counter
+        a0 = 'He is behind the counter, seen from the waist up,'
+        assert a0 in master, 'master counter wording changed'
+        master = master.replace(a0, 'He is crouched down low behind the counter, so only his head, the tops of his shoulders and his hands show above it,', 1)
     if C.get('stands_tall'):
         # Poses where he stands tall on purpose (#23 gym curl): drop the master's 'leaning in, never upright' so it can't fight the pose.
         a0 = 'leaning in close over the counter, never slim, small, far back or upright'
