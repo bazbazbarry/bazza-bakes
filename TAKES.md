@@ -290,3 +290,4 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 - Fold 1 exact (16:13): same drift (moustache thin, strap white), composited the bowl region into the approved image (shift 0). Bowl +1%. All three folds exact on preview.
 - #26 take 1 (17:05): head 0.33 (just big), scene 5.4 wide, pencil misses the page, stock 'man presents a sign' grin. Baz: expression and energy not Bean, not unique. Proposed a new beat before retaking.
 - GATE #26 take 1 (31 Dec 17:05): head 0.33. FAIL: face ( generic beaming grin shared with #21); action ( pencil misses the page; presenting a sign); head (0.33 of the frame). System fix: tools/build_prompt.py: refuses a face another card uses (unique per frame)
+- #26 replanned (17:06, Baz yes): 'the art critic', both arms out to our left, pad at arm's length, pencil upright like a painter measuring, far eye shut. Scene 4.53 head-heights (fits the stage). Own face 'art_critic'.

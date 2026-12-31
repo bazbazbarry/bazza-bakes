@@ -49,6 +49,10 @@ FACE = {
  # #23 piano break: serenading the bowl
  # #23 rise portrait: a deadly serious photographer
  # #24 take 2: deep in the game (Baz: does he look invested?)
+ 'art_critic': ("deadly serious artistic appraisal, a gallery expert sizing up a masterpiece: his head tipped back and a little to one "
+                "side, his far eye shut tight, his near eye open and narrowed, sighting along the pencil at the sketch, his brows drawn "
+                "together in grave concentration, his lips pushed forward and pressed together under a level, straight moustache, his "
+                "chin raised: absurdly solemn about one pencil circle. Never smiling, sad, worried or looking at us"),
  'putt_squint': ("deadly serious and over-committed, like a golfer reading a putt: his face turned to our left along the board; his "
                  "near eye squeezed into a squint as he lines the knight up against its square, his far eye wide open and fixed on the "
                  "board past it, both eyes drawn, never closed; his brows pulled low into a fierce frown of concentration; his lips pushed "
