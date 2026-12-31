@@ -113,9 +113,9 @@
  },
  "bzchess": {
   "src": "/img/bazza-chess.png",
-  "hm": 195.0,
-  "note": "measured on the master (hair 305 to moustache 500); the app cut is the master at 1:1; the bowl runs off the left edge on purpose (Baz 31 Dec)",
-  "bowl": 261.0,
+  "hm": 373.8,
+  "note": "take 19 at full size (2576 wide): 195 px at 1344 wide, scaled; the bowl runs off the left edge on purpose (Baz 31 Dec)",
+  "bowl": 500.2,
   "bleed": "left"
  },
  "_bowl_ratio": 1.38,
