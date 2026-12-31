@@ -281,3 +281,4 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 - #24 APPROVED FINAL (31 Dec 15:25): take 19 at full size, live. App cut: bowl at Gemini's size on the left, partly off screen. finish_24 and chess_app_cut now work at any size (positions written at 1344, scaled).
 - Fold 1 bowl fix (31 Dec 15:30): base rebuilt from the live cut-out on green/magenta at 2x (tools/edit_base.py), guide with the bowl outlined at 0.85 about its foot. One-change Gemini edit like #24 take 19.
 - Folds 2 and 3 bowl fixes prepared the same way (tools/bowl_guide.py: fold 2 at 0.83, fold 3 at 0.86). Fold 1 done (bowl +4% of standard), on preview.
+- Fold 2 takes 1 and 2 (15:37): take with both base and guide shrank the bowl to 0.76 (asked 0.83, Gemini overshoots), 10% under standard; take 2 barely changed (0.97). Retake at a 0.92 outline. flush_worktop now also clears faint grey stroke remains (lum<232).
