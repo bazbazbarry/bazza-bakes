@@ -47,8 +47,7 @@ near=(neck[0]+nx*sj*0.55, neck[1]+ny*sj*0.55+20); far=(neck[0]-nx*sj*0.45, neck[
 tw=P['chest_w']*H*0.85
 d.polygon([(waist[0]-tw/2,waist[1]),(waist[0]+tw/2,waist[1]),(near[0]+45,near[1]+30),(near[0],near[1]-40),(neck[0],neck[1]-30),(far[0]-20,far[1]-40),(far[0]-55,far[1]+20)],fill=rig.BODY)
 # far arm (his left, watch): elbow up, hand scratching the back of his head
-# take 5 (Baz): left hand on his chin, thinking; drawn after the head and torso so the forearm crosses in front of his chest
-CHIN=True
+
 # head: true size, lowered and tipped down to our right towards the knight
 oval=[(hc[0]+P['head_w']/2*HD*math.cos(t),hc[1]+HD/2*math.sin(t)) for t in np.linspace(0,2*math.pi,80)]
 d.polygon(rot(oval,hc,hang),fill=rig.HEAD)
@@ -61,8 +60,12 @@ d.line(rot([(hc[0]+k*5,hc[1]-k*40),(hc[0]+k*75,hc[1]-k*62)],hc,hang),fill=DARK,w
 d.line(rot([(hc[0]+k*105,hc[1]-k*40),(hc[0]+k*175,hc[1]-k*34)],hc,hang),fill=DARK,width=12)
 d.polygon(rot([(hc[0]+k*30,hc[1]+k*115),(hc[0]+k*140,hc[1]+k*115),(hc[0]+k*130,hc[1]+k*137),(hc[0]+k*40,hc[1]+k*137)],hc,hang),fill=DARK)
 tipc=(chin[0]-0.05*HD, chin[1]+0.02*HD)
-el_l=(chin[0]-40, chin[1]+0.8*H)   # elbow tucked low in front of his chest, forearm upright to his chin
-uf=armto(far,el_l,tipc,watch=True)
+# take 6 (Baz): left hand planted flat on the counter, bracing his weight as he leans over the board
+wr=(far[0]-40, CT+18)
+el_l=(far[0]-175, (far[1]+wr[1])/2+10)
+up_l=math.dist(far,el_l)/(P['upper_arm']*H); fo_l=math.dist(el_l,wr)/(P['forearm']*H)
+assert 0.3<=up_l<=1 and 0.3<=fo_l<=1, (up_l,fo_l)
+rig.arm(d,far,H,ang(far,el_l),ang(el_l,wr),a_hand=-95,upper_scale=up_l,fore_scale=fo_l,watch=True); uf=(round(up_l,2),round(fo_l,2))
 # near arm (his right, no watch): reaching forward over the board; thumb and two fingers pinch the knight's head, lifted high
 kx,kb,kh=1105,735,round(95*H/367)                                            # knight centre x, base y, height: base well above the piece tops
 tip=(kx-2,kb-kh+8)

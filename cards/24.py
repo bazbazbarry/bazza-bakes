@@ -1,4 +1,5 @@
 CARD = dict(
+ # Take 6 (31 Dec, Baz): left hand planted flat on the counter, bracing him as he leans over, nervously studying the move.
  # Take 5 (31 Dec, Baz): knight stays raised mid-move with a convincing grip; left hand on his chin, thinking, not scratching his head.
  # Take 3 (31 Dec): wireframe posed on tools/rig.py at the approved proportions, knight lifted clear of the pieces (Baz).
  # Take 2 (30 Dec): fresh build from a new true-scale wireframe. Take 1 (Baz): knight held in a fist, he stood back upright and
@@ -21,9 +22,9 @@ CARD = dict(
             "the knight hanging straight down below his fingertips; his last two fingers curl loosely under his palm and no finger points "
             "out. Its base is well clear of the tops of the tallest pieces, with a clear gap of green between them. He is about to move it "
             "from f6 to h5 and is not sure he should."),
- left_arm=("His left arm (with the watch on its wrist) is bent, the elbow tucked low in front of his chest, the forearm upright, and "
-           "his left hand rests on his chin, the thumb under his jaw and the side of his bent first finger along his cheek, a thinking, "
-           "struggling hand, the watch showing on his wrist just below his chin."),
- face='chess_invested',
+ left_arm=("His left arm (with the watch on its wrist) reaches down to the counter on our left, well left of the captured pieces, "
+           "the elbow slightly bent and out to our left, and his left hand is planted flat on the counter top, fingers spread, "
+           "bracing his weight as he leans over the board, the watch showing on his wrist."),
+ face='chess_nervous',
  eyes_on='the knight between his fingers',
 )
