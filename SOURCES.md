@@ -27,3 +27,6 @@ Point 1 updated 31 Dec: the approved stills measure 0.29 to 0.31, not 0.33 to 0.
 11. Rest frame for the video (the calm beat before the action).
 12. No line along the counter top (strip in post); no lettering by Gemini (Claude sets type).
 13. Stance differs from the neighbouring poses in sequence.
+
+
+LIMBS FIRST (31 Dec, Baz): before any other gate, trace each arm from its shoulder to its hand. It must join the body at a real shoulder and bend only at the elbow and wrist. Then ask of every prop why it is there and whether it is grounded. Mood, face and scale come after.
