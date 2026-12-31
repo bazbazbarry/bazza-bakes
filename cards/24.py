@@ -1,4 +1,5 @@
 CARD = dict(
+ # Take 11 (31 Dec 09:43, Baz: option A): the exact board (tools/chess_board_24.py) replaces the flat diagram; face chess_focused.
  # Take 9 (31 Dec 09:10, Baz OK): square behind the angled board, mostly upright, head tipped down (takes 3 to 8 stood beside it
  # and reached across: unrealistic). Only the plan changes this take.
  # Take 8 (31 Dec, Baz OK): mirrored, he stands on the right turned to our left (takes 3 to 7 faced right: drooping moustache,
@@ -15,12 +16,12 @@ CARD = dict(
  scale=None,
  true_scale=True,
  hair='everyday',
- props=['chess', 'chess_position', 'bowl'],
+ props=['chess', 'chess_game', 'bowl'],
  stands_tall=True,
  scene=("He stands behind the counter a little right of the middle of the frame, square behind his board, which lies on the counter "
         "straight in front of him, exactly as the plan shows. He faces us three-quarters, turned a little to our left, standing mostly "
         "upright, leaning in only slightly, his head tipped down towards the board. The board is {chess}, lying flat on the counter at a "
-        "three-quarter angle exactly as in the plan, so we see the pieces across it, set up as {chess_position}: a game in the middle, "
+        "three-quarter angle exactly as in the plan, so we see the pieces across it, set up as {chess_game}: a game in the middle, "
         "not the start. Off the board stand only the captured pieces: on the board's right, one light bishop and one light knight; on "
         "its left, one dark knight. No other pieces are off the board. On the far left of the frame, {bowl} stands upright and level on "
         "the counter, its base flat on the counter and its cap on."),

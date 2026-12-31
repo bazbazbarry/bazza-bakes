@@ -27,6 +27,8 @@ REG = {
  'chess': dict(sheet='Final props 3 Chess', items=[0,1], cm='board 30 cm square', words='his Printworks chess set and its navy and white board'),
  'chess_position': dict(file='../../layouts/24 Chess position.png', cm='the agreed game',
    words='the agreed position of the game, to set up exactly on his board (its brown squares are only a diagram: the board itself is his navy and white board; never copy the letters, numbers or green arrow from the diagram)'),
+ 'chess_game': dict(file='Chess game 24.png', cm='the agreed game, square by square',
+   words="the agreed game: every piece standing on exactly the square this image shows, white nearest us, the f6 square empty because that dark knight is the one in his hand, and only the three captured pieces beside the board (the image is seen from higher up only so every square can be read; its pieces are simple markers, so draw them as his Printworks pieces from the chess set image)"),
  'pillows': dict(sheet='Final props 4 Rest moments', items=[0,1], cm='45 cm wide', words='the white waffle pillows, soft and plump'),
  'throw': dict(sheet='Final props 4 Rest moments', items=[2], cm='40 cm wide folded', words='the folded waffle throw'),
  'a3_pad': dict(sheet='Final props 4 Rest moments', items=[3], cm='42 cm tall', words='the A3 dot-grid pad and pencil'),

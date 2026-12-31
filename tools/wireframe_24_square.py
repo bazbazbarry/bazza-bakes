@@ -13,7 +13,7 @@ Hh,W,_=src.shape; r,g,b=src[...,0],src[...,1],src[...,2]
 grn=(g>200)&(r<90)&(b<90); mag=(r>200)&(g<90)&(b>200); CT=int(np.argmax(mag[:,W-5]))
 grey=(abs(r-g)<12)&(abs(g-b)<12)&(r>55)&(r<220)          # his grey shapes, the watch dot and eye marks included
 yy,xx=np.mgrid[0:Hh,0:W]
-props=~grn&~mag&~grey&(yy>=780)
+props=~grn&~mag&~grey&(yy>=780)&(xx<460)   # take 11: keep only the bowl; the board is drawn exact by tools/chess_board_24.py
 A=np.zeros_like(src); A[:]=[0,255,0]; A[CT:]=[255,0,255]
 im=Image.fromarray(A.astype(np.uint8)); d=ImageDraw.Draw(im)
 H=325; HD=H*rig.HEAD_DRAW; k=HD/367; P=rig.P; DARK=rig.DARK; NAVY=(31,41,74)
@@ -49,11 +49,13 @@ rig.arm(d,shR,H,ang(shR,el),ang(el,wr),a_hand=ang(wr,(kx,kb-kh+8)),upper_scale=l
 wr2=(1330,CT+16); el2=(shL[0]+95, 730)
 rig.arm(d,shL,H,ang(shL,el2),ang(el2,wr2),a_hand=95,upper_scale=limb(shL,el2,P['upper_arm']*H),fore_scale=limb(el2,wr2,P['forearm']*H),watch=True)
 im=Image.fromarray(np.where(props[...,None],src,np.asarray(im)).astype(np.uint8)); d=ImageDraw.Draw(im)
+import chess_board_24
+chess_board_24.draw(im,(690,1062),U=(52,1),V=(18,-12),king_h=100); d=ImageDraw.Draw(im)
 kn=[(kx-15,kb),(kx+15,kb),(kx+18,kb-kh*0.35),(kx+25,kb-kh*0.6),(kx+18,kb-kh*0.88),(kx+2,kb-kh),(kx-12,kb-kh*0.8),(kx-18,kb-kh*0.4)]
 d.polygon(kn,fill=NAVY)
 d.ellipse((kx-30,kb-kh-34,kx+30,kb-kh+16),fill=rig.HAND)
 im.save(os.path.join(KIT,'layouts','24 Chess against himself.png'))
-tops=np.where((props&(xx>650)&(xx<1250)).any(1))[0].min()
+Z=np.asarray(im).astype(int); tops=np.where((~((Z[...,1]>200)&(Z[...,0]<90)&(Z[...,2]<90)) & (xx>650)&(xx<1260)&(yy>760)&(yy<960)&~((abs(Z[...,0]-Z[...,1])<12)&(abs(Z[...,1]-Z[...,2])<12)&(Z[...,0]>55)&(Z[...,0]<220))).any(1))[0].min()
 print('head top',round(hc[1]-HD/2),'chin',round(chin[1]),'knight base',kb,'piece tops',tops,'gap',tops-kb,
       'R arm',round(limb(shR,el,P['upper_arm']*H),2),round(limb(el,wr,P['forearm']*H),2),'L arm',round(limb(shL,el2,P['upper_arm']*H),2),round(limb(el2,wr2,P['forearm']*H),2))
 im.resize((960,540)).save('/tmp/w24sq.png')
