@@ -114,6 +114,7 @@ FACE = {
  'job_done': ("a proud parent at the school gate, Mr Bean levels of comic pride: his chin lifted, his head tipped a little to one side, "
              "a big, closed-mouth beam with his cheeks pushed right up, his eyes crinkled into happy crescents on {target}, his "
              "eyebrows high and level, giving it a small approving nod. Never sad, sleepy, worried or looking at us"),
+ 'out_cold': ("out cold, Mr Bean levels of blissful sleep: his face slack and blissful, his squashed cheek pushing that side of his face up, his mouth open in a small round snore under his level moustache, his eyebrows relaxed and high above the mask. Never frowning or sad"),
  'asleep': ("contentedly asleep: his face relaxed under the eye mask, a small happy smile, cheeks soft. Never frowning or sad"),
  'nosy': ("cosy and nosy: a sly, pleased half-smile, his eyebrows lifted at the outer ends, his eyes peering at {target}. Never sad, "
           "worried or looking at us"),

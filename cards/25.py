@@ -1,19 +1,20 @@
 CARD = dict(
- title='Asleep at the counter while the dough proves overnight in the fridge, contented',
+ title='Out cold at the counter, hugging his panda, while the dough proves overnight in the fridge',
  layout='25 Asleep at the counter',
  scale=None,
  true_scale=True,
  hair='bed',
- props=['pillows', 'eye_mask', 'throw', 'clock'],
- held=['throw'],
- scene=("He has fallen asleep at the counter, a little right of the middle of the frame, slumped forward from his stool with his "
-        "head lying on its side on one of {pillows}, which lies along the counter under his head and shoulders; the other pillow "
-        "stands behind him, leaning back, and he hugs it. Over his eyes is {eye_mask}, its band round his head. Flat on the "
-        "counter under the pillow and his arms lies {throw}. On the left of the frame, {clock} stands on the counter, "
-        "its hands at about ten past ten in the evening."),
- left_arm=("His left arm (with the watch on its wrist) stretches out along the counter towards the clock, relaxed, the hand "
-           "open and resting on the counter, the watch showing on his wrist."),
- right_arm=("His right arm (no watch) curls round the pillow behind him, the hand resting on top of it."),
- face='asleep',
+ props=['pillows', 'panda', 'eye_mask', 'clock'],
+ held=['panda'],
+ scene=("He has fallen fast asleep where he sat, behind the counter, folded forward over it: his head lies on its side, sunk into "
+        "a single pillow, one of {pillows} (only one pillow in the scene, lying flat along the counter), its top pointing to our left and his "
+        "face towards us, his cheek squashed into the pillow so the pillow bulges up round it. His back rises in a hump behind his "
+        "head and falls away to our right behind the counter. Over his eyes is {eye_mask}, its band round his head, knocked a little "
+        "askew. Tucked under his chin, lying on its back on the pillow with its head by his chin, is {panda}, held tight in both his "
+        "arms. Just past the top of his head, on the counter on our left, stands {clock}, its hands at about ten past ten at night."),
+ right_arm=("His right arm (no watch) comes from his far shoulder, over the top of the panda, and his hand cups the back of the panda's head."),
+ left_arm=("His left arm (with the watch on its wrist) comes from his near shoulder down round the front of the panda, his hand "
+           "resting on its tummy, the watch showing on his wrist."),
+ face='out_cold',
  eyes_on='nothing',
 )
