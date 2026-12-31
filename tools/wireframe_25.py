@@ -28,28 +28,32 @@ d=ImageDraw.Draw(im)
 # 22:08 rework (take 3 lay along the counter like a bed): he SITS facing us, asleep at the counter like at a desk. Seen from the
 # front: his shoulders hunched up behind his head, his head down with its cheek on the pillow, face turned in profile to our left,
 # the top of his head towards us; both forearms on the counter in front of him, round the panda tucked under his chin on our left.
-sh=[(950,CT),(955,660),(1010,585),(1150,555),(1290,585),(1345,660),(1350,CT)]   # shoulders and upper back behind his head, 1.35 heads wide
-d.polygon(sh,fill=rig.BODY)
-im.alpha_composite(pil,(1150-pil.width//2,CT+18-pil.height))                  # the pillow on the counter in front of him
-hc=(1140,CT-120)
+# 22:10 (Baz): back to the side view, so we see his face and open mouth. He SITS on his stool at the right, side-on, facing our
+# left; his upper body slants forward from his hips (just below the counter edge on our right) up to his shoulders, and his head
+# drops onto the pillow on its cheek, face towards us, crown to our left. Torso 1.5 heads long (rig), never lying along the counter.
+hip=(1600,CT+30);L=rig.P['chin_waist']*H;ang=math.radians(58)
+neck=(hip[0]-L*math.sin(ang),hip[1]-L*math.cos(ang))
+torso=[(hip[0]+0.33*H,CT),(hip[0]+0.2*H,hip[1]-0.5*H),(neck[0]+0.35*H,neck[1]-0.42*H),(neck[0]-0.05*H,neck[1]-0.12*H),
+       (neck[0]-0.02*H,neck[1]+0.3*H),(hip[0]-0.45*H,CT)]
+d.polygon(torso,fill=rig.BODY)
+im.alpha_composite(pil,(1080-pil.width//2,CT+18-pil.height))
+hc=(1035,CT-150)
 head=Image.new('RGBA',(int(H*1.4),int(H*1.4)),(0,0,0,0));hd=ImageDraw.Draw(head);c=head.width/2;hw=rig.P['head_w']*H/2
-hd.ellipse((c-H*0.45,c-hw*0.95,c+H*0.45,c+hw*0.95),fill=rig.HEAD)             # head down on its cheek: we see the crown and the back of it
-hd.ellipse((c-H*0.5,c-hw*0.2,c-H*0.08,c+hw*0.85),fill=rig.FACE)                  # his face in profile, turned to our left
-hd.polygon([(c-H*0.46,c-hw*0.15),(c-H*0.2,c-hw*0.2),(c-H*0.2,c+hw*0.12),(c-H*0.47,c+hw*0.15)],fill=(28,33,70))   # the mask from the side
-im.alpha_composite(head,(int(hc[0]-head.width/2),int(hc[1]-head.height/2)));d=ImageDraw.Draw(im)
-pan=size(keyed(Image.open(os.path.join(PR,'Panda (his KLAPPAR).png')).crop((300,220,1230,1320))),h=32*cm).rotate(-80,expand=True,resample=Image.BICUBIC)
+hd.ellipse((c-hw,c-H/2,c+hw,c+H/2),fill=rig.HEAD);hd.ellipse((c-hw*0.8,c-H*0.12,c+hw*0.8,c+H*0.48),fill=rig.FACE)
+hd.polygon([(c-hw*0.85,c-H*0.13),(c+hw*0.85,c-H*0.05),(c+hw*0.85,c+H*0.08),(c-hw*0.85,c+H*0.0)],fill=(28,33,70))
+head=head.rotate(84,resample=Image.BICUBIC);im.alpha_composite(head,(int(hc[0]-head.width/2),int(hc[1]-head.height/2)));d=ImageDraw.Draw(im)
+pan=size(keyed(Image.open(os.path.join(PR,'Panda (his KLAPPAR).png')).crop((300,220,1230,1320))),h=32*cm).rotate(80,expand=True,resample=Image.BICUBIC)
 a_=np.array(pan)[...,3]>40;ys,xs=np.where(a_);pan=pan.crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1))
-im.alpha_composite(pan,(975-pan.width,CT+16-pan.height));d=ImageDraw.Draw(im)   # lying on its side, its head under his chin
-# his right arm (no watch; on our left, as he faces us): down from his shoulder, the forearm on the counter round the panda's back
-rs_,re_,rh_=(985,640),(860,700),(680,820)
-rig.limb(d,rs_,re_,rig.P['upper_t']*H,rig.ARM);rig.limb(d,re_,rh_,rig.P['fore_t']*H,rig.ARM)
-d.ellipse((rh_[0]-0.15*H,rh_[1]-0.1*H,rh_[0]+0.15*H,rh_[1]+0.1*H),fill=rig.HAND)
-# his left arm (the watch; on our right): down to the counter, the forearm across the front, the hand on the panda's tummy
-ls_,le_,lh_=(1315,640),(1330,905),(980,905)
-rig.limb(d,ls_,le_,rig.P['upper_t']*H,rig.ARM);rig.limb(d,le_,lh_,rig.P['fore_t']*H,rig.ARM)
-wx,wy=le_[0]+(lh_[0]-le_[0])*0.72,le_[1]+(lh_[1]-le_[1])*0.72;d.ellipse((wx-0.09*H,wy-0.09*H,wx+0.09*H,wy+0.09*H),fill=rig.DARK)
-d.ellipse((lh_[0]-0.15*H,lh_[1]-0.1*H,lh_[0]+0.15*H,lh_[1]+0.1*H),fill=rig.HAND)
-clk=size(sprite('Final props 2 Kitchen kit',4),w=7*cm*1.12).transpose(Image.FLIP_LEFT_RIGHT);im.alpha_composite(clk,(380,CT+6-clk.height))
+im.alpha_composite(pan,(1165,CT+16-pan.height));d=ImageDraw.Draw(im)
+fs=(neck[0]+0.2*H,neck[1]-0.25*H);fe=(fs[0]+0.55*H,fs[1]+0.2*H);fh=(fe[0]-0.05*H,fe[1]+0.5*H)
+rig.limb(d,fs,fe,rig.P['upper_t']*H,rig.ARM);rig.limb(d,fe,fh,rig.P['fore_t']*H,rig.ARM)
+d.ellipse((fh[0]-0.15*H,fh[1]-0.1*H,fh[0]+0.15*H,fh[1]+0.1*H),fill=rig.HAND)
+ns=(neck[0]+0.35*H,neck[1]+0.1*H);ne=(ns[0]+0.3*H,CT-0.1*H);nh=(ns[0]-0.55*H,CT-0.12*H)
+rig.limb(d,ns,ne,rig.P['upper_t']*H,rig.ARM);rig.limb(d,ne,nh,rig.P['fore_t']*H,rig.ARM)
+wx,wy=ne[0]+(nh[0]-ne[0])*0.72,ne[1]+(nh[1]-ne[1])*0.72;d.ellipse((wx-0.09*H,wy-0.09*H,wx+0.09*H,wy+0.09*H),fill=rig.DARK)
+d.ellipse((nh[0]-0.15*H,nh[1]-0.1*H,nh[0]+0.15*H,nh[1]+0.1*H),fill=rig.HAND)
+clk=size(sprite('Final props 2 Kitchen kit',4),w=7*cm*1.12).transpose(Image.FLIP_LEFT_RIGHT);im.alpha_composite(clk,(620,CT+6-clk.height))
+print('neck',[round(v) for v in neck])
 pan_size=pan.size
 im.convert('RGB').save(os.path.join(KIT,'layouts','25 Asleep at the counter.png'));im.convert('RGB').resize((960,540)).save('/tmp/w25.png')
 print('H',H,'pillow',pil.size,'panda',pan_size,'clock',clk.size)
