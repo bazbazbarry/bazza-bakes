@@ -8,8 +8,8 @@ CARD = dict(
  held=['throw'],
  scene=("He has fallen asleep at the counter, a little right of the middle of the frame, slumped forward from his stool with his "
         "head lying on its side on one of {pillows}, which lies along the counter under his head and shoulders; the other pillow "
-        "stands behind him, leaning back, and he hugs it. {eye_mask} is over his eyes, its band round his head. {throw}, folded, "
-        "lies flat on the counter under the pillow and his arms. On the left of the frame, {clock} stands on the counter, "
+        "stands behind him, leaning back, and he hugs it. Over his eyes is {eye_mask}, its band round his head. Flat on the "
+        "counter under the pillow and his arms lies {throw}. On the left of the frame, {clock} stands on the counter, "
         "its hands at about ten past ten in the evening."),
  left_arm=("His left arm (with the watch on its wrist) stretches out along the counter towards the clock, relaxed, the hand "
            "open and resting on the counter, the watch showing on his wrist."),
