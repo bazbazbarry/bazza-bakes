@@ -214,7 +214,7 @@ def build(pose):
         a0 = 'Style: flat navy line art'
         assert a0 in master, 'master style wording changed'
         master = master.replace(a0, f"Style: draw him exactly as he is drawn in the {ORD[style_slot]} attached image, which shows his head and "
-                                "shoulders cut from approved scenes: the same fuller, rounder face, soft simple features, eye and glasses "
+                                "shoulders cut from approved scenes: the same face shape and fullness in the cheeks, soft simple features, eye and glasses "
                                 "shapes, hair, line weight and level of detail, never gaunter, older or more detailed. Use it for how he is "
                                 "drawn only, never its expressions, poses, hands or props. Flat navy line art", 1)
     if C.get('stands_tall'):
