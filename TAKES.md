@@ -299,3 +299,4 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 - #26 (19:08, Baz): never lower him behind the counter to clear the nav buttons; overlap is fine, counter and Bazza positions can be adjusted for all at the end. Restored.
 - GATE #03 take 1 (31 Dec 19:18): head 0.38. FAIL: face ( brows up in the middle read as worried, not tender); head (0.38 of the frame). System fix: tools/build_prompt.py: tender face rewritten, brows lifted in the middle banned
 - #03 take 1 (19:18): composition and hands good (watch on his left wrist, holding the door; right hand settling the jar through the door side), fridge true to him. Face read worried (brows up in the middle). Head 0.375 but props in proportion. Fix: one-change edit of the expression.
+- #03 take 1 REJECTED by Baz: arm passes through the door/hinge; stock upright staging; face anxious. Face-only fix withdrawn.
