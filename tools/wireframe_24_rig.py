@@ -61,10 +61,26 @@ d.line(rot([(hc[0]+k*5,hc[1]-k*40),(hc[0]+k*75,hc[1]-k*62)],hc,hang),fill=DARK,w
 d.line(rot([(hc[0]+k*105,hc[1]-k*40),(hc[0]+k*175,hc[1]-k*34)],hc,hang),fill=DARK,width=12)
 d.polygon(rot([(hc[0]+k*30,hc[1]+k*115),(hc[0]+k*140,hc[1]+k*115),(hc[0]+k*130,hc[1]+k*137),(hc[0]+k*40,hc[1]+k*137)],hc,hang),fill=DARK)
 # near arm (his right, no watch): reaching forward over the board; thumb and two fingers pinch the knight's head, lifted high
-kx,kb,kh=1105,735,95                                            # knight centre x, base y, height: base well above the piece tops
+kx,kb,kh=1105,735,round(95*H/367)                                            # knight centre x, base y, height: base well above the piece tops
 tip=(kx-2,kb-kh+8)
 un=armto(near,elbow(near,tip,0.6,0.6,NS),tip)
-im=Image.fromarray(np.where(props[...,None],src,np.asarray(im)).astype(np.uint8)); d=ImageDraw.Draw(im)
+# take 4: the props were placed at 16 px per cm for a 367 px head; with his head at 325 px every prop shrinks by 325/367, each about
+# the middle of its base, so it stays standing on the counter where it was
+from scipy import ndimage
+SC=H/367
+lab,n=ndimage.label(ndimage.binary_dilation(props,iterations=12)); lab=lab*props
+base=np.asarray(im).copy()
+for i in range(1,n+1):
+    m=lab==i
+    if m.sum()<200: continue
+    ys,xs=np.where(m); x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
+    cut=Image.fromarray(np.where(m[...,None],src,0).astype(np.uint8)[y0:y1,x0:x1]); mk=Image.fromarray((m[y0:y1,x0:x1]*255).astype(np.uint8))
+    w2,h2=max(1,round((x1-x0)*SC)),max(1,round((y1-y0)*SC))
+    cut=cut.resize((w2,h2),Image.LANCZOS); mk=mk.resize((w2,h2),Image.LANCZOS)
+    cx=(x0+x1)/2; nx0=round(cx-w2/2); ny0=y1-h2
+    b=Image.fromarray(base); b.paste(cut,(nx0,ny0),mk); base=np.asarray(b).copy()
+    print('prop',i,'w',x1-x0,'->',w2,'base y',y1)
+im=Image.fromarray(base); d=ImageDraw.Draw(im)
 kn=[(kx-17,kb),(kx+17,kb),(kx+20,kb-kh*0.35),(kx+28,kb-kh*0.6),(kx+20,kb-kh*0.88),(kx+2,kb-kh),(kx-14,kb-kh*0.8),(kx-20,kb-kh*0.4)]
 d.polygon(kn,fill=NAVY)
 d.ellipse((tip[0]-34,tip[1]-38,tip[0]+34,tip[1]+20),fill=rig.HAND)   # fingers over the knight's head
