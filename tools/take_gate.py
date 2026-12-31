@@ -44,6 +44,10 @@ bw=max(fr.width,face.width+20+sty.width); board=Image.new('RGB',(bw,fr.height+58
 board.paste(fr,(0,0)); board.paste(face,(0,fr.height+20)); board.paste(sty,(face.width+20,fr.height+20))
 bp=os.path.join(out,f'gate_take{a.take}.png'); board.save(bp)
 head_ok=HEAD[0]<=frac<=HEAD[1]
+# the app stage (RULES 15): the phone shows about 4.2 of his head-heights (hair to chin) across, so the scene must fit
+sx=np.where(obj[:ct+int(0.12*Hh)].sum(0)>2)[0]; scene_w=sx.max()-sx.min()
+stage=scene_w/(a.chin-top)
+print(f'scene {stage:.1f} head-heights wide ({"ok" if stage<=4.3 else "TOO WIDE for the app stage of 4.2: he will shrink on the phone, or props must be left out of the app cut"})')
 print(f'head {frac:.3f} of the frame ({"ok" if head_ok else "FAIL"}, target {HEAD[0]} to {HEAD[1]}); board: {bp}')
 answers={k:getattr(a,k) for k in GATES}
 if any(v is None for v in answers.values()):

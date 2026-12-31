@@ -40,16 +40,17 @@ for x in range(W):
                 A[y,x]=[0,255,0] if y<CT else [255,0,255]
 out=os.path.join(KIT,'library/approved-scenes')
 Image.fromarray(A.astype(np.uint8)).save(os.path.join(out,'Chess against himself (A eye as drawn).png'))
-# 4. pupil moved down into the lower corner of the open eye (supersampled so its edge stays soft)
-B=A.copy(); cx,cy=857,443; nx,ny=855,447
-navy=(B.mean(2)<110)
-pl,_=ndimage.label(navy[cy-9:cy+10,cx-9:cx+10]); k=pl[9,9]
-blob=np.zeros((H,W),bool); blob[cy-9:cy+10,cx-9:cx+10]=pl==k
-B[ndimage.binary_dilation(blob,iterations=1)]=[255,255,255]
-ys,xs=np.where(blob); rx,ry=(xs.max()-xs.min()+1)/2,(ys.max()-ys.min()+1)/2
-S=8; pad=20; sub=Image.fromarray(B[ny-pad:ny+pad,nx-pad:nx+pad].astype(np.uint8)).resize((2*pad*S,2*pad*S),Image.NEAREST)
-d=ImageDraw.Draw(sub); d.ellipse(((pad-rx)*S,(pad-ry)*S,(pad+rx)*S,(pad+ry)*S),fill=(28,33,70))
-B[ny-pad:ny+pad,nx-pad:nx+pad]=np.asarray(sub.resize((2*pad,2*pad),Image.LANCZOS)).astype(int)
+# 4. Gemini's own pupil and the lower lid stroke it sits on, moved together a little towards the board, so they stay joined
+# exactly as Gemini drew them in A (Baz 31 Dec 11:27: a redrawn pupil bulged; a pupil moved alone broke from the lid)
+B=A.copy(); cx,cy=857,443; dx,dy=-3,1
+navy=(A.mean(2)<150)
+win=np.zeros((H,W),bool); win[cy-8:cy+10,cx-8:cx+16]=True
+lab,_=ndimage.label(navy&win); M=lab==lab[cy,cx]                                # pupil and its lid stroke: one joined shape
+M=ndimage.binary_dilation(M,iterations=1)&win&(A.mean(2)<235)                     # with its soft edge
+B[M]=[255,255,255]
+ys,xs=np.where(M)
+B[ys+dy,xs+dx]=np.minimum(B[ys+dy,xs+dx],A[ys,xs])
+print('pupil and lid moved',int(M.sum()),'px')
 Image.fromarray(B.astype(np.uint8)).save(os.path.join(out,'Chess against himself (B eye on the board).png'))
 def cutout(arr,x_from=0):
     """Key out the green and magenta with a soft edge and take the colour cast out of the edge pixels (no purple or green fringe)."""

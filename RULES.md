@@ -156,3 +156,12 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 14. A reference image is copied as drawn (31 Dec, #24 take 11: the exact-game board used diagram glyphs as stand-in pieces and
     Gemini drew those glyphs instead of his Printworks set). Never put placeholder or marker versions of a real prop in any
     attachment; draw it from its approved prop sheet, or leave it out and describe it.
+
+15. The app stage (31 Dec, Baz: 'the man himself should be the same scale ... this should be locked in now'). The app shows
+    every pose at one size: fold, feed and pre-shape all put his head (hair to chin) at about 90 px tall on a 375 px phone.
+    So the phone is about 4.2 of his head-heights across, with about 2.6 head-heights above the worktop. A pose whose scene
+    (him, his reach and every prop that must show) is wider or taller than that gets shrunk to fit, and he looks small in
+    the kitchen (#24 take 15 with its bowl: 5.5 head-heights, so his head came out a third smaller; 'Cool enough to cut' with
+    its arms up is shrunk the same way). So every plan is drawn inside the stage: with his head at 0.30 of a 1080 frame
+    (324 px), everything that must show fits in about 1360 px of the 1920 width and 840 px above the counter. The gate prints
+    the scene width in head-heights on every take. Anything outside the stage is left out of the app cut-out, never shrunk in.
