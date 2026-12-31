@@ -28,9 +28,9 @@ for f in range(8):
 c=[Pt(0,0),Pt(8,0),Pt(8,8),Pt(0,8)]; d.line(c+[c[0]],fill=NAVY,width=3)
 d.polygon([c[0],c[1],(c[1][0],c[1][1]+9),(c[0][0],c[0][1]+9)],fill=NAVY)
 # him: crouched behind the counter to the right of the board, chin just above the counter edge, facing our left along the board
-chin=(1270,CT-22); hang=8
+chin=(1270,CT-round(0.45*HD)); hang=8   # take 13 (Baz): up a little, so a bit more of him shows
 hc=rot([(chin[0],chin[1]-HD/2)],chin,hang)[0]
-d.ellipse((chin[0]-200,CT-60,chin[0]+170,CT+40),fill=rig.BODY)                 # just the tops of his shoulders
+d.polygon([(chin[0]-230,CT+5),(chin[0]-170,chin[1]+30),(chin[0]+120,chin[1]+20),(chin[0]+200,CT+5)],fill=rig.BODY)   # shoulders and upper chest                 # just the tops of his shoulders
 oval=[(hc[0]+P['head_w']/2*HD*math.cos(t),hc[1]+HD/2*math.sin(t)) for t in np.linspace(0,2*math.pi,80)]
 d.polygon(rot(oval,hc,hang),fill=rig.HEAD)
 face=[(hc[0]-k*45+k*120*math.cos(t),hc[1]+k*30+k*150*math.sin(t)) for t in np.linspace(0,2*math.pi,80)]

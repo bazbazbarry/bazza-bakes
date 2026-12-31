@@ -1,4 +1,6 @@
 CARD = dict(
+ # Take 13 (31 Dec 09:57, Baz): standard scale (B), up a little; Printworks pieces described; full set of 32 with 4 captures;
+ # face: a pained grimace, struggling; open eye along the board.
  # Take 12 (31 Dec 09:50, Baz yes): rethink, reading the board like a putt: crouched, chin almost on the counter, knight held up
  # in front of his eye like a sight, left hand gripping the counter edge; believable middle game from his Printworks sheet.
  # Take 11 (31 Dec 09:43, Baz: option A): the exact board (tools/chess_board_24.py) replaces the flat diagram; face chess_focused.
@@ -25,8 +27,10 @@ CARD = dict(
         "level with the tops of the pieces. The board is {chess}, lying flat on the counter in front of him and to our left, at the "
         "low three-quarter angle of the plan, with a believable game in the middle in progress on it: the pieces from his Printworks "
         "set, drawn exactly as in its image, some of each side still on the board and some taken, never the starting position. Off "
-        "the board stand only three captured pieces: on the board's right, one light bishop and one light knight; on its left, one "
-        "dark knight. On the far left of the frame, {bowl} stands upright and level on the counter, its base flat on the counter and "
+        "the board stand the four captured pieces: on the board's right, one light bishop and one light knight; on its left, one "
+        "dark knight and one dark pawn. Together the board, the pieces beside it and the knight in his hand make one full set of 32: "
+        "on the board 14 light pieces (king, queen, two rooks, one bishop, one knight, eight pawns) and 13 dark (king, queen, two "
+        "rooks, two bishops, seven pawns), never more and never fewer. On the far left of the frame, {bowl} stands upright and level on the counter, its base flat on the counter and "
         "its cap on."),
  right_arm=("His right arm (no watch), on our left, comes up from behind the counter's edge, and his right hand holds a dark knight up "
             "just in front of his near eye, on the board side of his face: palm facing down, he holds the knight by its neck between "
