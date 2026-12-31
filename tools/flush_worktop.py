@@ -47,8 +47,8 @@ def fix(A,rc,write=True):
         bot=rc-UP+op.max()
         if not al[max(0,rc-UP-12):rc-UP,x].all(): continue                # not a body resting here (a hand, a thin edge)
         y=bot;run=0
-        while y>0 and lum[y,x]<150 and al[y,x] and run<12: y-=1;run+=1
-        light=lum[y,x]>=150 and run<=10
+        while y>0 and lum[y,x]<232 and al[y,x] and run<12: y-=1;run+=1   # dark or grey: Gemini's stroke, or its faint remains
+        light=lum[y,x]>=232 and run<=10
         top=y+1 if light else bot+1                                    # first row to repaint
         seam=max(0,(rc+1)-top)+max(0,bot-(rc+1))+(0 if light else 0)
         seams.append(seam if light or bot!=rc+1 else 0)
