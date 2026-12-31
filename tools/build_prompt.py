@@ -49,6 +49,11 @@ FACE = {
  # #23 piano break: serenading the bowl
  # #23 rise portrait: a deadly serious photographer
  # #24 take 2: deep in the game (Baz: does he look invested?)
+ 'chess_focused': ("fierce, comic concentration, a man taking on a worthy opponent and losing to himself: his whole face turned down "
+                   "towards {target} so his nose points at it; his brows pulled low and close together in hard focus; his eyes narrowed "
+                   "and locked on it from under them; his jaw set and his lips pressed tight under a level, straight moustache. Intense, "
+                   "determined and wholehearted, desperate to get this move right, never sad, worried, droopy-browed or looking at us"),
+   # 31 Dec (Baz, #24 take 10): 'nervous' with brows drawn up in the middle read as sad; he wants pensive, struggling, focused, wanting to win
  'chess_nervous': ("nervously studying the move, holding his breath: his whole face turned down towards {target} so his nose points at it "
                    "and we see a little more of the top of his head, his eyes open, the pupils low in his eyes, looking down at it; his eyebrows lifted and drawn up a little in the middle, never frowning or drawn down; his lips pressed "
                    "together in a tight, held-breath 'hmm', his moustache level and straight. Tense, careful and a little comic, as if one wrong "

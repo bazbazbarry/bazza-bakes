@@ -33,6 +33,6 @@ CARD = dict(
  left_arm=("His left arm (with the watch on its wrist), on our right, reaches down to the counter just right of the board and the "
            "captured light pieces, the elbow slightly bent, and his left hand is planted flat on the counter top, fingers spread, "
            "bracing him as he studies the board, the watch showing on his wrist."),
- face='chess_nervous',
+ face='chess_focused',
  eyes_on='the knight between his fingers',
 )
