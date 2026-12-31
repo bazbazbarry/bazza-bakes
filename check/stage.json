@@ -126,5 +126,10 @@
   "src": "/img/bazza-critic.png",
   "hm": 332.0,
   "note": "#26 the art critic, preheat hour (31 Dec)"
+ },
+ "bzback": {
+  "src": "/img/bazza-back.png",
+  "hm": 483.0,
+  "note": "#03 back in the fridge after mixing: job done, see you next bake (31 Dec)"
  }
 }
