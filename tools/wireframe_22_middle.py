@@ -42,7 +42,7 @@ el=(1510,810)
 up=math.dist(sr,el)/(P['upper_arm']*H); fo=(math.dist(el,tip)-P['hand']*H*0.85)/(P['forearm']*H)
 rig.arm(d,sr,H,ang(sr,el),ang(el,tip),upper_scale=up,fore_scale=fo,watch=True)
 # book: 24 cm tall (head 23 cm), each cover 16 cm, turned counter clockwise; its top edge level with his moustache
-bc=(1220,770); bh=H*24/23*0.9; bw=H*16/23*0.9   # take 2: Gemini grew the book less than the head (+14%), so 0.9 lands it at 24 cm against his head; ba=22
+bc=(1220,770); bh=H*24/23*0.9; bw=H*16/23*0.9; ba=22   # take 2: Gemini grew the book less than the head (+14%), so 0.9 lands it at 24 cm against his head; ba=22
 back=rot([(bc[0]-bw,bc[1]-bh/2),(bc[0],bc[1]-bh/2),(bc[0],bc[1]+bh/2),(bc[0]-bw,bc[1]+bh/2)],bc,ba)
 front=rot([(bc[0],bc[1]-bh/2),(bc[0]+bw,bc[1]-bh/2),(bc[0]+bw,bc[1]+bh/2),(bc[0],bc[1]+bh/2)],bc,ba)
 d.polygon(back,fill=BOOK2); d.polygon(front,fill=BOOK)
