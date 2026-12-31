@@ -2,11 +2,12 @@
 Lengths in head heights (top of hair to chin = 1 head = 23 cm), from PROPORTIONS.md (measured from the approved stills)."""
 import math
 from PIL import ImageDraw
-# 31 Dec: the approved stills measured short-armed and big-headed (arm 2.45 heads; a real man is about 3.3), so Baz is testing
-# the Middle set as his standard. P_STILLS keeps the old measured set.
+# 31 Dec: the approved stills measured short-armed and big-headed (arm 2.45 heads; a real man is about 3.3), Baz tested
+# a Middle set (#22m, two takes, both failed) and chose to keep the approved proportions.
 P_STILLS = dict(head_w=0.78, neck=0.18, shoulder_joint=1.05, shoulders=1.35, chest_w=1.15, chest_d=0.6, chin_waist=1.5,
          upper_arm=1.0, forearm=0.95, hand=0.5, hand_w=0.32, upper_t=0.3, fore_t=0.25)
-P = dict(head_w=0.78, neck=0.2, shoulder_joint=1.3, shoulders=1.7, chest_w=1.4, chest_d=0.75, chin_waist=1.95,
+P = dict(P_STILLS)   # 31 Dec 06:31: Baz chose A, the approved proportions are his standard. The Middle test set is kept below, never used.
+P_MIDDLE = dict(head_w=0.78, neck=0.2, shoulder_joint=1.3, shoulders=1.7, chest_w=1.4, chest_d=0.75, chin_waist=1.95,
          upper_arm=1.2, forearm=1.05, hand=0.6, hand_w=0.36, upper_t=0.34, fore_t=0.28)
 BODY=(170,170,170); ARM=(140,140,140); HEAD=(150,150,150); FACE=(205,205,205); DARK=(70,70,70); HAND=(120,120,120)
 

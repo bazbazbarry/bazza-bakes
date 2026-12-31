@@ -1,5 +1,5 @@
 CARD = dict(
- # 31 Dec: Middle proportions test of the approved #22 (Baz asked). Same card as 22, test layout, no size still.
+ # REJECTED TEST, never use (Baz chose A, 31 Dec 06:31). 31 Dec: Middle proportions test of the approved #22 (Baz asked). Same card as 22, test layout, no size still.
  # Take 17: fresh build from the lean wireframe layout (Baz OK 20:56). Edits of the upright take 11 to 16 could not make a lean.
  title='Reading a self-help book while the dough rests, eyeing his starter',
  layout='22 Therapy book (Middle test)',
