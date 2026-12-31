@@ -12,7 +12,9 @@ Build rules (29 Dec):
 - Watch on his left wrist. Check both hands match in size, the watch wrist, his scale against an approved scene, and every prop's physics before sending.
 
 ## Pre-send test (run on every take before Baz sees it)
-1. Scale: head (hair to chin) 0.33 to 0.39 of frame height; broad shoulders; matches the approved scene it came from.
+Now enforced by tools/take_gate.py (31 Dec): it measures the head and will not log a verdict until every gate below is judged.
+Point 1 updated 31 Dec: the approved stills measure 0.29 to 0.31, not 0.33 to 0.39.
+1. Scale: head (hair to chin) 0.27 to 0.32 of frame height (approved stills 0.29 to 0.31); broad shoulders; matches the approved scene it came from.
 2. Body comes from an approved scene. No grey-shape figures. Check he faces the way the base faces.
 3. Watch on his left wrist, and the arm wearing it is the one the prompt names.
 4. Hands: both the same size; five digits each; no tucked, doubled, floating or tipless fingers.

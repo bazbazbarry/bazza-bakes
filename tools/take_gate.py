@@ -10,7 +10,9 @@ Step 2, judge: the same command plus every gate, each 'ok' or 'fail:<what>':
    --moustache  flat chevron, square ends, both level, no droop, as on the character sheet
    --eyes       eyes drawn, pupils on what the pose says he looks at
    --lens       lenses white-filled, no background through a lens past his cheek
-   --action     arms, hands, props, captures, physics exactly as the card says
+   --hands      both hands the same size, five digits each, nothing tucked, doubled, floating or tipless
+   --props      approved props only, true size against his head, level and grounded on the counter, no counter line, no Gemini lettering
+   --action     what he does reads true: a real person's position, lean and grip; the mood and the rest frame the card asks for; stance unlike the poses beside it
    A recurring failure (the same gate failed on 2 or more takes in FAILS.md) also needs
    --fix "<file>: <what changed>"  naming the system fix (MASTER, rig, builder lint, style sheet), never only a card edit.
 Logs the verdict to TAKES.md and each failure to FAILS.md.
@@ -19,7 +21,7 @@ import sys, os, argparse, datetime, re
 import numpy as np
 from PIL import Image, ImageDraw
 KIT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GATES=['watch','face','moustache','eyes','lens','action']
+GATES=['watch','face','moustache','eyes','lens','hands','props','action']
 HEAD=(0.27,0.32)          # approved stills measure 0.29 to 0.31 (RULES 10)
 ap=argparse.ArgumentParser(); ap.add_argument('pose'); ap.add_argument('take'); ap.add_argument('img'); ap.add_argument('--chin',type=int,required=True)
 for g in GATES: ap.add_argument('--'+g)
