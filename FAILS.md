@@ -22,3 +22,5 @@
 | 31 Dec 10:05 | 24 | 14 | head | 0.26 of the frame |
 | 31 Dec 11:04 | 24 | 15 | props | bowl 1.37 times his head height wide (plan had it true); Printworks pieces now right |
 | 31 Dec 11:04 | 24 | 15 | head | 0.27 of the frame |
+| 31 Dec 14:57 | 24 | 16 | eyes |  pupil in the lower-left corner reads as looking past the board's near-left edge; needs the white queen mid-board (Baz) |
+| | | | fix | prompts/MASTER.txt: GAZE rule, name the object he looks at and where it is, turn his face to it, never a pupil position alone |

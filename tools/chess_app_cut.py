@@ -48,7 +48,9 @@ opts['left']=(place(405,676)[:,X0:X0+int(SCREEN*K)],0.0)       # bowl on the lef
 opts['back']=(place(705,641)[:,X0:X0+int(SCREEN*K)],0.0)       # bowl at the back of the worktop, behind the board, beside him
 out={}
 for k,(a,screenx) in opts.items():
-    ys=np.where(a[...,3].any(1))[0]; top,bot=ys.min(),ys.max()+1; a=a[top:bot]; w=a.shape[1]
+    ys=np.where(a[...,3].any(1))[0]; top,bot=ys.min(),ys.max()+1
+    xr=np.where(a[...,3].any(0))[0].max()+2; a=a[top:bot,:xr]; w=a.shape[1]   # no clear margin on the right: the box must end
+    # inside the screen at 393 and 430 too (the page edge is fixed px, the art is %), or the page scrolls sideways
     Image.fromarray(a).save(os.path.join(KIT,f'build/24/app-{k}.png'))
     out[k]=dict(left=round((screenx-BOX0)/BOXW*100,3),width=round(w/K/BOXW*100,3),mb=round((bot-CT)/w*100,3),hm=round(HM,1))
 print(json.dumps(out)); json.dump(out,open(os.path.join(KIT,'build/24/app-css.json'),'w'))

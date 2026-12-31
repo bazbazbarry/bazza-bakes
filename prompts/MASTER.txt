@@ -9,3 +9,5 @@ Background: 16:9, pure flat green (#00FF00) above, and a pure flat magenta (#FF0
 Style: flat navy line art with white fill at the {HEAD} image's line weight; navy and white only: no grey, shading, texture, colour or motion lines; never fine art. No lettering, numbers or logos anywhere.
 
 Who he is: a restless, limby, excitable grown-up kid on his very first sourdough journey, a little clumsy and over-eager but always well-meaning, with a light touch of Mr Bean (never full slapstick). Every pose is a warm, physical, slightly silly moment, never an instruction-manual demonstration. This image is his resting frame: he holds still in the moment, nothing is falling, splashing or caught mid-movement, and he is absorbed in what he is doing, never looking at the camera.
+
+GAZE: when his eyes must look at something, name the one object he is looking at and where it sits in the picture (for example 'the white queen in the middle of the board, below and to the left of his face'), and turn his face towards it. Never give a pupil position on its own: Gemini reads a corner as a look past the object.
