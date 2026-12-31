@@ -136,3 +136,11 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 10. His head size (31 Dec, measured): in the approved stills his head, hair to chin, is 0.29 to 0.31 of the frame height. Plans draw
     his body at 0.30 of the frame (325 px in 1080) and his head at rig.HEAD_DRAW (0.85) of that, because Gemini draws his head
     15 to 20% bigger than any plan. Older true-scale layouts at 367 px (0.34) are too big: check and redraw any of them before use.
+
+11. Watch check (31 Dec, Baz caught it on #24 takes 5 and 6, I missed it): judge which arm is which by his body, never by image side.
+    Gemini turns him three-quarters towards us, so in a plan where he faces our right, the arm on our right becomes his LEFT. Before
+    any verdict: find his chest and face, work out his left hand, and check the watch is on it. Plans put the watch on the arm Gemini
+    will draw as his left, and cards name the image side of each arm.
+12. Style check (31 Dec, Baz): compare his face with the approved stills before any verdict: fuller, rounder face, soft simple
+    features. Poses with no size still now attach a style sheet of his head and shoulders cut from approved stills
+    (library/character/Style approved.jpg).

@@ -167,6 +167,11 @@ def build(pose):
             else Image.open(os.path.join(KIT, 'layouts', C['layout'] + '.png'))),
            (f"{C['hair'].capitalize()} hair", Image.open(os.path.join(KIT, 'library/character', HAIR[C['hair']]))),
            ] + ([] if (C.get('redraw') or C.get('scale') is None) else [('His size', Image.open(os.path.join(KIT, 'library/approved-scenes/normalised', SCALE[C['scale']])))])
+    # 31 Dec (Baz, #24 takes 5 and 6): with no approved still attached, his face drifted gaunt, long and older. Poses without a size
+    # still carry a style sheet of his head and shoulders cut from approved stills (no poses, props or lettering in it).
+    style_slot = None
+    if not C.get('redraw') and C.get('scale') is None:
+        style_slot = len(att); att.append(('Style', Image.open(os.path.join(KIT, 'library/character/Style approved.jpg'))))
     slot = {}
     for k in C['props']:
         if k not in REG: errs.append(f'prop {k} is not in the registry'); continue
@@ -205,6 +210,13 @@ def build(pose):
             master = master.replace('{LAYOUT}', ORD[2])
         master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[4] if C.get('scale') is not None else '')
 
+    if style_slot is not None:
+        a0 = 'Style: flat navy line art'
+        assert a0 in master, 'master style wording changed'
+        master = master.replace(a0, f"Style: draw him exactly as he is drawn in the {ORD[style_slot]} attached image, which shows his head and "
+                                "shoulders cut from approved scenes: the same fuller, rounder face, soft simple features, eye and glasses "
+                                "shapes, hair, line weight and level of detail, never gaunter, older or more detailed. Use it for how he is "
+                                "drawn only, never its expressions, poses, hands or props. Flat navy line art", 1)
     if C.get('stands_tall'):
         # Poses where he stands tall on purpose (#23 gym curl): drop the master's 'leaning in, never upright' so it can't fight the pose.
         a0 = 'leaning in close over the counter, never slim, small, far back or upright'

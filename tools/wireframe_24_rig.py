@@ -65,11 +65,11 @@ wr=(far[0]-40, CT+18)
 el_l=(far[0]-175, (far[1]+wr[1])/2+10)
 up_l=math.dist(far,el_l)/(P['upper_arm']*H); fo_l=math.dist(el_l,wr)/(P['forearm']*H)
 assert 0.3<=up_l<=1 and 0.3<=fo_l<=1, (up_l,fo_l)
-rig.arm(d,far,H,ang(far,el_l),ang(el_l,wr),a_hand=-95,upper_scale=up_l,fore_scale=fo_l,watch=True); uf=(round(up_l,2),round(fo_l,2))
+rig.arm(d,far,H,ang(far,el_l),ang(el_l,wr),a_hand=-95,upper_scale=up_l,fore_scale=fo_l,watch=False); uf=(round(up_l,2),round(fo_l,2))
 # near arm (his right, no watch): reaching forward over the board; thumb and two fingers pinch the knight's head, lifted high
 kx,kb,kh=1105,735,round(95*H/367)                                            # knight centre x, base y, height: base well above the piece tops
 tip=(kx-2,kb-kh+8)
-un=armto(near,elbow(near,tip,0.6,0.6,NS),tip)
+un=armto(near,elbow(near,tip,0.6,0.6,NS),tip,watch=True)   # take 7: Gemini draws him three-quarters towards us, so the knight arm on our right is his LEFT (watch); the braced arm on our left is his right
 # take 4: the props were placed at 16 px per cm for a 367 px head; with his head at 325 px every prop shrinks by 325/367, each about
 # the middle of its base, so it stays standing on the counter where it was
 from scipy import ndimage
