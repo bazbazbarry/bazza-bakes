@@ -37,7 +37,7 @@ px,py=round(h[0]-pad.width*0.93),round(h[1]-pad.height*0.55)
 im.paste(pad,(px,py),pad);d=ImageDraw.Draw(im)
 d.ellipse((h[0]-0.2*H,h[1]-0.2*H,h[0]+0.12*H,h[1]+0.16*H),fill=rig.HAND)        # his hand over the pad's edge
 # left arm (near side, watch): also out straight to our left, a little lower, pencil upright in his fist at arm's length
-e2,w2,h2=rig.arm(d,rs,H,-110,-88,upper_scale=0.6,fore_scale=0.72,watch=True)
+e2,w2,h2=rig.arm(d,rs,H,-128,-98,upper_scale=0.62,fore_scale=0.85,watch=True)   # take 3: fist up in his eye line, sighting along the pencil
 pen=sprite('Final props 4 Rest moments.jpg',(830,1265,1065,1318),width_cm=18).rotate(-8.3-90,expand=True,resample=Image.BICUBIC)
 im.paste(pen,(round(h2[0]-pen.width/2),round(h2[1]-pen.height*0.38)),pen)   # lead tip up;d=ImageDraw.Draw(im)
 d.ellipse((h2[0]-0.15*H,h2[1]-0.13*H,h2[0]+0.15*H,h2[1]+0.17*H),fill=rig.HAND)  # fist round the pencil
@@ -48,10 +48,16 @@ hand=h2
 # on the counter, in front of the pad: two discarded sheets with near-identical sketches, three paper balls, the lame
 sheet=sprite('Final props 5 Rest moments.jpg',(345,1160,732,1290),width_cm=30)
 _a=np.array(sheet);_a[:round(45*sheet.height/130),:round(77*sheet.width/387),3]=0;sheet=Image.fromarray(_a)   # the paper ball beside it on the sheet
-sheet=sheet.resize((sheet.width,round(sheet.height*0.62)),Image.LANCZOS)   # lying flat on the worktop, seen at our low angle
+sheet=sheet.resize((sheet.width,round(sheet.height*0.62)),Image.LANCZOS)   # drawn on after, so the loaf stays round to the eye   # lying flat on the worktop, seen at our low angle
 for i,(sx,sy,rot) in enumerate(((px+round(0.2*H),CT+8,3),(px+round(1.2*H),CT+20,-2))):
     s=sheet.rotate(rot,expand=True,resample=Image.BICUBIC);sd=ImageDraw.Draw(s);w,h=s.size
-    sd.ellipse((w*0.38,h*0.3,w*0.62,h*0.7),outline=(120,120,125),width=3);sd.arc((w*0.42,h*0.3,w*0.58,h*0.7),-70,60+i*8,fill=(120,120,125),width=3)
+    # take 2 (Baz: 'do they look like bums?'): an oval with an arc on its edge read as two cheeks. Each sheet is a small copy of
+    # the pad page instead: title line, round loaf, one score line well inside it, at a different angle on each sheet
+    c=(w*0.5,h*0.58);rr=h*0.24
+    sd.line((w*0.36,h*0.22,w*0.64,h*0.22),fill=(120,120,125),width=3)
+    sd.ellipse((c[0]-rr*1.9,c[1]-rr,c[0]+rr*1.9,c[1]+rr),outline=(120,120,125),width=3)
+    a=math.radians(25 if i==0 else -20);dx,dy=math.cos(a)*rr*1.1,math.sin(a)*rr*0.5
+    sd.line((c[0]-dx,c[1]-dy,c[0]+dx,c[1]+dy),fill=(120,120,125),width=3)
     im.paste(s,(sx,sy),s)
 ball=sprite('Final props 5 Rest moments.jpg',(328,1125,422,1205),width_cm=6.5)
 for bx,by in ((px+round(0.05*H),CT+round(0.12*H)),(px+round(1.85*H),CT+round(0.02*H)),(px+round(2.1*H),CT+round(0.22*H))):
