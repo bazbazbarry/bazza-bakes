@@ -22,6 +22,12 @@ def content(src,nw):
     a=np.array(Image.open(p).convert('RGBA'))[...,3]>40
     xs=np.where(a.any(0))[0];ys=np.where(a.any(1))[0]
     return xs.min(),xs.max()+1,ys.min()
+def _alpha(src):
+    p=ROOT+src
+    if p.endswith('.webp'):
+        m=re.search(r'src="'+re.escape(src)+r'[^"]*" data-still="([^"?]+)',open(ROOT+'/index.html').read())
+        if m: p=ROOT+m.group(1)
+    return np.array(Image.open(p).convert('RGBA'))[...,3]>60
 def run(apply=False,want=None,check=False):
     s=open(ROOT+'/index.html').read();info=json.load(open(ROOT+'/check/out/lineup/info.json'));bad=[]
     print(f'{"pose":9s} {"head":>5s} {"vs std":>7s}  {"after":>22s}  fits')
@@ -40,6 +46,11 @@ def run(apply=False,want=None,check=False):
         if v.get('bleed')=='left': left=max(left,0)   # art that runs off the left edge on purpose
         fits=left>=-0.5 and right<=SCREEN+0.5 and top>=TOPMIN
         note='' if fits else 'spills: '+ ' '.join(x for x in [f'left {left:.0f}' if left<-0.5 else '',f'right {right:.0f}' if right>SCREEN+.5 else '',f'top {top:.0f}' if top<TOPMIN else ''] if x)
+        # the nav buttons (back and menu, top 30 to 75 css): his art may not reach up under them (#26, 31 Dec)
+        al=_alpha(v['src']);tops=al.argmax(0);cs=np.where(al.any(0))[0]
+        for bx0,bx1 in ((16,96),(279,359)):
+            hit=[c for c in cs if bx0<=x2+c*sc<=bx1 and top+(tops[c]-cy0)*sc<78]
+            if hit: fits=False;note+=f' under the nav button at x {x2+hit[0]*sc:.0f}'
         off=cur/TARGET-1
         if 'bowl' in v:
             br=v['bowl']/v['hm']/ST['_bowl_ratio']-1

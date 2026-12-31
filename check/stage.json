@@ -121,5 +121,10 @@
   "bleed": "left"
  },
  "_bowl_ratio": 1.38,
- "_bowl_about": "The big glass mixing bowl, rim to rim, against his hm. 1.38 is the bulk-rise bowls (poke, salt, chess, peek). Tolerance 8%."
+ "_bowl_about": "The big glass mixing bowl, rim to rim, against his hm. 1.38 is the bulk-rise bowls (poke, salt, chess, peek). Tolerance 8%.",
+ "bzcritic": {
+  "src": "/img/bazza-critic.png",
+  "hm": 332.0,
+  "note": "#26 the art critic, preheat hour (31 Dec)"
+ }
 }
