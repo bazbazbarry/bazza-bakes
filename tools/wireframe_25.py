@@ -50,7 +50,8 @@ rig.limb(d,ns,ne,rig.P['upper_t']*H,rig.ARM);rig.limb(d,ne,nh,rig.P['fore_t']*H,
 wx,wy=ne[0]+(nh[0]-ne[0])*0.72,ne[1]+(nh[1]-ne[1])*0.72;d.ellipse((wx-0.09*H,wy-0.09*H,wx+0.09*H,wy+0.09*H),fill=rig.DARK)
 d.ellipse((nh[0]-0.15*H,nh[1]-0.1*H,nh[0]+0.15*H,nh[1]+0.1*H),fill=rig.HAND)
 # the clock on the counter just past the top of his head, ten past ten at night
-clk=size(sprite('Final props 2 Kitchen kit',3),w=7*cm);im.alpha_composite(clk,(768,CT+6-clk.height))   # a quarter of its own width further left than first drawn (Baz: a little breathing space)
+clk=size(sprite('Final props 2 Kitchen kit',4),w=7*cm*1.12).transpose(Image.FLIP_LEFT_RIGHT)   # the angled view, mirrored: face turned a little towards him (Baz)
+im.alpha_composite(clk,(700,CT+6-clk.height))   # three quarters of its width further left again (Baz: nothing else is on the left)
 pan_size=pan.size
 im.convert('RGB').save(os.path.join(KIT,'layouts','25 Asleep at the counter.png'));im.convert('RGB').resize((960,540)).save('/tmp/w25.png')
 print('H',H,'pillow',pil.size,'panda',pan_size,'clock',clk.size)
