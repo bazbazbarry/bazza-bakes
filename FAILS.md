@@ -14,3 +14,6 @@
 | 31 Dec 09:48 | 24 | 11 | eyes | looks past the board (Baz) |
 | 31 Dec 09:48 | 24 | 11 | props | pieces copied from my marker glyphs, not his Printworks set (Baz); the reference was the cause |
 | 31 Dec 09:48 | 24 | 11 | action | standing tall, not low and inspecting; lost the Mr Bean energy (Baz) |
+| 31 Dec 09:53 | 24 | 12 | eyes | open eye's pupil looks to our right, away from the board |
+| 31 Dec 09:53 | 24 | 12 | action | his shoulder runs off the right edge of the frame |
+| 31 Dec 09:53 | 24 | 12 | head | 0.46 of the frame |
