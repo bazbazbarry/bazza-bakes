@@ -53,7 +53,7 @@ B[M]=[255,255,255]
 lab2,n2=ndimage.label((B.mean(2)<200)&win)                                       # stray specks left in the eye
 for i in range(1,n2+1):
     if (lab2==i).sum()<6: B[lab2==i]=[255,255,255]
-px,py,up,lw,S=854,448,442,2.0,8; x0,y0,w,h=835,425,45,40
+px,py,up,lw,S=852,451,446,2.0,8; x0,y0,w,h=835,425,45,40
 P=lambda x,y:((x-x0)*S,(y-y0)*S)
 L=Image.new('L',(w*S,h*S),0); d=ImageDraw.Draw(L); Pm=Image.new('L',(w*S,h*S),0); dp=ImageDraw.Draw(Pm)
 dp.ellipse([P(px-4.5,py-6),P(px+4.5,py+6)],fill=255)
