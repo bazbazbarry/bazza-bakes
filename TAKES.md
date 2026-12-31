@@ -296,3 +296,4 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 - GATE #26 take 4 (31 Dec 18:24): head 0.27. FAIL: head (0.27 of the frame). System fix: edit method: pad at A4, open eye and sheet scores fixed by paste-up
 - #26 fix take (18:23): pad A4, near eye open along the pencil, thumb along the shaft (reads a little like a thumbs-up), sheet scores now copies of the pad's. No drift (hair 1%, apron 0.4%). Title 'The perfect score' set in Caveat SemiBold on the pad's title line, navy. Candidate saved.
 - #26 LIVE (18:28, Baz): A4 pad, title over two lines, lowered 220 px so his head clears the menu button; stage.py now checks the nav buttons. Baz: no preview branch needed in general, push straight live.
+- #26 (19:08, Baz): never lower him behind the counter to clear the nav buttons; overlap is fine, counter and Bazza positions can be adjusted for all at the end. Restored.
