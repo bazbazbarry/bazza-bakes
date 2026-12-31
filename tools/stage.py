@@ -50,7 +50,7 @@ def run(apply=False,want=None,check=False):
         al=_alpha(v['src']);tops=al.argmax(0);cs=np.where(al.any(0))[0]
         for bx0,bx1 in ((16,96),(279,359)):
             hit=[c for c in cs if bx0<=x2+c*sc<=bx1 and top+(tops[c]-cy0)*sc<78]
-            if hit: fits=False;note+=f' under the nav button at x {x2+hit[0]*sc:.0f}'
+            if hit: note+=f' (reaches under the nav button at x {x2+hit[0]*sc:.0f}: allowed, Baz 31 Dec)'
         off=cur/TARGET-1
         if 'bowl' in v:
             br=v['bowl']/v['hm']/ST['_bowl_ratio']-1
