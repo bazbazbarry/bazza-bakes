@@ -16,4 +16,4 @@ CT=int(H*0.83)                                                  # the worktop ro
 canvas=np.zeros((H,W,3),np.uint8);canvas[:CT]=[0,255,0];canvas[CT:]=[255,0,255]
 base=Image.fromarray(canvas);x=(W-im.size[0])//2;y=CT-rc
 base.paste(im,(x,y),im);base.save(out)
-json.dump(dict(scale=f,x=x,y=y,ct=CT),open(out+'.json','w'));print(out,base.size,'art at',x,y,'scale',round(f,3))
+json.dump(dict(scale=f,x=x,y=y,ct=CT,ow=w,oh=h,hm0=json.load(open(APP+'/check/stage.json'))[k]['hm']),open(out+'.json','w'));print(out,base.size,'art at',x,y,'scale',round(f,3))
