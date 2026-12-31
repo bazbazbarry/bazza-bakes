@@ -27,7 +27,7 @@ px0=1180-pil.width//2;im.alpha_composite(pil,(px0,CT+18-pil.height))
 d=ImageDraw.Draw(im)
 # him, from behind the pillow: sitting on his stool behind the counter, folded forward, his back a hump rising behind his head
 # and falling away to our right behind the counter
-back=[(1215,700),(1260,610),(1360,560),(1500,560),(1640,610),(1760,720),(1820,CT),(1300,CT),(1240,800)]
+back=[(1230,770),(1290,680),(1360,630),(1470,625),(1560,665),(1620,760),(1650,CT),(1290,CT),(1250,820)]   # take 2 (Baz): low and compact, he SITS; hips below the counter
 d.polygon(back,fill=rig.BODY)
 # his head laid on its side, sunk into the pillow: crown to our left, chin to our right, face towards us, cheek on the pillow
 hc=(1120,CT-150)
@@ -39,13 +39,13 @@ d=ImageDraw.Draw(im)
 # the panda: lying on its back on the pillow, tucked under his chin, its head up by his chin
 pan=size(keyed(Image.open(os.path.join(PR,'Panda (his KLAPPAR).png')).crop((300,220,1230,1320))),h=32*cm).rotate(80,expand=True,resample=Image.BICUBIC)
 a_=np.array(pan)[...,3]>40;ys,xs=np.where(a_);pan=pan.crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1))
-im.alpha_composite(pan,(1262,CT+16-pan.height));d=ImageDraw.Draw(im)
+im.alpha_composite(pan,(1240,CT+16-pan.height));d=ImageDraw.Draw(im)
 # far arm (his right, no watch): from his far shoulder over the top of the panda, the hand cupping the back of its head
-fs=(1380,610);fe=(1560,640);fh=(1610,760)
+fs=(1380,650);fe=(1580,690);fh=(1560,800)
 rig.limb(d,fs,fe,rig.P['upper_t']*H,rig.ARM);rig.limb(d,fe,fh,rig.P['fore_t']*H,rig.ARM)
 d.ellipse((fh[0]-0.15*H,fh[1]-0.1*H,fh[0]+0.15*H,fh[1]+0.1*H),fill=rig.HAND)
 # near arm (his left, the watch): from his near shoulder down round the front of the panda, the hand on its tummy
-ns=(1600,680);ne=(1690,860);nh=(1450,890)
+ns=(1530,760);ne=(1650,905);nh=(1470,905)
 rig.limb(d,ns,ne,rig.P['upper_t']*H,rig.ARM);rig.limb(d,ne,nh,rig.P['fore_t']*H,rig.ARM)
 wx,wy=ne[0]+(nh[0]-ne[0])*0.72,ne[1]+(nh[1]-ne[1])*0.72;d.ellipse((wx-0.09*H,wy-0.09*H,wx+0.09*H,wy+0.09*H),fill=rig.DARK)
 d.ellipse((nh[0]-0.15*H,nh[1]-0.1*H,nh[0]+0.15*H,nh[1]+0.1*H),fill=rig.HAND)
