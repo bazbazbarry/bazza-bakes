@@ -252,6 +252,12 @@ def build(pose):
                         f'its sheet view is too deep or thick (height/width {ratio:.2f}). Fix the base prop (tools/thin_prop.py, RULES 1d), '
                         f'or list it in the card\'s held list if it is not lying on the counter')
     pose_text = '\n'.join(body)
+    if C.get('body') == 'middle':   # 31 Dec: Middle proportions under test (PROPORTIONS.md); older stills are big-headed and short-armed
+        old1 = "Normal adult proportions: his head is in proportion to his broad shoulders and body, exactly as on the model sheet, never oversized."
+        old2 = "from the top of his hair to his chin about a third of the frame height"
+        if old1 not in prompt or old2 not in prompt: errs.append('body=middle: template wording changed')
+        prompt = prompt.replace(old1, "Real adult proportions, exactly as in the plan: his head is smaller against his body than in older drawings of him, never big; his shoulders are about 1.7 times his head height wide; his arms are long, the forearm almost as long as the upper arm, and hanging straight his fingertips would reach the middle of his thighs.")
+        prompt = prompt.replace(old2, "from the top of his hair to his chin a little under a third of the frame height, exactly as in the plan")
     for pat, why in BANNED:
         if re.search(pat, pose_text, re.I) or (why.startswith('em') and re.search(pat, prompt)): errs.append(f'banned: {why}')
     if not re.search(r'\bright (arm|hand)\b', C['right_arm'], re.I): errs.append('right_arm must say what his right arm/hand does')
