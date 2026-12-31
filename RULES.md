@@ -186,7 +186,7 @@ Clone this branch to /home/claude/gem (the helpers use that path).
        above, --keep what sits over it, --fill what was behind with his white shirt or apron). Rough joins are fine.
        For a gaze: a guide image with the pupil moved by hand and a red dashed sight line, aimed past the target
        (Gemini under-shoots), with 'never draw anything red'.
-    4. Two attachments only: 1 the paste-up (exact size), 2 the approved image (for detail). The prompt says the sizes and
+    4. Attach the paste-up (exact size). Add the approved image for detail only if nothing in it can pull the change back (fold 3: it brought the old bowl size back). If his hands touch the resized thing, say what fills the gap (dough domes higher). The prompt says the sizes and
        places in image 1 are final, names each break to tidy, and lists everything that stays. One task at a time to Baz,
        with only the files that task needs.
     5. Ask for the full-size download (2x). Measure before any verdict: the prop size in px against the target, then
