@@ -8,6 +8,7 @@ from PIL import Image
 from scipy import ndimage
 p=argparse.ArgumentParser();p.add_argument('src');p.add_argument('out');p.add_argument('--hm',type=float,required=True)
 p.add_argument('--lens',default='');p.add_argument('--cx',type=float,default=187.5,help='css x on a 375 screen for the art centre')
+p.add_argument('--right',type=float,default=None,help='css x of the art right edge (375 = the screen edge, for art that runs off the right)')
 a=p.parse_args()
 A=np.array(Image.open(a.src).convert('RGB')).astype(float);H,W,_=A.shape;r,g,b=A[...,0],A[...,1],A[...,2]
 mag=(r>200)&(b>200)&(g<100);CT=int(np.argmax(mag[:,W-5]))
@@ -30,6 +31,6 @@ X0,X1,Y0=max(0,xs.min()-4),min(W,xs.max()+5),max(0,ys.min()-4);CW=X1-X0;below=ro
 assert ys.max()<CT+below,'art runs below the stage band'
 crop=np.zeros((CT+below-Y0,CW,4),np.uint8);crop[:min(H,CT+below)-Y0]=o[Y0:min(H,CT+below),X0:X1]
 Image.fromarray(crop).save(a.out)
-K=a.hm/69.0;cssw=CW/K;left=a.cx-cssw/2
+K=a.hm/69.0;cssw=CW/K;left=(a.right-cssw) if a.right is not None else a.cx-cssw/2
 print(json.dumps(dict(worktop=CT,crop=[int(X0),int(Y0),int(X1),int(CT+below)],size=list(crop.shape[1::-1]),hm=a.hm,
   css=dict(left=round((left-32)/311*100,3),width=round(cssw/311*100,3)))))
