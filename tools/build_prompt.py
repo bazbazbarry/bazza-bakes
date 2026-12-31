@@ -172,6 +172,13 @@ def build(pose):
     if C.get('scale') is None and not C.get('redraw') and not C.get('true_scale'): errs.append('scale=None needs a true_scale layout')
     for f in need:
         if f not in C: errs.append(f'card is missing {f}')
+    # 31 Dec #26 take 1 (Baz: 'feeling unique per frame'): a shared face reads as the same stock grin. Each pose owns its face.
+    import glob, re as _re
+    for f in glob.glob(os.path.join(KIT, 'cards', '*.py')):
+        other = os.path.basename(f)[:-3]
+        if other in (str(pose),) or 'REJECTED' in open(f).read()[:400]: continue
+        m = _re.search(r"face\s*=\s*'([^']+)'", open(f).read())
+        if m and m.group(1) == C.get('face'): errs.append(f"face '{C.get('face')}' is already used by card {other}: give this pose its own face (unique per frame)")
     if errs: sys.exit('\n'.join(errs))
     out = os.path.join(KIT, 'build', str(pose)); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     att = [('Character head', Image.open(os.path.join(KIT, 'library/character/1 Character head front.png'))),

@@ -24,3 +24,6 @@
 | 31 Dec 11:04 | 24 | 15 | head | 0.27 of the frame |
 | 31 Dec 14:57 | 24 | 16 | eyes |  pupil in the lower-left corner reads as looking past the board's near-left edge; needs the white queen mid-board (Baz) |
 | | | | fix | prompts/MASTER.txt: GAZE rule, name the object he looks at and where it is, turn his face to it, never a pupil position alone |
+| 31 Dec 17:05 | 26 | 1 | face |  generic beaming grin shared with #21 |
+| 31 Dec 17:05 | 26 | 1 | action |  pencil misses the page; presenting a sign |
+| 31 Dec 17:05 | 26 | 1 | head | 0.33 of the frame |
