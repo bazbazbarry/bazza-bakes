@@ -278,3 +278,4 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 - #24 take 18 (15:08): hand-placed pupil + dashed line to the white rook. Gemini moved the pupil only a little, still reads left. Take 19 (Baz): go extreme, line almost straight down to the furthest-right white pawn on the board (787,672), pupil bottom-centre in the guide.
 - GATE #24 take 19 (31 Dec 15:10): head 0.29. PASS
 - #24 take 19 (15:10): extreme aim (furthest-right white pawn) worked: pupil at the bottom of the eye, reads as looking down at the board. Rest identical to take 15 (board, bowl, hands, body unchanged; 2x resolution). Gate PASS. LESSON: to move a pupil, aim past where you want it; Gemini under-shoots by about two pieces.
+- #24 APPROVED FINAL (31 Dec 15:25): take 19 at full size, live. App cut: bowl at Gemini's size on the left, partly off screen. finish_24 and chess_app_cut now work at any size (positions written at 1344, scaled).

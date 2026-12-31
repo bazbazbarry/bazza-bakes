@@ -171,3 +171,5 @@ Clone this branch to /home/claude/gem (the helpers use that path).
       app repo, run on every new image; --check fails on any seam).
     - Checks: python3 check/lineup.py (every pose in the same kitchen), python3 tools/stage.py --check (head, bowl, fit),
       python3 tools/flush_worktop.py --check. A new pose is not done until all three pass.
+
+16. RESOLUTION (31 Dec, Baz: Gemini can give every image at 2x, 2576 or 2688 wide). Always ask for and use the full-size download. The app image must have at least 3 px per css px at its widest (430 screen), or it goes soft on a 3x phone.
