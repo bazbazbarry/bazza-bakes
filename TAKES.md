@@ -279,3 +279,4 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 - GATE #24 take 19 (31 Dec 15:10): head 0.29. PASS
 - #24 take 19 (15:10): extreme aim (furthest-right white pawn) worked: pupil at the bottom of the eye, reads as looking down at the board. Rest identical to take 15 (board, bowl, hands, body unchanged; 2x resolution). Gate PASS. LESSON: to move a pupil, aim past where you want it; Gemini under-shoots by about two pieces.
 - #24 APPROVED FINAL (31 Dec 15:25): take 19 at full size, live. App cut: bowl at Gemini's size on the left, partly off screen. finish_24 and chess_app_cut now work at any size (positions written at 1344, scaled).
+- Fold 1 bowl fix (31 Dec 15:30): base rebuilt from the live cut-out on green/magenta at 2x (tools/edit_base.py), guide with the bowl outlined at 0.85 about its foot. One-change Gemini edit like #24 take 19.
