@@ -49,8 +49,8 @@ FACE = {
  # #23 piano break: serenading the bowl
  # #23 rise portrait: a deadly serious photographer
  # #24 take 2: deep in the game (Baz: does he look invested?)
- 'chess_nervous': ("nervously studying the move, holding his breath: his head bowed towards the board, his pupils low in his eyes, looking "
-                   "down at {target}; his eyebrows lifted and drawn up a little in the middle, never frowning or drawn down; his lips pressed "
+ 'chess_nervous': ("nervously studying the move, holding his breath: his head tipped down towards the board, his pupils at the very bottom "
+                   "of his eyes with white showing above them, looking down at {target} below his eyeline, never level or straight ahead; his eyebrows lifted and drawn up a little in the middle, never frowning or drawn down; his lips pressed "
                    "together in a tight, held-breath 'hmm', his moustache level and straight. Tense, careful and a little comic, as if one wrong "
                    "move will ruin everything, never sad, cross or looking at us"),   # take 6 (Baz: nervously leaning over and bracing)
  'chess_invested': ("utterly absorbed in the game: his head bowed towards the board, his pupils low in his eyes, looking down at "
