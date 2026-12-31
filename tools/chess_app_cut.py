@@ -6,7 +6,7 @@ import os,sys,json
 import numpy as np
 from PIL import Image
 sys.argv=[sys.argv[0],'/dev/null'];KIT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-B=np.array(Image.open(os.path.join(KIT,'library/approved-scenes/Chess against himself (B eye on the board).png')).convert('RGB'))
+B=np.array(Image.open(os.path.join(KIT,'library/approved-scenes/Chess against himself (A eye as drawn).png')).convert('RGB'))
 H,W=B.shape[:2]
 f=B.astype(float);r,g,b=f[...,0],f[...,1],f[...,2]
 mag=(r>200)&(b>200)&(g<100);CT=int(np.argmax(mag[:,W-5]))
