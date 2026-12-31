@@ -13,7 +13,8 @@ Hh,W,_=src.shape; r,g,b=src[...,0],src[...,1],src[...,2]
 grn=(g>200)&(r<90)&(b<90); mag=(r>200)&(g<90)&(b>200); CT=int(np.argmax(mag[:,W-5]))
 grey=(abs(r-g)<12)&(abs(g-b)<12)&(r>55)&(r<220); yy,xx=np.mgrid[0:Hh,0:W]
 bowl=~grn&~mag&~grey&(yy>=780)&(xx<460)
-A=np.zeros_like(src); A[:]=[0,255,0]; A[CT:]=[255,0,255]; A[bowl]=src[bowl]
+A=np.zeros_like(src); A[:]=[0,255,0]; A[CT:]=[255,0,255]; bowl_dx=150   # take 14 (Baz): the bowl was too far away; move it in towards the board
+bw=np.roll(bowl,bowl_dx,axis=1); A[bw]=np.roll(src,bowl_dx,axis=1)[bw]
 im=Image.fromarray(A.astype(np.uint8)); d=ImageDraw.Draw(im)
 H=325; HD=H*rig.HEAD_DRAW; k=HD/367; P=rig.P; DARK=rig.DARK; NAVY=(31,41,74); WHITE=(255,255,255)
 def rot(pts,c,a):

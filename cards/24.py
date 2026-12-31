@@ -1,4 +1,6 @@
 CARD = dict(
+ # Take 14 (31 Dec 10:00, Baz): bowl moved in closer; a big, clear line-up of his Printworks pieces attached on its own
+ # (take 13 still drew ordinary crowned, battlemented pieces despite the wording).
  # Take 13 (31 Dec 09:57, Baz): standard scale (B), up a little; Printworks pieces described; full set of 32 with 4 captures;
  # face: a pained grimace, struggling; open eye along the board.
  # Take 12 (31 Dec 09:50, Baz yes): rethink, reading the board like a putt: crouched, chin almost on the counter, knight held up
@@ -21,12 +23,12 @@ CARD = dict(
  true_scale=True,
  hair='everyday',
  crouched=True,
- props=['chess', 'bowl'],
+ props=['chess', 'printworks_pieces', 'bowl'],
  scene=("Reading the board like a golfer reading a putt. He has crouched right down behind the counter on the right of the frame, "
         "exactly as the plan shows, his chin a little above the counter just behind the right end of his board, the tops of his shoulders showing, so his eyes are "
         "level with the tops of the pieces. The board is {chess}, lying flat on the counter in front of him and to our left, at the "
-        "low three-quarter angle of the plan, with a believable game in the middle in progress on it: the pieces from his Printworks "
-        "set, drawn exactly as in its image, some of each side still on the board and some taken, never the starting position. Off "
+        "low three-quarter angle of the plan, with a believable game in the middle in progress on it, every piece drawn as "
+        "{printworks_pieces}, some of each side still on the board and some taken, never the starting position. Off "
         "the board stand the four captured pieces: on the board's right, one light bishop and one light knight; on its left, one "
         "dark knight and one dark pawn. Together the board, the pieces beside it and the knight in his hand make one full set of 32: "
         "on the board 14 light pieces (king, queen, two rooks, one bishop, one knight, eight pawns) and 13 dark (king, queen, two "

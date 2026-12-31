@@ -17,3 +17,4 @@
 | 31 Dec 09:53 | 24 | 12 | eyes | open eye's pupil looks to our right, away from the board |
 | 31 Dec 09:53 | 24 | 12 | action | his shoulder runs off the right edge of the frame |
 | 31 Dec 09:53 | 24 | 12 | head | 0.46 of the frame |
+| 31 Dec 10:01 | 24 | 13 | props | pieces still ordinary crowned and battlemented, not Printworks; bowl too far away (Baz) |
