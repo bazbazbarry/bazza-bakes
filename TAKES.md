@@ -283,3 +283,4 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 - Folds 2 and 3 bowl fixes prepared the same way (tools/bowl_guide.py: fold 2 at 0.83, fold 3 at 0.86). Fold 1 done (bowl +4% of standard), on preview.
 - Fold 2 takes 1 and 2 (15:37): take with both base and guide shrank the bowl to 0.76 (asked 0.83, Gemini overshoots), 10% under standard; take 2 barely changed (0.97). Retake at a 0.92 outline. flush_worktop now also clears faint grey stroke remains (lum<232).
 - Fold 2 take 3 (15:39, outline at 0.92): bowl unchanged (698 px). Gemini either ignores a small change or overshoots. Using take 1 (bowl 10% under) for now.
+- Fold 2 exact (15:45): paste-up method, bowl 580 px against a 581 target, joins clean. Live on preview. Fold 3 paste-up made the same way (k 0.867), with his apron filled white behind the old bowl.
