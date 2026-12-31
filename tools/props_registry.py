@@ -43,6 +43,7 @@ REG = {
  'mirror_ball': dict(sheet='Final props 5 Rest moments', items=[3], cm='20 cm across', words='the mirror ball'),
  'hero_loaf': dict(sheet='Final props 6 Hero loaf', items=[0,1,2,3], cm='25 cm long', words='the hero loaf'),
  # Final props 8 (30 Dec): dough from sheet take 1; scraper is his own Lazymi silicone scraper (scraper sheet take 2), combined at true scale
+ 'flour_times': dict(file='Weekend paper (paper only).png', cm='75 cm wide and 34 cm tall, open', words='his weekend newspaper, a broadsheet folded in half and opened out wide, laid out as in its image (a masthead strip across the top of each page, a headline, a picture box with a bowl of dough, columns of text lines, a panel of little jar pictures) but drawn in navy and white line art, with plain bars and lines in place of every word', keep=None),
  'dough_round': dict(sheet='Final props 8 Dough and scraper', items=[0,1], cm='20 cm across and 8 cm tall', words='the pre-shaped dough round: a soft, slightly slack dome with a few small bubble marks, its base spreading a little on the counter'),
  'scraper': dict(sheet='Final props 8 Dough and scraper', items=[2,3], cm='15 cm tall and 11 cm wide', words='his own flexible silicone dough scraper: a thin, soft sheet with one long straight edge, one short straight edge and a big smooth curve round the other sides, edges tapering thinner, and one round hole near the bottom'),
  # #23 (30 Dec): his own Yamaha P45 keys, built into the counter for the piano break; photo crop of his model's keys
