@@ -173,3 +173,22 @@ Clone this branch to /home/claude/gem (the helpers use that path).
       python3 tools/flush_worktop.py --check. A new pose is not done until all three pass.
 
 16. RESOLUTION (31 Dec, Baz: Gemini can give every image at 2x, 2576 or 2688 wide). Always ask for and use the full-size download. The app image must have at least 3 px per css px at its widest (430 screen), or it goes soft on a 3x phone.
+
+17. THE EDIT METHOD: how to change an approved image (31 Dec, Baz: 'learn what went so well ... store that approach').
+    Proven on #24 (eye, take 19) and fold 2 (bowl exact first time: 580 px against 581). Use it for any fix to approved
+    art (a size, a prop, a gaze), never a fresh rebuild. Why it works: in a one-change edit Gemini keeps everything it is
+    not asked to change almost pixel for pixel, and it copies what it is shown; but it does not follow sizes or directions
+    given in words or as an outline (fold bowls: asked -15% got -12%, -17% got -24%, -8% got nothing; eye: three worded
+    takes, no move).
+    1. Base: tools/edit_base.py <pose> puts the approved art on green and magenta at 2x and records its box, size and head.
+    2. Measure the target from THE STAGE (RULES 15): his hm, the bowl at 1.38 x hm. Never guess a percentage.
+    3. Make the change in pixels at the exact size: tools/paste_resize.py (cut, scale about the foot, keep what hangs in from
+       above, --keep what sits over it, --fill what was behind with his white shirt or apron). Rough joins are fine.
+       For a gaze: a guide image with the pupil moved by hand and a red dashed sight line, aimed past the target
+       (Gemini under-shoots), with 'never draw anything red'.
+    4. Two attachments only: 1 the paste-up (exact size), 2 the approved image (for detail). The prompt says the sizes and
+       places in image 1 are final, names each break to tidy, and lists everything that stays. One task at a time to Baz,
+       with only the files that task needs.
+    5. Ask for the full-size download (2x). Measure before any verdict: the prop size in px against the target, then
+       tools/edit_finish.py (same box, so no CSS change), tools/flush_worktop.py, check/lineup.py, tools/stage.py.
+       Only show Baz a take that measures right.
