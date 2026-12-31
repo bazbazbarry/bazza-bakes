@@ -191,6 +191,10 @@ Clone this branch to /home/claude/gem (the helpers use that path).
        with only the files that task needs.
     4b. Every hand-made edit prompt is linted: python3 tools/lint_prompt.py prompt.txt (the builder BANNED list). Props are
        named with their props_registry words, never paraphrased (fold 3: "glass bowl" drew it see-through).
+    6. Composite: Gemini's redraw lines up pixel for pixel with the approved image, but it can drift things outside the
+       change (fold 3: moustache went thin, watch strap went white). So only the changed region (old and new prop, plus
+       anything it touches) is taken from the take and blended into the approved image; his face, watch and the rest stay
+       the approved pixels. Check the seam at phone size.
     5. Ask for the full-size download (2x). Measure before any verdict: the prop size in px against the target, then
        tools/edit_finish.py (same box, so no CSS change), tools/flush_worktop.py, check/lineup.py, tools/stage.py.
        Only show Baz a take that measures right.
