@@ -44,8 +44,9 @@
  },
  "bzfold2": {
   "src": "/img/bazza-fold2.png",
-  "hm": 374.9,
-  "bowl": 619.4
+  "hm": 420.7,
+  "bowl": 524.0,
+  "note": "bowl 10% under the standard (Gemini overshot the shrink); accepted for now 31 Dec"
  },
  "bzfold3": {
   "src": "/img/bazza-fold3.png",
