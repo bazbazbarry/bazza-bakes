@@ -5,7 +5,7 @@ For every column where his body (or anything standing behind the counter) ends a
 and carries the colour above it down to just past the worktop, so the app's line meets the art cleanly. Props in front of the
 counter (they carry on below it) are left alone.
 
-  python3 tools/flush_worktop.py [pose ...]       # default: every pose; reads the worktop row from index.html
+  python3 tools/flush_worktop.py pose [pose ...]  # name the new or changed poses (a bare run would re-save, and re-compress, every image)
   python3 tools/flush_worktop.py --check          # reports, changes nothing (fails if any pose still has a seam)
 """
 import re,sys,os,io
@@ -66,6 +66,7 @@ def frames(path):
     return out
 if __name__=='__main__':
     check='--check' in sys.argv;want=[a for a in sys.argv[1:] if not a.startswith('--')]
+    if not check and not want: sys.exit('name the poses to flush, e.g. flush_worktop.py bzback (a bare run re-saves every image)')
     P=poses();bad=[];changed=[]
     jobs=[]
     for k,src in sorted(P.items()):
