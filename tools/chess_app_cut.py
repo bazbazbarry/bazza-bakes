@@ -20,7 +20,7 @@ def cut(arr):
 RGBA=cut(B)
 # the bowl: Gemini's own, at the size it drew it (bowl width 1.34 x his hair-to-moustache, the bulk-rise bowls in the app are
 # 1.33 to 1.43; the 0.84 shrink in the master made it read small next to them, Baz 11:10 and 11:36)
-SRC=np.array(Image.open('/mnt/user-data/uploads/d387cfbb-image.jpg').convert('RGB'))
+SRC=np.array(Image.open(''+os.path.join(KIT,'library/approved-scenes/source/24 take 19.png')+'').convert('RGB'))
 BX0,BX1,BY0,BY1=110,410,470,700
 bowl=cut(SRC[BY0:BY1,BX0:BX1]); bowl[...,3][(bowl[...,3]<40)]=0
 # Gemini's own counter stroke runs either side of the bowl: take it out where green is above and magenta below (not the bowl)
