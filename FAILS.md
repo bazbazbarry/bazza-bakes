@@ -27,3 +27,4 @@
 | 31 Dec 17:05 | 26 | 1 | face |  generic beaming grin shared with #21 |
 | 31 Dec 17:05 | 26 | 1 | action |  pencil misses the page; presenting a sign |
 | 31 Dec 17:05 | 26 | 1 | head | 0.33 of the frame |
+| 31 Dec 18:24 | 26 | 4 | head | 0.27 of the frame |
