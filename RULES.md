@@ -144,3 +144,10 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 12. Style check (31 Dec, Baz): compare his face with the approved stills before any verdict: fuller, rounder face, soft simple
     features. Poses with no size still now attach a style sheet of his head and shoulders cut from approved stills
     (library/character/Style approved.jpg).
+
+13. The verdict gate (31 Dec, Baz: how will you stop repeating failures?). Every take goes through tools/take_gate.py before any
+    verdict to Baz or in TAKES.md: step 1 measures his head and makes a board (frame with the 0.30 guide, his face beside the
+    approved style sheet); step 2 needs an ok or fail on watch (by his body), face, moustache, eyes, lens and action. Failures are
+    logged in FAILS.md. A gate that has failed before cannot be logged again without --fix naming a system change (MASTER, rig,
+    builder lint, style sheet): a card edit alone does not count. The builder also refuses known bad wording (pursed lips to one
+    side, pupils at the very bottom) and any card with the watch arm on our left in a front or three-quarter view.

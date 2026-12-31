@@ -104,6 +104,8 @@ FACE = {
 }
 
 BANNED = [
+ (r'pursed to one side', 'lips pursed to one side: drooped the moustache (#24 takes 3 and 5)'),
+ (r'very bottom of his eyes', 'pupils at the very bottom: Gemini left his eyes blank (#24 take 7)'),
  (r'\btongue\b', 'tongue out: rejected by Baz twice (19:03 and 22:47 on 30 Dec); SOURCES 5 says no gags unless asked'),
 
  (r'[\u2014\u2013]', 'em or en dash'),
@@ -281,6 +283,10 @@ def build(pose):
     if not re.search(r'\bleft (arm|hand)\b', C['left_arm'], re.I): errs.append('left_arm must say what his left arm/hand does')
     if 'watch' in C['right_arm'].lower() and 'no watch' not in C['right_arm'].lower(): errs.append('watch is on the right arm')
     if 'watch' not in C['left_arm'].lower(): errs.append('left_arm must mention the watch on that wrist')
+    # Watch side (31 Dec, Baz caught it twice): facing us or three-quarters, his left arm is always on OUR RIGHT, whichever way he turns.
+    if not C.get('back_or_profile'):
+        if re.search(r'on our left', C['left_arm']): errs.append('left_arm (watch) is on our left: facing us or three-quarters his left arm is on our right; set back_or_profile=True only for a back or true profile view')
+        if re.search(r'on our right', C['right_arm']): errs.append('right_arm is on our right: facing us or three-quarters his right arm is on our left')
     used = set(re.findall(r'the (\w+) attached image', prompt))
     for i, (name, _) in enumerate(att):
         if ORD[i] not in used: errs.append(f'attachment {i+1} ({name}) is never referred to')
