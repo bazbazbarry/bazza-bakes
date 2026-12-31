@@ -16,7 +16,7 @@ heldknight=(abs(r-31)<14)&(abs(g-41)<14)&(abs(b-74)<16)&(xx>1060)&(xx<1140)&(yy<
 props=~grn&~mag&~grey&~heldknight&(yy>=780)
 A=np.zeros_like(src); A[:]=[0,255,0]; A[CT:]=[255,0,255]
 im=Image.fromarray(A.astype(np.uint8)); d=ImageDraw.Draw(im)
-FS=1; NS=-1   # far elbow out to our left; near elbow down by the board, forearm rising to the knight
+FS=-1; NS=-1   # far elbow out to our left; near elbow down by the board, forearm rising to the knight
 H=325; HD=H*rig.HEAD_DRAW; k=HD/367; P=rig.P;   # take 4: body at the approved stills' head size (0.30 of the frame), head drawn small for Gemini's growth
 DARK=rig.DARK; NAVY=(31,41,74)
 def rot(pts,c,a):
@@ -47,8 +47,8 @@ near=(neck[0]+nx*sj*0.55, neck[1]+ny*sj*0.55+20); far=(neck[0]-nx*sj*0.45, neck[
 tw=P['chest_w']*H*0.85
 d.polygon([(waist[0]-tw/2,waist[1]),(waist[0]+tw/2,waist[1]),(near[0]+45,near[1]+30),(near[0],near[1]-40),(neck[0],neck[1]-30),(far[0]-20,far[1]-40),(far[0]-55,far[1]+20)],fill=rig.BODY)
 # far arm (his left, watch): elbow up, hand scratching the back of his head
-back=rot([(hc[0]-0.36*HD,hc[1]-0.05*HD)],hc,hang)[0]
-uf=armto(far,elbow(far,back,0.85,0.7,FS),back,watch=True)
+# take 5 (Baz): left hand on his chin, thinking; drawn after the head and torso so the forearm crosses in front of his chest
+CHIN=True
 # head: true size, lowered and tipped down to our right towards the knight
 oval=[(hc[0]+P['head_w']/2*HD*math.cos(t),hc[1]+HD/2*math.sin(t)) for t in np.linspace(0,2*math.pi,80)]
 d.polygon(rot(oval,hc,hang),fill=rig.HEAD)
@@ -60,6 +60,9 @@ for gx in (-10,95):
 d.line(rot([(hc[0]+k*5,hc[1]-k*40),(hc[0]+k*75,hc[1]-k*62)],hc,hang),fill=DARK,width=12)
 d.line(rot([(hc[0]+k*105,hc[1]-k*40),(hc[0]+k*175,hc[1]-k*34)],hc,hang),fill=DARK,width=12)
 d.polygon(rot([(hc[0]+k*30,hc[1]+k*115),(hc[0]+k*140,hc[1]+k*115),(hc[0]+k*130,hc[1]+k*137),(hc[0]+k*40,hc[1]+k*137)],hc,hang),fill=DARK)
+tipc=(chin[0]-0.05*HD, chin[1]+0.02*HD)
+el_l=(chin[0]-40, chin[1]+0.8*H)   # elbow tucked low in front of his chest, forearm upright to his chin
+uf=armto(far,el_l,tipc,watch=True)
 # near arm (his right, no watch): reaching forward over the board; thumb and two fingers pinch the knight's head, lifted high
 kx,kb,kh=1105,735,round(95*H/367)                                            # knight centre x, base y, height: base well above the piece tops
 tip=(kx-2,kb-kh+8)

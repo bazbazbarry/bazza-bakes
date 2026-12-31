@@ -51,7 +51,7 @@ FACE = {
  # #24 take 2: deep in the game (Baz: does he look invested?)
  'chess_invested': ("utterly absorbed in the game: his head bowed towards the board, his pupils low in his eyes, looking down at "
                     "{target}; his eyebrows raised in curiosity, one a little higher than the other, never frowning or drawn together; his lips "
-                    "pressed together in a long, thoughtful 'hmm', his moustache level and straight. Deep in thought and enjoying it, never "
+                    "pressed together in a long, thoughtful 'hmm', his moustache level and straight. Deep in thought, struggling a little with the move but enjoying it, never "
                     "worried, sad, cross or looking at us"),   # take 4: 'lips pursed to one side' drooped the moustache, 'one eyebrow raised' came out as a frown
  'photographer': ("completely serious about his shoot: his near eye pressed to the back of the camera, his other eye squeezed tight shut "
                   "with that eyebrow pulled down over it, the near eyebrow lifted, and the tip of his tongue poking out under his moustache "

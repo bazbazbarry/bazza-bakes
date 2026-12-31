@@ -1,4 +1,5 @@
 CARD = dict(
+ # Take 5 (31 Dec, Baz): knight stays raised mid-move with a convincing grip; left hand on his chin, thinking, not scratching his head.
  # Take 3 (31 Dec): wireframe posed on tools/rig.py at the approved proportions, knight lifted clear of the pieces (Baz).
  # Take 2 (30 Dec): fresh build from a new true-scale wireframe. Take 1 (Baz): knight held in a fist, he stood back upright and
  # didn't look invested, and the pieces didn't match the agreed game (7 and 6 captured pieces instead of 2 and 1).
@@ -14,11 +15,15 @@ CARD = dict(
         "Off the board stand only the captured pieces: on the board's left, one light bishop and one light knight; on its right, one "
         "dark knight. No other pieces are off the board. On the right of the frame, {bowl} stands upright and level on the counter, "
         "its base flat on the counter and its cap on."),
- right_arm=("His right arm (no watch) reaches out over the board, its elbow low by the board's near left corner and the forearm rising to the knight, and his right hand has just lifted the dark knight off its square: "
-            "he pinches it by its head between his thumb and first two fingers, his other fingers curled away, the knight lifted "
-            "high, its base well clear of the tops of the tallest pieces on the board, with a clear gap of green between them, about to move it from f6 to h5, and not sure he should."),
- left_arm=("His left arm (with the watch on its wrist) is raised, the elbow up and out to our left at the height of his head, and his left hand scratches the back of his head, "
-           "the watch showing on his wrist."),
+ right_arm=("His right arm (no watch) reaches out over the board, its elbow low by the board's near left corner and the forearm rising "
+            "to the knight. His right hand has just lifted the dark knight off its square and holds it still in the air, mid-move, high "
+            "over the board: palm facing down, he holds the knight by its neck between his thumb and the tips of his first two fingers, "
+            "the knight hanging straight down below his fingertips; his last two fingers curl loosely under his palm and no finger points "
+            "out. Its base is well clear of the tops of the tallest pieces, with a clear gap of green between them. He is about to move it "
+            "from f6 to h5 and is not sure he should."),
+ left_arm=("His left arm (with the watch on its wrist) is bent, the elbow tucked low in front of his chest, the forearm upright, and "
+           "his left hand rests on his chin, the thumb under his jaw and the side of his bent first finger along his cheek, a thinking, "
+           "struggling hand, the watch showing on his wrist just below his chin."),
  face='chess_invested',
  eyes_on='the knight between his fingers',
 )
