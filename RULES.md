@@ -157,11 +157,17 @@ Clone this branch to /home/claude/gem (the helpers use that path).
     Gemini drew those glyphs instead of his Printworks set). Never put placeholder or marker versions of a real prop in any
     attachment; draw it from its approved prop sheet, or leave it out and describe it.
 
-15. The app stage (31 Dec, Baz: 'the man himself should be the same scale ... this should be locked in now'). The app shows
-    every pose at one size: fold, feed and pre-shape all put his head (hair to chin) at about 90 px tall on a 375 px phone.
-    So the phone is about 4.2 of his head-heights across, with about 2.6 head-heights above the worktop. A pose whose scene
-    (him, his reach and every prop that must show) is wider or taller than that gets shrunk to fit, and he looks small in
-    the kitchen (#24 take 15 with its bowl: 5.5 head-heights, so his head came out a third smaller; 'Cool enough to cut' with
-    its arms up is shrunk the same way). So every plan is drawn inside the stage: with his head at 0.30 of a 1080 frame
-    (324 px), everything that must show fits in about 1360 px of the 1920 width and 840 px above the counter. The gate prints
-    the scene width in head-heights on every take. Anything outside the stage is left out of the app cut-out, never shrunk in.
+15. THE STAGE: one kitchen, one Bazza (31 Dec, Baz: 'one size that everything is based on ... the same kitchen').
+    - Base screen: 375 css px wide (everything is in % of width, so it holds at 393 and 430). The kitchen and the worktop line
+      are already one fixed height on every screen.
+    - His size: hair top (main mass, not a stray spike) to the bottom of his moustache = 69 css px on the 375 screen (the median
+      of the live poses, 31 Dec). Tolerance 6%. Measured once per app image into check/stage.json in the app repo.
+    - The bowl: the big glass mixing bowl rim to rim = 1.38 x that (95 css). Tolerance 8%.
+    - The scene: everything that must show fits inside the 375 screen with 8 css clear at each side and stays below the top
+      8 css, at that size. In a 16:9 take with his head (hair to chin) at 0.30 of the frame, that is about 4.6 head-heights
+      wide. The gate prints the scene width on every take; wider means a prop is left out or part off the screen edge, never
+      a smaller Bazza.
+    - The worktop: his body ends exactly on the app's worktop line, with no stroke of its own (tools/flush_worktop.py in the
+      app repo, run on every new image; --check fails on any seam).
+    - Checks: python3 check/lineup.py (every pose in the same kitchen), python3 tools/stage.py --check (head, bowl, fit),
+      python3 tools/flush_worktop.py --check. A new pose is not done until all three pass.
