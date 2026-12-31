@@ -16,18 +16,11 @@ bowl=~grn&~mag&~grey&(yy>=780)&(xx<460)
 A=np.zeros_like(src); A[:]=[0,255,0]; A[CT:]=[255,0,255]; bowl_dx=150   # take 14 (Baz): the bowl was too far away; move it in towards the board
 bw=np.roll(bowl,bowl_dx,axis=1); A[bw]=np.roll(src,bowl_dx,axis=1)[bw]
 im=Image.fromarray(A.astype(np.uint8)); d=ImageDraw.Draw(im)
-H=325; HD=H*rig.HEAD_DRAW; k=HD/367; P=rig.P; DARK=rig.DARK; NAVY=(31,41,74); WHITE=(255,255,255)
+H=325; HD=H;   # take 15: head true to the props in the plan; the whole plan is scaled at the end instead
+k=HD/367; P=rig.P; DARK=rig.DARK; NAVY=(31,41,74); WHITE=(255,255,255)
 def rot(pts,c,a):
     a=math.radians(a); cx,cy=c
     return [(cx+(x-cx)*math.cos(a)+(y-cy)*math.sin(a), cy-(x-cx)*math.sin(a)+(y-cy)*math.cos(a)) for x,y in pts]
-# board: bare navy and white squares, low on the counter, left of the middle
-NL=(690,1060); U=(52,1); V=(18,-12)
-Pt=lambda f,rk:(NL[0]+f*U[0]+rk*V[0], NL[1]+f*U[1]+rk*V[1])
-for f in range(8):
-    for rk in range(8):
-        d.polygon([Pt(f,rk),Pt(f+1,rk),Pt(f+1,rk+1),Pt(f,rk+1)],fill=NAVY if (f+rk)%2==0 else WHITE)
-c=[Pt(0,0),Pt(8,0),Pt(8,8),Pt(0,8)]; d.line(c+[c[0]],fill=NAVY,width=3)
-d.polygon([c[0],c[1],(c[1][0],c[1][1]+9),(c[0][0],c[0][1]+9)],fill=NAVY)
 # him: crouched behind the counter to the right of the board, chin just above the counter edge, facing our left along the board
 chin=(1270,CT-round(0.45*HD)); hang=8   # take 13 (Baz): up a little, so a bit more of him shows
 hc=rot([(chin[0],chin[1]-HD/2)],chin,hang)[0]
@@ -54,6 +47,12 @@ lw=(1480,CT-55)
 d.line([(1515,CT+40),lw],fill=rig.ARM,width=round(P['fore_t']*H))
 d.ellipse((lw[0]-38,lw[1]+10,lw[0]+52,CT+30),fill=rig.HAND)
 d.ellipse((lw[0]-14,lw[1]-14,lw[0]+14,lw[1]+14),fill=DARK)                     # watch
+# board: his real Printworks pieces (take 15), the agreed game less the f6 knight, drawn last so it stands in front of him
+import chess_board_24
+chess_board_24.draw_printworks(im,(690,1060),U=(52,1),V=(18,-12),pxcm=H/23); d=ImageDraw.Draw(im)
+# take 15: scale the whole plan so his head lands near 0.27 of the frame once Gemini has grown it a little; props stay true to him
+PS=0.9; sm=im.resize((round(W*PS),round(Hh*PS)),Image.LANCZOS); nct=round(Hh*0.86)
+big=Image.new('RGB',(W,Hh),(0,255,0)); big.paste((255,0,255),(0,nct,W,Hh)); big.paste(sm,(round((W-sm.width)*0.62),nct-round(CT*PS))); im=big
 A2=np.asarray(im).copy(); A2[CT:][~((A2[CT:,:,0]>200)&(A2[CT:,:,1]<90)&(A2[CT:,:,2]>200))]
 im=Image.fromarray(A2); im.save(os.path.join(KIT,'layouts','24 Chess against himself.png')); im.resize((960,540)).save('/tmp/w24p.png')
 print('head top',round(hc[1]-HD/2),'eye y',round(hc[1]+k*32),'knight base',round(kb))

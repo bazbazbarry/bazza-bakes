@@ -18,3 +18,5 @@
 | 31 Dec 09:53 | 24 | 12 | action | his shoulder runs off the right edge of the frame |
 | 31 Dec 09:53 | 24 | 12 | head | 0.46 of the frame |
 | 31 Dec 10:01 | 24 | 13 | props | pieces still ordinary crowned and battlemented, not Printworks; bowl too far away (Baz) |
+| 31 Dec 10:05 | 24 | 14 | props | bowl 1.2 times his head (should be about 1.0); pieces still ordinary, not Printworks |
+| 31 Dec 10:05 | 24 | 14 | head | 0.26 of the frame |

@@ -61,3 +61,29 @@ def draw(canvas, near_left, U=(52,4), V=(18,-12), king_h=88):
 if __name__=='__main__':
     im=Image.new('RGB',(1100,560),(0,255,0)); draw(im,(170,490),U=(78,8),V=(30,-40),king_h=92)
     im.save(os.path.join(KIT,'library','props','Chess game 24.png')); im.save('/tmp/chessgame.png'); print('ok')
+
+
+def draw_printworks(canvas, near_left, U, V, pxcm, pos=None, captured=True):
+    """The same board with his real Printworks pieces (tools/printworks_sprites.py) at true size: a king is 9 cm tall."""
+    d=ImageDraw.Draw(canvas); pos=pos or POS
+    SP={k:Image.open(os.path.join(KIT,'library/props/printworks',k+'.png')) for k in ['wK','wQ','wR','wB','wN','wP','bK','bQ','bR','bB','bN','bP']}
+    sc=9*pxcm/SP['wK'].height
+    P=lambda f,r:(near_left[0]+f*U[0]+r*V[0], near_left[1]+f*U[1]+r*V[1])
+    corners=[P(0,0),P(8,0),P(8,8),P(0,8)]
+    d.polygon([(x,y+9) for x,y in corners[:2]]+[corners[1],corners[0]],fill=NAVY)
+    for f in range(8):
+        for r in range(8):
+            d.polygon([P(f,r),P(f+1,r),P(f+1,r+1),P(f,r+1)],fill=NAVY if (f+r)%2==0 else WHITE)
+    d.line(corners+[corners[0]],fill=NAVY,width=3)
+    def put(k,x,y):
+        g=SP[k]; g=g.resize((max(1,round(g.width*sc)),max(1,round(g.height*sc))),Image.LANCZOS)
+        canvas.paste(g,(round(x-g.width/2),round(y-g.height)),g)
+    for r in range(7,-1,-1):
+        for f in range(8):
+            sq=FILES[f]+str(r+1)
+            if sq in pos: cx,cy=P(f+0.5,r+0.5); put(pos[sq],cx,cy+3)
+    if captured:
+        lx,ly=P(0,2); rx,ry=P(8,2)
+        put('bP',lx-0.7*U[0],ly+6); put('bN',lx-1.6*U[0],ly+10)
+        put('wB',rx+0.8*U[0],ry+8); put('wN',rx+1.7*U[0],ry+12)
+    return corners

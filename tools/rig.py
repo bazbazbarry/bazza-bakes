@@ -12,7 +12,9 @@ P_MIDDLE = dict(head_w=0.78, neck=0.2, shoulder_joint=1.3, shoulders=1.7, chest_
 # 31 Dec: measured approved stills (Wiping the counter, Is it done, Reading a therapy book) have his head at 0.29 to 0.31 of the
 # frame height, so plans draw his body at H = 0.30 x frame height (325 px in 1080). Gemini draws his head about 15 to 20% bigger
 # than any plan (body sheet +18%, #22m take 1 +23%, #24 take 3 +17% over 0.34), so every plan draws the head at HEAD_DRAW x H.
-HEAD_DRAW = 0.8   # 0.85 gave 0.33 of the frame in #24 take 4 against 0.30 wanted
+PLAN_SCALE = 0.9
+HEAD_DRAW = 1.0   # 31 Dec #24 take 14: a small head with true-size props made the bowl 20% too big against him. Heads and props stay
+# true to each other; scale the whole plan instead (PLAN_SCALE). Was 0.8: 0.85 gave 0.33 of the frame in #24 take 4 against 0.30 wanted
 BODY=(170,170,170); ARM=(140,140,140); HEAD=(150,150,150); FACE=(205,205,205); DARK=(70,70,70); HAND=(120,120,120)
 
 def _pt(o, ang, L):

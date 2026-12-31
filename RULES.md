@@ -134,8 +134,9 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 - #23: the flat-top flour bag.
 
 10. His head size (31 Dec, measured): in the approved stills his head, hair to chin, is 0.29 to 0.31 of the frame height. Plans draw
-    his body at 0.30 of the frame (325 px in 1080) and his head at rig.HEAD_DRAW (0.85) of that, because Gemini draws his head
-    15 to 20% bigger than any plan. Older true-scale layouts at 367 px (0.34) are too big: check and redraw any of them before use.
+    him and every prop true to each other (head 23 cm), then scale the whole plan by rig.PLAN_SCALE (0.9) so his head lands
+    near 0.27 before Gemini grows it a little. Never shrink his head alone: #24 take 14 came out with the bowl 20% too big
+    against him (31 Dec). Older true-scale layouts at 367 px (0.34) are too big: check and redraw any of them before use.
 
 11. Watch check (31 Dec, Baz caught it on #24 takes 5 and 6, I missed it): judge which arm is which by his body, never by image side.
     Gemini turns him three-quarters towards us, so in a plan where he faces our right, the arm on our right becomes his LEFT. Before

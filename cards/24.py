@@ -1,4 +1,6 @@
 CARD = dict(
+ # Take 15 (31 Dec 10:03, Baz: bowl looks massive, are these Printworks?): plan true-scale with his head drawn at full size against
+ # the props, then the whole plan scaled 0.9; his real Printworks pieces stand on the plan's board (tools/printworks_sprites.py).
  # Take 14 (31 Dec 10:00, Baz): bowl moved in closer; a big, clear line-up of his Printworks pieces attached on its own
  # (take 13 still drew ordinary crowned, battlemented pieces despite the wording).
  # Take 13 (31 Dec 09:57, Baz): standard scale (B), up a little; Printworks pieces described; full set of 32 with 4 captures;
@@ -28,7 +30,7 @@ CARD = dict(
         "exactly as the plan shows, his chin a little above the counter just behind the right end of his board, the tops of his shoulders showing, so his eyes are "
         "level with the tops of the pieces. The board is {chess}, lying flat on the counter in front of him and to our left, at the "
         "low three-quarter angle of the plan, with a believable game in the middle in progress on it, every piece drawn as "
-        "{printworks_pieces}, some of each side still on the board and some taken, never the starting position. Off "
+        "{printworks_pieces}; the plan already shows his real Printworks pieces standing on the board, so copy them, some of each side still on the board and some taken, never the starting position. Off "
         "the board stand the four captured pieces: on the board's right, one light bishop and one light knight; on its left, one "
         "dark knight and one dark pawn. Together the board, the pieces beside it and the knight in his hand make one full set of 32: "
         "on the board 14 light pieces (king, queen, two rooks, one bishop, one knight, eight pawns) and 13 dark (king, queen, two "
