@@ -44,6 +44,7 @@ def run(apply=False,want=None,check=False):
         left=x2+cx0*sc;right=x2+cx1*sc;mbp=float(re.findall(r'\.'+k+r' \.bzfig\{margin-bottom:-([\d.]+)%',s)[-1])
         above=(i['nh']-mbp/100*i['nw']-cy0)*sc;top=i['line']-2-above
         if v.get('bleed')=='left': left=max(left,0)   # art that runs off the left edge on purpose
+        if v.get('bleed')=='right': right=min(right,SCREEN)   # or the right edge (#25, Baz 31 Dec)
         fits=left>=-0.5 and right<=SCREEN+0.5 and top>=TOPMIN
         note='' if fits else 'spills: '+ ' '.join(x for x in [f'left {left:.0f}' if left<-0.5 else '',f'right {right:.0f}' if right>SCREEN+.5 else '',f'top {top:.0f}' if top<TOPMIN else ''] if x)
         # the nav buttons (back and menu, top 30 to 75 css): his art may not reach up under them (#26, 31 Dec)

@@ -131,5 +131,11 @@
   "src": "/img/bazza-back.png",
   "hm": 483.0,
   "note": "#03 back in the fridge after mixing: job done, see you next bake (31 Dec)"
+ },
+ "bzsleep": {
+  "src": "/img/bazza-sleep.png",
+  "hm": 470.0,
+  "bleed": "right",
+  "note": "#25 out cold on the counter, both overnight fridge waits (31 Dec); head lying on its side, hm measured along the head; runs off the right edge on purpose (Baz)"
  }
 }

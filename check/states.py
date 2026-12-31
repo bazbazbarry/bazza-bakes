@@ -178,3 +178,10 @@ S['g_rise']=(grow(5,due=True),None);S['g_fed5']=(grow(4,due=True),seq('[data-ris
 S['g_sank']=(grow(7,due=True,rise={'d6':'double','d7':'double'}),seq('[data-float="0"]'));S['g_floats']=(grow(7,due=True,rise={'d6':'double','d7':'double'}),lambda pg,b:(seq('[data-float="1"]')(pg,b),home(pg,b))[-1])
 # the leftover fed after mixing, 95 minutes on: back in the fridge until the next bake (pose #03, job done)
 S['l_fridge']=(used(),lambda pg,b:(seq('[data-left]')(pg,b),pg.clock.fast_forward(95*60000),pg.clock.run_for(500),pg.evaluate("location.hash='p-starter'"),pg.clock.run_for(600))[-1])
+# both overnight fridge waits (pose #25, out cold on the counter): the dough in the fridge overnight mid-bulk, and the shaped loaf proving in the fridge
+def coldbulk():
+    s=at('f3',30);l=[x for x in s['projects'] if x['id']=='l1'][0];t=l['log']['f3']+40*60000
+    l.update(coldBulk=True,last='cbulk',at=t);l['log']['cbulk']=t;return s
+S['n_coldbulk']=(coldbulk(),None)
+S['n_fridgeproof']=(at('shape',60,route='fridge'),None)
+S['n_fridgeproofhome']=(at('shape',60,route='fridge'),home)
