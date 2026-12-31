@@ -23,7 +23,7 @@ CARD = dict(
  crouched=True,
  props=['chess', 'bowl'],
  scene=("Reading the board like a golfer reading a putt. He has crouched right down behind the counter on the right of the frame, "
-        "exactly as the plan shows, his chin almost resting on the counter just behind the right end of his board, so his eyes are "
+        "exactly as the plan shows, his chin a little above the counter just behind the right end of his board, the tops of his shoulders showing, so his eyes are "
         "level with the tops of the pieces. The board is {chess}, lying flat on the counter in front of him and to our left, at the "
         "low three-quarter angle of the plan, with a believable game in the middle in progress on it: the pieces from his Printworks "
         "set, drawn exactly as in its image, some of each side still on the board and some taken, never the starting position. Off "
