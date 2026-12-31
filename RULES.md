@@ -189,6 +189,8 @@ Clone this branch to /home/claude/gem (the helpers use that path).
     4. Attach the paste-up (exact size). Add the approved image for detail only if nothing in it can pull the change back (fold 3: it brought the old bowl size back). If his hands touch the resized thing, say what fills the gap (dough domes higher). The prompt says the sizes and
        places in image 1 are final, names each break to tidy, and lists everything that stays. One task at a time to Baz,
        with only the files that task needs.
+    4b. Every hand-made edit prompt is linted: python3 tools/lint_prompt.py prompt.txt (the builder BANNED list). Props are
+       named with their props_registry words, never paraphrased (fold 3: "glass bowl" drew it see-through).
     5. Ask for the full-size download (2x). Measure before any verdict: the prop size in px against the target, then
        tools/edit_finish.py (same box, so no CSS change), tools/flush_worktop.py, check/lineup.py, tools/stage.py.
        Only show Baz a take that measures right.

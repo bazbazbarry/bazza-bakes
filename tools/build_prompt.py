@@ -115,6 +115,7 @@ FACE = {
 }
 
 BANNED = [
+    (r'glass (mixing )?bowl|clear glass look|big glass bowl', 'the mixing bowl is drawn plain solid white (props_registry): "glass" makes Gemini draw it see-through (fold 3, 31 Dec)'),
  (r'pursed to one side', 'lips pursed to one side: drooped the moustache (#24 takes 3 and 5)'),
  (r'very bottom of his eyes', 'pupils at the very bottom: Gemini left his eyes blank (#24 take 7)'),
  (r'\btongue\b', 'tongue out: rejected by Baz twice (19:03 and 22:47 on 30 Dec); SOURCES 5 says no gags unless asked'),
