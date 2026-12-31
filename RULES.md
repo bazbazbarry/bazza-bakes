@@ -132,3 +132,7 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 - #25: the white clock from Final props 2 (the layout's black clock was a placeholder). The waffle throw is folded under him.
 - #27: the striped tea towel from Final props 2 (the layout's beige towel was a placeholder).
 - #23: the flat-top flour bag.
+
+10. His head size (31 Dec, measured): in the approved stills his head, hair to chin, is 0.29 to 0.31 of the frame height. Plans draw
+    his body at 0.30 of the frame (325 px in 1080) and his head at rig.HEAD_DRAW (0.85) of that, because Gemini draws his head
+    15 to 20% bigger than any plan. Older true-scale layouts at 367 px (0.34) are too big: check and redraw any of them before use.

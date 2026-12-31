@@ -17,7 +17,8 @@ props=~grn&~mag&~grey&~heldknight&(yy>=780)
 A=np.zeros_like(src); A[:]=[0,255,0]; A[CT:]=[255,0,255]
 im=Image.fromarray(A.astype(np.uint8)); d=ImageDraw.Draw(im)
 FS=1; NS=-1   # far elbow out to our left; near elbow down by the board, forearm rising to the knight
-H=367; P=rig.P; DARK=rig.DARK; NAVY=(31,41,74)
+H=325; HD=H*rig.HEAD_DRAW; k=HD/367; P=rig.P;   # take 4: body at the approved stills' head size (0.30 of the frame), head drawn small for Gemini's growth
+DARK=rig.DARK; NAVY=(31,41,74)
 def rot(pts,c,a):
     a=math.radians(a); cx,cy=c
     return [(cx+(x-cx)*math.cos(a)+(y-cy)*math.sin(a), cy-(x-cx)*math.sin(a)+(y-cy)*math.cos(a)) for x,y in pts]
@@ -34,9 +35,9 @@ def armto(sh,el,tip,watch=False):
     assert 0.3<=up<=1.0 and 0.3<=fo<=1.0, (round(up,2),round(fo,2))
     rig.arm(d,sh,H,ang(sh,el),ang(el,tip),upper_scale=up,fore_scale=fo,watch=watch); return round(up,2),round(fo,2)
 # he faces our right and hinges forward from the waist over the board: the full chin-to-waist length, tipped, never shortened
-hc=(800,292); hang=-16
-chin=rot([(hc[0],hc[1]+H/2)],hc,hang)[0]
-LEAN=30   # moderate: a big sideways tip reads as falling over (#22m take 1)
+hc=(800,370); hang=-24
+chin=rot([(hc[0],hc[1]+HD/2)],hc,hang)[0]
+LEAN=36   # moderate: a big sideways tip reads as falling over (#22m take 1)
 waist=(chin[0]-P['chin_waist']*H*math.sin(math.radians(LEAN)), CT+20)
 neck=(chin[0]+(waist[0]-chin[0])*P['neck']/P['chin_waist'], chin[1]+(waist[1]-chin[1])*P['neck']/P['chin_waist'])
 lean=math.degrees(math.atan2(chin[0]-waist[0], waist[1]-chin[1]))
@@ -46,19 +47,19 @@ near=(neck[0]+nx*sj*0.55, neck[1]+ny*sj*0.55+20); far=(neck[0]-nx*sj*0.45, neck[
 tw=P['chest_w']*H*0.85
 d.polygon([(waist[0]-tw/2,waist[1]),(waist[0]+tw/2,waist[1]),(near[0]+45,near[1]+30),(near[0],near[1]-40),(neck[0],neck[1]-30),(far[0]-20,far[1]-40),(far[0]-55,far[1]+20)],fill=rig.BODY)
 # far arm (his left, watch): elbow up, hand scratching the back of his head
-back=rot([(hc[0]-0.36*H,hc[1]-0.05*H)],hc,hang)[0]
+back=rot([(hc[0]-0.36*HD,hc[1]-0.05*HD)],hc,hang)[0]
 uf=armto(far,elbow(far,back,0.85,0.7,FS),back,watch=True)
 # head: true size, lowered and tipped down to our right towards the knight
-oval=[(hc[0]+P['head_w']/2*H*math.cos(t),hc[1]+H/2*math.sin(t)) for t in np.linspace(0,2*math.pi,80)]
+oval=[(hc[0]+P['head_w']/2*HD*math.cos(t),hc[1]+HD/2*math.sin(t)) for t in np.linspace(0,2*math.pi,80)]
 d.polygon(rot(oval,hc,hang),fill=rig.HEAD)
-face=[(hc[0]+40+118*math.cos(t),hc[1]+30+150*math.sin(t)) for t in np.linspace(0,2*math.pi,80)]
-d.polygon(rot([(x,y) for x,y in face if y>hc[1]-70]+[(hc[0]+150,hc[1]-70),(hc[0]-80,hc[1]-70)],hc,hang),fill=rig.FACE)
+face=[(hc[0]+k*40+k*118*math.cos(t),hc[1]+k*30+k*150*math.sin(t)) for t in np.linspace(0,2*math.pi,80)]
+d.polygon(rot([(x,y) for x,y in face if y>hc[1]-k*70]+[(hc[0]+k*150,hc[1]-k*70),(hc[0]-k*80,hc[1]-k*70)],hc,hang),fill=rig.FACE)
 for gx in (-10,95):
-    gl=rot([(hc[0]+gx,hc[1]+10),(hc[0]+gx+80,hc[1]+10),(hc[0]+gx+80,hc[1]+55),(hc[0]+gx,hc[1]+55)],hc,hang); d.line(gl+[gl[0]],fill=DARK,width=7)
-    e=rot([(hc[0]+gx+58,hc[1]+44)],hc,hang)[0]; d.ellipse((e[0]-10,e[1]-10,e[0]+10,e[1]+10),fill=DARK)
-d.line(rot([(hc[0]+5,hc[1]-40),(hc[0]+75,hc[1]-62)],hc,hang),fill=DARK,width=12)
-d.line(rot([(hc[0]+105,hc[1]-40),(hc[0]+175,hc[1]-34)],hc,hang),fill=DARK,width=12)
-d.polygon(rot([(hc[0]+30,hc[1]+115),(hc[0]+140,hc[1]+115),(hc[0]+130,hc[1]+137),(hc[0]+40,hc[1]+137)],hc,hang),fill=DARK)
+    gl=rot([(hc[0]+gx,hc[1]+k*10),(hc[0]+gx+80,hc[1]+k*10),(hc[0]+gx+80,hc[1]+k*55),(hc[0]+gx,hc[1]+k*55)],hc,hang); d.line(gl+[gl[0]],fill=DARK,width=7)
+    e=rot([(hc[0]+gx+58,hc[1]+k*44)],hc,hang)[0]; d.ellipse((e[0]-10,e[1]-10,e[0]+10,e[1]+10),fill=DARK)
+d.line(rot([(hc[0]+k*5,hc[1]-k*40),(hc[0]+k*75,hc[1]-k*62)],hc,hang),fill=DARK,width=12)
+d.line(rot([(hc[0]+k*105,hc[1]-k*40),(hc[0]+k*175,hc[1]-k*34)],hc,hang),fill=DARK,width=12)
+d.polygon(rot([(hc[0]+k*30,hc[1]+k*115),(hc[0]+k*140,hc[1]+k*115),(hc[0]+k*130,hc[1]+k*137),(hc[0]+k*40,hc[1]+k*137)],hc,hang),fill=DARK)
 # near arm (his right, no watch): reaching forward over the board; thumb and two fingers pinch the knight's head, lifted high
 kx,kb,kh=1105,735,95                                            # knight centre x, base y, height: base well above the piece tops
 tip=(kx-2,kb-kh+8)
@@ -68,7 +69,7 @@ kn=[(kx-17,kb),(kx+17,kb),(kx+20,kb-kh*0.35),(kx+28,kb-kh*0.6),(kx+20,kb-kh*0.88
 d.polygon(kn,fill=NAVY)
 d.ellipse((tip[0]-34,tip[1]-38,tip[0]+34,tip[1]+20),fill=rig.HAND)   # fingers over the knight's head
 im.save(os.path.join(KIT,'layouts','24 Chess against himself.png'))
-pv=im.copy(); dp=ImageDraw.Draw(pv); e=rot([(hc[0]+98,hc[1]+44)],hc,hang)[0]; t=(kx,kb-kh*0.5)
+pv=im.copy(); dp=ImageDraw.Draw(pv); e=rot([(hc[0]+k*98,hc[1]+k*44)],hc,hang)[0]; t=(kx,kb-kh*0.5)
 for i in range(0,20,2):
     a0=i/20; a1=(i+1)/20; dp.line([(e[0]+(t[0]-e[0])*a0,e[1]+(t[1]-e[1])*a0),(e[0]+(t[0]-e[0])*a1,e[1]+(t[1]-e[1])*a1)],fill=(255,0,0),width=6)
 pv.resize((960,540)).save('/tmp/w24.png')

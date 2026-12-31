@@ -9,6 +9,10 @@ P_STILLS = dict(head_w=0.78, neck=0.18, shoulder_joint=1.05, shoulders=1.35, che
 P = dict(P_STILLS)   # 31 Dec 06:31: Baz chose A, the approved proportions are his standard. The Middle test set is kept below, never used.
 P_MIDDLE = dict(head_w=0.78, neck=0.2, shoulder_joint=1.3, shoulders=1.7, chest_w=1.4, chest_d=0.75, chin_waist=1.95,
          upper_arm=1.2, forearm=1.05, hand=0.6, hand_w=0.36, upper_t=0.34, fore_t=0.28)
+# 31 Dec: measured approved stills (Wiping the counter, Is it done, Reading a therapy book) have his head at 0.29 to 0.31 of the
+# frame height, so plans draw his body at H = 0.30 x frame height (325 px in 1080). Gemini draws his head about 15 to 20% bigger
+# than any plan (body sheet +18%, #22m take 1 +23%, #24 take 3 +17% over 0.34), so every plan draws the head at HEAD_DRAW x H.
+HEAD_DRAW = 0.85
 BODY=(170,170,170); ARM=(140,140,140); HEAD=(150,150,150); FACE=(205,205,205); DARK=(70,70,70); HAND=(120,120,120)
 
 def _pt(o, ang, L):
@@ -45,13 +49,13 @@ def figure(d, waist, H, view='front', lean=0, turn_face=0, arms=None):
             (rs[0]+nx*0.12*H, rs[1]-ny*0.12*H+0.1*H), (rs[0], rs[1]-0.05*H), (ls[0], ls[1]-0.05*H), (ls[0]-nx*0.12*H, ls[1]+ny*0.12*H+0.1*H)]
     d.polygon(poly, fill=BODY)
     chin = _pt(top, 180 + lean, P['neck']*H)
-    hc = _pt(chin, 180 + lean, H/2)
-    hw = P['head_w']*H/2
+    hc = _pt(chin, 180 + lean, H*HEAD_DRAW/2)
+    Hd = H*HEAD_DRAW; hw = P['head_w']*Hd/2
     pts = []
     for i in range(80):
-        t = 2*math.pi*i/80; x, y = hw*math.cos(t), H/2*math.sin(t)
+        t = 2*math.pi*i/80; x, y = hw*math.cos(t), Hd/2*math.sin(t)
         pts.append((hc[0] + x*math.cos(a) + y*math.sin(a), hc[1] - x*math.sin(a) + y*math.cos(a)))
     d.polygon(pts, fill=HEAD)
     fx = hc[0] - turn_face*hw*0.45
-    d.ellipse((fx-hw*0.8, hc[1]-H*0.12, fx+hw*0.8, hc[1]+H*0.48), fill=FACE)
+    d.ellipse((fx-hw*0.8, hc[1]-Hd*0.12, fx+hw*0.8, hc[1]+Hd*0.48), fill=FACE)
     return dict(ls=ls, rs=rs, head=hc, chin=chin, waist=waist, H=H)
