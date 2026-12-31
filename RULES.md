@@ -198,3 +198,6 @@ Clone this branch to /home/claude/gem (the helpers use that path).
     5. Ask for the full-size download (2x). Measure before any verdict: the prop size in px against the target, then
        tools/edit_finish.py (same box, so no CSS change), tools/flush_worktop.py, check/lineup.py, tools/stage.py.
        Only show Baz a take that measures right.
+
+18. GAZE (moved out of MASTER 31 Dec: it was pasted into every prompt, white-queen example and all). When his eyes must
+    look at something, the card names the one object and where it sits, and turns his face to it; never a pupil position alone.

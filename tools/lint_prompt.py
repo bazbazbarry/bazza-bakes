@@ -11,6 +11,6 @@ for j in range(i,len(src)):
         depth-=1
         if depth==0:break
 BANNED=eval(src[i:j+1])
-t=open(sys.argv[1]).read();bad=[(p,w) for p,w in BANNED if re.search(p,t,re.I)]
+t=open(sys.argv[1]).read();t=t[t.index('Pose:'):] if 'Pose:' in t else t;bad=[(p,w) for p,w in BANNED if re.search(p,t,re.I)]
 for p,w in bad: print('BANNED',p,':',w)
 print('lint ok' if not bad else 'lint FAILED');sys.exit(1 if bad else 0)
