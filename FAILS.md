@@ -8,3 +8,4 @@
 | 31 Dec 07:01 | 24 | 7 | head | 0.34 of the frame |
 | 31 Dec 07:02 | 24 | 8 | face | forehead lines, longer chin than the style sheet |
 | 31 Dec 07:02 | 24 | 8 | action | stands to the side of the board and reaches across it, torso tipped sideways: unrealistic lean and position (Baz) |
+| 31 Dec 09:35 | 24 | 9 | eyes | looks ahead past the knight; head upright, not tipped down as the plan shows |

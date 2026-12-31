@@ -46,3 +46,4 @@ build_prompt.py uses this list. Each lesson has the wording that works.
 
 ### #22 take 17 (approved)
 - After five edit takes failed to make a lean, one fresh build from a true-scale grey wireframe of the new pose landed it. A body change gets a new wireframe and a fresh build, never edits of the old take. Paste-ups only for small, flat changes.
+- LESSON (31 Dec, #24 takes 4 to 9): Gemini ignores pupil directions when his head is upright; describe the gaze through his head: face turned towards the thing, nose pointing at it, top of the head showing when looking down.
