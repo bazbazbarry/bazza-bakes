@@ -18,7 +18,7 @@ CARD = dict(
         "The book is held open in front of his chest, its top edge level with his moustache, turned counter clockwise exactly as in the "
         "plan, its lower part going down behind the counter's edge. Its outside faces us: both solid navy covers, the spine between them, "
         "and the front cover, with the big blank white label, on our right; the label is drawn in the same perspective as the cover, its "
-        "edges parallel to the cover's edges, with no words or marks on it. The book in the plan is a green placeholder: draw it navy, "
+        "edges parallel to the cover's edges, with no words or marks on it. The book in the plan is already navy, as it must be drawn: "
         "exactly as in its attached image: a big hardback as tall as his head from hair to chin, never a small paperback. "
         "On the far left of the frame, {bowl} stands upright and level on the counter, its base flat on the counter and its cap on."),
  right_arm=("His right arm (no watch) hangs low by his side on our left, the elbow bent, and his right hand holds the bottom of the open "
