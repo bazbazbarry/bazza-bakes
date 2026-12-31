@@ -11,3 +11,6 @@
 | 31 Dec 09:35 | 24 | 9 | eyes | looks ahead past the knight; head upright, not tipped down as the plan shows |
 | 31 Dec 09:42 | 24 | 10 | face | reads sad: brows drawn up in the middle (my 'nervous' wording), not pensive and determined (Baz) |
 | 31 Dec 09:42 | 24 | 10 | props | board does not follow the agreed position: extra dark queens and kings, an extra knight on the board, pieces bunched on the left half, right half nearly empty; captures right |
+| 31 Dec 09:48 | 24 | 11 | eyes | looks past the board (Baz) |
+| 31 Dec 09:48 | 24 | 11 | props | pieces copied from my marker glyphs, not his Printworks set (Baz); the reference was the cause |
+| 31 Dec 09:48 | 24 | 11 | action | standing tall, not low and inspecting; lost the Mr Bean energy (Baz) |

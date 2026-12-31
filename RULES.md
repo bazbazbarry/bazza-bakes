@@ -151,3 +151,7 @@ Clone this branch to /home/claude/gem (the helpers use that path).
     logged in FAILS.md. A gate that has failed before cannot be logged again without --fix naming a system change (MASTER, rig,
     builder lint, style sheet): a card edit alone does not count. The builder also refuses known bad wording (pursed lips to one
     side, pupils at the very bottom) and any card with the watch arm on our left in a front or three-quarter view.
+
+14. A reference image is copied as drawn (31 Dec, #24 take 11: the exact-game board used diagram glyphs as stand-in pieces and
+    Gemini drew those glyphs instead of his Printworks set). Never put placeholder or marker versions of a real prop in any
+    attachment; draw it from its approved prop sheet, or leave it out and describe it.
