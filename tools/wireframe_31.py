@@ -26,7 +26,7 @@ fig=rig.figure(d,(930,CT+round(0.12*H)),H,view='front',lean=0,turn_face=1)
 ls,rs,hc=fig['ls'],fig['rs'],fig['head']
 eye=(hc[0]-0.12*H,hc[1]-0.02*H)
 # the paper: 75 cm wide, in front of his chest, its top edge just under his nose; his head at its left end
-pap=Image.open(os.path.join(PR,'Weekend paper (approved layout art).png')).convert('RGBA').crop(PAPER_BOX);pap=size(pap,w=75*cm)   # the paper only, not the old grey head and hands in the art
+pap=Image.open(os.path.join(PR,'Flour Times (paper).png')).convert('RGBA');pap=size(pap,w=75*cm)   # the redesigned Flour Times (1 Jan), 75 x 41 cm
 top=round(hc[1]+0.16*H);left=round(hc[0]-0.22*H)
 # its bottom edge rests on the counter, as in the agreed layout (Baz, 1 Jan): the art continues its text columns down to the counter
 need=CT+4-top
