@@ -19,8 +19,9 @@ from props_registry import REG
 ORD = ['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth']
 HAIR = {'everyday':'4 Everyday hair.png','bed':'4 Bed hair.png','wild':'4 Wild hair.png','frazzled':'4 Frazzled hair.png'}
 SCALE = {k: f'{k}.jpeg' for k in ['Is it done','Out to cool','Cool enough to cut','First bite']}
+SCALE['Out to cool (him only)'] = 'Out to cool (him only).jpeg'   # 1 Jan: the loaf and rack painted out; #31 take 1 copied the loaf in as its dough
 # Hair in each size still. Gemini copies hair from it (#22 take 1), so it must match the pose's hair.
-SCALE_HAIR = {'Is it done':'everyday','Out to cool':'everyday','Cool enough to cut':'everyday','First bite':'wild'}
+SCALE_HAIR = {'Is it done':'everyday','Out to cool':'everyday','Cool enough to cut':'everyday','First bite':'wild','Out to cool (him only)':'everyday'}
 
 # Tested wording first (see LESSONS.md). {target} = what his eyes are on.
 FACE = {
@@ -115,7 +116,7 @@ FACE = {
              "a big, closed-mouth beam with his cheeks pushed right up, his eyes crinkled into happy crescents on {target}, his "
              "eyebrows high and level, giving it a small approving nod. Never sad, sleepy, worried or looking at us"),
  'out_cold': ("out cold, Mr Bean levels of blissful sleep: his face slack and blissful, his squashed cheek pushing that side of his face up, his mouth open in a small round snore under his level moustache, his eyebrows relaxed and high above the mask. Never frowning or sad"),
- 'spy_peek': ("a hopeless secret agent, Mr Bean levels of deadpan: his face perfectly still and serious, his eyebrows raised high, his eyes slid hard to the corners towards {target} while his head stays facing the paper, peering over its top edge, his mouth hidden behind the paper. Never smiling at us, never worried"),
+ 'spy_peek': ("a hopeless secret agent, Mr Bean levels of deadpan: his face perfectly still and serious, his eyebrows raised high, his eyes slid hard to the corners towards {target} while his head stays facing the paper, peering over its top edge, his mouth hidden behind the paper; his forehead smooth, with no worry lines. Never smiling at us, never worried or alarmed"),
  'asleep': ("contentedly asleep: his face relaxed under the eye mask, a small happy smile, cheeks soft. Never frowning or sad"),
  'nosy': ("cosy and nosy: a sly, pleased half-smile, his eyebrows lifted at the outer ends, his eyes peering at {target}. Never sad, "
           "worried or looking at us"),

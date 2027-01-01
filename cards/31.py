@@ -1,16 +1,17 @@
 CARD = dict(
  title='The weekend paper: pretending to read, secretly watching the dough rest',
  layout='31 The weekend paper',
- scale='Out to cool',
+ scale='Out to cool (him only)',
  hair='everyday',
  stands_tall=True,
  colour_exception='the newspaper, whose paper is a flat pale salmon pink, the Financial Times colour, with its printing in navy',   # he stands holding the paper up: the master's 'leaning in, never upright' would fight it
- props=['flour_times', 'dough_round', 'scraper'],
+ props=['flour_times', 'dough_rest', 'scraper_flat'],
  held=['flour_times'],
- scene=("He stands behind the counter a little right of the middle, facing us, holding {flour_times} up wide in front of his chest, "
-        "its top edge just under his nose and its bottom edge resting on the counter. His head is at the left end of the "
-        "paper, so his eyes and glasses peer over its top-left corner. On the counter on our left, well away from him, rests {dough_round}, "
-        "standing on the counter with its base inside the magenta strip, and beside it {scraper} lies flat on the counter. Nothing else "
+ scene=("He stands behind the counter a little right of the middle, facing us, holding {flour_times} up wide and almost flat to us, its two pages only slightly angled, in front of his chest, "
+        "its top edge just under his nose and its bottom edge resting on the counter. His head is at the far left end of the "
+        "paper, above its top-left corner and never above its middle, so only his hair, eyes, glasses and nose show over that "
+        "corner. The open paper is far wider than his shoulders: more than three of his heads, hair to chin, would fit across it. On the counter on our left, well away from him, rests {dough_rest}, "
+        "standing on the counter with its base inside the magenta strip, and beside it lies {scraper_flat}. Nothing else "
         "is on the counter."),
  right_arm=("His right arm (no watch, on our left) hangs from his shoulder to the elbow at his side, and his forearm comes forward so "
             "his hand holds the left edge of the paper about a third of the way down, his fingers in front and his thumb behind, clear "
