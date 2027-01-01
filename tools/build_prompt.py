@@ -113,7 +113,7 @@ FACE = {
  'blissful': ("blissful: his eyes gently closed as happy curved lines, a big open-mouthed smile as if singing along, his eyebrows "
               "lifted and relaxed, never pinched in the middle. Never sad, pained or looking at us"),
  'groove_face': ("deep in the groove, the cheeky, pleased 'this is my song' face people pull when the beat really hits: his eyes "
-                 "squeezed shut, his brows low and pinched down in the middle (never raised in the middle), his nose scrunched, his lips "
+                 "squeezed shut, his brows (short, thick and gently arched, as in his approved drawings) low and pinched down in the middle (never raised in the middle, never straight bars), his nose scrunched, his lips "
                  "pushed forward in a little pout under his moustache, which stays exactly as in the first attached image, flat and straight "
                  "with square ends, never drooping at the corners, and his chin tucked down a little towards the spoon side. Cool, smug and "
                  "fully committed, never sad, worried, pained, angry or looking at us"),

@@ -2,18 +2,16 @@
 # Earlier: Take 4 is him in his own shirt; his right arm was moved by hand to the BRITs key frame
 # (tools/pasteup_27.py) and Gemini redraws it clean, only tidying the joins.
 CARD = dict(
- redraw='27 energy paste-up',
+ redraw='27 final pass',
  pasteup=True,
- pasteup_what=("in this scene, with his whole upper body turned by hand to lean well over towards the spoon side (his other shoulder "
-               "higher) so his head tips towards the spoon, his left wrist bent sharply with the hand pressed side-on against his hip, his "
-               "face redrawn with the expression described below, an AirPod in each ear, and his AirPods case redrawn lying flat like his "
-               "phone", "his lean and the tilt of his head, his hair, glasses, face and expression (brows pinched down towards his nose, eyes "
-               "squeezed shut, lips in a pout), shirt, tie, both arms and hands (the "
-               "left wrist bent sharply under the watch and the hand pressed side-on against his hip, only its little-finger edge showing, "
-               "never a fist), the spoon, the watch, both AirPods, the mirror ball and "
-               "sparkles, the apron, the phone with its music player screen, the AirPods case lying flat, and the framing",
-               "Smooth out the rough joins at his neck and on his face, and draw his brows, moustache and pout cleanly in his usual line, "
-               "keeping the expression exactly as in the paste-up; his moustache is exactly as in the first attached image."),
+ pasteup_what=("in this scene, with his left hand redrawn by hand over his hip to match the dance (the wrist bent sharply under the "
+               "watch, the back of the hand pressed to his hip and the four fingers fanning down) and his brows redrawn in the expression "
+               "described below", "everything: his lean and head tilt, hair, glasses, face, brows (short, thick and gently arched as in "
+               "his approved drawings, their inner ends pulled down towards his nose), moustache, pout, shirt, tie, both arms and hands (the "
+               "left hand exactly as drawn: the bend at the wrist, the heel of the palm, four separate chunky fingers fanning down with "
+               "small gaps at their tips, the little finger in front on the outer edge, never a fist), the spoon, the watch, both AirPods, "
+               "the mirror ball and sparkles, the apron, the phone, the AirPods case lying flat, and the framing",
+               "Only tidy the lines where the hand and the brows were redrawn so they match the rest of the drawing; change nothing else."),
  title='A disco break while the lid is off, twirling a wooden spoon',   # no name in the title: it could end up written on the blank tee
  scale='Out to cool (him only)',
  true_scale=True,
@@ -40,9 +38,10 @@ CARD = dict(
  left_arm=("His left arm (with the watch on its wrist, on our right) is the other half of the move, exactly as in the paste-up: his "
            "elbow out wide to our right at about the height of his chest, his forearm angling down to his wrist at his waist, above his "
            "belt line, and there his wrist bends sharply so the back of his hand presses flat against the side of his hip, his palm facing "
-           "out away from his body and his fingers pointing straight down. From the front his hand is seen side-on: only its little-finger "
-           "edge shows, never his palm, his knuckles or the back of his hand, and his thumb is hidden against his hip; the watch shows on "
-           "his wrist. He has only these two hands: one holding the spoon up out to the side, one pressed side-on against his hip, and no other hand anywhere. Both hands are the same size."),
+           "out away from his body and his fingers pointing straight down. From the front we see it from the little-finger edge, its four "
+           "chunky fingers fanning a little as they point down, each its own finger with small gaps at the tips, the little finger in "
+           "front; his thumb is hidden against his hip, and it is never a fist. The watch shows on his wrist. He has only these two hands: "
+           "one holding the spoon up out to the side, one pressed against his hip, and no other hand anywhere. Both hands are the same size."),
  face='groove_face',
  eyes_on='nothing: his eyes are closed',
 )
