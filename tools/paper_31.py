@@ -294,7 +294,23 @@ d.chord((jx-jw*0.86, jtop-86, jx+jw*0.86, jtop+34), 180, 360, fill=WH, outline=N
 d.line((jx+jw*0.86, jtop-10, jx+jw*1.08, jtop+44), fill=NV, width=6); d.line((jx+jw*1.08, jtop+44, jx+jw*0.7, jtop+44), fill=NV, width=6)
 for (ox, dy, rr) in ((-0.38, 60, 12), (0.02, 104, 16), (0.4, 76, 9)):
     d.ellipse((jx+ox*jw-rr, jtop-86-dy-rr, jx+ox*jw+rr, jtop-86-dy+rr), outline=NV, width=4)
-c2 = 'Bubbles, pictured before the rally'; c2b = below_y(py1, c2, fcp, G2); text(a, c2b, c2, fcp)
+JAR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'library/props/Flour Times jar picture.png')
+if os.path.exists(JAR):
+    d.rectangle((px0, s3 + bot_of(st, fst) + 4, px1 + 1, py1 + 1), fill=SAL)   # clears the old drawn jar, its escaping bubbles too
+    jp = Image.open(JAR).convert('RGB'); k = (px1 - px0 + 1)/jp.width
+    jp = jp.resize((px1 - px0 + 1, round(jp.height*k)), Image.LANCZOS); py1 = py0 + jp.height - 1; im.paste(jp, (px0, py0)); d = ImageDraw.Draw(im)
+    P3 = lambda x, y: (px0 + x*k, py0 + y*k); fcl = FS(23, 'SemiBold'); lx = px0 + (px1 - px0)*0.6
+    def callout3(tgt, t, right_to=None):
+        base = tgt[1] + capH(fcl)/2
+        if right_to is None:
+            text(lx, base, t, fcl, fill=TEAL); d.line((tgt, (lx - 16, tgt[1])), fill=TEAL, width=3)
+        else:
+            text(right_to, base, t, fcl, fill=TEAL, align='r'); d.line(((right_to + 16, tgt[1]), tgt), fill=TEAL, width=3)
+        d.ellipse((tgt[0]-7, tgt[1]-7, tgt[0]+7, tgt[1]+7), fill=TEAL)
+    callout3(P3(1560, 322), '12.31pm: pop', right_to=P3(1330, 0)[0])
+    callout3(P3(935, 1150), '11am: doubled')
+    callout3(P3(1034, 1590), '7am: fed to here')
+c2 = 'Bubbles, pictured at the top of the market'; c2b = below_y(py1, c2, fcp, G2); text(a, c2b, c2, fcp)
 for (x0, x1) in cols(a, b, 2): body(x0, c2b + bot_of(c2, fcp) + G4, x1, H - m)
 
 # ---- Starters & valuations: an index chart and a markets table of very different jars ----
