@@ -1,5 +1,5 @@
 """#36 It floats: a party for the jar (Baz 1 Jan: the party horn idea; watch hand holds the horn; him left, jar right).
-True scale: head 23 cm; his hat 20 cm; the jar 14 cm with its 9 cm hat; the float glass 10 cm; the horn about 35 cm blown out.
+True scale: head 23 cm; his hat 16 cm; the jar 14 cm with its 7 cm hat; the float glass 10 cm; the horn 30 cm blown out (Baz 22:42: scale off; the 20 cm hat read as big as his head).
 He stands left of the middle, three-quarters on to our right, leaning in towards the jar, blowing the horn straight out at it.
 Left arm (the watch, our right, nearer the jar) holds the horn's mouthpiece at his lips; right arm (our left) rests on the counter.
 Props come from Final props 10 Party and the Master Kilner jar; the glass is the float test's plain tumbler."""
@@ -31,10 +31,10 @@ fig=rig.figure(d,(640,CT+round(0.12*H)),H,view='three_quarter',lean=-12,turn_fac
 ls,rs,hc=fig['ls'],fig['rs'],fig['head']
 mouth=(hc[0]+0.24*H,hc[1]+0.30*H); eye=(hc[0]+0.2*H,hc[1]+0.02*H)
 # his hat: tipped a little back and to our left, sitting on top of his head
-hat=no_elastic(sprite('Final props 10 Party',3));hat=size(hat,h=20*cm)
+hat=no_elastic(sprite('Final props 10 Party',3));hat=size(hat,h=16*cm)
 hat=hat.rotate(-8,expand=True,resample=Image.BICUBIC);im.alpha_composite(hat,(round(hc[0]-hat.width/2-0.05*H),round(hc[1]-0.5*H-hat.height+0.16*H)))
 # the horn, blown out straight from his lips to just short of the jar's hat
-horn=sprite('Final props 10 Party',1);horn=size(horn,w=35*cm);ang=-27     # angled down at the jar's hat on the counter
+horn=sprite('Final props 10 Party',1);horn=size(horn,w=30*cm);ang=-30     # angled down at the jar's hat on the counter
 horn=horn.rotate(ang,expand=True,resample=Image.BICUBIC)
 hx,hy=round(mouth[0]-0.05*H),round(mouth[1]-0.18*H)      # the rotated horn's mouthpiece end sits at his lips
 # the jar and its hat, standing on the counter where the horn points
@@ -42,13 +42,11 @@ jar=Image.open(os.path.join(PR,'Master Kilner jar.png')).convert('RGBA');jar=jar
 tip=(hx+horn.width-0.2*H,hy+horn.height-0.05*H)
 jx=round(tip[0]-jar.width*0.35);jy=CT+round(1.4*cm)-jar.height
 im.alpha_composite(jar,(jx,jy))
-jh=no_elastic(sprite('Final props 10 Party',5));jh=size(jh,h=9*cm);im.alpha_composite(jh,(round(jx+jar.width/2-jh.width/2),round(jy-jh.height+1.2*cm)))
-# the float glass beside the jar, on our right: the plain tumbler, two thirds full, the starter blob floating at the top
-gw,gh=7.5*cm,10*cm;gx=jx+jar.width+round(3*cm);gy=CT+round(1.4*cm)-gh
-g=[(gx,gy),(gx+gw,gy),(gx+gw*0.9,gy+gh),(gx+gw*0.1,gy+gh)]
-d=ImageDraw.Draw(im);d.polygon(g,fill=WHITE,outline=NAVY,width=4)
-wl=gy+gh*0.34;d.line((gx+gw*0.03,wl,gx+gw*0.97,wl),fill=NAVY,width=3)
-bx0,by0=gx+gw*0.3,wl-0.9*cm;d.ellipse((bx0,by0,bx0+gw*0.42,by0+1.6*cm),fill=WHITE,outline=NAVY,width=3)   # the blob, bobbing half out of the water
+jh=no_elastic(sprite('Final props 10 Party',5));jh=size(jh,h=7*cm);im.alpha_composite(jh,(round(jx+jar.width/2-jh.width/2),round(jy-jh.height+1.2*cm)))
+# the float glass beside the jar, on our right: the approved glass with the starter floating, from the live float pose (frame 52)
+gl=Image.open(os.path.join(PR,'Float glass (floating).png')).convert('RGBA');gl=size(gl,h=10*cm)
+gx=jx+jar.width+round(3*cm);im.alpha_composite(gl,(gx,CT+round(1.4*cm)-gl.height));gw=gl.width
+d=ImageDraw.Draw(im)
 # his left arm (the watch, our right): elbow out and down, the hand at the mouthpiece just below his lips
 lh=(mouth[0]+0.2*H,mouth[1]+0.1*H)
 def ik(s_,h_,a,b,out=1):
