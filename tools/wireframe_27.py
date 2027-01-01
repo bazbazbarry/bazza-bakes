@@ -1,6 +1,5 @@
-"""#27 Barry Styles (the lid-off crisping wait), redrawn 1 Jan at THE STAGE size with the latest checks, keeping the agreed idea
-(AGREED: him centre-left facing us, the slogan tee, a striped tie worn loose, the wooden spoon as a mic, AirPods in, eyes closed,
-gently swaying; the mirror ball hanging above with a few sparkles; phone and AirPods case on the counter; a folded towel on the left).
+"""#27 Barry Styles (the lid-off crisping wait), true scale. READ AGREED.md #27 FIRST: the pose is Harry's dance move (right elbow out
+wide, spoon at his mouth as the mic; back of the left hand on the hip above the belt, elbow out), from library/reference-photos/27.
 
 Checks run here:
   scale    his head at the standard plan size; every prop at its registry size (spoon 30 cm, mirror ball 20 cm, towel 22 cm wide
@@ -37,46 +36,64 @@ ls, rs, hc, chin = fig['ls'], fig['rs'], fig['head'], fig['chin']
 L1, L2, LH = rig.P['upper_arm']*H, rig.P['forearm']*H, rig.P['hand']*H
 reach = L1 + L2 + 0.5*LH
 mouth = (hc[0] - 0.02*H, hc[1] + 0.30*H)
-# the spoon, a mic, held the way a singer holds one: his right fist choked up just under the bowl at shoulder height, the
-# bowl tipped in towards his mouth, the rest of the handle angled down and out past his side so his chest (the print) stays clear
-L = 30*cm; TILT = 25                                           # handle 25 deg off vertical, bowl up and in, end down and out
+# THE MOVE (AGREED #27, from Harry's BRITs 'Aperture' dance, library/reference-photos/27): his right arm out wide, the elbow out to
+# our left at about shoulder height and the forearm folded back so his fist holds the spoon up at his mouth like a mic; his left
+# hand on his hip above the belt line, the BACK of the hand against his hip, fingers pointing back, elbow out wide. Rest frame for the
+# video: this pose; the loop is a hip sway while his right hand twirls the spoon out to the side and back to his mouth.
+L = 30*cm; TILT = 30                                           # the spoon upright, bowl tipped in towards his mouth
 u = (math.sin(math.radians(TILT)), -math.cos(math.radians(TILT)))          # unit vector from the handle end towards the bowl
 sp = size(sprite('Final props 1 Kitchen tools', 9), w=L).rotate(-(90 + TILT), expand=True, resample=Image.BICUBIC)   # bowl was on the left
-bowl = (mouth[0] - 0.34*H, mouth[1] + 0.16*H)                  # the bowl's middle: in front of and just below his mouth, to our left
-c = (bowl[0] - u[0]*0.39*L, bowl[1] - u[1]*0.39*L)             # the spoon's middle (the bowl's middle is 0.11 of the way from its end)
-grip = (bowl[0] - u[0]*0.22*L, bowl[1] - u[1]*0.22*L)          # his fist just below the bowl's neck
-end = (bowl[0] - u[0]*0.89*L, bowl[1] - u[1]*0.89*L)           # the handle's end
-e, dr = ik(ls, grip, L1, L2, bend=-1)
-if e[1] < ls[1] or e[0] > grip[0]: e, dr = ik(ls, grip, L1, L2, bend=1)    # the elbow hangs down and out, never winged up or in
+def elbow_out(g):
+    """of the two ways the arm can fold to reach g, the one with the elbow out to our left"""
+    a_, d1 = ik(ls, g, L1, L2, bend=1); b_, d2 = ik(ls, g, L1, L2, bend=-1)
+    return (a_, d1) if a_[0] < b_[0] else (b_, d2)
+# his fist beside his jaw at chin height; slid sideways until the folded arm puts the elbow out wide at his shoulder height
+best = None
+for i in range(0, 41):
+    g = (mouth[0] - 0.25*H - i*0.01*H, mouth[1] + 0.2*H); e_, _ = elbow_out(g)
+    score = abs((e_[1] - ls[1]) - 0.05*H)
+    if best is None or score < best[0]: best = (score, g)
+grip = best[1]
+bowl = (grip[0] + u[0]*0.22*L, grip[1] + u[1]*0.22*L)          # the bowl just in front of his mouth, to our left of it
+c = (bowl[0] - u[0]*0.39*L, bowl[1] - u[1]*0.39*L)
+end = (bowl[0] - u[0]*0.89*L, bowl[1] - u[1]*0.89*L)
+e, dr = elbow_out(grip)
 rig.limb(d, ls, e, rig.P['upper_t']*H, rig.ARM); rig.limb(d, e, grip, rig.P['fore_t']*H, rig.ARM)
-im.alpha_composite(sp, (round(c[0] - sp.width/2), round(c[1] - sp.height/2))); d = ImageDraw.Draw(im)   # over his forearm: the handle runs down in front of his wrist
+im.alpha_composite(sp, (round(c[0] - sp.width/2), round(c[1] - sp.height/2))); d = ImageDraw.Draw(im)
 d.ellipse((grip[0]-0.15*H, grip[1]-0.13*H, grip[0]+0.15*H, grip[1]+0.13*H), fill=rig.HAND)
 mic_off = mouth[0] - bowl[0]; mic_dy = bowl[1] - mouth[1]
-# his left hand (watch) on his hip, just above the counter
-hip = (rs[0] + 0.36*H, CT - 0.03*H)
-e2, dl = ik(rs, hip, L1, L2, bend=1)
+# his left hand (watch): the back of the hand on his hip, above the belt line, fingers pointing back, elbow out wide
+hip = (rs[0] + 0.12*H, CT - 0.28*H)
+e2, dl = ik(rs, hip, L1, L2, bend=-1)
+if e2[0] < hip[0]: e2, dl = ik(rs, hip, L1, L2, bend=1)
 rig.limb(d, rs, e2, rig.P['upper_t']*H, rig.ARM); rig.limb(d, e2, hip, rig.P['fore_t']*H, rig.ARM)
-d.ellipse((hip[0]-0.16*H, hip[1]-0.12*H, hip[0]+0.16*H, hip[1]+0.12*H), fill=rig.HAND)
-wx, wy = hip[0] + (e2[0]-hip[0])*0.22, hip[1] + (e2[1]-hip[1])*0.22; d.ellipse((wx-0.09*H, wy-0.09*H, wx+0.09*H, wy+0.09*H), fill=rig.DARK)
-# the tee print, set separately (tools/tee_27.py) and laid on at its true size: 0.78 of a head unit wide, below the neckline,
-# nudged to our right, clear of his mic arm on our left and the tie thrown over his other shoulder
+hand = [(hip[0] - 0.05*H, hip[1] - 0.12*H), (hip[0] + 0.1*H, hip[1] - 0.1*H), (hip[0] + 0.08*H, hip[1] + 0.14*H), (hip[0] - 0.08*H, hip[1] + 0.12*H)]
+d.polygon(hand, fill=rig.HAND)                                 # flat against the hip, back of the hand to us side-on
+wx, wy = hip[0] + (e2[0]-hip[0])*0.2, hip[1] + (e2[1]-hip[1])*0.2; d.ellipse((wx-0.09*H, wy-0.09*H, wx+0.09*H, wy+0.09*H), fill=rig.DARK)
+elbow_out = ls[0] - e[0]; elbow_h = (e[1] - ls[1])/H
+
+# the striped tie hangs straight down his front like Harry's (never a sash across him): yanked loose, its knot slid round to our right
+# of his collar, so the blade hangs down the right side of his chest beside the print, not over the words
 cx = (ls[0]+rs[0])/2; sy = (ls[1]+rs[1])/2
-pr = Image.open(os.path.join(PR, 'Barry Styles tee (print).png')); pr = size(pr, w=0.78*H)
-px0, py0 = round(cx + 0.09*H - pr.width/2), round(max(sy + 0.24*H, grip[1] + 0.13*H + 0.05*H))   # laid on only in the review copy: Gemini draws a blank tee and Claude prints on it after
-# the striped tie: knot pulled loose and low at his neck, its blade swung up over his left shoulder (our right) and down behind it,
-# so his chest stays clear for the print. Drawn as one thick curved band with diagonal white stripes, navy like the rest
-k = (cx + 0.02*H, chin[1] + 0.32*H)
-def bez(p0, p1, p2, p3, n=40):
-    return [((1-t)**3*p0[0] + 3*(1-t)**2*t*p1[0] + 3*(1-t)*t*t*p2[0] + t**3*p3[0],
-             (1-t)**3*p0[1] + 3*(1-t)**2*t*p1[1] + 3*(1-t)*t*t*p2[1] + t**3*p3[1]) for t in (i/n for i in range(n+1))]
-path = bez(k, (k[0] + 0.14*H, k[1] - 0.08*H), (rs[0] - 0.18*H, rs[1] - 0.1*H), (rs[0] + 0.04*H, rs[1] - 0.04*H))
-tw = round(0.12*H); d.line(path, fill=(22, 34, 71), width=tw, joint='curve')
-tip = path[-1]; d.polygon([(tip[0] - 0.06*H, tip[1] - 0.03*H), (tip[0] + 0.07*H, tip[1] + 0.02*H), (tip[0] + 0.02*H, tip[1] + 0.12*H)], fill=(22, 34, 71))
-for i in range(4, len(path) - 2, 6):                         # diagonal stripes across the band
-    (x0, y0), (x1, y1) = path[i - 1], path[i + 1]; dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy) or 1; nx, ny = -dy/L, dx/L
-    c = path[i]; h = tw*0.42
-    d.line((c[0] - nx*h - dx/L*h*0.6, c[1] - ny*h - dy/L*h*0.6, c[0] + nx*h + dx/L*h*0.6, c[1] + ny*h + dy/L*h*0.6), fill=(255, 255, 255), width=max(4, tw//6))
-d.polygon([(k[0]-0.065*H, k[1]-0.06*H), (k[0]+0.065*H, k[1]-0.06*H), (k[0]+0.045*H, k[1]+0.07*H), (k[0]-0.045*H, k[1]+0.07*H)], fill=(22, 34, 71))  # the knot
+kx, ky = cx + 0.3*H, chin[1] + 0.26*H
+tip = (cx + 0.36*H, ky + 0.9*H)
+tw = round(0.12*H)
+d.line([(kx, ky), tip], fill=(22, 34, 71), width=tw)
+ang = math.atan2(tip[1]-ky, tip[0]-kx); nx, ny = -math.sin(ang), math.cos(ang)
+d.polygon([(tip[0] + nx*tw/2, tip[1] + ny*tw/2), (tip[0] - nx*tw/2, tip[1] - ny*tw/2), (tip[0] + math.cos(ang)*tw*0.6, tip[1] + math.sin(ang)*tw*0.6)], fill=(22, 34, 71))
+for t in (0.15, 0.3, 0.45, 0.6, 0.75, 0.9):                  # diagonal stripes
+    x = kx + (tip[0]-kx)*t; y = ky + (tip[1]-ky)*t; h = tw*0.45
+    d.line((x - nx*h - 0.03*H, y - ny*h - 0.04*H, x + nx*h + 0.03*H, y + ny*h + 0.04*H), fill=(255, 255, 255), width=max(4, tw//6))
+d.polygon([(kx-0.065*H, ky-0.06*H), (kx+0.065*H, ky-0.06*H), (kx+0.045*H, ky+0.07*H), (kx-0.045*H, ky+0.07*H)], fill=(22, 34, 71))   # the knot
+# the tee print (laid on only in the review copy): as wide as fits between the left edge of his chest and the tie, below the knot
+pr0 = Image.open(os.path.join(PR, 'Barry Styles tee (print).png'))
+chest_l = cx - 0.5*H
+def tie_x(y): return kx + (tip[0]-kx)*(y-ky)/(tip[1]-ky) - tw/2 - 0.05*H     # the tie's left edge, less a margin, at height y
+wpr = 0.78*H
+for _ in range(60):
+    pr = size(pr0, w=wpr); py0 = round(ky + 0.14*H); px0 = round(chest_l + 0.03*H)
+    if px0 + pr.width <= tie_x(py0): break                      # its top-right corner is the tightest point
+    wpr -= 0.01*H
 d.ellipse((hc[0]+0.33*H, hc[1]+0.02*H, hc[0]+0.41*H, hc[1]+0.12*H), fill=(255, 255, 255))           # an AirPod in his ear
 # the mirror ball on its cord, clear of his hair, with a few sparkles
 ball = size(sprite('Final props 5 Rest moments', 3), h=22*cm)        # its sprite includes its little hanger
@@ -86,15 +103,16 @@ def star(x, y, r):
 for (x, y, r) in ((1090, 200, 18), (1560, 330, 16), (1500, 560, 14), (1180, 470, 12), (980, 330, 12)): star(x, y, r)
 # on the counter: his apron, just taken off and dropped in a soft heap on the left (the break); the phone and the shut
 # AirPods case on the right; all flat inside the strip
-ap = [(250, CT+70), (300, CT+30), (390, CT+18), (470, CT+24), (540, CT+40), (585, CT+72), (560, CT+95), (420, CT+104), (290, CT+98)]
+ap = [(170, CT+78), (240, CT+30), (370, CT+16), (500, CT+20), (610, CT+38), (680, CT+76), (650, CT+100), (430, CT+110), (230, CT+104)]   # about 40 cm across
 d.polygon(ap, fill=(255, 255, 255)); d.line(ap + [ap[0]], fill=(22, 34, 71), width=5)   # a prop: white with a navy line, never grey
-d.arc((330, CT-35, 450, CT+45), 190, 350, fill=(22, 34, 71), width=6)                   # its neck loop lying on top
-d.line((560, CT+80, 640, CT+92, 700, CT+84), fill=(22, 34, 71), width=6)              # a tie trailing
+d.arc((330, CT-40, 480, CT+50), 190, 350, fill=(22, 34, 71), width=6)                   # its neck loop lying on top
+d.line((650, CT+88, 740, CT+100, 810, CT+92), fill=(22, 34, 71), width=6)              # a tie trailing
 ph = size(sprite('Final props 5 Rest moments', 1), w=21*cm); im.alpha_composite(ph, (1180, CT + 20)); d = ImageDraw.Draw(im)
 out = im.convert('RGB'); out.save(os.path.join(KIT, 'layouts', '27 Barry Styles.png'))            # the plan Gemini gets: blank tee
 rv = im.copy(); rv.alpha_composite(pr, (px0, py0)); rv.convert('RGB').save(os.path.join(KIT, 'review', '27 Plan with print.png'))
 rv.convert('RGB').resize((960, 540)).save('/tmp/w27.png')
 hand_clear = max(px0 - (grip[0] + 0.15*H), py0 - (grip[1] + 0.13*H))
+print('move: right elbow out', round(elbow_out/H, 2), 'heads past his shoulder,', round(elbow_h, 2), 'heads below it | left hand on hip', round((CT - hip[1])/H, 2), 'heads above the counter | print', round(wpr/H, 2), 'heads wide, clear of the tie')
 print('print: clear of his mic hand by', round(hand_clear/H, 2), 'heads |', 'handle end outside his chest' if end[0] < ls[0] + 0.1*H else 'HANDLE OVER CHEST', '| print bottom to counter', round((CT - py0 - pr.height)/H, 2), 'heads')
 print('mic: bowl', round(mic_off/H,2), 'heads left of his mouth,', round(mic_dy/H,2), 'heads below it |', 'elbow below shoulder' if e[1] > ls[1] else 'ELBOW UP');print('H', H, 'reach', round(reach), '| spoon grip from right shoulder', round(dr), 'ok' if dr <= reach else 'TOO FAR',
       '| hip from left shoulder', round(dl), 'ok' if dl <= reach else 'TOO FAR', '| ball bottom', by + ball.height, 'hair top', round(hc[1]-H/2),

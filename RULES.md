@@ -204,3 +204,5 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 
 19. HEIGHT BEHIND THE COUNTER (31 Dec, Baz): never sink him lower behind the counter to make room (for the nav buttons or anything else). Overlap with the nav buttons is fine; the counter and Bazza positions may be adjusted for every pose together at the end.
 - Tracker stills (1 Jan, Baz): always rebuilt by tools/tracker_stills.py from the live app art (its own left, width and worktop offset on a 375 screen) and, for approved stills not live yet, from library/approved-scenes; never a hand-made crop.
+
+- 1 Jan (Baz, #27 take 1): an agreed pose's defining move is the pose. The 29 Dec dance study for #27 lived only in a chat, so the 1 Jan rebuild changed his arms to make room for the tee print and take 1 lost the move. Now: every agreed pose's line in AGREED.md names its move and video plan and ends with 'MUST: phrase | phrase'; the builder fails any card whose pose text is missing a MUST phrase. Reference videos and frames go into library/reference-photos/<pose>/ the day they are shared. When something clashes with the move (a print, a prop), move the other thing, never the move.

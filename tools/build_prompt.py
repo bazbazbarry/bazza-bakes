@@ -314,6 +314,12 @@ def build(pose):
                         f'its sheet view is too deep or thick (height/width {ratio:.2f}). Fix the base prop (tools/thin_prop.py, RULES 1d), '
                         f'or list it in the card\'s held list if it is not lying on the counter')
     pose_text = '\n'.join(body)
+    # 1 Jan (Baz, #27): the agreed move must survive every rebuild. AGREED.md's line for this pose lists MUST phrases; all must be in the card.
+    num = str(pose).rstrip('m')
+    for line in open(os.path.join(KIT, 'AGREED.md')).read().splitlines():
+        if line.startswith(f'- #{num} ') and 'MUST:' in line:
+            for ph in [x.strip() for x in line.split('MUST:')[1].split('|') if x.strip()]:
+                if ph.lower() not in (pose_text + C.get('outfit', '')).lower(): errs.append(f"agreed move: '{ph}' (AGREED.md MUST for #{num}) is missing from the card")
     if C.get('body') == 'middle':   # 31 Dec: Middle proportions under test (PROPORTIONS.md); older stills are big-headed and short-armed
         old1 = "Normal adult proportions: his head is in proportion to his broad shoulders and body, exactly as on the model sheet, never oversized."
         old2 = "from the top of his hair to his chin about a third of the frame height"
