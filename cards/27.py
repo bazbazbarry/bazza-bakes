@@ -5,14 +5,16 @@ CARD = dict(
  true_scale=True,
  hair='everyday',
  stands_tall=True,   # he stands and sways, singing: the master's 'leaning in, never upright' would fight it
- # 1 Jan (Baz): apron off for a break; a plain tee that stays blank, because Claude lays the agreed print (S6 wide) on after, as with the Flour Times
- outfit=("Tonight he has taken his apron off for a break: he wears a plain white T-shirt with a round crew neck (no collar) and short "
-         "sleeves, completely blank with no print, lettering or marks on its front, and over it a slim tie with navy and white diagonal stripes, hanging down "
-         "the middle of his chest as a tie normally does, its knot loosened a little below his neckline, hanging at a slight angle to "
-         "our right from his sway, never across his chest like a sash"),
+ # 1 Jan (Baz, after take 3): his own rolled-sleeve collared shirt, apron off, with the striped tie: his usual self, and the same white
+ # shirt and striped tie as the BRITs performance the move comes from. The tee and its print are parked.
+ outfit=("Tonight he has taken his apron off for a break: he wears his usual white collared shirt with the sleeves rolled up and no "
+         "apron, its top button undone, and a slim tie with navy and white diagonal stripes, its knot loosened a little below his open "
+         "collar, hanging down the middle of his chest as a tie normally does, at a slight angle to our right from his sway, never "
+         "across his chest like a sash"),
+ soft_build=True,
  props=['spoon', 'mirror_ball', 'phone'],
  held=['spoon'],
- scene=("He is behind the counter left of the middle, facing us, standing tall and square to us, his shoulders and arms exactly the width and lengths shown in the plan (his shoulders about one and a third head-heights across, never wider), and leaning a little to our left in his sway, as in the plan, "
+ scene=("He is behind the counter left of the middle, facing us, standing tall and square to us, his shoulders and arms exactly the width and lengths shown in the plan, and leaning a little to our left in his sway, as in the plan, "
         "lost in his own private disco. High above on our right hangs {mirror_ball} on a thin cord from the top edge of the frame, "
         "well clear of his hair, with a few small four-point sparkles around it. A small white AirPod sits in the ear we can see. "
         "On the counter on our left lies his apron, the same plain apron he always wears, just taken off and dropped in a soft, loose "

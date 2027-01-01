@@ -270,6 +270,13 @@ def build(pose):
         a0 = 'leaning in close over the counter, never slim, small, far back or upright'
         assert a0 in master, 'master size wording changed'
         master = master.replace(a0, 'never slim, small or far back')
+    if C.get('soft_build'):
+        # 1 Jan (#27 takes 2 and 3): standing square to us, 'broad, chunky shoulders and a deep chest' gave a linebacker (shoulders 1.95
+        # heads against the approved 1.35). Upright poses hold his build to the approved drawings instead.
+        a0 = 'with broad, chunky shoulders and a deep chest, never slim, small or far back'
+        assert a0 in master, 'master build wording changed (soft_build needs stands_tall first)'
+        master = master.replace(a0, 'with the same soft, rounded shoulders and build as in his approved drawings, his shoulders only about one and a third times as wide as his head is tall, never broad, square or muscly, and never small or far back', 1)
+        master = master.replace('his head is in proportion to his broad shoulders and body', 'his head is in proportion to his shoulders and body', 1)
     if C.get('seated'):
         # Bar stool at a kitchen island (Baz, 30 Dec): sitting about as high as standing, never low.
         a0 = "He is behind the counter, seen from the waist up"
