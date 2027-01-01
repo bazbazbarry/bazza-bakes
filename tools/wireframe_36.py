@@ -62,6 +62,6 @@ wx,wy=lh[0]-0.05*H,lh[1]+0.2*H;d.ellipse((wx-0.09*H,wy-0.09*H,wx+0.09*H,wy+0.09*
 re_=(ls[0]-0.1*H,CT-0.05*H);rh=(ls[0]+0.55*H,CT+0.1*H)
 rig.limb(d,ls,re_,rig.P['upper_t']*H,rig.ARM);rig.limb(d,re_,rh,rig.P['fore_t']*H,rig.ARM)
 d.ellipse((rh[0]-0.16*H,rh[1]-0.07*H,rh[0]+0.16*H,rh[1]+0.07*H),fill=rig.HAND)
-im.convert('RGB').save(os.path.join(KIT,'layouts','36 Party for the jar.png'))
+im.convert('RGB').save(os.path.join(KIT,'layouts','ALT','36 Party for the jar (standing, take 1).png'))
 print('H',H,'cm',round(cm,2),'hat',hat.size,'horn',horn.size,'jar',jar.size,'jar hat',jh.size,
       'scene',round((gx+gw-(ls[0]-0.3*H))/H,2),'heads wide; horn tip x',hx+horn.width,'jar x',jx)

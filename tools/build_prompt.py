@@ -127,10 +127,11 @@ FACE = {
  'spy_peek': ("a hopeless secret agent, Mr Bean levels of deadpan: his face perfectly still and serious, his eyebrows raised high, one cocked higher than the other, his eyes slid hard to the corners towards {target} while his head stays facing the paper, peering over its top edge, his mouth hidden behind the paper. Never smiling at us, never worried"),
  'asleep': ("contentedly asleep: his face relaxed under the eye mask, a small happy smile, cheeks soft. Never frowning or sad"),
  # #36 (1 Jan): the party horn for the jar's first float
- 'party_blow': ("a proud, giddy party host, Mr Bean levels of comic glee: his cheeks puffed right out round as balloons as he blows "
-                "the horn, his lips closed around its mouthpiece under his moustache, which stays flat and straight with square ends; his "
-                "eyes wide open, round and bright behind the glasses, the dot pupils on {target}; his eyebrows lifted high in delight, "
-                "never pinched in the middle. Never sad, worried or looking at us"),
+ 'party_blow': ("Mr Bean levels of comic glee, a jazz trumpeter giving it everything: his cheeks blown out huge and perfectly round, "
+                "like two balloons, as he blows the horn, his lips pursed tight around its mouthpiece under his moustache, which stays "
+                "flat and straight with square ends; his eyebrows shot right up high in delight; his eyes open, bright and gleeful, "
+                "crinkled a little at the corners by the puffed cheeks, the dot pupils fixed on {target}. His face stays smooth and "
+                "young, with no age lines on his cheeks or forehead. Never startled, nervous, polite, sad, worried or looking at us"),
  'nosy': ("cosy and nosy: a sly, pleased half-smile, his eyebrows lifted at the outer ends, his eyes peering at {target}. Never sad, "
           "worried or looking at us"),
 }

@@ -33,3 +33,8 @@
 | 31 Dec 19:27 | 03 | 2 | face |  mild smile, chin tucked, not Bean pride |
 | 31 Dec 19:27 | 03 | 2 | moustache |  wavy, tapered, drooping ends |
 | 31 Dec 19:27 | 03 | 2 | head | 0.38 of the frame |
+| 01 Jan 22:50 | 36 | 1 | face | older and lined (cheek and forehead lines), wide startled eyes, no puffed cheeks |
+| 01 Jan 22:50 | 36 | 1 | eyes | looking straight ahead, not down at the jar |
+| 01 Jan 22:50 | 36 | 1 | props | the hat's elastic drawn as a string down his face |
+| 01 Jan 22:50 | 36 | 1 | action | stands upright and back, not leaning in; stiff and polite, not Bean (head 0.29 hair to chin; the tool read the hat tip) |
+| 01 Jan 22:50 | 36 | 1 | head | 0.42 of the frame |
