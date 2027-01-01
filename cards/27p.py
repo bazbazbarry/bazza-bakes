@@ -4,9 +4,9 @@ CARD = dict(
  redraw='27 hand paste-up',
  pasteup=True,
  pasteup_what=("in this scene, with his upper body turned by hand to lean well over towards the spoon side (his other shoulder higher), "
-               "his head tipped towards the spoon, his left hand redrawn flat against his hip, an AirPod added in each ear, and his phone "
-               "and AirPods case redrawn", "his lean, head angle, hair, glasses, shirt, tie, both arms and hands (the left hand flat against "
-               "his hip with the fingers pointing down), the spoon, the watch, both AirPods, the mirror ball and sparkles, the apron, the phone "
+               "his head tipped towards the spoon, his left hand redrawn side-on against his hip, an AirPod added in each ear, and his phone "
+               "and AirPods case redrawn", "his lean, head angle, hair, glasses, shirt, tie, both arms and hands (the left hand pressed side-on "
+               "against his hip, only its little-finger edge showing, the fingers pointing down), the spoon, the watch, both AirPods, the mirror ball and sparkles, the apron, the phone "
                "with its music player screen, the AirPods case, and the framing", "Smooth out the rough joins at his neck, his left wrist "
                "and hand, and where his body meets the counter, and draw the rough left hand as a real, relaxed hand in the same place and "
                "shape. Redraw his face fresh with the expression described below, and his moustache exactly as in the first attached image, "
@@ -36,9 +36,10 @@ CARD = dict(
  right_arm=("His right arm (no watch, on our left) is in the dance move, exactly as in the paste-up: his elbow down and out at about the height of his chest and his forearm up, so his hand is up by his cheek out to the side, a hand's width from his face. His fist grips {spoon} upright like a microphone, the bowl up in the air beside his head, and his index finger points straight up along the handle; the spoon is out to the side, never at his mouth, ready to twirl."),
  left_arm=("His left arm (with the watch on its wrist, on our right) is the other half of the move, exactly as in the paste-up: his "
            "elbow out wide to our right at about the height of his chest, his forearm angling down to his wrist at his waist, above his "
-           "belt line, and there his wrist bends sharply so his hand lies flat against the side of his hip, the back of his hand to us and "
-           "his fingers pointing straight down, his thumb tucked against his hip; the watch shows on his wrist. He has only these two hands: "
-           "one holding the spoon up out to the side, one flat on his hip, and no other hand anywhere. Both hands are the same size."),
+           "belt line, and there his wrist bends sharply so the back of his hand presses flat against the side of his hip, his palm facing "
+           "out away from his body and his fingers pointing straight down. From the front his hand is seen side-on: only its little-finger "
+           "edge shows, never his palm, his knuckles or the back of his hand, and his thumb is hidden against his hip; the watch shows on "
+           "his wrist. He has only these two hands: one holding the spoon up out to the side, one pressed side-on against his hip, and no other hand anywhere. Both hands are the same size."),
  face='groove_face',
  eyes_on='nothing: his eyes are closed',
 )

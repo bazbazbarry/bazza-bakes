@@ -27,8 +27,9 @@ CARD = dict(
             "just about to twirl it round like a microphone, his index finger pointing straight up along the handle; the spoon is out to the side, never at his mouth."),
  left_arm=("His left arm (with the watch on its wrist, on our right) is the other half of the move: his elbow out wide to our right "
            "at about the height of his chest, his forearm angling down to his wrist at his waist, above his belt line, and there his wrist "
-           "bends sharply so his hand lies flat against the side of his hip, the back of his hand to us and his fingers pointing straight "
-           "down; the watch shows on his wrist. He has only these two hands: one holding the spoon up out to the side, one flat on his hip, "
+           "bends sharply so the back of his hand presses flat against the side of his hip, his palm facing out away from his body and his "
+           "fingers pointing straight down, so from the front only its little-finger edge shows, never his palm or knuckles; the watch shows "
+           "on his wrist. He has only these two hands: one holding the spoon up out to the side, one pressed side-on against his hip, "
            "and no other hand anywhere. Both hands are the same size."),
  face='lost_in_music',
  eyes_on='nothing: his eyes are closed',
