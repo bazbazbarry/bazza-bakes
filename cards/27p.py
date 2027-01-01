@@ -39,8 +39,8 @@ CARD = dict(
            "elbow out wide to our right at about the height of his chest, his forearm angling down to his wrist at his waist, above his "
            "belt line, and there his wrist bends sharply so the back of his hand presses flat against the side of his hip, his palm facing "
            "out away from his body and his fingers pointing straight down. From the front we see it from the little-finger edge: only "
-           "his ring and little fingers show, relaxed and pointing down, the ring finger lying along his hip and the others hidden "
-           "behind them; his thumb is hidden against his hip, and it is never a fist or splayed. The watch shows on his wrist. He has only these two hands: "
+           "his ring and little fingers show, relaxed and pointing down, the ring finger lying along his hip; "
+           "his thumb is hidden against his hip, and it is never a fist or splayed. The watch shows on his wrist. He has only these two hands: "
            "one holding the spoon up out to the side, one pressed against his hip, and no other hand anywhere. Both hands are the same size."),
  face='groove_face',
  eyes_on='nothing: his eyes are closed',
