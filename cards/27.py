@@ -24,7 +24,7 @@ CARD = dict(
             "arm angles down and out from his shoulder to his elbow, which sits out to our left at about the height of his chest, and his "
             "forearm angles back up and in, so his hand is up beside his head, between his ear and his jaw, a hand's width from his face. "
             "In his fingers he holds {spoon} upright, a third of the way up its handle, the bowl up in the air and leaning a little outwards, "
-            "just about to twirl it round like a microphone; the spoon is out to the side, never at his mouth."),
+            "just about to twirl it round like a microphone, his index finger pointing straight up along the handle; the spoon is out to the side, never at his mouth."),
  left_arm=("His left arm (with the watch on its wrist, on our right) is the other half of the move: the back of his hand rests on his "
            "hip, above his belt line and well above the counter, his wrist bent and his fingers pointing back, and his elbow out wide to "
            "our right, the watch showing on his wrist. He has only these two hands: one holding the spoon up out to the side, one on his hip, "
