@@ -4,12 +4,12 @@
 CARD = dict(
  redraw='27 final pass',
  pasteup=True,
- pasteup_what=("in this scene, with his left hand redrawn by hand over his hip to match the dance (the wrist bent sharply under the "
-               "watch, the back of the hand pressed to his hip and the four fingers fanning down) and his brows redrawn in the expression "
+ pasteup_what=("in this scene, with his left hand replaced by his own hand from one of his approved drawings, turned to match the dance (the "
+               "wrist bent sharply under the watch, the back of the hand against his hip, the fingers together pointing down) and his brows redrawn in the expression "
                "described below", "everything: his lean and head tilt, hair, glasses, face, brows (short, thick and gently arched as in "
                "his approved drawings, their inner ends pulled down towards his nose), moustache, pout, shirt, tie, both arms and hands (the "
-               "left hand exactly as drawn: the bend at the wrist, the heel of the palm, four separate chunky fingers fanning down with "
-               "small gaps at their tips, the little finger in front on the outer edge, never a fist), the spoon, the watch, both AirPods, "
+               "left hand exactly as drawn: the bend at the wrist, the back of the hand against his hip, his chunky fingers together and "
+               "relaxed, pointing down along his hip with the little finger on the outer edge, never a fist, never splayed), the spoon, the watch, both AirPods, "
                "the mirror ball and sparkles, the apron, the phone, the AirPods case lying flat, and the framing",
                "Only tidy the lines where the hand and the brows were redrawn so they match the rest of the drawing; change nothing else."),
  title='A disco break while the lid is off, twirling a wooden spoon',   # no name in the title: it could end up written on the blank tee
@@ -38,9 +38,9 @@ CARD = dict(
  left_arm=("His left arm (with the watch on its wrist, on our right) is the other half of the move, exactly as in the paste-up: his "
            "elbow out wide to our right at about the height of his chest, his forearm angling down to his wrist at his waist, above his "
            "belt line, and there his wrist bends sharply so the back of his hand presses flat against the side of his hip, his palm facing "
-           "out away from his body and his fingers pointing straight down. From the front we see it from the little-finger edge, its four "
-           "chunky fingers fanning a little as they point down, each its own finger with small gaps at the tips, the little finger in "
-           "front; his thumb is hidden against his hip, and it is never a fist. The watch shows on his wrist. He has only these two hands: "
+           "out away from his body and his fingers pointing straight down. From the front we see it from the little-finger edge, his "
+           "chunky fingers together and relaxed, pointing down along his hip, the little finger on the outer edge; his thumb is hidden "
+           "against his hip, and it is never a fist or splayed. The watch shows on his wrist. He has only these two hands: "
            "one holding the spoon up out to the side, one pressed against his hip, and no other hand anywhere. Both hands are the same size."),
  face='groove_face',
  eyes_on='nothing: his eyes are closed',
