@@ -188,3 +188,11 @@ S['n_fridgeproofhome']=(at('shape',60,route='fridge'),home)
 # the bench rest (pose #31, the weekend paper): pre-shaped ten minutes ago, shaping not due yet
 S['n_bench']=(at('pre',10),None)
 S['n_benchhome']=(at('pre',10),home)
+# the six approved stills set live (1 Jan): fold 1 not due yet, fold 2 not due yet, crisp the crust due, out to cool due, the cooling wait, cut due, a finished bake rated good
+S['n_prefold']=(at('salt',10),None)
+S['n_between']=(at('f1',10),None)
+S['n_crisp']=(at('lid',31),None)
+S['n_outcool']=(at('off',11),None)
+S['n_cooling']=(at('cool',30),None)
+S['n_cutdue']=(at('cool',181),None)
+S['n_eaten']=(state(last='cut',outcome={'r':'good'}),None)

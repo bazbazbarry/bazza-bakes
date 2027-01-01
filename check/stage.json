@@ -142,5 +142,35 @@
   "src": "/img/bazza-paper.png",
   "hm": 482.0,
   "note": "#31 the weekend paper, the bench rest (1 Jan); Gemini clean-up of take 5, the Flour Times as Gemini redrew it"
+ },
+ "bzdone2": {
+  "src": "/img/bazza-done2.png",
+  "hm": 422.0,
+  "note": "#16 Is it done? (the probe), crisp the crust (1 Jan)"
+ },
+ "bzcool2": {
+  "src": "/img/bazza-cool2.png",
+  "hm": 547.0,
+  "note": "#17 Out to cool: the big sniff, out of the oven and through the cooling wait (1 Jan)"
+ },
+ "bzcut2": {
+  "src": "/img/bazza-cut2.png",
+  "hm": 530.0,
+  "note": "#18 Cool enough to cut?: the two halves, the thin board and bread knife (1 Jan)"
+ },
+ "bzbite": {
+  "src": "/img/bazza-bite.png",
+  "hm": 563.0,
+  "note": "#19 First bite: a finished bake rated great or good (1 Jan)"
+ },
+ "bzwipe": {
+  "src": "/img/bazza-wipe.png",
+  "hm": 425.0,
+  "note": "#21 Wiping the counter: after the salt, before fold 1 (1 Jan)"
+ },
+ "bzbook": {
+  "src": "/img/bazza-book.png",
+  "hm": 458.0,
+  "note": "#22 Reading a therapy book: between folds 1 and 2 (1 Jan)"
  }
 }
