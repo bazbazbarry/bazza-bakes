@@ -112,10 +112,11 @@ FACE = {
              "the other, his eyes fixed on {target}. Amused, never worried, sad or cross, and never looking at us"),
  'blissful': ("blissful: his eyes gently closed as happy curved lines, a big open-mouthed smile as if singing along, his eyebrows "
               "lifted and relaxed, never pinched in the middle. Never sad, pained or looking at us"),
- 'groove_face': ("deep in the groove, the face people pull when the beat really hits: his eyes squeezed shut, his brows pulled down "
-                 "low and together, his lips pushed forward in a tight pout under his moustache, his moustache keeping its flat, square-ended "
-                 "chevron shape, and his chin tucked down a little towards the spoon side. Comic and fully committed, never smiling wide, "
-                 "sad, pained, angry or looking at us"),
+ 'groove_face': ("deep in the groove, the cheeky, pleased 'this is my song' face people pull when the beat really hits: his eyes "
+                 "squeezed shut, his brows low and pinched down in the middle (never raised in the middle), his nose scrunched, his lips "
+                 "pushed forward in a little pout under his moustache, which stays exactly as in the first attached image, flat and straight "
+                 "with square ends, never drooping at the corners, and his chin tucked down a little towards the spoon side. Cool, smug and "
+                 "fully committed, never sad, worried, pained, angry or looking at us"),
  'lost_in_music': ("lost in the music, cool and pleased with himself: his eyes gently closed as happy curved lines, a relaxed, "
                    "closed-mouth smile under his moustache, his chin lifted a little and his head tipped with his sway. Never "
                    "singing, sad, pained or looking at us"),
