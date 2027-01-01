@@ -28,6 +28,12 @@ eye=(hc[0]-0.12*H,hc[1]-0.02*H)
 # the paper: 75 cm wide, in front of his chest, its top edge just under his nose; his head at its left end
 pap=Image.open(os.path.join(PR,'Weekend paper (approved layout art).png')).convert('RGBA').crop(PAPER_BOX);pap=size(pap,w=75*cm)   # the paper only, not the old grey head and hands in the art
 top=round(hc[1]+0.16*H);left=round(hc[0]-0.22*H)
+# its bottom edge rests on the counter, as in the agreed layout (Baz, 1 Jan): the art continues its text columns down to the counter
+need=CT+4-top
+if pap.height<need:
+    band=pap.crop((0,pap.height-96,pap.width,pap.height-8));ext=Image.new('RGBA',(pap.width,need));ext.paste(pap,(0,0));y=pap.height-8
+    while y<need: ext.paste(band,(0,y));y+=band.height
+    pap=ext.crop((0,0,pap.width,need))
 im.alpha_composite(pap,(left,top));d=ImageDraw.Draw(im)
 # hands: his right hand (no watch, on our left) holds the paper's left edge a third of the way down, clear of his sight line; his left hand (watch) the top-right corner
 rh=(left+0.04*H,top+0.38*H);lh=(left+pap.width-0.05*H,top+0.05*H)
@@ -51,4 +57,4 @@ yl=eye[1]+(tgt[1]-eye[1])*(eye[0]-left)/(eye[0]-tgt[0])
 im.convert('RGB').save(os.path.join(KIT,'layouts','31 The weekend paper.png'));im.convert('RGB').resize((960,540)).save('/tmp/w31.png')
 x0=dx;x1=left+pap.width+0.3*H
 print('H',H,'paper',pap.size,'dough',dough.size,'scraper',scr.size,'scene',round((x1-x0)/H,2),'heads;',
-      'sight line at the paper corner y',round(yl),'vs paper top',top,'clear' if yl<top-6 else 'BLOCKED','; paper bottom',top+pap.height,'counter',CT)
+      'sight line at the paper corner y',round(yl),'vs paper top',top,'clear' if yl<top-6 else 'BLOCKED','; paper bottom',top+pap.height,'counter',CT,'; paper',round(pap.width/cm),'x',round(pap.height/cm),'cm')

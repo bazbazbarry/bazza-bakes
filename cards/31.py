@@ -7,7 +7,7 @@ CARD = dict(
  props=['flour_times', 'dough_round', 'scraper'],
  held=['flour_times'],
  scene=("He stands behind the counter a little right of the middle, facing us, holding {flour_times} up wide in front of his chest, "
-        "its top edge just under his nose and its bottom edge a hand's width above the counter. His head is at the left end of the "
+        "its top edge just under his nose and its bottom edge resting on the counter. His head is at the left end of the "
         "paper, so his eyes and glasses peer over its top-left corner. On the counter on our left, well away from him, rests {dough_round}, "
         "standing on the counter with its base inside the magenta strip, and beside it {scraper} lies flat on the counter. Nothing else "
         "is on the counter."),
