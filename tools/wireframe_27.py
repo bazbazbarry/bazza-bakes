@@ -43,10 +43,13 @@ mouth = (hc[0] - 0.02*H, hc[1] + 0.30*H)
 L = 30*cm; TILT = -15                                          # the spoon upright in his fingers, leaning a little outwards
 u = (math.sin(math.radians(TILT)), -math.cos(math.radians(TILT)))          # unit vector from the handle end towards the bowl
 sp = size(sprite('Final props 1 Kitchen tools', 9), w=L).rotate(-(90 + TILT), expand=True, resample=Image.BICUBIC)   # bowl was on the left
-grip = (ls[0] - 0.8*H, hc[1] + 0.12*H)                          # his hand out wide to our left, level with his ear
+grip = (hc[0] - 1.0*H, hc[1] + 0.25*H)     # as close to the key frame (BRITs, 1.3 s) as his arm lengths allow: hand up beside his head between
+                                            # ear and jaw, elbow down at chest height, forearm angled in about 30 deg (worked out 1 Jan: with his
+                                            # approved proportions, arm 1.95 heads, a hand at the temple would wing the elbow up above the shoulder)
 e, dr = ik(ls, grip, L1, L2, bend=1)
 f, dr2 = ik(ls, grip, L1, L2, bend=-1)
-if f[1] > e[1]: e, dr = f, dr2                                 # of the two folds, the elbow that hangs lower, down and out
+cands = [x for x in ((e, dr), (f, dr2)) if x[0][0] < ls[0]]          # elbow out to our left
+e, dr = max(cands, key=lambda x: x[0][1])                              # and the lower of the two                                 # of the two folds, the elbow that hangs lower, down and out
 bowl = (grip[0] + u[0]*0.5*L, grip[1] + u[1]*0.5*L)            # held a third of the way up the handle, the bowl up in the air
 c = (bowl[0] - u[0]*0.39*L, bowl[1] - u[1]*0.39*L)
 end = (bowl[0] - u[0]*0.89*L, bowl[1] - u[1]*0.89*L)
