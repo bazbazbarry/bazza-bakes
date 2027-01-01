@@ -4,12 +4,19 @@ the loose sheets behind recoloured to a deeper salmon; the counter line cleared.
 import numpy as np, cv2
 from PIL import Image, ImageDraw
 from scipy.interpolate import griddata
-TAKE = 'library/approved-scenes/source/31 take 5.jpg'; ART = 'library/props/Flour Times (paper).png'
+import sys
+CLEAN = len(sys.argv) > 1 and sys.argv[1] == 'clean'
+TAKE = 'library/approved-scenes/source/31 take 5 clean.jpg' if CLEAN else 'library/approved-scenes/source/31 take 5.jpg'; ART = 'library/props/Flour Times (paper).png'
 T = np.array(Image.open(TAKE).convert('RGB')); H, W, _ = T.shape
 A = np.array(Image.open(ART).convert('RGB')); AH, AW, _ = A.shape
-FT, FB = (1845, 647), (1845, 1360)                            # the fold, top and bottom
-LEFT = dict(top=[(1270, 577), (1560, 610), FT], bot=[(1297, 1295), (1570, 1335), FB], outer=[(1270, 577), (1281, 940), (1297, 1295)])
-RIGHT = dict(top=[FT, (2110, 612), (2385, 585)], bot=[FB, (2100, 1318), (2355, 1277)], outer=[(2385, 585), (2332, 930), (2355, 1277)])
+if not CLEAN:
+    FT, FB = (1845, 647), (1845, 1360)                        # the fold, top and bottom
+    LEFT = dict(top=[(1270, 577), (1560, 610), FT], bot=[(1297, 1295), (1570, 1335), FB], outer=[(1270, 577), (1281, 940), (1297, 1295)])
+    RIGHT = dict(top=[FT, (2110, 612), (2385, 585)], bot=[FB, (2100, 1318), (2355, 1277)], outer=[(2385, 585), (2332, 930), (2355, 1277)])
+else:                                                          # Gemini's clean redraw of the mock-up (11:31)
+    FT, FB = (1840, 650), (1840, 1358)
+    LEFT = dict(top=[(1270, 578), (1560, 610), FT], bot=[(1290, 1300), (1560, 1335), FB], outer=[(1270, 578), (1278, 940), (1290, 1300)])
+    RIGHT = dict(top=[FT, (2120, 620), (2405, 588)], bot=[FB, (2090, 1338), (2355, 1313)], outer=[(2405, 588), (2352, 930), (2355, 1313)])
 def curve(p, t):                                              # quadratic through three points at t = 0, 0.5, 1
     p0, p1, p2 = [np.array(q, float) for q in p]; c = 2*p1 - 0.5*(p0 + p2)
     return ((1-t)**2)[:, None]*p0 + (2*(1-t)*t)[:, None]*c + (t**2)[:, None]*p2
@@ -54,6 +61,15 @@ hm[880:889, 1400:1456] &= ~dark[880:889, 1400:1456]   # a stray print line betwe
 hm[845:876, 1437:1448] = False; hm[888:901, 1436:1457] = False   # print-line stubs off his fingertip
 # left hand: its traced shape
 pm = Image.new('L', (W, H), 0); ImageDraw.Draw(pm).polygon(LH, fill=255); hm |= np.array(pm) > 0
+if CLEAN:   # Gemini's paper is salmon and his hands are white: take every white pixel near each hand, and its outline
+    hm = np.zeros((H, W), bool)
+    for poly in (RH, LH):
+        pm = Image.new('L', (W, H), 0); ImageDraw.Draw(pm).polygon(poly, fill=255)
+        loose = ndimage.binary_dilation(np.array(pm) > 0, iterations=28)
+        white = T.astype(int).min(2) > 205
+        lab, n = ndimage.label(white & loose); big = [i for i in range(1, n+1) if (lab == i).sum() > 150]
+        hw = np.isin(lab, big)
+        hm |= (ndimage.binary_dilation(hw, iterations=9) & (hw | dark)) & loose
 out[hm] = T[hm]
 # keep the take's own navy outline round the pages and down the fold
 band = mask_all & ~ndimage.binary_erosion(mask_all, iterations=9)
@@ -74,8 +90,11 @@ mag = (r > 190) & (b > 190) & (g < 110); grn = (g > 180) & (r < 140) & (b < 140)
 CT = int(np.argmax(mag[:, 60])); G = np.median(T[100:300, 100:300].reshape(-1, 3), 0); M = np.median(T[CT+30:CT+100, 60:300].reshape(-1, 3), 0)
 for x in range(W):
     if grn[CT-16, x] and mag[CT+10, x]: out[CT-10:CT, x] = G; out[CT:CT+8, x] = M
-# the dough round came out 27 cm across, not 20: shrink it to true size about the middle of its base
-O = np.uint8(np.clip(out, 0, 255)); r2, g2, b2 = [O[..., i].astype(int) for i in range(3)]
+# the dough round came out 27 cm across, not 20: shrink it to true size about the middle of its base (take 5 only)
+O = np.uint8(np.clip(out, 0, 255))
+if CLEAN:
+    Image.fromarray(O).save('build/31/final/The weekend paper (clean base).png'); sys.exit()
+r2, g2, b2 = [O[..., i].astype(int) for i in range(3)]
 bg = ((g2 > 180) & (r2 < 140) & (b2 < 140)) | ((r2 > 190) & (b2 > 190) & (g2 < 110))
 lab, n = ndimage.label(~bg); dm = lab == lab[1200, 478]
 ring = ndimage.binary_dilation(dm, iterations=4) & ~dm
