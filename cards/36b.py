@@ -14,10 +14,10 @@ CARD = dict(
                "framing", "Tidy the eyes so they are drawn in his usual bold line, with no faint marks left around them, and fill any part "
                "of a lens with white; change nothing else."),
  hair='everyday',
- props=['party_horn', 'jar_hat', 'float_glass'],
+ props=['party_horn', 'kilner', 'jar_hat', 'float_glass'],
  held=['party_horn', 'jar_hat'],
  scene=("He has ducked right down behind the counter on the left of the picture, his chin just above the counter edge, exactly as in the "
-        "paste-up, blowing {party_horn} straight across at the jar. On the counter to our right stands the master Kilner jar wearing "
+        "paste-up, blowing {party_horn} straight across at the jar. On the counter to our right stands {kilner} wearing "
         "{jar_hat}, a tiny matching hat to his own, and beside it {float_glass}, the party horn's fringe ending just short of the jar's "
         "hat, and the starter floating at the top of the water, all exactly as in the paste-up. Nothing else is on the counter."),
  right_arm=("His right arm (no watch, on our left) is exactly as in the paste-up: his hand grips the counter's front edge beside his "
