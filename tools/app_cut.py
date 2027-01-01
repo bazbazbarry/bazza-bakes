@@ -28,8 +28,11 @@ o=np.dstack([np.clip(A,0,255),al*255]).astype(np.uint8)
 m=ndimage.binary_opening(o[...,3]>40,iterations=3);o[...,3][~ndimage.binary_dilation(m,iterations=6)]=0   # drop JPEG specks in the key
 xs=np.where(m.any(0))[0];ys=np.where(m.any(1))[0]
 X0,X1,Y0=max(0,xs.min()-4),min(W,xs.max()+5),max(0,ys.min()-4);CW=X1-X0;below=round(CW/9)
-assert ys.max()<CT+below,'art runs below the stage band'
-crop=np.zeros((CT+below-Y0,CW,4),np.uint8);crop[:min(H,CT+below)-Y0]=o[Y0:min(H,CT+below),X0:X1]
+PAD=0
+if ys.max()>=CT+below:   # art that runs deeper than W/9 below the worktop (a rack's legs): widen with clear margins, same scale
+    need=9*(ys.max()-CT+6);PAD=(need-CW+1)//2;print('padded each side',PAD)
+    CW=CW+2*PAD;below=round(CW/9)
+crop=np.zeros((CT+below-Y0,CW,4),np.uint8);hh=min(H,CT+below)-Y0;crop[:hh,PAD:PAD+(X1-X0)]=o[Y0:Y0+hh,X0:X1]
 Image.fromarray(crop).save(a.out)
 K=a.hm/69.0;cssw=CW/K;left=(a.right-cssw) if a.right is not None else a.cx-cssw/2
 print(json.dumps(dict(worktop=CT,crop=[int(X0),int(Y0),int(X1),int(CT+below)],size=list(crop.shape[1::-1]),hm=a.hm,
