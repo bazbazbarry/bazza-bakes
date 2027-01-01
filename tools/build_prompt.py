@@ -209,7 +209,7 @@ def build(pose):
     # 31 Dec (Baz, #24 takes 5 and 6): with no approved still attached, his face drifted gaunt, long and older. Poses without a size
     # still carry a style sheet of his head and shoulders cut from approved stills (no poses, props or lettering in it).
     style_slot = None
-    if not C.get('redraw') and C.get('scale') is None:
+    if (not C.get('redraw') and C.get('scale') is None) or C.get('style_sheet'):   # style_sheet: 1 Jan, #27 (his look held on a new pose)
         style_slot = len(att); att.append(('Style', Image.open(os.path.join(KIT, 'library/character/Style approved.jpg'))))
     slot = {}
     for k in C['props']:
