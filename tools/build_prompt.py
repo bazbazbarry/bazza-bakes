@@ -251,6 +251,13 @@ def build(pose):
             lp = (f"Layout: the {ORD[2]} attached image is the agreed plan for this scene. Copy from it where he stands, which way he faces, "
                   "how he leans and where each prop sits, left to right. Its grey shapes are only placeholders that mark his position; they "
                   "are drawn smaller than he really is, so never copy his size from them, and never draw grey shapes.")
+        if C.get('layout_study'):
+            # 1 Jan (#27, Baz): the pose is an anatomy study of the move, placed in the scene. Copy the pose only.
+            lp = (f"Layout: the {ORD[2]} attached image is the agreed plan for this scene: an anatomy study of the exact dance move, drawn "
+                  "from another man, unclothed, in sepia pencil, placed where he stands, with the props already where they go. Copy his pose "
+                  "from it exactly: the lean of his whole body, his hips pushed out, the tilt of his head, both arms, both wrists and both "
+                  "hands, and where each sits against his body. Never copy its style, face, hair, muscles, shading, proportions, size or "
+                  "lack of clothes: he keeps his own face, build and clothes as described here, in his own flat navy line.")
         if C.get('scale') is None:
             # No size still (none exists with this pose's hair): the true-scale layout carries his size (#25, 30 Dec)
             import re as _re
