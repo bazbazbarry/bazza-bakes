@@ -38,3 +38,7 @@
 | 01 Jan 22:50 | 36 | 1 | props | the hat's elastic drawn as a string down his face |
 | 01 Jan 22:50 | 36 | 1 | action | stands upright and back, not leaning in; stiff and polite, not Bean (head 0.29 hair to chin; the tool read the hat tip) |
 | 01 Jan 22:50 | 36 | 1 | head | 0.42 of the frame |
+| 01 Jan 22:56 | 36 | 2 | face | wide startled eyes again, cheeks not puffed, forehead and cheek lines |
+| 01 Jan 22:56 | 36 | 2 | lens | the far lens sticks out past his cheek, see-through |
+| 01 Jan 22:56 | 36 | 2 | action | the crouch and gag land, but he is about 20% too big (head 0.37 hair to chin under the hat) |
+| 01 Jan 22:56 | 36 | 2 | head | 0.60 of the frame |
