@@ -37,15 +37,20 @@ ls, rs, hc, chin = fig['ls'], fig['rs'], fig['head'], fig['chin']
 L1, L2, LH = rig.P['upper_arm']*H, rig.P['forearm']*H, rig.P['hand']*H
 reach = L1 + L2 + 0.5*LH
 mouth = (hc[0] - 0.02*H, hc[1] + 0.30*H)
-# the spoon, a mic: bowl just below and in front of his mouth, offset to our left; handle down into his right fist
-sp = sprite('Final props 1 Kitchen tools', 9); sp = size(sp, w=30*cm).rotate(-80, expand=True, resample=Image.BICUBIC)   # bowl up
-grip = (ls[0] + 0.30*H, ls[1] + 0.48*H)                      # his right fist at chest height, elbow down by his side
-bowl = (grip[0] - 0.05*H, grip[1] - 0.66*H)                  # the bowl 2/3 of the spoon up from his fist
-im.alpha_composite(sp, (round(bowl[0] - sp.width*0.5), round(bowl[1] - 0.12*sp.height))); d = ImageDraw.Draw(im)
-e, dr = ik(ls, grip, L1, L2, bend=1)
-if e[1] < ls[1]: e, dr = ik(ls, grip, L1, L2, bend=-1)    # the elbow hangs below the shoulder, never winged up
+# the spoon, a mic, held the way a singer holds one: his right fist choked up just under the bowl at shoulder height, the
+# bowl tipped in towards his mouth, the rest of the handle angled down and out past his side so his chest (the print) stays clear
+L = 30*cm; TILT = 25                                           # handle 25 deg off vertical, bowl up and in, end down and out
+u = (math.sin(math.radians(TILT)), -math.cos(math.radians(TILT)))          # unit vector from the handle end towards the bowl
+sp = size(sprite('Final props 1 Kitchen tools', 9), w=L).rotate(-(90 + TILT), expand=True, resample=Image.BICUBIC)   # bowl was on the left
+bowl = (mouth[0] - 0.34*H, mouth[1] + 0.16*H)                  # the bowl's middle: in front of and just below his mouth, to our left
+c = (bowl[0] - u[0]*0.39*L, bowl[1] - u[1]*0.39*L)             # the spoon's middle (the bowl's middle is 0.11 of the way from its end)
+grip = (bowl[0] - u[0]*0.22*L, bowl[1] - u[1]*0.22*L)          # his fist just below the bowl's neck
+end = (bowl[0] - u[0]*0.89*L, bowl[1] - u[1]*0.89*L)           # the handle's end
+e, dr = ik(ls, grip, L1, L2, bend=-1)
+if e[1] < ls[1] or e[0] > grip[0]: e, dr = ik(ls, grip, L1, L2, bend=1)    # the elbow hangs down and out, never winged up or in
 rig.limb(d, ls, e, rig.P['upper_t']*H, rig.ARM); rig.limb(d, e, grip, rig.P['fore_t']*H, rig.ARM)
-d.ellipse((grip[0]-0.17*H, grip[1]-0.13*H, grip[0]+0.17*H, grip[1]+0.13*H), fill=rig.HAND)
+im.alpha_composite(sp, (round(c[0] - sp.width/2), round(c[1] - sp.height/2))); d = ImageDraw.Draw(im)   # over his forearm: the handle runs down in front of his wrist
+d.ellipse((grip[0]-0.15*H, grip[1]-0.13*H, grip[0]+0.15*H, grip[1]+0.13*H), fill=rig.HAND)
 mic_off = mouth[0] - bowl[0]; mic_dy = bowl[1] - mouth[1]
 # his left hand (watch) on his hip, just above the counter
 hip = (rs[0] + 0.36*H, CT - 0.03*H)
@@ -53,13 +58,19 @@ e2, dl = ik(rs, hip, L1, L2, bend=1)
 rig.limb(d, rs, e2, rig.P['upper_t']*H, rig.ARM); rig.limb(d, e2, hip, rig.P['fore_t']*H, rig.ARM)
 d.ellipse((hip[0]-0.16*H, hip[1]-0.12*H, hip[0]+0.16*H, hip[1]+0.12*H), fill=rig.HAND)
 wx, wy = hip[0] + (e2[0]-hip[0])*0.22, hip[1] + (e2[1]-hip[1])*0.22; d.ellipse((wx-0.09*H, wy-0.09*H, wx+0.09*H, wy+0.09*H), fill=rig.DARK)
-# the tee's slogan and the loose striped tie (placeholders)
-F = ImageFont.truetype(os.path.join(KIT, 'tools/Fraunces-Bold.ttf'), round(0.16*H)); Fs = ImageFont.truetype(os.path.join(KIT, 'tools/Fraunces-Bold.ttf'), round(0.09*H))
-cx = (ls[0]+rs[0])/2; y0 = (ls[1]+rs[1])/2 + 0.35*H
-for i, (t, f) in enumerate((('BARRY STYLES', Fs), ('KNEAD ALL', F), ('THE TIME.', F), ('DISCO OCCASIONALLY.', Fs))):
-    d.text((cx, y0 + i*0.2*H), t, font=f, fill=(22, 34, 71), anchor='ma')
-tie = [(cx-0.06*H, chin[1]+0.1*H), (cx+0.06*H, chin[1]+0.1*H), (cx+0.12*H, chin[1]+1.0*H), (cx+0.02*H, chin[1]+1.12*H), (cx-0.05*H, chin[1]+0.98*H)]
-d.polygon(tie, fill=(60, 90, 160))
+# the tee print, set separately (tools/tee_27.py) and laid on at its true size: 0.78 of a head unit wide, below the neckline,
+# nudged to our right, clear of his mic arm on our left and the tie thrown over his other shoulder
+cx = (ls[0]+rs[0])/2; sy = (ls[1]+rs[1])/2
+pr = Image.open(os.path.join(PR, 'Barry Styles tee (print).png')); pr = size(pr, w=0.78*H)
+px0, py0 = round(cx + 0.09*H - pr.width/2), round(max(sy + 0.24*H, grip[1] + 0.13*H + 0.05*H)); im.alpha_composite(pr, (px0, py0)); d = ImageDraw.Draw(im)
+# the striped tie, knot loosened and pulled down at his neck, its blade flung back over his left shoulder by the sway
+k = (cx + 0.02*H, chin[1] + 0.16*H)
+blade = [(k[0]-0.05*H, k[1]-0.02*H), (k[0]+0.06*H, k[1]-0.03*H), (rs[0]-0.05*H, rs[1]-0.13*H), (rs[0]+0.10*H, rs[1]-0.06*H),
+         (rs[0]+0.08*H, rs[1]+0.02*H), (rs[0]-0.12*H, rs[1]-0.02*H), (k[0]+0.04*H, k[1]+0.06*H)]
+d.polygon(blade, fill=(60, 90, 160))
+for t in (0.25, 0.45, 0.65, 0.85):                             # its stripes
+    x = k[0] + (rs[0]-k[0])*t; y = k[1] + (rs[1]-0.08*H-k[1])*t; d.line((x-0.03*H, y-0.07*H, x+0.05*H, y+0.07*H), fill=(235, 235, 235), width=6)
+d.polygon([(k[0]-0.06*H, k[1]-0.05*H), (k[0]+0.06*H, k[1]-0.05*H), (k[0]+0.04*H, k[1]+0.07*H), (k[0]-0.04*H, k[1]+0.07*H)], fill=(40, 60, 120))  # the knot
 d.ellipse((hc[0]+0.33*H, hc[1]+0.02*H, hc[0]+0.41*H, hc[1]+0.12*H), fill=(255, 255, 255))           # an AirPod in his ear
 # the mirror ball on its cord, clear of his hair, with a few sparkles
 ball = size(sprite('Final props 5 Rest moments', 3), h=22*cm)        # its sprite includes its little hanger
@@ -67,10 +78,16 @@ bx, by = 1330, 250; d.line((bx, 0, bx, by), fill=(90, 90, 90), width=4); im.alph
 def star(x, y, r):
     d.polygon([(x, y-r), (x+r*0.25, y-r*0.25), (x+r, y), (x+r*0.25, y+r*0.25), (x, y+r), (x-r*0.25, y+r*0.25), (x-r, y), (x-r*0.25, y-r*0.25)], fill=(255, 255, 255))
 for (x, y, r) in ((1090, 200, 18), (1560, 330, 16), (1500, 560, 14), (1180, 470, 12), (980, 330, 12)): star(x, y, r)
-# on the counter: the folded towel on the left, the phone and the closed AirPods case on the right, flat inside the strip
-tw = size(sprite('Final props 2 Kitchen kit', 8), w=22*cm); im.alpha_composite(tw, (300, CT + 30 - tw.height + round(0.5*tw.height)))
+# on the counter: his apron, just taken off and dropped in a soft heap on the left (the break); the phone and the shut
+# AirPods case on the right; all flat inside the strip
+ap = [(250, CT+70), (300, CT+30), (390, CT+18), (470, CT+24), (540, CT+40), (585, CT+72), (560, CT+95), (420, CT+104), (290, CT+98)]
+d.polygon(ap, fill=(225, 225, 225)); d.line(ap + [ap[0]], fill=(120, 120, 120), width=5)
+d.arc((330, CT-35, 450, CT+45), 190, 350, fill=(120, 120, 120), width=6)                   # its neck loop lying on top
+d.line((560, CT+80, 640, CT+92, 700, CT+84), fill=(120, 120, 120), width=6)              # a tie trailing
 ph = size(sprite('Final props 5 Rest moments', 1), w=21*cm); im.alpha_composite(ph, (1180, CT + 20)); d = ImageDraw.Draw(im)
 out = im.convert('RGB'); out.save(os.path.join(KIT, 'layouts', '27 Barry Styles.png')); out.resize((960, 540)).save('/tmp/w27.png')
+hand_clear = max(px0 - (grip[0] + 0.15*H), py0 - (grip[1] + 0.13*H))
+print('print: clear of his mic hand by', round(hand_clear/H, 2), 'heads |', 'handle end outside his chest' if end[0] < ls[0] + 0.1*H else 'HANDLE OVER CHEST', '| print bottom to counter', round((CT - py0 - pr.height)/H, 2), 'heads')
 print('mic: bowl', round(mic_off/H,2), 'heads left of his mouth,', round(mic_dy/H,2), 'heads below it |', 'elbow below shoulder' if e[1] > ls[1] else 'ELBOW UP');print('H', H, 'reach', round(reach), '| spoon grip from right shoulder', round(dr), 'ok' if dr <= reach else 'TOO FAR',
       '| hip from left shoulder', round(dl), 'ok' if dl <= reach else 'TOO FAR', '| ball bottom', by + ball.height, 'hair top', round(hc[1]-H/2),
       'clear' if bx - ball.width/2 > hc[0] + 0.6*H else 'OVER HIS HEAD')
