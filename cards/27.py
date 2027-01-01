@@ -7,7 +7,7 @@ CARD = dict(
  stands_tall=True,   # he stands and sways, singing: the master's 'leaning in, never upright' would fight it
  # 1 Jan (Baz): apron off for a break; a plain tee that stays blank, because Claude lays the agreed print (S6 wide) on after, as with the Flour Times
  outfit=("Tonight he has taken his apron off for a break: he wears a plain white T-shirt with a round crew neck (no collar) and short "
-         "sleeves, completely blank with no print, lettering or marks on its front, and over it a tie with navy and white diagonal stripes, like the one Harry Styles wore for his BRITs performance, hanging down "
+         "sleeves, completely blank with no print, lettering or marks on its front, and over it a slim tie with navy and white diagonal stripes, hanging down "
          "the middle of his chest as a tie normally does, its knot loosened a little below his neckline, hanging at a slight angle to "
          "our right from his sway, never across his chest like a sash"),
  props=['spoon', 'mirror_ball', 'phone'],
@@ -18,7 +18,7 @@ CARD = dict(
         "On the counter on our left lies his apron, the same plain apron he always wears, just taken off and dropped in a soft, loose "
         "heap about 40 cm across, nearly twice as wide as his head is tall, its neck loop and ties trailing, lying flat inside the magenta strip. On the counter on our right lies {phone}, flat "
         "inside the magenta strip. Nothing else is on the counter."),
- right_arm=("His right arm (no watch, on our left) is in Harry Styles' dance move: his elbow out wide to our left at about his shoulder "
+ right_arm=("His right arm (no watch, on our left) is in a cool, pared-back pop-star dance move: his elbow out wide to our left at about his shoulder "
             "height, his upper arm out to the side, and his forearm folded back up so his fist holds {spoon} upright at his mouth like a "
             "microphone, his fist beside his jaw and the bowl just in front of his mouth and a little to our left of it, never covering his "
             "mouth or moustache; the rest of the handle runs down from his fist, outside his chest."),
