@@ -116,7 +116,7 @@ FACE = {
              "a big, closed-mouth beam with his cheeks pushed right up, his eyes crinkled into happy crescents on {target}, his "
              "eyebrows high and level, giving it a small approving nod. Never sad, sleepy, worried or looking at us"),
  'out_cold': ("out cold, Mr Bean levels of blissful sleep: his face slack and blissful, his squashed cheek pushing that side of his face up, his mouth open in a small round snore under his level moustache, his eyebrows relaxed and high above the mask. Never frowning or sad"),
- 'spy_peek': ("a hopeless secret agent, Mr Bean levels of deadpan: his face perfectly still and serious, his eyebrows raised high, his eyes slid hard to the corners towards {target} while his head stays facing the paper, peering over its top edge, his mouth hidden behind the paper. Never smiling at us, never worried"),
+ 'spy_peek': ("a hopeless secret agent, Mr Bean levels of deadpan: his face perfectly still and serious, his eyebrows raised high, one cocked higher than the other, his eyes slid hard to the corners towards {target} while his head stays facing the paper, peering over its top edge, his mouth hidden behind the paper. Never smiling at us, never worried"),
  'asleep': ("contentedly asleep: his face relaxed under the eye mask, a small happy smile, cheeks soft. Never frowning or sad"),
  'nosy': ("cosy and nosy: a sly, pleased half-smile, his eyebrows lifted at the outer ends, his eyes peering at {target}. Never sad, "
           "worried or looking at us"),
