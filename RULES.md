@@ -90,6 +90,8 @@ One right version of each prop, picked by Baz 29 Dec. Every prop is drawn as its
 
 - `Final props 7 New kit` (made 30 Dec): the mixing bowl with its polka-dot shower cap (the one bowl, everywhere), the white J-cloth (thin; when folded it stays thin, never towel-thick), his Labour and Wait butter dish closed and open (shallow tray at the bottom, ribbed cover over it), his BA eye mask (white front, navy band), his TempPro (solid navy body) folded and open.
 
+- `Final props 10 Party` (1 Jan, #36): his polka-dot party hat (2 views), the jar's tiny matching hat (2 views), the party horn rolled up and blown out. Same dots as the shower cap. The elastic loops are never drawn in a pose.
+
 Nothing left to make.
 
 Deleted 29 Dec, never use: the old brass plant mister, every other chess set, the plain white boards, plain pillows, plain tea towels and cloths, the old butter dish, the long thin spoon.
