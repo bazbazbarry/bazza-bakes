@@ -32,7 +32,8 @@ def brow(sgn, dy):
     d.polygon([(W(*p)[0]*S, W(*p)[1]*S) for p in top + bot[::-1]], fill=NV)
     for (p, r) in ((P0, 6.5), (P2, 4)):
         cx, cy = W(*p); d.ellipse(((cx - r)*S, (cy - r)*S, (cx + r)*S, (cy + r)*S), fill=NV)
-brow(-1, 0); brow(1, -12)                                                                  # the far brow sits as far above its lens as the near one
+brow(-1, 0); brow(1, -12)
+d.line([(x*S, y*S) for x, y in [(712, 533), (730, 524), (750, 514.5), (770, 505), (790, 496), (810, 486), (830, 476), (845, 468.5)]], fill=NV, width=int(4.5*S), joint='curve')   # the glasses' straight top bar, healed where the old brows sat on it                                                                  # the far brow sits as far above its lens as the near one
 for sgn in (-1, 1):                                                                     # two short, light creases between them
     pts = [W(6*sgn, -4), W(7.5*sgn, -12), W(7*sgn, -19)]
     d.line([(x*S, y*S) for x, y in pts], fill=NV, width=int(3.5*S), joint='curve')
