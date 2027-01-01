@@ -33,7 +33,10 @@ need=CT+4-top
 if pap.height<need:
     band=pap.crop((0,pap.height-96,pap.width,pap.height-8));ext=Image.new('RGBA',(pap.width,need));ext.paste(pap,(0,0));y=pap.height-8
     while y<need: ext.paste(band,(0,y));y+=band.height
-    pap=ext.crop((0,0,pap.width,need))
+    h0=pap.height-8;pap=ext.crop((0,0,pap.width,need))
+    # the jar panel ends where the art ends; below it, just its plain background
+    pa=np.array(pap);x0p,x1p=round(0.322*pap.width),round(0.487*pap.width);bgc=pa[h0-30,x0p+6].copy()
+    pa[h0:,x0p:x1p]=bgc;pap=Image.fromarray(pa,'RGBA')
 im.alpha_composite(pap,(left,top));d=ImageDraw.Draw(im)
 # hands: his right hand (no watch, on our left) holds the paper's left edge a third of the way down, clear of his sight line; his left hand (watch) the top-right corner
 rh=(left+0.04*H,top+0.38*H);lh=(left+pap.width-0.05*H,top+0.05*H)
