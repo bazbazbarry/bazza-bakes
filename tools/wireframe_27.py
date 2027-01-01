@@ -62,15 +62,21 @@ wx, wy = hip[0] + (e2[0]-hip[0])*0.22, hip[1] + (e2[1]-hip[1])*0.22; d.ellipse((
 # nudged to our right, clear of his mic arm on our left and the tie thrown over his other shoulder
 cx = (ls[0]+rs[0])/2; sy = (ls[1]+rs[1])/2
 pr = Image.open(os.path.join(PR, 'Barry Styles tee (print).png')); pr = size(pr, w=0.78*H)
-px0, py0 = round(cx + 0.09*H - pr.width/2), round(max(sy + 0.24*H, grip[1] + 0.13*H + 0.05*H)); im.alpha_composite(pr, (px0, py0)); d = ImageDraw.Draw(im)
-# the striped tie, knot loosened and pulled down at his neck, its blade flung back over his left shoulder by the sway
-k = (cx + 0.02*H, chin[1] + 0.16*H)
-blade = [(k[0]-0.05*H, k[1]-0.02*H), (k[0]+0.06*H, k[1]-0.03*H), (rs[0]-0.05*H, rs[1]-0.13*H), (rs[0]+0.10*H, rs[1]-0.06*H),
-         (rs[0]+0.08*H, rs[1]+0.02*H), (rs[0]-0.12*H, rs[1]-0.02*H), (k[0]+0.04*H, k[1]+0.06*H)]
-d.polygon(blade, fill=(60, 90, 160))
-for t in (0.25, 0.45, 0.65, 0.85):                             # its stripes
-    x = k[0] + (rs[0]-k[0])*t; y = k[1] + (rs[1]-0.08*H-k[1])*t; d.line((x-0.03*H, y-0.07*H, x+0.05*H, y+0.07*H), fill=(235, 235, 235), width=6)
-d.polygon([(k[0]-0.06*H, k[1]-0.05*H), (k[0]+0.06*H, k[1]-0.05*H), (k[0]+0.04*H, k[1]+0.07*H), (k[0]-0.04*H, k[1]+0.07*H)], fill=(40, 60, 120))  # the knot
+px0, py0 = round(cx + 0.09*H - pr.width/2), round(max(sy + 0.24*H, grip[1] + 0.13*H + 0.05*H))   # laid on only in the review copy: Gemini draws a blank tee and Claude prints on it after
+# the striped tie: knot pulled loose and low at his neck, its blade swung up over his left shoulder (our right) and down behind it,
+# so his chest stays clear for the print. Drawn as one thick curved band with diagonal white stripes, navy like the rest
+k = (cx + 0.02*H, chin[1] + 0.32*H)
+def bez(p0, p1, p2, p3, n=40):
+    return [((1-t)**3*p0[0] + 3*(1-t)**2*t*p1[0] + 3*(1-t)*t*t*p2[0] + t**3*p3[0],
+             (1-t)**3*p0[1] + 3*(1-t)**2*t*p1[1] + 3*(1-t)*t*t*p2[1] + t**3*p3[1]) for t in (i/n for i in range(n+1))]
+path = bez(k, (k[0] + 0.14*H, k[1] - 0.08*H), (rs[0] - 0.18*H, rs[1] - 0.1*H), (rs[0] + 0.04*H, rs[1] - 0.04*H))
+tw = round(0.12*H); d.line(path, fill=(22, 34, 71), width=tw, joint='curve')
+tip = path[-1]; d.polygon([(tip[0] - 0.06*H, tip[1] - 0.03*H), (tip[0] + 0.07*H, tip[1] + 0.02*H), (tip[0] + 0.02*H, tip[1] + 0.12*H)], fill=(22, 34, 71))
+for i in range(4, len(path) - 2, 6):                         # diagonal stripes across the band
+    (x0, y0), (x1, y1) = path[i - 1], path[i + 1]; dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy) or 1; nx, ny = -dy/L, dx/L
+    c = path[i]; h = tw*0.42
+    d.line((c[0] - nx*h - dx/L*h*0.6, c[1] - ny*h - dy/L*h*0.6, c[0] + nx*h + dx/L*h*0.6, c[1] + ny*h + dy/L*h*0.6), fill=(255, 255, 255), width=max(4, tw//6))
+d.polygon([(k[0]-0.065*H, k[1]-0.06*H), (k[0]+0.065*H, k[1]-0.06*H), (k[0]+0.045*H, k[1]+0.07*H), (k[0]-0.045*H, k[1]+0.07*H)], fill=(22, 34, 71))  # the knot
 d.ellipse((hc[0]+0.33*H, hc[1]+0.02*H, hc[0]+0.41*H, hc[1]+0.12*H), fill=(255, 255, 255))           # an AirPod in his ear
 # the mirror ball on its cord, clear of his hair, with a few sparkles
 ball = size(sprite('Final props 5 Rest moments', 3), h=22*cm)        # its sprite includes its little hanger
@@ -81,11 +87,13 @@ for (x, y, r) in ((1090, 200, 18), (1560, 330, 16), (1500, 560, 14), (1180, 470,
 # on the counter: his apron, just taken off and dropped in a soft heap on the left (the break); the phone and the shut
 # AirPods case on the right; all flat inside the strip
 ap = [(250, CT+70), (300, CT+30), (390, CT+18), (470, CT+24), (540, CT+40), (585, CT+72), (560, CT+95), (420, CT+104), (290, CT+98)]
-d.polygon(ap, fill=(225, 225, 225)); d.line(ap + [ap[0]], fill=(120, 120, 120), width=5)
-d.arc((330, CT-35, 450, CT+45), 190, 350, fill=(120, 120, 120), width=6)                   # its neck loop lying on top
-d.line((560, CT+80, 640, CT+92, 700, CT+84), fill=(120, 120, 120), width=6)              # a tie trailing
+d.polygon(ap, fill=(255, 255, 255)); d.line(ap + [ap[0]], fill=(22, 34, 71), width=5)   # a prop: white with a navy line, never grey
+d.arc((330, CT-35, 450, CT+45), 190, 350, fill=(22, 34, 71), width=6)                   # its neck loop lying on top
+d.line((560, CT+80, 640, CT+92, 700, CT+84), fill=(22, 34, 71), width=6)              # a tie trailing
 ph = size(sprite('Final props 5 Rest moments', 1), w=21*cm); im.alpha_composite(ph, (1180, CT + 20)); d = ImageDraw.Draw(im)
-out = im.convert('RGB'); out.save(os.path.join(KIT, 'layouts', '27 Barry Styles.png')); out.resize((960, 540)).save('/tmp/w27.png')
+out = im.convert('RGB'); out.save(os.path.join(KIT, 'layouts', '27 Barry Styles.png'))            # the plan Gemini gets: blank tee
+rv = im.copy(); rv.alpha_composite(pr, (px0, py0)); rv.convert('RGB').save(os.path.join(KIT, 'review', '27 Plan with print.png'))
+rv.convert('RGB').resize((960, 540)).save('/tmp/w27.png')
 hand_clear = max(px0 - (grip[0] + 0.15*H), py0 - (grip[1] + 0.13*H))
 print('print: clear of his mic hand by', round(hand_clear/H, 2), 'heads |', 'handle end outside his chest' if end[0] < ls[0] + 0.1*H else 'HANDLE OVER CHEST', '| print bottom to counter', round((CT - py0 - pr.height)/H, 2), 'heads')
 print('mic: bowl', round(mic_off/H,2), 'heads left of his mouth,', round(mic_dy/H,2), 'heads below it |', 'elbow below shoulder' if e[1] > ls[1] else 'ELBOW UP');print('H', H, 'reach', round(reach), '| spoon grip from right shoulder', round(dr), 'ok' if dr <= reach else 'TOO FAR',

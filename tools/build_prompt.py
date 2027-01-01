@@ -256,6 +256,12 @@ def build(pose):
         a0 = 'navy and white only: no grey, shading, texture, colour or motion lines'
         assert a0 in master, 'master style wording changed'
         master = master.replace(a0, 'navy and white only, with one exception, ' + C['colour_exception'] + ': no grey, shading, texture, other colour or motion lines', 1)
+    if C.get('outfit'):
+        # A pose with its own clothes (#27, Baz 1 Jan: apron off on a break, a blank tee that Claude prints on after). Replaces the
+        # master's everyday outfit; the watch stays.
+        a0 = 'Rolled-up collared shirt and apron,'
+        assert a0 in master, 'master outfit wording changed'
+        master = master.replace(a0, C['outfit'] + ',', 1)
     if C.get('stands_tall'):
         # Poses where he stands tall on purpose (#23 gym curl): drop the master's 'leaning in, never upright' so it can't fight the pose.
         a0 = 'leaning in close over the counter, never slim, small, far back or upright'
