@@ -72,28 +72,25 @@ d.polygon(hand, fill=rig.HAND)                                 # flat against th
 wx, wy = hip[0] + (e2[0]-hip[0])*0.2, hip[1] + (e2[1]-hip[1])*0.2; d.ellipse((wx-0.09*H, wy-0.09*H, wx+0.09*H, wy+0.09*H), fill=rig.DARK)
 elbow_out = ls[0] - e[0]; elbow_h = (e[1] - ls[1])/H
 
-# the striped tie hangs straight down his front like Harry's (never a sash across him): yanked loose, its knot slid round to our right
-# of his collar, so the blade hangs down the right side of his chest beside the print, not over the words
+# the striped tie (AGREED #27): the tie he wore for the BRITs 'Aperture' performance, worn over the tee and hanging down the middle of
+# his chest as normal, knot loosened a little, at a slight angle from his sway. It covers a strip of the print in the still, which is
+# agreed: in the video the tie swings as he dances and the whole print reads. Drawn on its own layer so the print goes under it.
 cx = (ls[0]+rs[0])/2; sy = (ls[1]+rs[1])/2
-kx, ky = cx + 0.3*H, chin[1] + 0.26*H
-tip = (cx + 0.36*H, ky + 0.9*H)
-tw = round(0.12*H)
-d.line([(kx, ky), tip], fill=(22, 34, 71), width=tw)
-ang = math.atan2(tip[1]-ky, tip[0]-kx); nx, ny = -math.sin(ang), math.cos(ang)
-d.polygon([(tip[0] + nx*tw/2, tip[1] + ny*tw/2), (tip[0] - nx*tw/2, tip[1] - ny*tw/2), (tip[0] + math.cos(ang)*tw*0.6, tip[1] + math.sin(ang)*tw*0.6)], fill=(22, 34, 71))
-for t in (0.15, 0.3, 0.45, 0.6, 0.75, 0.9):                  # diagonal stripes
-    x = kx + (tip[0]-kx)*t; y = ky + (tip[1]-ky)*t; h = tw*0.45
-    d.line((x - nx*h - 0.03*H, y - ny*h - 0.04*H, x + nx*h + 0.03*H, y + ny*h + 0.04*H), fill=(255, 255, 255), width=max(4, tw//6))
-d.polygon([(kx-0.065*H, ky-0.06*H), (kx+0.065*H, ky-0.06*H), (kx+0.045*H, ky+0.07*H), (kx-0.045*H, ky+0.07*H)], fill=(22, 34, 71))   # the knot
-# the tee print (laid on only in the review copy): as wide as fits between the left edge of his chest and the tie, below the knot
-pr0 = Image.open(os.path.join(PR, 'Barry Styles tee (print).png'))
-chest_l = cx - 0.5*H
-def tie_x(y): return kx + (tip[0]-kx)*(y-ky)/(tip[1]-ky) - tw/2 - 0.05*H     # the tie's left edge, less a margin, at height y
-wpr = 0.78*H
-for _ in range(60):
-    pr = size(pr0, w=wpr); py0 = round(ky + 0.14*H); px0 = round(chest_l + 0.03*H)
-    if px0 + pr.width <= tie_x(py0): break                      # its top-right corner is the tightest point
-    wpr -= 0.01*H
+tie = Image.new('RGBA', im.size, (0, 0, 0, 0)); td = ImageDraw.Draw(tie); NAVY = (22, 34, 71, 255); WH = (255, 255, 255, 255)
+kx, ky = cx + 0.01*H, chin[1] + 0.24*H                          # the knot, just below the neckline
+TL = 0.95*H; ta = math.radians(6)                               # its length and its lean to our right
+ux, uy = math.sin(ta), math.cos(ta)
+def tpt(t, side):                                              # a point down the blade: t 0 at the knot to 1 at the tip, side -1..1 across it
+    w = (0.055 + 0.05*t)*H                                     # a tie widens towards its tip
+    return (kx + ux*TL*t + side*w*uy, ky + uy*TL*t - side*w*ux)
+blade = [tpt(t/20, -1) for t in range(21)] + [(kx + ux*(TL + 0.08*H), ky + uy*(TL + 0.08*H))] + [tpt(t/20, 1) for t in range(20, -1, -1)]
+td.polygon(blade, fill=NAVY)
+for t in [i/9 for i in range(1, 9)]:                           # diagonal stripes, as the BRITs tie
+    a0 = tpt(t, -1); a1 = tpt(t + 0.07, 1); td.line((a0, a1), fill=WH, width=max(4, round(0.022*H)))
+td.polygon([(kx-0.07*H, ky-0.07*H), (kx+0.07*H, ky-0.07*H), (kx+0.05*H, ky+0.07*H), (kx-0.05*H, ky+0.07*H)], fill=NAVY)   # the knot
+# the tee print (review copy only), centred on his chest under the tie, below the knot, at its agreed width
+pr = size(Image.open(os.path.join(PR, 'Barry Styles tee (print).png')), w=0.78*H); wpr = 0.78*H
+px0, py0 = round(cx - pr.width/2), round(ky + 0.16*H)
 d.ellipse((hc[0]+0.33*H, hc[1]+0.02*H, hc[0]+0.41*H, hc[1]+0.12*H), fill=(255, 255, 255))           # an AirPod in his ear
 # the mirror ball on its cord, clear of his hair, with a few sparkles
 ball = size(sprite('Final props 5 Rest moments', 3), h=22*cm)        # its sprite includes its little hanger
@@ -108,11 +105,11 @@ d.polygon(ap, fill=(255, 255, 255)); d.line(ap + [ap[0]], fill=(22, 34, 71), wid
 d.arc((330, CT-40, 480, CT+50), 190, 350, fill=(22, 34, 71), width=6)                   # its neck loop lying on top
 d.line((650, CT+88, 740, CT+100, 810, CT+92), fill=(22, 34, 71), width=6)              # a tie trailing
 ph = size(sprite('Final props 5 Rest moments', 1), w=21*cm); im.alpha_composite(ph, (1180, CT + 20)); d = ImageDraw.Draw(im)
-out = im.convert('RGB'); out.save(os.path.join(KIT, 'layouts', '27 Barry Styles.png'))            # the plan Gemini gets: blank tee
-rv = im.copy(); rv.alpha_composite(pr, (px0, py0)); rv.convert('RGB').save(os.path.join(KIT, 'review', '27 Plan with print.png'))
+lay = im.copy(); lay.alpha_composite(tie); lay.convert('RGB').save(os.path.join(KIT, 'layouts', '27 Barry Styles.png'))   # the plan Gemini gets: blank tee, tie on
+rv = im.copy(); rv.alpha_composite(pr, (px0, py0)); rv.alpha_composite(tie); rv.convert('RGB').save(os.path.join(KIT, 'review', '27 Plan with print.png'))   # print under the tie
 rv.convert('RGB').resize((960, 540)).save('/tmp/w27.png')
 hand_clear = max(px0 - (grip[0] + 0.15*H), py0 - (grip[1] + 0.13*H))
-print('move: right elbow out', round(elbow_out/H, 2), 'heads past his shoulder,', round(elbow_h, 2), 'heads below it | left hand on hip', round((CT - hip[1])/H, 2), 'heads above the counter | print', round(wpr/H, 2), 'heads wide, clear of the tie')
+print('move: right elbow out', round(elbow_out/H, 2), 'heads past his shoulder,', round(elbow_h, 2), 'heads below it | left hand on hip', round((CT - hip[1])/H, 2), 'heads above the counter | print', round(wpr/H, 2), 'heads wide, under the tie')
 print('print: clear of his mic hand by', round(hand_clear/H, 2), 'heads |', 'handle end outside his chest' if end[0] < ls[0] + 0.1*H else 'HANDLE OVER CHEST', '| print bottom to counter', round((CT - py0 - pr.height)/H, 2), 'heads')
 print('mic: bowl', round(mic_off/H,2), 'heads left of his mouth,', round(mic_dy/H,2), 'heads below it |', 'elbow below shoulder' if e[1] > ls[1] else 'ELBOW UP');print('H', H, 'reach', round(reach), '| spoon grip from right shoulder', round(dr), 'ok' if dr <= reach else 'TOO FAR',
       '| hip from left shoulder', round(dl), 'ok' if dl <= reach else 'TOO FAR', '| ball bottom', by + ball.height, 'hair top', round(hc[1]-H/2),

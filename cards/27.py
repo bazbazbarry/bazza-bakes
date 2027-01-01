@@ -7,9 +7,9 @@ CARD = dict(
  stands_tall=True,   # he stands and sways, singing: the master's 'leaning in, never upright' would fight it
  # 1 Jan (Baz): apron off for a break; a plain tee that stays blank, because Claude lays the agreed print (S6 wide) on after, as with the Flour Times
  outfit=("Tonight he has taken his apron off for a break: he wears a plain white T-shirt with a round crew neck (no collar) and short "
-         "sleeves, completely blank with no print, lettering or marks on its front, and a thin tie with navy and white diagonal stripes, "
-         "yanked loose, its knot slid round to the side of his neck on our right, so the tie is hanging straight down the right side of "
-         "his chest (on our right), never across his chest like a sash, leaving the middle of his T-shirt clear and plain"),
+         "sleeves, completely blank with no print, lettering or marks on its front, and over it a tie with navy and white diagonal stripes, like the one Harry Styles wore for his BRITs performance, hanging down "
+         "the middle of his chest as a tie normally does, its knot loosened a little below his neckline, hanging at a slight angle to "
+         "our right from his sway, never across his chest like a sash"),
  props=['spoon', 'mirror_ball', 'phone'],
  held=['spoon'],
  scene=("He is behind the counter left of the middle, facing us, standing tall, broad-shouldered as in the fifth attached image, and leaning a little to our left in his sway, as in the plan, "
