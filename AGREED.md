@@ -23,3 +23,4 @@ Read this before building any pose. The layouts fix composition only; bodies and
   - #25: the double pillow: the big waffle pillow behind and over him, and the pillow under his head.
   - #27: exactly as laid out.
 - Only build a new paste-up where no agreed layout exists, and say so before doing it.
+- #31 Flour Times colour (Baz, 1 Jan 10:17): A, FT salmon (248,216,196), tested in the app kitchen against paler peach and white. The ghostly look came from the green of the raw take, not the salmon.
