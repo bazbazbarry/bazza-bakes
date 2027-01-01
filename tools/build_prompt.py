@@ -250,6 +250,11 @@ def build(pose):
         a0 = 'He is behind the counter, seen from the waist up,'
         assert a0 in master, 'master counter wording changed'
         master = master.replace(a0, 'He is crouched down low behind the counter, so only his head, shoulders and hands show above it; his head is drawn at his usual size, so crouched this low he sits in the lower part of the frame with plenty of empty green above him, which is deliberate: never zoom in or enlarge him to fill the frame, and keep his shoulders and both arms wholly inside it,', 1)
+    if C.get('colour_exception'):
+        # A prop that carries the story in its own colour (Baz, 1 Jan: the Flour Times on FT salmon); everything else stays navy and white.
+        a0 = 'navy and white only: no grey, shading, texture, colour or motion lines'
+        assert a0 in master, 'master style wording changed'
+        master = master.replace(a0, 'navy and white only, with one exception, ' + C['colour_exception'] + ': no grey, shading, texture, other colour or motion lines', 1)
     if C.get('stands_tall'):
         # Poses where he stands tall on purpose (#23 gym curl): drop the master's 'leaning in, never upright' so it can't fight the pose.
         a0 = 'leaning in close over the counter, never slim, small, far back or upright'
