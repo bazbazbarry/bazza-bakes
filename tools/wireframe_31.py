@@ -37,16 +37,18 @@ if pap.height<need:
     # the jar panel ends where the art ends; below it, just its plain background
     pa=np.array(pap);x0p,x1p=round(0.322*pap.width),round(0.487*pap.width);bgc=pa[h0-30,x0p+6].copy()
     pa[h0:,x0p:x1p]=bgc;pap=Image.fromarray(pa,'RGBA')
+# the fold is the part nearest us (we see the outside of the spread), so it reaches lowest on the counter and the outer
+# corners, further back, stand higher (Baz 11:04); the top still sags a little between the corners he holds.
 # real newspaper, not a board (Baz, 1 Jan 10:27: take 3 copied a dead-flat rectangle from this plan): the two pages angle in to
 # the fold, which dips; the top edge sags from the corners he holds down to the fold; the left edge bows; two sheet edges behind.
 def paperwarp(p):
     w,h=p.size;M=round(0.08*h);src=Image.new('RGBA',(w+2*M,h+2*M),(0,0,0,0));src.paste(p,(M,M))
     def top(sx):                                   # top edge offset in px for 0..1 across (negative = higher)
-        if sx<=0.5: return h*(-0.04+0.14*(sx/0.5)**1.6)
-        return h*(0.10-0.20*((sx-0.5)/0.5)**1.3)    # the right page lifts to the corner his left hand holds up
+        if sx<=0.5: return h*(-0.04+0.09*(sx/0.5)**1.6)
+        return h*(0.05-0.18*((sx-0.5)/0.5)**1.3)    # the right page lifts to the corner his left hand holds up
     def inv(x,y):                                  # dest (in padded frame) -> src (padded)
         sx=min(1,max(0,(x-M)/w)); bow=-0.012*w*math.sin(math.pi*min(1,max(0,(y-M)/h)))*(1-min(1,sx*6))
-        sx=min(1,max(0,(x-M-bow)/w)); t0=M+top(sx); b0=M+h-0.05*h*(1-abs(2*sx-1)); t=(y-t0)/(b0-t0)
+        sx=min(1,max(0,(x-M-bow)/w)); t0=M+top(sx); b0=M+h+0.045*h*(1-abs(2*sx-1)); t=(y-t0)/(b0-t0)
         return (M+sx*w, M+t*h)
     mesh=[];S=12;DW,DH=w+2*M,h+2*M
     for yy in range(0,DH,S):
@@ -64,7 +66,7 @@ for k,(ox,oy) in enumerate(((-10,-12),(8,-20))):     # two loose sheets peeking 
     sh=Image.new('RGBA',warped.size,(0,0,0,0));sh.paste((222,184,166,255),(ox,oy),sil);back.alpha_composite(sh)
 back.alpha_composite(warped);pap=back
 pd=ImageDraw.Draw(pap)
-fx=M+pw/2;pd.line((fx,M+topf(0.5),fx,M+ph-0.05*ph),fill=(22,34,71,255),width=4)                 # the centre fold
+fx=M+pw/2;pd.line((fx,M+topf(0.5),fx,M+ph+0.045*ph),fill=(22,34,71,255),width=4)                 # the centre fold
 im.alpha_composite(pap,(left-M,top-M));d=ImageDraw.Draw(im)
 # hands: his right hand (no watch, on our left) holds the paper's left edge a third of the way down, clear of his sight line; his left hand (watch) the top-right corner
 rh=(left+0.04*H,top+0.38*H);lh=(left+pap.width-0.05*H,top+0.05*H)
