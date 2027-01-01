@@ -196,6 +196,27 @@ dashed((cx + R*0.1, dtop + 6), (mx - 16, dtop + 6), w=3, seg=12, fill=TEAL)
 fa = F(44); fsm = FS(22, 'SemiBold')
 text(mx + 22, (lvl + dtop)/2 + capH(fa)/2, '+75%', fa, fill=TEAL)
 text(mx + 22, lvl + capH(fsm)/2, '8PM', fsm, fill=TEAL, track=TRACK); text(mx + 22, dtop + 6 + capH(fsm)/2, '8AM', fsm, fill=TEAL, track=TRACK)
+# ---- the finished lead picture (Gemini take 3, keyed by tools/lead_pic_31.py) with its callouts ----
+LEAD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'library/props/Flour Times lead picture.png')
+if os.path.exists(LEAD):
+    lp = Image.open(LEAD).convert('RGB'); k = (px1 - px0)/lp.width
+    d.rectangle((px0, py0, px1 + 1, py1 + 1), fill=SAL)
+    lp = lp.resize((px1 - px0 + 1, round(lp.height*k)), Image.LANCZOS); py1 = py0 + lp.height - 1; im.paste(lp, (px0, py0)); d = ImageDraw.Draw(im)
+    P2 = lambda x, y: (px0 + (x - 120)*k, py0 + (y - 330)*k)
+    # where the dough was at 8pm, dashed across the bowl
+    dashed(P2(318, 1440), P2(994, 1440), w=4, seg=16, fill=TEAL)
+    fcl, fbig = FS(23, 'SemiBold'), F(46)
+    lx = px0 + (px1 - px0)*0.655                                   # one left edge for all three callouts
+    def callout(tgt, lines):
+        """a level leader from the target to the label; the label's first line centred on it, later lines stacked by ink"""
+        f0 = lines[0][1]; base = tgt[1] + capH(f0)/2; b = base
+        for i, (t, f) in enumerate(lines):
+            if i: b = under(b, lines[i-1][0], lines[i-1][1], t, f, G1)
+            text(lx, b, t, f, fill=TEAL)
+        d.line((tgt, (lx - 16, tgt[1])), fill=TEAL, width=3); d.ellipse((tgt[0]-7, tgt[1]-7, tgt[0]+7, tgt[1]+7), fill=TEAL)
+    callout(P2(1238, 930), [('6.12am: cap off', fcl)])
+    callout(P2(1078, 1262), [('Still hanging on', fcl)])
+    callout(P2(994, 1440), [('8pm: it was here', fcl)])
 cp = 'Last night\u2019s dough, this morning. Nobody has touched it, officially'; fcp = FS(24, 'Italic')
 cpb = below_y(py1, cp, fcp, G2); text(px0, cpb, cp, fcp)
 
