@@ -112,6 +112,9 @@ FACE = {
              "the other, his eyes fixed on {target}. Amused, never worried, sad or cross, and never looking at us"),
  'blissful': ("blissful: his eyes gently closed as happy curved lines, a big open-mouthed smile as if singing along, his eyebrows "
               "lifted and relaxed, never pinched in the middle. Never sad, pained or looking at us"),
+ 'lost_in_music': ("lost in the music, cool and pleased with himself: his eyes gently closed as happy curved lines, a relaxed, "
+                   "closed-mouth smile under his moustache, his chin lifted a little and his head tipped with his sway. Never "
+                   "singing, sad, pained or looking at us"),
  'job_done': ("a proud parent at the school gate, Mr Bean levels of comic pride: his chin lifted, his head tipped a little to one side, "
              "a big, closed-mouth beam with his cheeks pushed right up, his eyes crinkled into happy crescents on {target}, his "
              "eyebrows high and level, giving it a small approving nod. Never sad, sleepy, worried or looking at us"),

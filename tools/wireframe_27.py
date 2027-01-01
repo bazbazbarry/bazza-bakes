@@ -36,31 +36,23 @@ ls, rs, hc, chin = fig['ls'], fig['rs'], fig['head'], fig['chin']
 L1, L2, LH = rig.P['upper_arm']*H, rig.P['forearm']*H, rig.P['hand']*H
 reach = L1 + L2 + 0.5*LH
 mouth = (hc[0] - 0.02*H, hc[1] + 0.30*H)
-# THE MOVE (AGREED #27, from Harry's BRITs 'Aperture' dance, library/reference-photos/27): his right arm out wide, the elbow out to
-# our left at about shoulder height and the forearm folded back so his fist holds the spoon up at his mouth like a mic; his left
-# hand on his hip above the belt line, the BACK of the hand against his hip, fingers pointing back, elbow out wide. Rest frame for the
-# video: this pose; the loop is a hip sway while his right hand twirls the spoon out to the side and back to his mouth.
-L = 30*cm; TILT = 30                                           # the spoon upright, bowl tipped in towards his mouth
+# THE MOVE (AGREED #27, Harry's pared-back BRITs 'Aperture' dancing, library/reference-photos/27): his right hand up and OUT to the side
+# at about head height, twirling the wooden spoon (it stands in for the mic; never at his mouth); his left hand on his hip above the
+# belt line, BACK of the hand against the hip, elbow out wide. Rest frame: the spoon held up, just before a twirl; the video loop is a
+# hip sway while the spoon twirls round, out to the side.
+L = 30*cm; TILT = -15                                          # the spoon upright in his fingers, leaning a little outwards
 u = (math.sin(math.radians(TILT)), -math.cos(math.radians(TILT)))          # unit vector from the handle end towards the bowl
 sp = size(sprite('Final props 1 Kitchen tools', 9), w=L).rotate(-(90 + TILT), expand=True, resample=Image.BICUBIC)   # bowl was on the left
-def elbow_out(g):
-    """of the two ways the arm can fold to reach g, the one with the elbow out to our left"""
-    a_, d1 = ik(ls, g, L1, L2, bend=1); b_, d2 = ik(ls, g, L1, L2, bend=-1)
-    return (a_, d1) if a_[0] < b_[0] else (b_, d2)
-# his fist beside his jaw at chin height; slid sideways until the folded arm puts the elbow out wide at his shoulder height
-best = None
-for i in range(0, 41):
-    g = (mouth[0] - 0.25*H - i*0.01*H, mouth[1] + 0.2*H); e_, _ = elbow_out(g)
-    score = abs((e_[1] - ls[1]) - 0.05*H)
-    if best is None or score < best[0]: best = (score, g)
-grip = best[1]
-bowl = (grip[0] + u[0]*0.22*L, grip[1] + u[1]*0.22*L)          # the bowl just in front of his mouth, to our left of it
+grip = (ls[0] - 0.8*H, hc[1] + 0.12*H)                          # his hand out wide to our left, level with his ear
+e, dr = ik(ls, grip, L1, L2, bend=1)
+f, dr2 = ik(ls, grip, L1, L2, bend=-1)
+if f[1] > e[1]: e, dr = f, dr2                                 # of the two folds, the elbow that hangs lower, down and out
+bowl = (grip[0] + u[0]*0.5*L, grip[1] + u[1]*0.5*L)            # held a third of the way up the handle, the bowl up in the air
 c = (bowl[0] - u[0]*0.39*L, bowl[1] - u[1]*0.39*L)
 end = (bowl[0] - u[0]*0.89*L, bowl[1] - u[1]*0.89*L)
-e, dr = elbow_out(grip)
 rig.limb(d, ls, e, rig.P['upper_t']*H, rig.ARM); rig.limb(d, e, grip, rig.P['fore_t']*H, rig.ARM)
 im.alpha_composite(sp, (round(c[0] - sp.width/2), round(c[1] - sp.height/2))); d = ImageDraw.Draw(im)
-d.ellipse((grip[0]-0.15*H, grip[1]-0.13*H, grip[0]+0.15*H, grip[1]+0.13*H), fill=rig.HAND)
+d.ellipse((grip[0]-0.14*H, grip[1]-0.12*H, grip[0]+0.14*H, grip[1]+0.12*H), fill=rig.HAND)
 mic_off = mouth[0] - bowl[0]; mic_dy = bowl[1] - mouth[1]
 # his left hand (watch): the back of the hand on his hip, above the belt line, fingers pointing back, elbow out wide
 hip = (rs[0] + 0.12*H, CT - 0.28*H)
@@ -109,8 +101,8 @@ lay = im.copy(); lay.alpha_composite(tie); lay.convert('RGB').save(os.path.join(
 rv = im.copy(); rv.alpha_composite(pr, (px0, py0)); rv.alpha_composite(tie); rv.convert('RGB').save(os.path.join(KIT, 'review', '27 Plan with print.png'))   # print under the tie
 rv.convert('RGB').resize((960, 540)).save('/tmp/w27.png')
 hand_clear = max(px0 - (grip[0] + 0.15*H), py0 - (grip[1] + 0.13*H))
-print('move: right elbow out', round(elbow_out/H, 2), 'heads past his shoulder,', round(elbow_h, 2), 'heads below it | left hand on hip', round((CT - hip[1])/H, 2), 'heads above the counter | print', round(wpr/H, 2), 'heads wide, under the tie')
+print('move: right hand', round((ls[0]-grip[0])/H, 2), 'heads out past his shoulder at ear height, elbow', round(elbow_h, 2), 'heads below the shoulder | spoon clear of his face by', round((hc[0] - 0.39*H - (bowl[0] + 0.1*H))/H, 2), 'heads | left hand on hip', round((CT - hip[1])/H, 2), 'heads above the counter | print', round(wpr/H, 2), 'heads wide, under the tie')
 print('print: clear of his mic hand by', round(hand_clear/H, 2), 'heads |', 'handle end outside his chest' if end[0] < ls[0] + 0.1*H else 'HANDLE OVER CHEST', '| print bottom to counter', round((CT - py0 - pr.height)/H, 2), 'heads')
-print('mic: bowl', round(mic_off/H,2), 'heads left of his mouth,', round(mic_dy/H,2), 'heads below it |', 'elbow below shoulder' if e[1] > ls[1] else 'ELBOW UP');print('H', H, 'reach', round(reach), '| spoon grip from right shoulder', round(dr), 'ok' if dr <= reach else 'TOO FAR',
+print('H', H, 'reach', round(reach), '| spoon grip from right shoulder', round(dr), 'ok' if dr <= reach else 'TOO FAR',
       '| hip from left shoulder', round(dl), 'ok' if dl <= reach else 'TOO FAR', '| ball bottom', by + ball.height, 'hair top', round(hc[1]-H/2),
       'clear' if bx - ball.width/2 > hc[0] + 0.6*H else 'OVER HIS HEAD')

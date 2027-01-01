@@ -18,14 +18,14 @@ CARD = dict(
         "On the counter on our left lies his apron, the same plain apron he always wears, just taken off and dropped in a soft, loose "
         "heap about 40 cm across, nearly twice as wide as his head is tall, its neck loop and ties trailing, lying flat inside the magenta strip. On the counter on our right lies {phone}, flat "
         "inside the magenta strip. Nothing else is on the counter."),
- right_arm=("His right arm (no watch, on our left) is in a cool, pared-back pop-star dance move: his elbow out wide to our left at about his shoulder "
-            "height, his upper arm out to the side, and his forearm folded back up so his fist holds {spoon} upright at his mouth like a "
-            "microphone, his fist beside his jaw and the bowl just in front of his mouth and a little to our left of it, never covering his "
-            "mouth or moustache; the rest of the handle runs down from his fist, outside his chest."),
+ right_arm=("His right arm (no watch, on our left) is in a cool, pared-back pop-star dance move: his hand up and out to the side at "
+            "about the height of his ear, well away from his face, his elbow bent and hanging lower, out to our left, and in his fingers "
+            "{spoon} held upright a third of the way up its handle, the bowl up in the air and leaning a little outwards, just about to "
+            "twirl it round like a microphone; the spoon is out to the side, never at his mouth."),
  left_arm=("His left arm (with the watch on its wrist, on our right) is the other half of the move: the back of his hand rests on his "
            "hip, above his belt line and well above the counter, his wrist bent and his fingers pointing back, and his elbow out wide to "
-           "our right, the watch showing on his wrist. He has only these two hands: one holding the spoon at his mouth, one on his hip, "
+           "our right, the watch showing on his wrist. He has only these two hands: one holding the spoon up out to the side, one on his hip, "
            "and no other hand anywhere. Both hands are the same size."),
- face='blissful',
+ face='lost_in_music',
  eyes_on='nothing: his eyes are closed',
 )
