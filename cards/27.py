@@ -1,5 +1,5 @@
 CARD = dict(
- title='A disco break while the lid is off, singing into a wooden spoon',   # no name in the title: it could end up written on the blank tee
+ title='A disco break while the lid is off, twirling a wooden spoon',   # no name in the title: it could end up written on the blank tee
  layout='27 Barry Styles',
  scale='Out to cool (him only)',
  true_scale=True,
