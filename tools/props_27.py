@@ -50,6 +50,26 @@ def airpods_case(width_px, S=4):
     d.ellipse((o+w/2-3.5*S, o+h*0.6-3.5*S, o+w/2+3.5*S, o+h*0.6+3.5*S), fill=NAVY)                       # the status light
     d.arc((o+w*0.16, o+h*0.62, o+w*0.84, o+h*0.98), 20, 160, fill=(200, 205, 220, 255), width=int(1.5*S))     # a soft base line
     s = width_px/im.width; return im.resize((round(im.width*s), round(im.height*s)), Image.LANCZOS)
+def airpods_case_flat(width_px, tilt_deg=-22, squash=0.55, S=4):
+    """the case lying on its back on the counter, lid shut, in the same view as phone_on_counter (turned, squashed), with its depth"""
+    w, h = 120*S, 96*S; o = 12*S; lw = 3*S
+    top = Image.new('RGBA', (w + 2*o, h + 2*o), (0, 0, 0, 0)); d = ImageDraw.Draw(top)
+    d.rounded_rectangle((o, o, o + w, o + h), radius=34*S, fill=WHITE, outline=NAVY, width=lw)
+    seam = o + h*0.36; d.line([(o + 2*S, seam), (o + w*0.25, seam + 5*S), (o + w*0.75, seam + 5*S), (o + w - 2*S, seam)], fill=NAVY, width=int(2.6*S), joint='curve')
+    d.ellipse((o + w/2 - 3.5*S, o + h*0.62 - 3.5*S, o + w/2 + 3.5*S, o + h*0.62 + 3.5*S), fill=NAVY)
+    top = top.rotate(tilt_deg, expand=True, resample=Image.BICUBIC); top = top.resize((top.width, round(top.height*squash)), Image.LANCZOS)
+    dep = round(14*S*1.0)                                                          # its thickness (about 21 mm), straight down in the view
+    al = np.array(top)[..., 3]; sil = Image.fromarray(np.where(al > 128, 255, 0).astype(np.uint8))
+    out = Image.new('RGBA', (top.width, top.height + dep), (0, 0, 0, 0))
+    side = Image.new('RGBA', top.size, WHITE); body = Image.new('L', out.size, 0)
+    for k in range(0, dep + 1, 2): body.paste(255, (0, k), sil)
+    edge = Image.fromarray((np.array(body) > 0).astype(np.uint8)*255)
+    from PIL import ImageFilter
+    ring = Image.fromarray(((np.array(edge.filter(ImageFilter.MaxFilter(2*lw//S*S + 1))) > 0) & True).astype(np.uint8)*255)
+    out.paste(NAVY, (0, 0), ring); out.paste(WHITE, (0, 0), edge.filter(ImageFilter.MinFilter(lw//2*2 + 1)))
+    out.alpha_composite(top, (0, 0))
+    a = np.array(out)[..., 3]; ys, xs = np.where(a > 10); out = out.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    s = width_px/out.width; return out.resize((round(out.width*s), round(out.height*s)), Image.LANCZOS)
 if __name__ == '__main__':
     bg = Image.new('RGBA', (900, 600), (255, 0, 255, 255))
     p = phone_on_counter(340); c = airpods_case(120)
