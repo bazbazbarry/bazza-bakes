@@ -1,3 +1,4 @@
+# SUPERSEDED (1 Jan) by cards/27p.py, the paste-up and pose-study route; kept for history, not built.
 CARD = dict(
  title='A disco break while the lid is off, twirling a wooden spoon',   # no name in the title: it could end up written on the blank tee
  layout='27 Barry Styles',

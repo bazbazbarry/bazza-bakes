@@ -2,16 +2,14 @@
 # Earlier: Take 4 is him in his own shirt; his right arm was moved by hand to the BRITs key frame
 # (tools/pasteup_27.py) and Gemini redraws it clean, only tidying the joins.
 CARD = dict(
- redraw='27 final pass',
+ redraw='27 pose study pass',
  pasteup=True,
- pasteup_what=("in this scene, with his left hand replaced by his own hand from one of his approved drawings, turned to match the dance (the "
-               "wrist bent sharply under the watch, the back of the hand against his hip, only his ring and little fingers showing, pointing down) and his brows redrawn in the expression "
-               "described below", "everything: his lean and head tilt, hair, glasses, face, brows (short, thick and gently arched as in "
-               "his approved drawings, their inner ends pulled down towards his nose), moustache, pout, shirt, tie, both arms and hands (the "
-               "left hand exactly as drawn: the bend at the wrist, the back of the hand against his hip, only his ring and little fingers "
-               "showing, relaxed and pointing down, the ring finger lying along his hip, never a fist, never splayed), the spoon, the watch, both AirPods, "
-               "the mirror ball and sparkles, the apron, the phone, the AirPods case lying flat, and the framing",
-               "Only tidy the lines where the hand and the brows were redrawn so they match the rest of the drawing; change nothing else."),
+ pose_study='library/reference-photos/27/Pose study (clean, for Gemini).jpg',
+ pasteup_what=("in this scene, with his left hand left out (his wrist stops under the watch) and his brows redrawn in the expression "
+               "described below", "his lean and head tilt, hair, glasses, face, brows (as described below), moustache, pout, shirt, tie, both arms, the spoon hand, the spoon, "
+               "the watch, both AirPods, the mirror ball and sparkles, the apron, the phone, the AirPods case lying flat, and the framing",
+               "Draw his left hand, which the paste-up leaves out, as the pose study shows and as described below, and tidy the lines "
+               "around it and the brows so they match the rest of the drawing; change nothing else."),
  title='A disco break while the lid is off, twirling a wooden spoon',   # no name in the title: it could end up written on the blank tee
  scale='Out to cool (him only)',
  true_scale=True,
@@ -35,13 +33,12 @@ CARD = dict(
         "his AirPods case lying flat, lid shut, both exactly as in the paste-up and wholly inside the magenta strip. Nothing else is on "
         "the counter."),
  right_arm=("His right arm (no watch, on our left) is in the dance move, exactly as in the paste-up: his elbow down and out at about the height of his chest and his forearm up, so his hand is up by his cheek out to the side, a hand's width from his face. His fist grips {spoon} upright like a microphone, the bowl up in the air beside his head, and his index finger points straight up along the handle; the spoon is out to the side, never at his mouth, ready to twirl."),
- left_arm=("His left arm (with the watch on its wrist, on our right) is the other half of the move, exactly as in the paste-up: his "
-           "elbow out wide to our right at about the height of his chest, his forearm angling down to his wrist at his waist, above his "
-           "belt line, and there his wrist bends sharply so the back of his hand presses flat against the side of his hip, his palm facing "
-           "out away from his body and his fingers pointing straight down. From the front we see it from the little-finger edge: only "
-           "his ring and little fingers show, relaxed and pointing down, the ring finger lying along his hip; "
-           "his thumb is hidden against his hip, and it is never a fist or splayed. The watch shows on his wrist. He has only these two hands: "
-           "one holding the spoon up out to the side, one pressed against his hip, and no other hand anywhere. Both hands are the same size."),
+ left_arm=("His left arm (with the watch on its wrist, on our right) is the other half of the move, exactly as in the pose study: his "
+           "elbow out wide to our right at about the height of his chest, his forearm angling down to his wrist at the top of his hip, "
+           "above his belt line, and there his wrist bends so his hand lies flat down the side of his hip, the back of his hand to us and "
+           "his palm against his hip, his fingers pointing straight down and a little apart, the ring and little fingers flicked slightly "
+           "outwards; his thumb is hidden behind, against his hip, and it is never a fist. The watch shows on his wrist. He has only these "
+           "two hands: one holding the spoon up out to the side, one flat on his hip, and no other hand anywhere. Both hands are the same size."),
  face='groove_face',
  eyes_on='nothing: his eyes are closed',
 )

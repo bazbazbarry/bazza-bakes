@@ -215,6 +215,10 @@ def build(pose):
     for k in C['props']:
         if k not in REG: errs.append(f'prop {k} is not in the registry'); continue
         slot[k] = len(att); att.append((k.replace('_', ' ').capitalize(), prop_image(k)))
+    # 1 Jan (#27, Baz): an anatomy study of the move, for the shape of the body and the hand Gemini could not get from words or guides
+    study_slot = None
+    if C.get('pose_study'):
+        study_slot = len(att); att.append(('Pose study', Image.open(os.path.join(KIT, C['pose_study']))))
     if errs: sys.exit('\n'.join(errs))
     master = open(os.path.join(KIT, 'prompts/MASTER.txt')).read().strip()
     if C.get('redraw') and C.get('pasteup'):
@@ -225,6 +229,11 @@ def build(pose):
                    "naturally forward at the hips behind the counter."))
         lp = (f"Paste-up: the {ORD[2]} attached image is a rough paste-up of this exact scene, made from a drawing of him {what[0]}. "
               f"Redraw it as one clean, finished drawing, copying exactly {what[1]}, all at the same size and place. {what[2]}")
+        if study_slot is not None:
+            lp += (f"\n\nPose study: the {ORD[study_slot]} attached image is an anatomy study of this dance move, drawn from another man, "
+                   "unclothed, in sepia pencil. Use it only for the shape of the move: the lean of his body, his hips pushed out, the tilt "
+                   "of his head, and above all his left arm, wrist and hand, shown large on its right. Never copy its style, face, hair, "
+                   "microphone, muscles, shading or lack of clothes: he stays exactly as described here, fully dressed, in his own flat navy line.")
         master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[2])
     elif C.get('redraw'):
         lp = (f"Redraw: the {ORD[2]} attached image is an approved drawing of this exact scene. Redraw it exactly, line for line: the "
