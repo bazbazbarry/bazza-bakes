@@ -189,6 +189,7 @@ def build(pose):
     for f in glob.glob(os.path.join(KIT, 'cards', '*.py')):
         other = os.path.basename(f)[:-3]
         if other in (str(pose),) or 'REJECTED' in open(f).read()[:400]: continue
+        if _re.match(r'\d+', other) and _re.match(r'\d+', str(pose)) and _re.match(r'\d+', other).group(0) == _re.match(r'\d+', str(pose)).group(0): continue   # variants of the same pose (27, 27p)
         m = _re.search(r"face\s*=\s*'([^']+)'", open(f).read())
         if m and m.group(1) == C.get('face'): errs.append(f"face '{C.get('face')}' is already used by card {other}: give this pose its own face (unique per frame)")
     if errs: sys.exit('\n'.join(errs))
@@ -214,10 +215,11 @@ def build(pose):
     if C.get('redraw') and C.get('pasteup'):
         # Body moves can't be asked for in words in a redraw (#22 take 14: 'hinge forward' left him upright and shrank the book).
         # The move is made by hand on the approved still as a rough paste-up, and Gemini redraws it clean.
-        lp = (f"Paste-up: the {ORD[2]} attached image is a rough paste-up of this exact scene, made from an approved drawing with his upper "
-              "body tilted forward by hand. Redraw it as one clean, finished drawing, copying exactly his lean, head angle, face, glasses, "
-              "moustache, the book, both arms and hands, watch, hair, props and framing, all at the same size and place. Smooth out the rough "
-              "joins at his waist and apron so his body bends naturally forward at the hips behind the counter.")
+        what = C.get('pasteup_what', ("with his upper body tilted forward by hand", "his lean, head angle, face, glasses, moustache, the book, "
+                   "both arms and hands, watch, hair, props and framing", "Smooth out the rough joins at his waist and apron so his body bends "
+                   "naturally forward at the hips behind the counter."))
+        lp = (f"Paste-up: the {ORD[2]} attached image is a rough paste-up of this exact scene, made from a drawing of him {what[0]}. "
+              f"Redraw it as one clean, finished drawing, copying exactly {what[1]}, all at the same size and place. {what[2]}")
         master = master.replace('{LAYOUT_PARA}', lp).format(HEAD=ORD[0], SHEET=ORD[1], HAIR=ORD[3], SCALE=ORD[2])
     elif C.get('redraw'):
         lp = (f"Redraw: the {ORD[2]} attached image is an approved drawing of this exact scene. Redraw it exactly, line for line: the "
@@ -325,7 +327,7 @@ def build(pose):
                         f'or list it in the card\'s held list if it is not lying on the counter')
     pose_text = '\n'.join(body)
     # 1 Jan (Baz, #27): the agreed move must survive every rebuild. AGREED.md's line for this pose lists MUST phrases; all must be in the card.
-    num = str(pose).rstrip('m')
+    num = re.match(r'\d+', str(pose)).group(0)
     for line in open(os.path.join(KIT, 'AGREED.md')).read().splitlines():
         if line.startswith(f'- #{num} ') and 'MUST:' in line:
             for ph in [x.strip() for x in line.split('MUST:')[1].split('|') if x.strip()]:
