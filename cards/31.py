@@ -7,8 +7,8 @@ CARD = dict(
  colour_exception='the newspaper, whose paper is a flat pale salmon pink, the Financial Times colour, with its printing in navy',   # he stands holding the paper up: the master's 'leaning in, never upright' would fight it
  props=['flour_times', 'dough_rest', 'scraper_flat'],
  held=['flour_times'],
- scene=("He stands behind the counter a little right of the middle, facing us, holding {flour_times} up wide and almost flat to us, its two pages only slightly angled, in front of his chest, "
-        "its top edge just under his nose and its bottom edge resting on the counter. His head is at the far left end of the "
+ scene=("He is behind the counter a little right of the middle, facing us, holding {flour_times} up wide and almost flat to us, its two pages only slightly angled, in front of his chest, "
+        "its bottom edge standing on the counter. The paper is only 41 cm tall, so to hide behind it he has ducked down low, knees bent and shoulders hunched, like a hopeless spy: the paper hides him from the nose down. His head is at the far left end of the "
         "paper, above its top-left corner and never above its middle, so only his hair, eyes, glasses and nose show over that "
         "corner. The open paper is far wider than his shoulders: more than three of his heads, hair to chin, would fit across it. On the counter on our left, well away from him, rests {dough_rest}, "
         "standing on the counter with its base inside the magenta strip, and beside it lies {scraper_flat}. Nothing else "
