@@ -185,3 +185,6 @@ def coldbulk():
 S['n_coldbulk']=(coldbulk(),None)
 S['n_fridgeproof']=(at('shape',60,route='fridge'),None)
 S['n_fridgeproofhome']=(at('shape',60,route='fridge'),home)
+# the bench rest (pose #31, the weekend paper): pre-shaped ten minutes ago, shaping not due yet
+S['n_bench']=(at('pre',10),None)
+S['n_benchhome']=(at('pre',10),home)
