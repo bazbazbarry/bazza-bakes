@@ -6,8 +6,8 @@ CARD = dict(
  redraw='22 Props to the app standard',
  pasteup=True,
  style_sheet=True,
- pasteup_what=("exactly as approved, with only the polka-dot bowl and the jar made bigger by hand, the book label and the jar tape left blank so they match the size they are drawn "
-               "everywhere else", "everything: his size and place, his lean, his face, glasses, brows, moustache and hair, both arms and "
+ pasteup_what=("exactly as approved, with only the polka-dot bowl and the jar made bigger by hand so they match the size they are drawn "
+               "everywhere else, and the book label and the jar tape left blank", "everything: his size and place, his lean, his face, glasses, brows, moustache and hair, both arms and "
                "hands, the watch, the open book, the jar with its tape, the polka-dot bowl and the framing", "Draw the bowl and the jar "
                "exactly as big as they are in the paste-up, in his usual bold line, tidy any faint marks round them, and change nothing else."),
  hair='everyday',
