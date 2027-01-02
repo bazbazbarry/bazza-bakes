@@ -1,7 +1,5 @@
 """#36 take 4 paste-up (2 Jan, RULES 17): take 3 landed the size (head 0.31 of the frame) and the happy eyes, but Gemini drew the jar
-and glass about 20% big against him (jar 0.73 of his head, true 0.61; glass 0.53, true 0.43) and put three age lines on his forehead.
-The jar with its hat and the glass are shrunk to true size about their bases on the counter, in place; the forehead lines are lifted
-out. Mock only: Gemini tidies."""
+and glass about 20% big against him (jar 0.73 of his head, true 0.61; glass 0.53, true 0.43) The jar with its hat and the glass are shrunk to true size about their bases on the counter, in place. Mock only: Gemini tidies."""
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -21,10 +19,5 @@ def shrink(box,s,base_y):
     al=r[...,3:]/255; t=a[oy:oy+r.shape[0],ox:ox+r.shape[1]]; t[:]=t*(1-al)+r[...,:3]*al
 shrink((1500,800,1900,1290),(0.61*HEAD)/326,1284)
 shrink((1900,1040,2152,1290),(0.43*HEAD)/237,1284)
-# his forehead: the three long age lines between his brows and his hair, lifted out to white
-fx0,fy0,fx1,fy1=700,770,990,830
-z=a[fy0:fy1,fx0:fx1]; dk=z.max(2)<150; lab,n=nd.label(dk)
-for i,s in enumerate(nd.find_objects(lab),1):
-    w=s[1].stop-s[1].start; h=s[0].stop-s[0].start
-    if w>40 and h<22 and s[0].start>0 and s[0].stop<z.shape[0]: z[nd.binary_dilation(lab==i,iterations=2)]=255
+# (his forehead lines stay: Baz 2 Jan 09:42, he has four forehead lines himself and likes the variety)
 Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save('library/pasteups/36 Take 4 paste-up.jpeg',quality=95)

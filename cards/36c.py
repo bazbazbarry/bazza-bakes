@@ -1,5 +1,5 @@
 # #36 take 4 (2 Jan): RULES 17 from take 3 (size and happy eyes landed). tools/pasteup_36_t3.py shrinks the jar, its hat and the
-# glass to true size against his head (take 3 drew them ~20% big) and lifts the three age lines off his forehead. Only the jar is
+# glass to true size against his head (take 3 drew them ~20% big) (his forehead lines stay: Baz likes them, he has four himself). Only the jar is
 # attached as a prop (its KILNER lettering); the horn, hats and glass are copied from the paste-up, not resized from their sheets.
 CARD = dict(
  title='It floats: a party for the jar, blowing a party horn at it',
@@ -8,11 +8,11 @@ CARD = dict(
  style_sheet=True,
  crouched=True,
  pasteup_what=("crouched behind the counter blowing a party horn at his jar, with the jar, its tiny hat and the glass made smaller by "
-               "hand to their real size next to him and his forehead smoothed", "everything: his size and place, the crouch, the tilt "
+               "hand to their real size next to him ", "everything: his size and place, the crouch, the tilt "
                "of his head, his hair, party hat, glasses, brows, happy crescent eyes, moustache, both hands (one gripping the counter "
                "edge, one holding the horn at his lips, the watch on that wrist), the party horn, the jar in its tiny matching hat, the "
                "glass with the starter floating at the top, and the framing", "Keep the jar and the glass exactly as small as they are "
-               "in the paste-up, and keep his forehead smooth with no lines; change nothing else."),
+               "in the paste-up; change nothing else."),
  hair='everyday',
  props=['kilner'],
  held=[],

@@ -136,7 +136,7 @@ FACE = {
  'horn_glee': ("Mr Bean levels of comic glee, a kid blowing a party horn at his own birthday: his eyes squeezed into happy, smiling "
                "crescents with short crow's feet at their outer corners, exactly as in the paste-up; his eyebrows lifted high; his cheeks "
                "puffed out round as he blows; his lips pursed round the mouthpiece under his moustache, which stays flat and straight "
-               "with square ends. His face stays smooth and young, with no age lines on his cheeks or forehead. Never startled, "
+               "with square ends; his lifted brows put a few short lines across his forehead. Never startled, "
                "wide-eyed, sad, worried or looking at us"),
  'nosy': ("cosy and nosy: a sly, pleased half-smile, his eyebrows lifted at the outer ends, his eyes peering at {target}. Never sad, "
           "worried or looking at us"),
