@@ -25,11 +25,13 @@ GATES=['watch','face','moustache','eyes','lens','hands','props','action']
 HEAD=(0.27,0.32)          # approved stills measure 0.29 to 0.31 (RULES 10)
 ap=argparse.ArgumentParser(); ap.add_argument('pose'); ap.add_argument('take'); ap.add_argument('img'); ap.add_argument('--chin',type=int,required=True)
 for g in GATES: ap.add_argument('--'+g)
-ap.add_argument('--fix'); a=ap.parse_args()
+ap.add_argument('--fix')
+# 2 Jan (#36): a hat reads as his hair top; --top gives the hair line measured by hand (where the hair shows beside the hat)
+ap.add_argument('--top',type=int); a=ap.parse_args()
 im=Image.open(a.img).convert('RGB'); A=np.asarray(im).astype(int); Hh,W,_=A.shape
 r,g,b=A[...,0],A[...,1],A[...,2]; grn=(g>200)&(r<90)&(b<90); mag=(r>200)&(g<90)&(b>200)
 ct=int(np.argmax(mag[:,W-40])); obj=~grn&~mag
-rows=np.where(obj[:ct-5].sum(1)>3)[0]; top=int(rows.min())
+rows=np.where(obj[:ct-5].sum(1)>3)[0]; top=a.top if a.top else int(rows.min())
 frac=(a.chin-top)/Hh
 cols=np.where(obj[top:a.chin].sum(0)>3)[0]; hx0,hx1=int(cols.min()),int(cols.max())
 # review board
