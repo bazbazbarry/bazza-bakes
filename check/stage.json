@@ -1,10 +1,12 @@
 {
- "_about": "THE STAGE (RULES 15). One kitchen, one Bazza. hm = his hair top (the main mass, not a stray spike) to the bottom of his moustache, in px of the app image, read once per image on a ruler sheet of the phone screen (python3 tools/stage.py --sheet). Standard: 69 css px on a 375 phone (the median of the 25 live poses), 18.4% of the screen width, so it holds at every width. Tolerance 6%: a reading is good to about 2 css px.",
+ "_about": "THE STAGE (RULES 15, face ruler 2 Jan). One kitchen, one Bazza: his FACE is the same size in every pose. 'face' = F from posekit tools/face_ruler.py, the median of three face measures against the live medians (lens height, brow top to moustache bottom, moustache width), read on the 375 stills. hm_hair = the old hair-top-to-moustache reading, which swung 0.79 to 1.25 with hair, tilt, crouch and lean. hm = hm_hair x face, the hair-to-moustache height this image would have if his face were the standard, so the 69 css target and 6% tolerance work unchanged. A new image: read F with the face ruler first.",
  "_target_css_at_375": 69,
  "_tolerance": 0.06,
  "bzbin": {
   "src": "/img/bazza-bin.png",
-  "hm": 470.0
+  "hm": 465.3,
+  "hm_hair": 470.0,
+  "face": 0.99
  },
  "bzcut": {
   "src": "/img/bazza-cut.png",
@@ -12,11 +14,15 @@
  },
  "bzday1": {
   "src": "/img/bazza-day1.png",
-  "hm": 501.4
+  "hm": 511.4,
+  "hm_hair": 501.4,
+  "face": 1.02
  },
  "bzday2": {
   "src": "/img/bazza-day2.png",
-  "hm": 480.8
+  "hm": 504.8,
+  "hm_hair": 480.8,
+  "face": 1.05
  },
  "bzdone": {
   "src": "/img/bazza-done.png",
@@ -25,11 +31,15 @@
  },
  "bzfeed": {
   "src": "/img/bazza-feed2.png",
-  "hm": 497.6
+  "hm": 497.6,
+  "hm_hair": 497.6,
+  "face": 1.0
  },
  "bzfloat": {
   "src": "/img/bazza-float-still.png",
-  "hm": 226.1
+  "hm": 262.3,
+  "hm_hair": 226.1,
+  "face": 1.16
  },
  "bzfold": {
   "src": "/img/bazza-fold.png",
@@ -40,70 +50,100 @@
  "bzfold1": {
   "src": "/img/bazza-fold1.png",
   "hm": 371.3,
-  "bowl": 515.0
+  "bowl": 515.0,
+  "hm_hair": 371.3,
+  "face": 1.0
  },
  "bzfold2": {
   "src": "/img/bazza-fold2.png",
-  "hm": 420.7,
+  "hm": 399.7,
   "bowl": 580.0,
-  "note": "bowl exact (paste-up method, 31 Dec)"
+  "note": "bowl exact (paste-up method, 31 Dec)",
+  "hm_hair": 420.7,
+  "face": 0.95
  },
  "bzfold3": {
   "src": "/img/bazza-fold3.png",
   "hm": 366.2,
   "bowl": 505.0,
-  "note": "bowl exact 31 Dec: paste-up, Gemini take 3 for the bowl and dough, his face and watch kept from the approved image"
+  "note": "bowl exact 31 Dec: paste-up, Gemini take 3 for the bowl and dough, his face and watch kept from the approved image",
+  "hm_hair": 366.2,
+  "face": 1.0
  },
  "bzkill": {
   "src": "/img/bazza-kill.png",
-  "hm": 473.9
+  "hm": 516.6,
+  "hm_hair": 473.9,
+  "face": 1.09
  },
  "bzlidoff": {
   "src": "/img/bazza-lidoff-still.png",
-  "hm": 179.8
+  "hm": 203.2,
+  "hm_hair": 179.8,
+  "face": 1.13
  },
  "bzpeek": {
   "src": "/img/bazza-peek-still.png",
-  "hm": 220.2,
-  "bowl": 280.8
+  "hm": 264.2,
+  "bowl": 280.8,
+  "hm_hair": 220.2,
+  "face": 1.2
  },
  "bzpoke": {
   "src": "/img/bazza-poke.png",
-  "hm": 475.9,
-  "bowl": 675.9
+  "hm": 518.7,
+  "bowl": 675.9,
+  "hm_hair": 475.9,
+  "face": 1.09
  },
  "bzpong": {
   "src": "/img/bazza-pong-still.png",
-  "hm": 222.0
+  "hm": 215.3,
+  "hm_hair": 222.0,
+  "face": 0.97
  },
  "bzrest": {
   "src": "/img/bazza-rest.png",
-  "hm": 411.2
+  "hm": 460.5,
+  "hm_hair": 411.2,
+  "face": 1.12
  },
  "bzrise": {
   "src": "/img/bazza-rise-still.png",
-  "hm": 282.4
+  "hm": 276.8,
+  "hm_hair": 282.4,
+  "face": 0.98
  },
  "bzsalt": {
   "src": "/img/bazza-salt.png",
-  "hm": 405.2,
-  "bowl": 549.9
+  "hm": 449.8,
+  "bowl": 549.9,
+  "hm_hair": 405.2,
+  "face": 1.11
  },
  "bzscore": {
   "src": "/img/bazza-score.png",
-  "hm": 495.2
+  "hm": 569.5,
+  "hm_hair": 495.2,
+  "face": 1.15
  },
  "bzscrape": {
   "src": "/img/bazza-scrape.png",
-  "hm": 404.0
+  "hm": 387.8,
+  "hm_hair": 404.0,
+  "face": 0.96
  },
  "bzshape": {
   "src": "/img/bazza-shape.png",
-  "hm": 452.4
+  "hm": 470.5,
+  "hm_hair": 452.4,
+  "face": 1.04
  },
  "bzsmell": {
   "src": "/img/bazza-smell-still.png",
-  "hm": 172.7
+  "hm": 215.9,
+  "hm_hair": 172.7,
+  "face": 1.25
  },
  "bzsniff": {
   "src": "/img/bazza-sniff.png",
@@ -111,71 +151,101 @@
  },
  "bztimer": {
   "src": "/img/bazza-timer.png",
-  "hm": 514.0
+  "hm": 544.8,
+  "hm_hair": 514.0,
+  "face": 1.06
  },
  "bzchess": {
   "src": "/img/bazza-chess.png",
-  "hm": 373.8,
+  "hm": 340.2,
   "note": "take 19 at full size (2576 wide): 195 px at 1344 wide, scaled; the bowl runs off the left edge on purpose (Baz 31 Dec)",
   "bowl": 500.2,
-  "bleed": "left"
+  "bleed": "left",
+  "hm_hair": 373.8,
+  "face": 0.91,
+  "face_note": "read with the board masked"
  },
  "_bowl_ratio": 1.38,
  "_bowl_about": "The big glass mixing bowl, rim to rim, against his hm. 1.38 is the bulk-rise bowls (poke, salt, chess, peek). Tolerance 8%.",
  "bzcritic": {
   "src": "/img/bazza-critic.png",
   "hm": 332.0,
-  "note": "#26 the art critic, preheat hour (31 Dec)"
+  "note": "#26 the art critic, preheat hour (31 Dec); 2 Jan face ruler: face 0.85 (15% small) but at the right size his face runs off the right edge and his hair off the top: REMAKE queued (new layout, him further in); held at the old size till then",
+  "hm_hair": 332.0,
+  "face": 0.85
  },
  "bzback": {
   "src": "/img/bazza-back.png",
-  "hm": 483.0,
-  "note": "#03 back in the fridge after mixing: job done, see you next bake (31 Dec)"
+  "hm": 439.5,
+  "note": "#03 back in the fridge after mixing: job done, see you next bake (31 Dec)",
+  "hm_hair": 483.0,
+  "face": 0.91
  },
  "bzsleep": {
   "src": "/img/bazza-sleep.png",
-  "hm": 470.0,
+  "hm": 437.1,
   "bleed": "right",
-  "note": "#25 out cold on the counter, both overnight fridge waits (31 Dec); head lying on its side, hm measured along the head; runs off the right edge on purpose (Baz)"
+  "note": "#25 out cold on the counter, both overnight fridge waits (31 Dec); head lying on its side, hm measured along the head; runs off the right edge on purpose (Baz)",
+  "hm_hair": 470.0,
+  "face": 0.93,
+  "face_note": "face read by hand (eye mask, head on its side)"
  },
  "bzpaper": {
   "src": "/img/bazza-paper.png",
-  "hm": 482.0,
-  "note": "#31 the weekend paper, the bench rest (1 Jan); Gemini clean-up of take 5, the Flour Times as Gemini redrew it"
+  "hm": 409.7,
+  "note": "#31 the weekend paper, the bench rest (1 Jan); Gemini clean-up of take 5, the Flour Times as Gemini redrew it",
+  "hm_hair": 482.0,
+  "face": 0.85
  },
  "bzdone2": {
   "src": "/img/bazza-done2.png",
-  "hm": 390.7,
-  "note": "#16 Is it done? (the probe), crisp the crust (1 Jan); 1 Jan (Baz: crisp the crust felt a different scale): reading taken down 8% so his face matches the lid-off wait and lid off, back in (he stands further back and turned three-quarters, so hair to moustache under-reads his face)"
+  "hm": 371.2,
+  "note": "#16 Is it done? (the probe), crisp the crust (1 Jan); 1 Jan (Baz: crisp the crust felt a different scale): reading taken down 8% so his face matches the lid-off wait and lid off, back in (he stands further back and turned three-quarters, so hair to moustache under-reads his face)",
+  "hm_hair": 390.7,
+  "face": 0.95
  },
  "bzcool2": {
   "src": "/img/bazza-cool2.png",
-  "hm": 547.0,
-  "note": "#17 Out to cool: the big sniff, out of the oven and through the cooling wait (1 Jan)"
+  "hm": 508.7,
+  "note": "#17 Out to cool: the big sniff, out of the oven and through the cooling wait (1 Jan)",
+  "hm_hair": 547.0,
+  "face": 0.93
  },
  "bzcut2": {
   "src": "/img/bazza-cut2.png",
-  "hm": 530.0,
-  "note": "#18 Cool enough to cut?: the two halves, the thin board and bread knife (1 Jan)"
+  "hm": 450.5,
+  "note": "#18 Cool enough to cut?: the two halves, the thin board and bread knife (1 Jan)",
+  "hm_hair": 530.0,
+  "face": 0.85
  },
  "bzbite": {
   "src": "/img/bazza-bite.png",
-  "hm": 563.0,
-  "note": "#19 First bite: a finished bake rated great or good (1 Jan)"
+  "hm": 523.6,
+  "note": "#19 First bite: a finished bake rated great or good (1 Jan)",
+  "hm_hair": 563.0,
+  "face": 0.93,
+  "face_note": "face read by hand beside Feed (bread over the moustache)"
  },
  "bzwipe": {
   "src": "/img/bazza-wipe.png",
-  "hm": 425.0,
-  "note": "#21 Wiping the counter: after the salt, before fold 1 (1 Jan)"
+  "hm": 378.2,
+  "note": "#21 Wiping the counter: after the salt, before fold 1 (1 Jan)",
+  "hm_hair": 425.0,
+  "face": 0.89
  },
  "bzbook": {
   "src": "/img/bazza-book.png",
-  "hm": 458.0,
-  "note": "#22 Reading a therapy book: between folds 1 and 2 (1 Jan)"
+  "hm": 384.7,
+  "note": "#22 Reading a therapy book: between folds 1 and 2 (1 Jan); 2 Jan face ruler: 19% bigger, the bowl runs off the left edge",
+  "hm_hair": 458.0,
+  "face": 0.84,
+  "bleed": "left"
  },
  "bzdisco": {
   "src": "/img/bazza-disco.png",
-  "hm": 331.0,
-  "note": "#27 Barry Styles, the lid-off wait (1 Jan): Gemini take 12 (the anatomy study route); the ball, its sparkles, phone and case slid 220 px in so the scene fits the phone; counter line stripped"
+  "hm": 324.4,
+  "note": "#27 Barry Styles, the lid-off wait (1 Jan): Gemini take 12 (the anatomy study route); the ball, its sparkles, phone and case slid 220 px in so the scene fits the phone; counter line stripped",
+  "hm_hair": 331.0,
+  "face": 0.98
  }
 }
