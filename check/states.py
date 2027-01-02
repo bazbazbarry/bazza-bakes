@@ -32,7 +32,37 @@ def WK():
 def FR():
     s=state(last=None,log={},tl=[]);st=s['projects'][0];st.update(last='feed',at=ms(18,44),log={'feed':ms(18,44)},feeds=[ms(21,42,22),ms(9,0,25),ms(18,44)]);s['projects'].append(dict(s['projects'][1],id='ab',log={'feed':ms(9,0,25)},outcome={'r':'abandoned'}));return s
 due=state(at=nn-12*H,log={'feed':nn-12*H},tl=[])
+# 2 Jan: a starter left a long time (Baz away two weeks). A = leftovers fed and back in the fridge; B = "back in the fridge" never tapped
+DAY=864e5
+def BAKED(days,case='A',planned=False):
+    s=state(last='cool',outcome={'r':'good'}); l=s['projects'][1]; t0=nn-int(days*DAY)-30*H
+    steps=['feed','mix','salt','f1','f2','f3','pre','shape','heat','bake','lid','off','cool']; gaps=[0,300,60,30,30,30,120,30,600,60,25,30,45]
+    l['log']={};t=t0
+    for k,g in zip(steps,gaps): t+=g*60000; l['log'][k]=t
+    l['at']=t; l['created']=t0-H; l['tl']=[]
+    st=s['projects'][0]; mix=l['log']['mix']
+    if case=='A': st.update(last='fridge',at=mix+150*60000,log={'feed':mix+30*60000,'fridge':mix+150*60000},kept=False,feeds=[l['log']['feed'],mix+30*60000])
+    else: st.update(last='feed',at=mix+30*60000,log={'feed':mix+30*60000},kept=True,feeds=[l['log']['feed'],mix+30*60000])
+    for k in ('src','srcAt','own'): st.pop(k,None)
+    s['projects']=[st,l]
+    if planned:
+        n=dict(l); n.update(id='l2',name='Next loaf',last=None,log={},at=0,startAt=nn-60000,when=1,created=ms(12,0)); n.pop('outcome',None); s['projects'].append(n)
+    return s
+def WOKE(wake=1,hrs=12.5):
+    s=BAKED(30,'A'); st=s['projects'][0]; t=nn-int(hrs*H)
+    st.update(last='feed',at=t,log={'feed':t},kept=False,wake=wake,feeds=st['feeds']+[t]); return s
+def stp(*sels):
+    def f(pg,b):
+        pg.evaluate("location.hash='p-starter'");pg.clock.run_for(700)
+        for x in sels:pg.locator(x).first.click();pg.clock.run_for(700)
+        st=[x for x in b['data']['projects'] if x['id']=='starter'][0];return {k:st.get(k) for k in ('last','side','away','wake')}
+    return f
+
 S={
+'H_gap':(BAKED(16),lambda pg,b:pg.evaluate("location.hash=''")),'st_gap':(BAKED(16),stp()),'st_gap30':(BAKED(30),stp()),'st_wake':(WOKE(1),stp()),
+'H_stale':(BAKED(16,'B'),lambda pg,b:pg.evaluate("location.hash=''")),'st_stale':(BAKED(16,'B'),stp()),'st_side':(BAKED(16,'B'),stp('[data-where="side"]')),'st_infridge':(BAKED(16,'B'),stp('[data-where="fridge"]')),
+'st_away':(BAKED(16),stp('#awayBtn')),'st_awayset':(BAKED(16),stp('#awayBtn','[data-away="2"]')),
+'l_gap':(BAKED(16,'A',True),lambda pg,b:pg.evaluate("location.hash='p-l2'")),'l_gap30':(BAKED(30,'A',True),lambda pg,b:pg.evaluate("location.hash='p-l2'")),
 'ask':(state(),None),'asked':(state(),seq('[data-nfix]')),'stay':(state(),seq('[data-nok]')),
 'auto':(state(last=None,log={},tl=[dict(t=ms(18,0),v=25)]),seq('#done')),
 'due':(due,None),
