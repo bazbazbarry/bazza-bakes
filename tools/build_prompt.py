@@ -288,7 +288,7 @@ def build(pose):
     if C.get('crouched'):   # 31 Dec, #24 'reading a putt': only his head, shoulders and hands show above the counter
         a0 = 'He is behind the counter, seen from the waist up,'
         assert a0 in master, 'master counter wording changed'
-        master = master.replace(a0, 'He is crouched down low behind the counter, so only his head, shoulders and hands show above it; his head is drawn at his usual size, so crouched this low he sits in the lower part of the frame with plenty of empty green above him, which is deliberate: never zoom in or enlarge him to fill the frame, and keep his shoulders and both arms wholly inside it,', 1)
+        master = master.replace(a0, ('He is crouched low behind the counter, so only his head, shoulders, the top of his chest and his hands show above it;' if C.get('crouch_chest') else 'He is crouched down low behind the counter, so only his head, shoulders and hands show above it;') + ' his head is drawn at his usual size, so crouched this low he sits in the lower part of the frame with plenty of empty green above him, which is deliberate: never zoom in or enlarge him to fill the frame, and keep his shoulders and both arms wholly inside it,', 1)
     if C.get('colour_exception'):
         # A prop that carries the story in its own colour (Baz, 1 Jan: the Flour Times on FT salmon); everything else stays navy and white.
         a0 = 'navy and white only: no grey, shading, texture, colour or motion lines'

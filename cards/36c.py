@@ -9,6 +9,7 @@ CARD = dict(
  pasteup=True,
  style_sheet=True,
  crouched=True,
+ crouch_chest=True,   # 2 Jan: raised so the top of his chest shows
  pasteup_what=("crouched behind the counter blowing a party horn at his jar, raised a little by hand so more of his chest shows, with the jar, its tiny hat and the glass made smaller by "
                "hand to their real size next to him", "everything: his size and place, the crouch, the tilt "
                "of his head, his hair, party hat, glasses, brows, happy crescent eyes, moustache, both hands (one gripping the counter "
@@ -23,8 +24,8 @@ CARD = dict(
         "the top of the jar's tiny hat, exactly as in the paste-up, blowing his polka-dot party horn straight across at the jar. On the counter to our right stands {kilner} wearing its "
         "tiny matching hat, a party hat like his own, and beside it the plain glass of water with the starter floating at the top, the party horn's fringe "
         "ending just short of the jar's hat, all exactly as in the paste-up and at exactly the paste-up's sizes. Nothing else is on the counter."),
- right_arm=("His right arm (no watch, on our left) is exactly as in the paste-up: his hand grips the counter's front edge beside his "
-            "chin, fingers curled over the edge."),
+ right_arm=("His right arm (no watch, on our left) is exactly as in the paste-up: his hand grips the counter's front edge in front of "
+            "his chest, fingers curled over the edge."),
  left_arm=("His left arm (with the watch on its wrist, on our right) is exactly as in the paste-up: his hand holds the horn just past its "
            "mouthpiece at his lips, fingers wrapped round the tube, the watch on show. Both hands are the same size."),
  face='horn_glee',
