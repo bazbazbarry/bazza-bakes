@@ -227,9 +227,12 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 - Queued remakes found by the ruler (art, not stage): #26 Art critic (at true size his face runs off the right edge: new layout, him further in; held at its old size till then), Salt bowl 11% small and Peek bowl 23% small against his face, Timer pot 16% smaller than Lid off, #36 Party jar about 20% small.
 - Things below the worktop (Baz 2 Jan): a big or deep prop such as the chess board may sit further down, so the title starts lower on that page. That is fine. Not a hard rule, but where possible props sit in a similar position.
 
-## 20. ONE FRAME, ONE MOMENT (2 Jan)
-- Baz: the same frame shown over and over in one journey gets boring; ideally each frame shows once, for a bigger library and more engagement.
-- The audit (tools/pose_audit.py) on 2 Jan: #2 covers 8 moments, #1 6, #34 4, #8 4, and #4, #33, #25, #17 and #42 2 each. 24 new poses queued in the tracker (#43 to #66), most-seen first: #61 the resting page, #62 the weekly feed, then the bake (#54 to #60), then making a starter (#43 to #53), then the long gap (#63 to #66).
-- A moment that recurs by nature (the weekly feed, the weekly rest, discard feeds from day 8) gets a small set of frames that take turns, so none repeats within a week or a journey.
-- #8 Bored with tea is for home ("Fancy a loaf?") only.
+## 20. ONE FRAME, ONE MOMENT (2 Jan, agreed with Baz)
+- The lens for every frame and line: someone on a work call who has jumped out for two seconds, or has dough on their hands. They open the app, see the image, read the line, do it and get back. The image is part of the message: it has to tell them where they are.
+- Audit with tools/pose_audit.py. On 2 Jan: #2 covered 8 moments, #1 6, #34 4, #8 4, and #4, #33, #25, #17 and #42 2 each.
+- Three kinds of repeat, three answers:
+  1. One frame standing for different moments (e.g. #8 for home, resting, not started and away). Always fix with a NEW IDEA. Queued, in priority order: #61 Writing on the lid (the resting page, opened most), #60 Plan on paper, #54 Levain watch, #57 Squelch, #56 The last scrapings, #59 Sitting on his hands, #65 Where did I put it?, #63 Pouring off the hooch, #66 Postcard.
+  2. The same action on days in a row (making a starter). Fix with a VARIANT: keep the pose, change the angle, the expression or one prop detail, with the approved still as the base (RULES 17). Queued: #48, #49 and #50 (rise check and wait, days 6 to 8; #2 keeps day 5), #43 (day 3 wait, of #33), #44 and #45 (discard days 4 and 5, of #34; from day 8 the three take turns), #58 (second night, of #25).
+  3. A routine that recurs weekly (the weekly feed, a loaf's first feed, the wake-up feed). Let it repeat: a signature tells you where you are. Dropped: #46, #47, #51 to #53, #55, #62, #64.
+- #8 Bored with tea is for home ("Fancy a loaf?") only, once #60, #61 and #66 are in.
 - Every new frame still needs a feeling (see #41, dropped because routine doesn't read).
