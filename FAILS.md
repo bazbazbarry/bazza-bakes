@@ -42,3 +42,6 @@
 | 01 Jan 22:56 | 36 | 2 | lens | the far lens sticks out past his cheek, see-through |
 | 01 Jan 22:56 | 36 | 2 | action | the crouch and gag land, but he is about 20% too big (head 0.37 hair to chin under the hat) |
 | 01 Jan 22:56 | 36 | 2 | head | 0.60 of the frame |
+| 02 Jan 09:36 | 36 | 3 | face | happy crescent eyes landed, but three age lines on his forehead and the cheeks still not puffed |
+| 02 Jan 09:36 | 36 | 3 | props | jar and glass about 20% big against him (jar 0.73 of his head, true 0.61; glass 0.53, true 0.43) |
+| 02 Jan 09:36 | 36 | 3 | head | 0.49 of the frame |

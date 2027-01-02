@@ -18,7 +18,7 @@ CARD = dict(
  held=[],
  scene=("He has ducked right down behind the counter on the left of the picture, his chin just above the counter edge, exactly as in the "
         "paste-up, blowing his polka-dot party horn straight across at the jar. On the counter to our right stands {kilner} wearing its "
-        "tiny matching party hat, and beside it the plain glass of water with the starter floating at the top, the party horn's fringe "
+        "tiny matching hat, a party hat like his own, and beside it the plain glass of water with the starter floating at the top, the party horn's fringe "
         "ending just short of the jar's hat, all exactly as in the paste-up and at exactly the paste-up's sizes. Nothing else is on the counter."),
  right_arm=("His right arm (no watch, on our left) is exactly as in the paste-up: his hand grips the counter's front edge beside his "
             "chin, fingers curled over the edge."),
