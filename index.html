@@ -2056,7 +2056,7 @@ function renderProj(p){
      $('csRows').innerHTML=row(fmt(out+36e5),1,'Warm inside. Tears, a bit gummy. Fine torn, with butter.')+row(fmt(out+2*36e5),2,'Mostly set, soft in the middle. Cut thick. The best compromise.')+row(fmt(out+3*36e5),3,'Fully set. Clean slices, best texture and flavour.',1)+row('',4,'Flavour keeps deepening. Crust softens a little.')}}
   {const st=p.type==='starter'&&p.last==='feed',linked=x=>D.projects.some(l=>l.type==='loaf'&&!l.outcome&&l.log&&l.log.feed===x.at);
    const rest=p.type==='starter'&&p.last==='fridge'&&!D.projects.some(l=>l.type==='loaf'&&!l.outcome);
-   $('bakeWith').hidden=!((st&&!linked(p)&&!p.kept)||rest);$('bakeWith').textContent=rest?'Bake a loaf: feed it for one now':'Bake a loaf with this feed';$('bakeWith').dataset.rest=rest?1:'';
+   {const gw=gapChk(p,nx);$('bakeWith').hidden=!((st&&!linked(p)&&!p.kept)||rest)||!!(nx&&nx.wk)||!!(gw&&gw.n);}   // not while it's still waking up$('bakeWith').textContent=rest?'Bake a loaf: feed it for one now':'Bake a loaf with this feed';$('bakeWith').dataset.rest=rest?1:'';
    $('useFeed').hidden=true}
   $('byT').hidden=!(isL&&nx&&!p.outcome&&!fs&&!['shape','chill','heat','bake','lid','off','cool'].includes(p.last));
   $('night').hidden=true;if(!$('byT').hidden){const nb=nightOf(p).bad;$('byWarn').hidden=!nb;if(nb)$('byWarn').textContent=`As it stands, ${nb.t.toLowerCase()} would be at ${fmt(nb.time)}, after 10pm.`;const ed=!!byEdit[p.id];$('byEarly').textContent=byE?`Earliest with nothing after 10pm: ${fmt(byE.out)}${byE.warm?` (somewhere warm, ${byE.warm}°C)`:''}`:'';$('byOut').hidden=true;$('byForm').hidden=false;$('byChg').hidden=true;$('byT').hidden=!ed}
@@ -2491,10 +2491,11 @@ function gapChk(p,nx){if(!nx||nx.id!=='feed'||nx.left||nx.wk)return null;
   const side=p.type==='starter'&&!!S.side,d=gapD(S);if(!(d>=LONG||side&&d>=2))return null;
   const L=gapTxt(d),lf=p.type==='loaf';
   return{t:$('nTitle').textContent,h:side?`${L} out on the side. It usually comes back.`:lf?`${L} since ${esc(Sname())} was fed.`:`${L} since its last feed. That's fine.`,
-    l:[...(lf&&d>=21?[`<b>Best first:</b> feed it on its own page today and start this loaf tomorrow.`]:[]),'<b>Grey liquid on top?</b> Pour it off. It\'s just hungry.','<b>Sharp, boozy smell?</b> Normal too.',...(d>=21||side?['<b>Dry crust on top?</b> Scrape it off.']:[]),'<b>Pink, orange or fuzzy?</b> That\'s mould. Bin it and start again.'],
+    l:[...(lf&&d>=21?[`<b>Best first:</b> feed ${esc(sname())} today and start this loaf tomorrow.`]:[]),'<b>Grey liquid on top?</b> Pour it off. It\'s just hungry.','<b>Sharp, boozy smell?</b> That\'s normal. Carry on.',...(d>=21||side?['<b>Dry crust on top?</b> Scrape it off.']:[]),'<b>Pink, orange or fuzzy?</b> That\'s mould. Bin it and start again.'],
     x:'',then:'Then, in this order',w:'',d,n:lf?0:wakeN(d,side)}}
-function gapStep(p,nx){const g=gapChk(p,nx);if(!g)return null;if(p.type==='loaf')return 'It may be slow to double. We\'ll check it\'s ready before you mix.';
-  return g.n?`Leave it out. ${g.n===1?'One more feed wakes it up, in about 12 hours.':'Two more feeds wake it up, about 12 hours apart.'}`:'Leave it out. Slow to rise today? Normal after a long rest.'}
+function gapStep(p,nx){if(p.type==='starter'&&nx&&nx.wk)return p.wake>1?'Leave it out on the side. Feed it once more in about 12 hours.':'Leave it out on the side. Once it\'s risen by about half, it goes back in the fridge.';
+  const g=gapChk(p,nx);if(!g)return null;if(p.type==='loaf')return 'It may be slow to double. We\'ll check it\'s ready before you mix.';
+  return g.n?`Leave it out on the side. ${g.n===1?'Feed it once more in about 12 hours.':'Feed it twice more, about 12 hours apart.'} We'll tell you when.`:'Leave it out on the side. Slow to rise? That\'s normal after a long rest.'}
 function focusSteps(p,nx){
   const pot=has('pot'),sl=has('sling'),cold=p.route==='fridge'||p.route==='chill';
   if(p.type==='loaf'&&nx.id==='bake')return[pot?'Oven gloves on. Pot out, lid off.':'Oven gloves on.',
