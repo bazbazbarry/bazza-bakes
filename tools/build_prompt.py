@@ -130,8 +130,8 @@ FACE = {
  'party_blow': ("Mr Bean levels of comic glee, a jazz trumpeter giving it everything: his cheeks blown out huge and perfectly round, "
                 "like two balloons, as he blows the horn, his lips pursed tight around its mouthpiece under his moustache, which stays "
                 "flat and straight with square ends; his eyebrows shot right up high in delight; his eyes open, bright and gleeful, "
-                "crinkled a little at the corners by the puffed cheeks, the dot pupils fixed on {target}. His face stays smooth and "
-                "young, with no age lines on his cheeks or forehead. Never startled, nervous, polite, sad, worried or looking at us"),
+                "crinkled a little at the corners by the puffed cheeks, the dot pupils fixed on {target}. His face stays young, a few "
+                "short forehead lines from his lifted brows at most. Never startled, nervous, polite, sad, worried or looking at us"),
  # #36 take 3 (1 Jan): the crescent eyes pasted in from First bite; cheeks asked again, eyes carry the glee if they don't puff
  'horn_glee': ("Mr Bean levels of comic glee, a kid blowing a party horn at his own birthday: his eyes squeezed into happy, smiling "
                "crescents with short crow's feet at their outer corners, exactly as in the paste-up; his eyebrows lifted high; his cheeks "
