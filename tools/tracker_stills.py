@@ -19,7 +19,9 @@ def live(c):
     im=im.resize((round(pw),round(h)),Image.LANCZOS); cv.paste(im,(round(x),round(WT+below-h)),im)
     return cv
 out={}
-for n,c in LIVE.items(): out[n]=live(c)
+for n,c in LIVE.items():
+    if '.'+c+'{' not in s: print('not in the app yet:',c); continue
+    out[n]=live(c)
 import numpy as np
 for n,im in out.items():
     a=np.asarray(im).astype(int); g=(a[...,1]>200)&(a[...,0]<60)&(a[...,2]<60); rows=np.where(~g[:WT].all(1))[0]
