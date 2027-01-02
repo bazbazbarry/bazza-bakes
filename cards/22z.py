@@ -6,7 +6,7 @@ CARD = dict(
  redraw='22 Props to the app standard',
  pasteup=True,
  style_sheet=True,
- pasteup_what=("exactly as approved, with only the polka-dot bowl and the jar made bigger by hand so they match the size they are drawn "
+ pasteup_what=("exactly as approved, with only the polka-dot bowl and the jar made bigger by hand, the book label and the jar tape left blank so they match the size they are drawn "
                "everywhere else", "everything: his size and place, his lean, his face, glasses, brows, moustache and hair, both arms and "
                "hands, the watch, the open book, the jar with its tape, the polka-dot bowl and the framing", "Draw the bowl and the jar "
                "exactly as big as they are in the paste-up, in his usual bold line, tidy any faint marks round them, and change nothing else."),
@@ -15,7 +15,7 @@ CARD = dict(
  held=['book'],
  scene=("He stands behind the counter a little right of the middle, bent forward and leaning in towards his starter, exactly as in the "
         "paste-up. He has been reading {book} about mother issues and has just looked up over the top of his glasses at his starter, "
-        "{kilner_tape}, standing on the counter on our left, its lid clipped shut, its masking tape facing us. On the far left stands the "
+        "{kilner_tape}, standing on the counter on our left, its lid clipped shut, its masking tape facing us, blank, with nothing written on it. The book's label is blank too. On the far left stands the "
         "polka-dot capped bowl. Both are exactly the size they are in the paste-up."),
  right_arm=("His right arm (no watch) is exactly as in the paste-up: low by his side on our left, his right hand holding the bottom of the "
             "open book at the counter's edge."),
