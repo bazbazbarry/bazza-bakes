@@ -362,3 +362,5 @@ One entry per Gemini take, written by tools/take_review.py. RULES 1e says how it
 - GATE #36 take 3 (02 Jan 09:36): head 0.49. FAIL: face (happy crescent eyes landed, but three age lines on his forehead and the cheeks still not puffed); props (jar and glass about 20% big against him (jar 0.73 of his head, true 0.61; glass 0.53, true 0.43)); head (0.49 of the frame). System fix: tools/pasteup_36_t3.py: props shrunk to true size and forehead lines lifted in pixels; card 36c attaches only the jar, so the horn, hats and glass are copied from the paste-up and not resized from their prop sheets
 - GATE #36 take 4 (02 Jan 10:07): head 0.30. PASS. System fix: tools/take_gate.py: --top for poses where a hat sits over his hair (the gate read the pompom as his hair top on takes 1 to 4)
 - GATE #36 take 5 (02 Jan 10:24): head 0.30. PASS
+
+- #22 take 18 (2 Jan): FAIL, props too big for him (jar 49 css and bowl 93 css at his face size, against 39.5 and 81). My paste-up matched props to Feed screen pixels while he is drawn 18% small in Book. Lesson: RULES 19, the face ruler.
