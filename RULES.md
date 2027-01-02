@@ -212,3 +212,5 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 - Hands (1 Jan, #27): never draw a hand from scratch for a guide; a drawn hand reads as a blade or floppy fingers and Gemini copies it. Take his own hand from an approved still in a similar shape, cut it out on its own fill and outline, turn, scale (about half his head) and set it (tools/hand_27_approved.py is the pattern).
 
 - 2 Jan (Baz, #36): a few short forehead lines when his brows lift are fine and true to him (he has four himself). Never fail a take for them; only long, deep age lines on a resting face count as older.
+
+- 2 Jan (Baz, #36): props match the app, not centimetres. The stage holds his head at one size; a prop recurring across poses (the jar, the float glass) is drawn at the size the live poses already show it, measured on screen with tools/prop_strip.py before a still goes in. At 375: float glass 39 css tall, 32 wide; jar body (rim to base) about 45 css tall, 43 wide (Feed). True-cm sizing made #36's jar and glass smaller than on the pages either side of it.
