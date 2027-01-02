@@ -1,14 +1,14 @@
 """THE FACE RULER (2 Jan, after Baz: 'the jar and bowl feel huge against him ... determine the best approach and system').
 Sizes him by his FACE, never by his hair. hm (hair top to moustache) swings with hair volume, a tipped head, a crouch or a lean,
 so on the live stage his face ran from 0.79 to 1.24 of standard. Props fitted to other pages' pixels copied those errors.
-F = sqrt(moustache width / 25.0 css  *  brow top to moustache bottom / 40.7 css), both at 375 on the tracker stills
+F = sqrt(moustache width / 24.3 css  *  brow top to moustache bottom / 40.0 css), both at 375 on the tracker stills
 (medians of the 34 live poses). Leave out a measure something covers (e.g. the #36 horn over the moustache). Standard F = 1.00 +-6%.
 Props are sized as (table below) x F of the image they sit in: never copied from another page's pixels.
 Run on tracker stills (375 at 3x, worktop 737):  python3 tools/face_ruler.py  (writes /tmp/mous.json and a check sheet)
 """
 PROPS_AT_F1={'kilner_jar_width':39.5,'big_bowl_width':81,'float_glass_width':27,'small_bowl_width':38}
 # pot: Timer 70 vs Lid off 83 at F=1, undecided (real 24 cm Le Creuset says about 88 body)
-MW_CSS=25.0; BH_CSS=40.7
+MW_CSS=24.3; BH_CSS=40.0
 import numpy as np, glob, json, sys
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
