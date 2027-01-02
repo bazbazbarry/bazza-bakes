@@ -5,7 +5,7 @@ APP='/home/claude/bazza-bakes'; KIT='/home/claude/posekit/library/approved-scene
 s=open(f'{APP}/index.html').read()
 LIVE={1:'bzfeed',2:'bzrise',3:'bznight',42:'bzback',4:'bzfloat',5:'bzrest',6:'bzsalt',7:'bzfold',8:'bzwait',9:'bzpoke',10:'bzshape',11:'bzpeek',
       12:'bztimer',13:'bzsmell',14:'bzscore',15:'bzlidoff',24:'bzchess',25:'bzsleep',26:'bzcritic',30:'bzscrape',31:'bzpaper',32:'bzday1',
-      33:'bzday2',34:'bzbin',35:'bzpong',40:'bzkill',37:'bzfold1',38:'bzfold2',39:'bzfold3',16:'bzdone2',17:'bzcool2',18:'bzcut2',19:'bzbite',21:'bzwipe',22:'bzbook',27:'bzdisco'}
+      33:'bzday2',34:'bzbin',35:'bzpong',40:'bzkill',37:'bzfold1',38:'bzfold2',39:'bzfold3',16:'bzdone2',17:'bzcool2',18:'bzcut2',19:'bzbite',21:'bzwipe',22:'bzbook',27:'bzdisco',36:'bzparty'}
 STILL={}
 S=3; SW=375*S; SH=round(SW*0.78); WT=round(SH*0.84)            # a 375 screen at 3x: tall enough for the tallest pose, same for every pose
 GREEN=(0,255,0); MAG=(255,0,255)
