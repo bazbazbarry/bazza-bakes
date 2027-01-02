@@ -2490,8 +2490,8 @@ function gapChk(p,nx){if(!nx||nx.id!=='feed'||nx.left||nx.wk)return null;
   const S=p.type==='starter'?p:p.type==='loaf'&&!p.last?starterP():null;if(!S||S.type!=='starter')return null;
   const side=p.type==='starter'&&!!S.side,d=gapD(S);if(!(d>=LONG||side&&d>=2))return null;
   const L=gapTxt(d),lf=p.type==='loaf';
-  return{t:$('nTitle').textContent,h:side?`${L} out on the side. It usually comes back.`:lf?`${L} since ${esc(Sname())} was fed.`:`${L} since its last feed. That's fine.`,
-    l:[...(lf&&d>=21?[`<b>Best first:</b> feed ${esc(sname())} today and start this loaf tomorrow.`]:[]),'<b>Grey liquid on top?</b> Pour it off. It\'s just hungry.','<b>Sharp, boozy smell?</b> That\'s normal. Carry on.',...(d>=21||side?['<b>Dry crust on top?</b> Scrape it off.']:[]),'<b>Pink, orange or fuzzy?</b> That\'s mould. Bin it and start again.'],
+  return{t:$('nTitle').textContent,h:side?`${L} out on the side. It usually comes back.`:lf?`${L} since ${esc(Sname())} was fed.`:`${L} since its last feed. Hungry, not dead.`,
+    l:[...(lf&&d>=21?[`<b>Best first:</b> feed ${esc(sname())} today and start this loaf tomorrow.`]:[]),'<b>Grey liquid on top?</b> Pour it off. It\'s called hooch, and it\'s harmless.','<b>Sharp, boozy smell?</b> That\'s normal. Carry on.',...(d>=21||side?['<b>Dry crust on top?</b> Scrape it off.']:[]),'<b>Pink, orange or fuzzy?</b> That\'s mould. Bin it and start again.'],
     x:'',then:'Then, in this order',w:'',d,n:lf?0:wakeN(d,side)}}
 function gapStep(p,nx){if(p.type==='starter'&&nx&&nx.wk)return p.wake>1?'Leave it out on the side. Feed it once more in about 12 hours.':'Leave it out on the side. Once it\'s risen by about half, it goes back in the fridge.';
   const g=gapChk(p,nx);if(!g)return null;if(p.type==='loaf')return 'It may be slow to double. We\'ll check it\'s ready before you mix.';
