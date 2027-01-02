@@ -8,7 +8,7 @@ CARD = dict(
  style_sheet=True,
  crouched=True,
  pasteup_what=("crouched behind the counter blowing a party horn at his jar, with the jar, its tiny hat and the glass made smaller by "
-               "hand to their real size next to him ", "everything: his size and place, the crouch, the tilt "
+               "hand to their real size next to him", "everything: his size and place, the crouch, the tilt "
                "of his head, his hair, party hat, glasses, brows, happy crescent eyes, moustache, both hands (one gripping the counter "
                "edge, one holding the horn at his lips, the watch on that wrist), the party horn, the jar in its tiny matching hat, the "
                "glass with the starter floating at the top, and the framing", "Keep the jar and the glass exactly as small as they are "
