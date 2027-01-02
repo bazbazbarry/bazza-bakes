@@ -226,3 +226,10 @@ Clone this branch to /home/claude/gem (the helpers use that path).
 - LIVE 2 Jan (Baz: 'do it once and for all ... seamless, the only thing you react to is the fun of each scene'). F is the MEDIAN of three face measures: lens height (the steadiest: 6% from the other two), brow top to moustache bottom (9%), moustache width (11%). The old hair reading strayed 11%. check/stage.json keeps hm_hair and 'face'; hm = hm_hair x face. After the switch the live faces vary about 6% (was 10%). Readers fail on a tipped or lying head (Tea, Sleep, Night, Bite): read those by eye beside Feed, or rotate the still upright.
 - Queued remakes found by the ruler (art, not stage): #26 Art critic (at true size his face runs off the right edge: new layout, him further in; held at its old size till then), Salt bowl 11% small and Peek bowl 23% small against his face, Timer pot 16% smaller than Lid off, #36 Party jar about 20% small.
 - Things below the worktop (Baz 2 Jan): a big or deep prop such as the chess board may sit further down, so the title starts lower on that page. That is fine. Not a hard rule, but where possible props sit in a similar position.
+
+## 20. ONE FRAME, ONE MOMENT (2 Jan)
+- Baz: the same frame shown over and over in one journey gets boring; ideally each frame shows once, for a bigger library and more engagement.
+- The audit (tools/pose_audit.py) on 2 Jan: #2 covers 8 moments, #1 6, #34 4, #8 4, and #4, #33, #25, #17 and #42 2 each. 24 new poses queued in the tracker (#43 to #66), most-seen first: #61 the resting page, #62 the weekly feed, then the bake (#54 to #60), then making a starter (#43 to #53), then the long gap (#63 to #66).
+- A moment that recurs by nature (the weekly feed, the weekly rest, discard feeds from day 8) gets a small set of frames that take turns, so none repeats within a week or a journey.
+- #8 Bored with tea is for home ("Fancy a loaf?") only.
+- Every new frame still needs a feeling (see #41, dropped because routine doesn't read).
